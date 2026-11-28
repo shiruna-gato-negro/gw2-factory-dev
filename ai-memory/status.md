@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna) — BL-076 cerrada (paso 3/3 review + cierre). Carril [B].
-Motivo: implementación + bump versión 4.0.2 + tests commiteados en este ciclo. Riesgo BAJO. Suite 1339/1345 (6 skipped, 0 fail).
+Tarea actual: (ninguna) — exploración [N] T1 cuarta pasada cerrada (sin código). Carril [N].
+Motivo: exploración [N] T1 cuarta pasada: 5 señales sondeadas, ninguna pasa filtro+puntaje; T1 considerado exhausto. Sin cambios de código. Suite sin cambios (1339/1345, 6 skipped). Próximo ciclo [B] (BL-077).
 Etapa actual: Documentation
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 22:35Z
-Próxima acción: exploración [N] (alternancia: último ciclo fue [B]; territorio a rotar según balance). BL-077 (Cuentas filtro por expansión) queda en READY para el próximo ciclo [B].
+Última actualización: 2026-11-28 23:04Z
+Próxima acción: próximo ciclo [B] (BL-077 Cuentas filtro por expansión). Cupo de fichas lleno (5/5) → Acción Pablo para liberar cupo y seguir abriendo fichas en [N].
 
 Archivos:
 - ai-memory/status.md
@@ -19,7 +19,7 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: (vacío). READY: 1 (BL-077). BL-076 cerrada. BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T4 rutina/turnos descartadas por molde cerrado). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 cuarta pasada sin nuevas; T1 considerado exhausto). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -28,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- Exploración [N] T1 cuarta pasada cerrada: 5 señales sondeadas (generadores/utilidades, pizza, comidas, buscadores médicos IA, pizarras), ninguna pasa filtro+puntaje; T1 considerado exhausto. Sin cambios de código. Suite sin cambios (1339/1345, 6 skipped). Carril [N]. Próximo ciclo [B] (BL-077). — 2026-11-28 23:04Z
 
 - BL-076 paso 3/3 (review + cierre): riesgo BAJO; bump meta.js 4.0.1 → 4.0.2 (VERSION, header, index.html cache-bust) + test meta-view adaptado; tamaño meta.js sin cambio (68237 B). Suite 1339/1345 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (alternancia). — 2026-11-28 22:35Z
 

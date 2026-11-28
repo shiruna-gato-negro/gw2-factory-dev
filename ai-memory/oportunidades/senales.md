@@ -131,3 +131,17 @@ Señales evaluadas (web_search, sin ventana, v8). Límite de 5 fichas sigue vige
 3. **Lista de equipaje compartida por enlace para viajes en grupo** — quién lleva qué, compartible por enlace, sin cuenta. Fuente: swislist.com, checkloop.app/es (listas de equipaje). Hueco bajo (ya existen soluciones web sin registro). Filtro: cumple parcialmente. Puntaje: dolor 2, frecuencia 2, hueco 1, facilidad 3 = 8 → no pasa (hueco 1). Descartada.
 
 Ninguna nueva ficha se crea en este ciclo (límite de 5 fichas alcanzado; las señales 1 y 2 pasan el puntaje y quedan como candidatas). Límite de 5 fichas sigue vigente (OP-001 a OP-005); para abrir nuevas hace falta que Pablo gradúe o archive alguna (Acción: Pablo). Próxima exploración N: T1 (cuarta pasada) según rotación (T1→T2→T3→T4→T1; después de T4 viene T1). Próximo ciclo es [B] (alternancia estricta).
+
+
+## Territorio T1 — lo que solo existe en ingles (cuarta pasada, 2026-11-28)
+
+Senales evaluadas (web_search, sin ventana, v8). Limite de 5 fichas sigue vigente (OP-001, OP-002, OP-003, OP-006, OP-007); aunque alguna pasara el puntaje, no se abre ficha hasta que Pablo gradué/archive (Accion: Pablo). T1 lleva 4 pasadas (~20 senales evaluadas) sin ninguna que pase filtro + puntaje; territorio considerado exhausto para este ciclo.
+
+Senales sondeadas en esta pasada:
+1. Generadores/utilidades web en ingles (regex tester, cron generator, UUID/hash generators, diff, lorem ipsum, conversores) — cubiertos en espanol por parrotnotes, charactercalculator, sergidoseo y similares; hueco bajo. No pasa.
+2. Calculadora de masa para pizza (PizzApp+ y similares, solo ingles/aleman) — existe version en espanol (Neapolitan pizza calculator en espanol) y pandough.app cubre el nicho; hueco bajo. No pasa.
+3. Planificadores de comidas (Eat This Much y similares, solo ingles) — requieren cuenta/datos personales (dietas/alergias) -> fuera del filtro de entrada. No pasa.
+4. Buscadores medicos con IA (OpenEvidence y similares) — salud -> fuera de territorio (regla v9); ya evaluado en pasadas anteriores. No pasa.
+5. Pizarras colaborativas (Miro y similares, solo ingles) — app compleja, no sitio estatico simple; no cumple filtro de entrada. No pasa.
+
+Ninguna cumple el filtro de entrada ni el puntaje minimo (>=9, sin 1s). No se crea FICHA en este ciclo. T1 se considera exhausto; proximas exploraciones N conviene rotar a T2/T3 (menos exhaustos) o centrarse en prototipar fichas ya abiertas (OP-006, OP-007) hasta que Pablo libere cupo. Proxima exploracion N: T2 (cuarta pasada) segun rotacion (T1->T2->T3->T4->T1; despues de T1 viene T2). Proximo ciclo es [B] (alternancia estricta).
