@@ -346,8 +346,40 @@ test('BL-052: switch «Solo con stock» oculta grupos y materiales sin stock en 
   assert.equal(P.buildModel(data, CATS, {}).onlyStock, false);
 });
 
+test('BL-075: al buscar en el banco, el tile lleva data-bank-tab y data-bank-slot', () => {
+  const m = P.buildModel(sample(), CATS, { q: 'mistica', tab: 'bank' });
+  const h = P.listHTML(m);
+  assert.match(h, /class="iv-tile" data-bank-tab="1" data-bank-slot="0"/);
+});
+
+test('BL-075: el slot objetivo recibe la clase iv-slot--hl y los demás no', () => {
+  const h = P.listHTML(P.buildModel(sample(), CATS, { tab: 'bank', bankFocus: 31 }));
+  assert.match(h, /class="iv-slot iv-slot--hl"/);
+  assert.equal((h.match(/iv-slot--hl/g) || []).length, 1, 'solo un slot resaltado');
+  const h2 = P.listHTML(P.buildModel(sample(), CATS, { tab: 'bank' }));
+  assert.doesNotMatch(h2, /iv-slot--hl/, 'sin bankFocus no hay resalte');
+});
+
+test('BL-075: el CSS define el resalte y la animación del slot', () => {
+  assert.match(P.CSS, /\.iv-slot--hl\{box-shadow:0 0 0 2px var\(--iv-mod\)/);
+  assert.match(P.CSS, /@keyframes iv-slot-hl/);
+});
+
 test('BL-052: onlyStock en el estado, reset y switch en materialsHTML', () => {
   assert.match(SRC, /onlyStock/);
   assert.match(SRC, /sw\('onlyStock', 'Solo con stock'\)/);
   assert.match(SRC, /onlyStock: false/);
+});
+
+test('BL-075 humo: tocar un resultado de búsqueda del banco lleva a la pestaña Banco y limpia el filtro', async () => {
+  const { sb, D, store } = boot({ hash: '#/account/characters', token: 'TOKEN-DE-PRUEBA' });
+  await flush();
+  const host = D.els.ivRoot;
+  host.listeners.click[0]({ target: { getAttribute: (k) => (k === 'data-iv-tab' ? 'bank' : null), parentNode: null } });
+  host.listeners.input[0]({ target: { id: 'ivQ', value: 'mistica' } });
+  assert.equal(sb.InvView.getSnapshot().ui.q, 'mistica');
+  host.listeners.click[0]({ target: { getAttribute: (k) => ({ 'data-bank-tab': '1', 'data-bank-slot': '0' }[k] || null), parentNode: null } });
+  assert.equal(sb.InvView.getSnapshot().ui.tab, 'bank');
+  assert.equal(sb.InvView.getSnapshot().ui.q, '');
+  assert.equal(store['gn:inventory:tab'], '"bank"');
 });

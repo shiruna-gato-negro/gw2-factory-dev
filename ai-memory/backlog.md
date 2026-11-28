@@ -12,13 +12,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-075] [MEDIO] Inventario → Banco: al buscar un ítem, tocar el resultado lleva a su slot y lo resalta — hoy la búsqueda del Banco lista los ítems que coinciden con su pestaña, pero tocar el resultado no lleva al slot; el jugador tiene que buscarlo a mano entre 30 slots. Al tocar un resultado, cambiar a la pestaña correspondiente, desplazar la vista al slot y resaltarlo momentáneamente, sin cambiar el filtrado. — 2026-11-28
-    Qué ve el jugador: en Banco, al buscar un ítem, tocar el resultado abre su pestaña y resalta el slot para encontrarlo rápido.
-    Pasos (BL-075, mediana = 3 pasos):
-    1/3 plan (este ciclo): leer bankHTML/inv-view + tests; definir el contrato (data-bank-slot en el tile de búsqueda, estado ui.bankFocus, handler, CSS highlight). Sin código.
-    2/3 implementación: agregar data-bank-tab y data-bank-slot al tile de búsqueda del banco; handler en wire() que al tocar un resultado limpia la búsqueda, muestra los slots de esa pestaña de banco, marca el slot objetivo y lo resalta (CSS .iv-slot--hl con animación momentánea) y hace scrollIntoView; sin cambiar el filtrado de categorías.
-    3/3 review + tests + cierre: test de regresión (tile con data-bank-slot; slot objetivo con clase highlight); suite completa; review de riesgo.
-
 ## BLOCKED
 
 ## CANCELLED
@@ -28,6 +21,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-075] [MEDIO] Inventario -> Banco: al buscar un item, tocar el resultado lleva a su slot y lo resalta - cerrada. Paso 3/3 review + tests + cierre. Carril [B]. Suite 1276/1282 (0 fail, 6 skipped). Version inv-view 1.7.4. - 2026-11-28
+    Que ve el jugador: en Banco, al buscar un item, tocar el resultado abre su pestana y resalta el slot.
 
   - [BL-074] [BAJO] Cuentas: permitir cambiar el criterio de orden de la lista — cerrada. Paso 3/3 review + cierre. Implementación (paso 2/3): SORT_KEY='gn:accounts:sort', st.ui.sort (default 'type'), sortCards(cards, sort) con 5 criterios (type, name, age, ap, fractal) compatible con sortCards(cards); <select id="cvSort"> en .cv-filters con 5 opciones; wiring por change (st.ui.sort + persistSort + render); loadSort()/persistSort() en load() y onShow(first). Test de regresión BL-074 en tests/acc-view.test.cjs (SORT_KEY, sortCards, selector). Review riesgo BAJO: aditivo, sin regresión; XSS cubierto (valores estáticos); persistencia en Storage/GNIdb existente. Tamaño acc-view.js 43483 B (advertencia, nota actualizada en size-budget.json). Suite 1272/1278 (0 fail, 6 skipped). Versión acc-view 1.4.2, modules.json 1.4.2. Carril [B]. — 2026-11-28
     Qué ve el jugador: en Cuentas → Mis cuentas, puede elegir cómo ordenar la lista (por tipo, nombre, antigüedad, puntos de logro o nivel de fractal) además del filtro por tipo, y la elección se recuerda.

@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: BL-075 paso 2/3 — implementación (data-bank-tab/slot, handler, highlight)
-Motivo: Tomada por turno [B]. Paso 2 implementado y en verde; listo para paso 3 review + tests + cierre.
-Etapa actual: Development
+Estado: EN_ESPERA
+Tarea actual: (ninguna — BL-075 cerrada)
+Motivo: BL-075 paso 3/3 cerrado: review BAJO, tests de regresion + suite 1276/1282 (0 fail, 6 skipped). Carril [B].
+Etapa actual: Cerrada
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 20:04Z
-Próxima acción: BL-075 paso 3/3 — review + tests + cierre (test de regresión: tile con data-bank-slot; slot objetivo con clase highlight; suite completa).
+Última actualización: 2026-11-28 20:32Z
+Próxima acción: próximo ciclo [N] — exploración (rotar territorio) o ficha si hay cupo; carril [B] retoma BL-076/BL-077 después.
 
 Archivos:
 - ai-memory/status.md
@@ -18,9 +18,9 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-075 (paso 2/3 implementación). READY: 2 (BL-076, BL-077). BLOCKED: (vacío).
+- IN_PROGRESS: (ninguno). READY: 2 (BL-076, BL-077). BL-075 cerrada (paso 3/3). BLOCKED: (vacío).
 - Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 3 (OP-001, OP-002, OP-003); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: rutina semanal compartida por enlace, turnos de guardia nocturna entre cuidadores. Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1272/1278, 6 skipped, 0 fail.
+- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -28,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- BL-075 paso 3/3 (review + cierre): review riesgo BAJO; tests de regresión BL-075 en tests/inv-view.test.cjs (tile con data-bank-tab/data-bank-slot; slot objetivo con clase highlight; CSS; humo); inv-sheet.test.cjs conteo 2→1; suite 1276/1282 (0 fail, 6 skipped). Versión inv-view 1.7.4. Carril [B] cerrado; próximo ciclo [N]. — 2026-11-28 20:32Z
 
 - BL-075 paso 2/3 (implementación): data-bank-tab/data-bank-slot en el tile de búsqueda del banco; handler en wire() que limpia la búsqueda, cambia a la pestaña, resalta el slot (.iv-slot--hl) y hace scrollIntoView; estado ui.bankFocus; CSS highlight + keyframes. inv-view 1.7.3 → 1.7.4. Tests inv-view 19/19; suite completa 1272/1278 (6 skipped, 0 fail). Próximo: paso 3/3 review + tests + cierre. — 2026-11-28 20:04Z
 
