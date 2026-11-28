@@ -45,7 +45,7 @@ test('el archivo entra en el presupuesto, va por el manifiesto al final del mód
   assert.ok(src.indexOf('js/inv-sheet.js') > src.indexOf('js/inv-chars.js') && src.indexOf('js/inv-chars.js') > 0);
   assert.doesNotMatch(read('index.html'), /inv-sheet\.js/);
   // Cada lugar donde se ve un ítem lo ofrece como botón que abre la ficha.
-  [['inv-view', VIEW, 2], ['inv-search', SEARCH, 1], ['inv-chars', CHARS, 1]].forEach(([n, s, k]) =>
+  [['inv-view', VIEW, 1], ['inv-search', SEARCH, 1], ['inv-chars', CHARS, 1]].forEach(([n, s, k]) =>
     assert.equal((s.match(/class="iv-open" data-inv-item="/g) || []).length, k, n));
 });
 

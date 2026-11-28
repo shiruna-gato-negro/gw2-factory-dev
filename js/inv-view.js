@@ -1,7 +1,7 @@
 /*!
  * js/inv-view.js — Inventario y Personajes renovado: cabecera, pestañas Materiales, Banco y Armería legendaria (BL-070, INV-2)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.7.3 (2026-11-27) — BL-073: borde del slot del banco según la rareza del ítem · antes 1.7.2 (2026-11-25) — BL-052 switch «Solo con stock»
+ * Versión: 1.7.4 (2026-11-28) — BL-075: al buscar en Banco, tocar el resultado lleva al slot y lo resalta · antes 1.7.3 (2026-11-27) — BL-073
  *          1.4.0 (2026-10-25) — INV-6: cada ítem es un botón (data-inv-item) que abre su ficha (js/inv-sheet.js)
  *          1.3.0 (2026-10-25) — INV-5: las pestañas sumadas con order de 100 o más van después de las propias (Personajes)
  *          1.2.0 (2026-10-25) — INV-4: una pestaña sumada puede traer su propio campo (tools) y recibe lo que se escribe; la segunda, Buscar
@@ -23,7 +23,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.7.3';
+  var VERSION = '1.7.4';
   var LOG = '[InvView]';
   var PANEL = 'inventoryPanel';
   var ICON = 'assets/icons/Welcome/358409.png';
@@ -74,7 +74,7 @@
     ui = ui || {};
     var P = M(), d = data || {};
     var tab = isTab(ui.tab) ? ui.tab : defaultTab();
-    var m = { tab: tab, q: ui.q || '', cat: ui.cat || 'all', onlyStock: !!ui.onlyStock, loaded: !!d.loaded, hasToken: !!d.hasToken,
+    var m = { tab: tab, q: ui.q || '', cat: ui.cat || 'all', onlyStock: !!ui.onlyStock, bankFocus: (ui && ui.bankFocus != null ? ui.bankFocus : null), loaded: !!d.loaded, hasToken: !!d.hasToken,
       items: d.items || {}, unread: d.unread || [], voice: null,
       bank: P ? P.bankSummary(d.bank) : { used: null, total: null, free: null, tabs: null },
       matGroups: [], matHeld: null, armory: Array.isArray(d.armory) ? d.armory.slice() : null,
@@ -140,9 +140,11 @@
     return '<span class="iv-ic" style="--iv-r:' + r[1] + '">' + (meta && meta.icon
       ? '<img src="' + esc(meta.icon) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span>';
   }
-  function tile(id, count, meta, extra) {
+  function tile(id, count, meta, extra, bank) {
     var r = rarityOf(meta), name = nameOf(meta, id);
-    return '<li class="iv-tile" title="' + esc(name + ' · ' + r[0]) + '"><button type="button" class="iv-open" data-inv-item="' + id + '" aria-haspopup="dialog">' + icon(meta, id, 32) +
+    var bankAttrs = bank ? ' data-bank-tab="' + bank.tab + '" data-bank-slot="' + bank.slot + '"' : '';
+    var openAttr = bank ? '' : ' data-inv-item="' + id + '"';
+    return '<li class="iv-tile"' + bankAttrs + ' title="' + esc(name + ' · ' + r[0]) + '"><button type="button" class="iv-open"' + openAttr + ' aria-haspopup="dialog">' + icon(meta, id, 32) +
       '<span class="iv-tn">' + esc(name) + '<span class="iv-sr">, ' + esc(r[0]) + '</span>' + (extra ? '<small>' + esc(extra) + '</small>' : '') + '</span>' +
       '<b class="iv-tc">' + fmtInt(count) + '</b></button></li>';
   }
@@ -184,17 +186,19 @@
     var P = M(), per = P ? P.BANK_TAB : 30, h = '';
     if (m.q) {
       var rows = [];
-      slots.forEach(function (s, i) { if (s && s.id && matches(m, m.items[s.id], s.id)) rows.push(tile(s.id, s.count || 1, m.items[s.id], 'Pestaña ' + (Math.floor(i / per) + 1))); });
+      slots.forEach(function (s, i) { if (s && s.id && matches(m, m.items[s.id], s.id)) rows.push(tile(s.id, s.count || 1, m.items[s.id], 'Pestaña ' + (Math.floor(i / per) + 1), { tab: Math.floor(i / per) + 1, slot: i })); });
       return rows.length ? '<ul class="iv-tiles">' + rows.join('') + '</ul>' : '<p class="iv-note">Nada en tu banco coincide con «' + esc(m.q) + '».</p>';
     }
     for (var t = 0; t * per < slots.length; t++) {
       var part = slots.slice(t * per, (t + 1) * per), used = part.filter(function (s) { return s && s.id; }).length;
       h += '<section class="iv-grp" aria-labelledby="ivB-' + (t + 1) + '"><div class="iv-grp-h"><h3 id="ivB-' + (t + 1) + '">Pestaña ' + (t + 1) + '</h3>' +
         '<small>' + used + ' de ' + per + ' ocupados</small></div><ul class="iv-slots">';
-      part.forEach(function (s) {
-        if (!s || !s.id) { h += '<li class="iv-slot iv-slot--empty"><span class="iv-sr">vacío</span></li>'; return; }
+      part.forEach(function (s, idx) {
+        var globalIdx = t * per + idx;
+        if (!s || !s.id) { h += '<li class="iv-slot iv-slot--empty" data-bank-slot="' + globalIdx + '"><span class="iv-sr">vacío</span></li>'; return; }
         var meta = m.items[s.id], r = rarityOf(meta), n = s.count || 1, name = nameOf(meta, s.id);
-        h += '<li class="iv-slot" style="border-color:' + r[1] + '" title="' + esc(name + (n > 1 ? ' ×' + n : '') + ' · ' + r[0]) + '"><button type="button" class="iv-open" data-inv-item="' + s.id + '" aria-haspopup="dialog">' + icon(meta, s.id, 40) +
+        var hl = (m.bankFocus != null && Number(m.bankFocus) === globalIdx) ? ' iv-slot--hl' : '';
+        h += '<li class="iv-slot' + hl + '" style="border-color:' + r[1] + '" data-bank-slot="' + globalIdx + '" title="' + esc(name + (n > 1 ? ' ×' + n : '') + ' · ' + r[0]) + '"><button type="button" class="iv-open" data-inv-item="' + s.id + '" aria-haspopup="dialog">' + icon(meta, s.id, 40) +
           (n > 1 ? '<b class="iv-sc" aria-hidden="true">' + fmtInt(n) + '</b>' : '') + '<span class="iv-sr">' + esc(name) + ', ' + fmtInt(n) + ', ' + esc(r[0]) + '</span></button></li>';
       });
       h += '</ul></section>';
@@ -299,6 +303,8 @@
     '.iv-slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,44px));gap:4px}',
     '.iv-slot{position:relative;width:44px;height:44px;border:1px solid var(--bd-2);border-radius:8px;box-sizing:border-box}.iv-slot .iv-ic{width:44px;height:44px}.iv-slot .iv-ic img{width:44px;height:44px}',
     '.iv-slot--empty{border:1px dashed var(--bd-2);border-radius:8px;box-sizing:border-box}',
+    '.iv-slot--hl{box-shadow:0 0 0 2px var(--iv-mod),0 0 12px color-mix(in srgb,var(--iv-mod) 45%,transparent);background:color-mix(in srgb,var(--iv-mod) 14%,transparent);animation:iv-slot-hl 1.6s ease-out}',
+    '@keyframes iv-slot-hl{0%{box-shadow:0 0 0 4px var(--iv-mod),0 0 18px color-mix(in srgb,var(--iv-mod) 60%,transparent)}100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--iv-mod) 40%,transparent)}}',
     '.iv-sc{position:absolute;right:2px;bottom:1px;font-size:.68rem;color:var(--tx-1);background:var(--bg-0);border-radius:6px;padding:0 3px;line-height:1.3}',
     '.iv-mat-tools{display:flex;gap:8px;margin-bottom:8px}',
     '.iv-sw{font:inherit;font-size:.82rem;border:1px solid var(--bd-2);border-radius:999px;padding:5px 12px;color:var(--tx-1);background:transparent;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px}',
@@ -317,7 +323,7 @@
 
   // ------------------------------------------------------------------ DOM
   var doc = root.document;
-  var st = { cats: null, catsP: null, data: null, ui: { tab: null, q: '', cat: 'all', onlyStock: false }, voiceKey: null, seq: 0 };
+  var st = { cats: null, catsP: null, data: null, ui: { tab: null, q: '', cat: 'all', onlyStock: false, bankFocus: null }, voiceKey: null, seq: 0 };
 
   function byId(id) { return doc && doc.getElementById ? doc.getElementById(id) : null; }
   function isHidden(n) { return !n || n.hidden || (n.getAttribute && n.getAttribute('hidden') != null); }
@@ -464,7 +470,7 @@
   function go(tab) {
     if (!isTab(tab)) return null;
     st.ui.chosen = true;
-    st.ui.tab = tab; st.ui.q = ''; st.ui.cat = 'all'; st.ui.onlyStock = false;
+    st.ui.tab = tab; st.ui.q = ''; st.ui.cat = 'all'; st.ui.onlyStock = false; st.ui.bankFocus = null;
     var S = storage();
     if (S) S.set(TAB_KEY, tab);
     return render();
@@ -473,8 +479,9 @@
   function actOf(t) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
-      var a = { act: n.getAttribute('data-iv'), tab: n.getAttribute('data-iv-tab'), sw: n.getAttribute('data-iv-sw') };
-      if (a.act || a.tab || a.sw) return a;
+      var a = { act: n.getAttribute('data-iv'), tab: n.getAttribute('data-iv-tab'), sw: n.getAttribute('data-iv-sw'),
+        bankTab: n.getAttribute('data-bank-tab'), bankSlot: n.getAttribute('data-bank-slot') };
+      if (a.act || a.tab || a.sw || a.bankTab) return a;
     }
     return null;
   }
@@ -493,6 +500,22 @@
       else if (a.sw) {
         st.ui.onlyStock = !st.ui.onlyStock;
         renderList();
+      }
+      else if (a.bankTab) {
+        var slotNum = a.bankSlot;
+        st.ui.q = '';
+        st.ui.tab = 'bank';
+        st.ui.bankFocus = (slotNum != null && slotNum !== '') ? Number(slotNum) : null;
+        var Sb = storage();
+        if (Sb) Sb.set(TAB_KEY, 'bank');
+        render();
+        (function (sf) {
+          setTimeout(function () { if (st.ui.bankFocus === sf) { st.ui.bankFocus = null; renderList(); } }, 1800);
+        })(st.ui.bankFocus);
+        setTimeout(function () {
+          var el = doc && typeof doc.querySelector === 'function' ? doc.querySelector('[data-bank-slot="' + slotNum + '"]') : null;
+          if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }, 0);
       }
       else if (a.tab) go(a.tab);
     });
@@ -543,7 +566,7 @@
 
   root.InvView = {
     version: VERSION, render: render, go: go, refresh: function () { return load(true); }, register: register, renderTab: renderTab,
-    getSnapshot: function () { return { data: st.data, ui: { tab: st.ui.tab, q: st.ui.q, cat: st.ui.cat, onlyStock: st.ui.onlyStock } }; },
+    getSnapshot: function () { return { data: st.data, ui: { tab: st.ui.tab, q: st.ui.q, cat: st.ui.cat, onlyStock: st.ui.onlyStock, bankFocus: st.ui.bankFocus } }; },
     _pure: { esc: esc, fmtInt: fmtInt, buildModel: buildModel, pickVoice: pickVoice, errorText: errorText, subtitle: subtitle,
       viewHTML: viewHTML, listHTML: listHTML, RARITY: RARITY, TABS: TABS, tabsAll: tabsAll, CSS: CSS }
   };
