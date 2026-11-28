@@ -5,8 +5,8 @@ Tarea actual: (ninguna — BL-075 cerrada)
 Motivo: BL-075 paso 3/3 cerrado: review BAJO, tests de regresion + suite 1276/1282 (0 fail, 6 skipped). Carril [B].
 Etapa actual: Cerrada
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 20:32Z
-Próxima acción: próximo ciclo [N] — exploración (rotar territorio) o ficha si hay cupo; carril [B] retoma BL-076/BL-077 después.
+Última actualización: 2026-11-28 21:01Z
+Próxima acción: próximo ciclo [B] — BL-076 (Metas: tiempo restante en «Próximas 3 horas»); carril [N] retoma cuando toque (cupo lleno: 5/5 fichas).
 
 Archivos:
 - ai-memory/status.md
@@ -14,12 +14,12 @@ Archivos:
 
 ## Esperando a Pablo
 
-- Acción: graduar o archivar alguna de las 3 fichas abiertas (OP-001, OP-002, OP-003) para liberar cupo y poder abrir nuevas en el carril N (límite 5 fichas; ahora 3/5 ocupadas). Exploración T4 segunda pasada no pudo abrir ficha por cupo.
+- Acción: graduar o archivar alguna de las 5 fichas abiertas (OP-001, OP-002, OP-003, OP-006, OP-007) para liberar cupo y poder abrir nuevas en el carril N (límite 5 fichas; ahora 5/5 ocupadas). Exploración T4 segunda pasada no pudo abrir ficha por cupo.
 
 ## Para tu información
 
 - IN_PROGRESS: (ninguno). READY: 2 (BL-076, BL-077). BL-075 cerrada (paso 3/3). BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 3 (OP-001, OP-002, OP-003); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: rutina semanal compartida por enlace, turnos de guardia nocturna entre cuidadores. Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T4 rutina/turnos descartadas por molde cerrado). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -28,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- Exploración [N] cerrada: abiertas 2 fichas nuevas (OP-006 calculadora de probabilidad de cartas hipergeométrica, T2; OP-007 costo de viaje auto vs remis/Uber, T3). Cupo de fichas lleno (5/5). Señales T4 (rutina semanal, turnos de guardia) descartadas por molde cerrado (DEC-008). Carril [N]. Suite sin cambios de código (1276/1282, 6 skipped). Próximo ciclo [B] (BL-076). — 2026-11-28 21:01Z
 
 - BL-075 paso 3/3 (review + cierre): review riesgo BAJO; tests de regresión BL-075 en tests/inv-view.test.cjs (tile con data-bank-tab/data-bank-slot; slot objetivo con clase highlight; CSS; humo); inv-sheet.test.cjs conteo 2→1; suite 1276/1282 (0 fail, 6 skipped). Versión inv-view 1.7.4. Carril [B] cerrado; próximo ciclo [N]. — 2026-11-28 20:32Z
 
