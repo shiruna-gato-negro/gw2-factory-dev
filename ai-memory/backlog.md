@@ -4,9 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-075] [MEDIO] Inventario → Banco: al buscar un ítem, tocar el resultado lleva a su slot y lo resalta — hoy la búsqueda del Banco lista los ítems que coinciden con su pestaña, pero tocar el resultado no lleva al slot; el jugador tiene que buscarlo a mano entre 30 slots. Al tocar un resultado, cambiar a la pestaña correspondiente, desplazar la vista al slot y resaltarlo momentáneamente, sin cambiar el filtrado. — 2026-11-28
-    Qué ve el jugador: en Banco, al buscar un ítem, tocar el resultado abre su pestaña y resalta el slot para encontrarlo rápido.
-
 - [BL-076] [MEDIO] Metas → «Próximas 3 horas»: mostrar el tiempo restante hasta cada meta y actualizarlo solo — hoy la lista muestra la hora fija del evento; el jugador tiene que calcular cuánto falta. Agregar «en X min» junto a la hora, con el tick de 30 s que ya existe, sin pedidos nuevos. — 2026-11-28
     Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.
 
@@ -17,12 +14,10 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 - [BL-075] [MEDIO] Inventario → Banco: al buscar un ítem, tocar el resultado lleva a su slot y lo resalta — hoy la búsqueda del Banco lista los ítems que coinciden con su pestaña, pero tocar el resultado no lleva al slot; el jugador tiene que buscarlo a mano entre 30 slots. Al tocar un resultado, cambiar a la pestaña correspondiente, desplazar la vista al slot y resaltarlo momentáneamente, sin cambiar el filtrado. — 2026-11-28
     Qué ve el jugador: en Banco, al buscar un ítem, tocar el resultado abre su pestaña y resalta el slot para encontrarlo rápido.
-
-- [BL-076] [MEDIO] Metas → «Próximas 3 horas»: mostrar el tiempo restante hasta cada meta y actualizarlo solo — hoy la lista muestra la hora fija del evento; el jugador tiene que calcular cuánto falta. Agregar «en X min» junto a la hora, con el tick de 30 s que ya existe, sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.
-
-- [BL-077] [MEDIO] Cuentas → Mis cuentas: filtrar las tarjetas por expansión que la cuenta tenga — hoy solo se filtra por tipo (Principal/Alternativa/Gratuita) y por texto; no se puede dejar solo las cuentas con cierta expansión (por ejemplo solo las que tienen Visions of Eternity). Agregar chips de expansión (Core, HoT, PoF, EoD, SotO, VoE, Janthir) que filtren las tarjetas, combinables con el tipo y la búsqueda, sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en Mis cuentas, chips de expansión para dejar solo las cuentas que tienen esa expansión, además del tipo.
+    Pasos (BL-075, mediana = 3 pasos):
+    1/3 plan (este ciclo): leer bankHTML/inv-view + tests; definir el contrato (data-bank-slot en el tile de búsqueda, estado ui.bankFocus, handler, CSS highlight). Sin código.
+    2/3 implementación: agregar data-bank-tab y data-bank-slot al tile de búsqueda del banco; handler en wire() que al tocar un resultado limpia la búsqueda, muestra los slots de esa pestaña de banco, marca el slot objetivo y lo resalta (CSS .iv-slot--hl con animación momentánea) y hace scrollIntoView; sin cambiar el filtrado de categorías.
+    3/3 review + tests + cierre: test de regresión (tile con data-bank-slot; slot objetivo con clase highlight); suite completa; review de riesgo.
 
 ## BLOCKED
 

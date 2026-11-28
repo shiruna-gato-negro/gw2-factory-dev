@@ -1,15 +1,16 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — exploración [B] cerrada)
-Motivo: Exploración [B] cerrada: 3 hallazgos → 3 tareas nuevas en READY, todas MEDIO (BL-075 Banco: saltar al slot al buscar; BL-076 Metas: tiempo restante en «Próximas 3 horas»; BL-077 Cuentas: filtrar por expansión). Carril [B]. Suite sin cambios de código (1334/1340, 6 skipped).
-Etapa actual: Documentation (cierre)
+Estado: EN_CURSO
+Tarea actual: BL-075 paso 1/3 — plan (Inventario → Banco: saltar al slot al buscar)
+Motivo: Tomada por turno [B] (alternancia: último ciclo [B] exploración; READY tenía BL-075/076/077). Paso 1 solo planifica, sin código.
+Etapa actual: Architecture (plan)
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 19:00Z
-Próxima acción: tomar BL-075 (Inventario → Banco: saltar al slot al buscar) por turno [B].
+Última actualización: 2026-11-28 19:32Z
+Próxima acción: BL-075 paso 2/3 — implementación (data-bank-slot en el tile, handler, highlight).
 
 Archivos:
 - ai-memory/status.md
+- ai-memory/backlog.md
 
 ## Esperando a Pablo
 
@@ -17,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: 3 (BL-075, BL-076, BL-077). BLOCKED: (vacío).
+- IN_PROGRESS: BL-075 (paso 1/3 plan). READY: 2 (BL-076, BL-077). BLOCKED: (vacío).
 - Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 3 (OP-001, OP-002, OP-003); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: rutina semanal compartida por enlace, turnos de guardia nocturna entre cuidadores. Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1334/1340, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
@@ -27,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- BL-075 paso 1/3 (plan): leído bankHTML/inv-view + tests; definido contrato (data-bank-slot en tile de búsqueda, estado ui.bankFocus, handler, CSS highlight). Sin código. Carril [B]. Suite 1335/1341 (6 skipped). Próximo: paso 2/3 implementación. — 2026-11-28 19:32Z
 
 - Exploración [B] cerrada: 3 hallazgos → 3 tareas nuevas en READY, todas MEDIO (BL-075 Inventario → Banco: saltar al slot al buscar; BL-076 Metas: tiempo restante en «Próximas 3 horas»; BL-077 Cuentas: filtrar por expansión). Carril [B]. Suite sin cambios de código (1334/1340, 6 skipped). — 2026-11-28 19:00Z
 
