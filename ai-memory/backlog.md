@@ -4,9 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-077] [MEDIO] Cuentas → Mis cuentas: filtrar las tarjetas por expansión que la cuenta tenga — hoy solo se filtra por tipo (Principal/Alternativa/Gratuita) y por texto; no se puede dejar solo las cuentas con cierta expansión (por ejemplo solo las que tienen Visions of Eternity). Agregar chips de expansión (Core, HoT, PoF, EoD, SotO, VoE, Janthir) que filtren las tarjetas, combinables con el tipo y la búsqueda, sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en Mis cuentas, chips de expansión para dejar solo las cuentas que tienen esa expansión, además del tipo.
-
 ## IN_PROGRESS
 
 ## BLOCKED
@@ -18,6 +15,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-077] [MEDIO] Cuentas → Mis cuentas: filtrar las tarjetas por expansión que la cuenta tenga — cerrada. Chips de expansión (Todas, Core, HoT, PoF, EoD, SotO, VoE, Janthir) en cv-filters con data-cv-exp; filterCards filtra por exp/expansion/exps (alias de nombres); combinable con tipo y búsqueda. Estado ui.exp (default ''), reset al cambiar de pestaña. Versión acc-view 1.4.2 → 1.4.3, modules.json. Suite 20/20 acc-view, ai-memory 15/15, size-budget 0 errores. Riesgo BAJO: aditivo, sin regresión. — 2026-11-28
+    Qué ve el jugador: en Mis cuentas, chips de expansión para dejar solo las cuentas que tienen esa expansión, además del tipo y la búsqueda.
 
   - [BL-076] [MEDIO] Metas → «Próximas 3 horas»: tiempo restante «en X min» junto a la hora, actualizado por el tick de 30 s — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, mins recalculado en cada renderAll via agendaOf(now); slot compartido por mismo at no cambia mins; tick 30 s ya existente). Bump meta.js 4.0.1 → 4.0.2 (VERSION, header, index.html cache-bust) y test meta-view adaptado. Tamaño meta.js sin cambio (68237 B, techo vigente). Suite 1339/1345 (6 skipped, 0 fail). Versión meta.js 4.0.2. Carril [B] cerrado; próximo ciclo [N] (alternancia). — 2026-11-28
     Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.

@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna) — exploración [N] T1 cuarta pasada cerrada (sin código). Carril [N].
-Motivo: exploración [N] T1 cuarta pasada: 5 señales sondeadas, ninguna pasa filtro+puntaje; T1 considerado exhausto. Sin cambios de código. Suite sin cambios (1339/1345, 6 skipped). Próximo ciclo [B] (BL-077).
+Tarea actual: (ninguna) — BL-077 cerrada. Carril [B].
+Motivo: BL-077 cerrada: chips de expansión en Mis cuentas (acc-view 1.4.3), filterCards por exp, combinable con tipo y búsqueda. Suite acc-view 20/20, ai-memory 15/15, size-budget 0 errores. READY vacío → próximo exploración [N].
 Etapa actual: Documentation
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 23:04Z
-Próxima acción: próximo ciclo [B] (BL-077 Cuentas filtro por expansión). Cupo de fichas lleno (5/5) → Acción Pablo para liberar cupo y seguir abriendo fichas en [N].
+Última actualización: 2026-11-28 23:50Z
+Próxima acción: exploración [N] (siguiente territorio) para proponer tareas; cupo de fichas lleno (5/5) → Acción Pablo para liberar cupo.
 
 Archivos:
 - ai-memory/status.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: 1 (BL-077). BL-076 cerrada. BLOCKED: (vacío).
+- IN_PROGRESS: (vacío). READY: 0. BL-077 cerrada. BLOCKED: (vacío).
 - Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 cuarta pasada sin nuevas; T1 considerado exhausto). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
@@ -28,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- BL-077 paso 1/1 (implementación + cierre): chips de expansión en Mis cuentas (Core, HoT, PoF, EoD, SotO, VoE, Janthir), filterCards por exp combinable con tipo y búsqueda, estado ui.exp, wiring data-cv-exp. acc-view 1.4.2 → 1.4.3. Suite acc-view 20/20, ai-memory 15/15, size-budget 0 errores. Carril [B] cerrado; READY vacío. — 2026-11-28 23:50Z
 
 - Exploración [N] T1 cuarta pasada cerrada: 5 señales sondeadas (generadores/utilidades, pizza, comidas, buscadores médicos IA, pizarras), ninguna pasa filtro+puntaje; T1 considerado exhausto. Sin cambios de código. Suite sin cambios (1339/1345, 6 skipped). Carril [N]. Próximo ciclo [B] (BL-077). — 2026-11-28 23:04Z
 
