@@ -9,14 +9,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-076] [MEDIO] Metas → «Próximas 3 horas»: mostrar el tiempo restante hasta cada meta y actualizarlo solo — hoy la lista muestra la hora fija del evento; el jugador tiene que calcular cuánto falta. Agregar «en X min» junto a la hora, con el tick de 30 s que ya existe, sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.
-    Pasos (3):
-    1. Plan (este ciclo): contrato y alcance. Sin código.
-    2. Implementación: agendaOf expone `mins` en cada slot; renderAgenda pinta «en X min» junto a la hora; CSS mínimo; test de regresión.
-    3. Review + cierre: riesgo, suite, bump versión meta.js, commit final.
-    Paso actual: 2/3 (implementación) completado; próximo 3/3 review + cierre.
-
 ## BLOCKED
 
 ## CANCELLED
@@ -26,6 +18,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-076] [MEDIO] Metas → «Próximas 3 horas»: tiempo restante «en X min» junto a la hora, actualizado por el tick de 30 s — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, mins recalculado en cada renderAll via agendaOf(now); slot compartido por mismo at no cambia mins; tick 30 s ya existente). Bump meta.js 4.0.1 → 4.0.2 (VERSION, header, index.html cache-bust) y test meta-view adaptado. Tamaño meta.js sin cambio (68237 B, techo vigente). Suite 1339/1345 (6 skipped, 0 fail). Versión meta.js 4.0.2. Carril [B] cerrado; próximo ciclo [N] (alternancia). — 2026-11-28
+    Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.
 
   - [BL-075] [MEDIO] Inventario -> Banco: al buscar un item, tocar el resultado lleva a su slot y lo resalta - cerrada. Paso 3/3 review + tests + cierre. Carril [B]. Suite 1276/1282 (0 fail, 6 skipped). Version inv-view 1.7.4. - 2026-11-28
     Que ve el jugador: en Banco, al buscar un item, tocar el resultado abre su pestana y resalta el slot.
