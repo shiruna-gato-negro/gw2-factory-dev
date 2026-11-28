@@ -15,7 +15,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
     1. Plan (este ciclo): contrato y alcance. Sin código.
     2. Implementación: agendaOf expone `mins` en cada slot; renderAgenda pinta «en X min» junto a la hora; CSS mínimo; test de regresión.
     3. Review + cierre: riesgo, suite, bump versión meta.js, commit final.
-    Paso actual: 1/3 (plan).
+    Paso actual: 2/3 (implementación) completado; próximo 3/3 review + cierre.
 
 ## BLOCKED
 

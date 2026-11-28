@@ -85,6 +85,17 @@ test('agenda de 3 h: por hora local, en orden, sin el que ya está en curso', ()
   assert.ok(!ids.includes('2026-10-22T23:15:00.000Z'));
 });
 
+test('BL-076: agendaOf expone mins en cada slot y renderAgenda pinta «en X min»', () => {
+  const now = at('2026-10-22T23:37:00Z');
+  const ag = P.agendaOf(metas, now, 3);
+  for (const g of ag) for (const s of g.slots) {
+    assert.equal(typeof s.mins, 'number', 'slot.mins es número');
+    assert.ok(s.mins >= 1, 'mins ≥ 1');
+    assert.equal(s.mins, Math.max(1, Math.ceil((+s.at - +now) / 60000)), 'mins = tiempo restante');
+  }
+  assert.match(SRC, /· en ' \+ inText\(s\.mins\)/);
+});
+
 test('«hecho hoy» honesto: solo lo que la API informa y solo con datos válidos', () => {
   const tracked = metas.filter((m) => m.api && (m.api.worldBossId || m.api.mapChestId));
   assert.equal(tracked.length, 19, '13 jefes del mundo + 6 cofres de mapa');

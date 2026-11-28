@@ -154,7 +154,7 @@
       var g = byKey[key];
       if (!g) { g = byKey[key] = { key: key, label: pad2(it.at.getHours()) + ':00', count: 0, slots: [] }; groups.push(g); }
       var last = g.slots[g.slots.length - 1];
-      if (!last || +last.at !== +it.at) { last = { at: it.at, ids: [] }; g.slots.push(last); }
+      if (!last || +last.at !== +it.at) { last = { at: it.at, ids: [], mins: Math.max(1, Math.ceil((+it.at - +now) / 60000)) }; g.slots.push(last); }
       last.ids.push(it.m.id);
       g.count++;
     });
@@ -580,7 +580,7 @@
     box.innerHTML = groups.map(function (g) {
       return '<div class="mt-ag"><h4>' + g.label + '<span>' + g.count + (g.count === 1 ? ' meta' : ' metas') + '</span></h4><ol>' +
         g.slots.map(function (s) {
-          return '<li><time>' + hhmm(s.at) + '</time><span class="mt-agns">' + s.ids.map(function (id) {
+          return '<li><time>' + hhmm(s.at) + ' · en ' + inText(s.mins) + '</time><span class="mt-agns">' + s.ids.map(function (id) {
             var r = byId[id];
             return '<button type="button" class="mt-agn" data-mt-go="' + esc(id) + '" style="--mt-x:' + tint(r.meta) + '" title="Ir a ' + esc(r.meta.name) + '">' + esc(r.meta.name) +
               (r.done === true ? '<b class="mt-ag-ok" aria-label="hecho hoy"> ✓</b>' : '') + (r.pin ? '<b class="mt-ag-pin" aria-label="fijada"> ★</b>' : '') + '</button>';
