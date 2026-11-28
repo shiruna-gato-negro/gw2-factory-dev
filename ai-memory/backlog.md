@@ -4,13 +4,18 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-076] [MEDIO] Metas → «Próximas 3 horas»: mostrar el tiempo restante hasta cada meta y actualizarlo solo — hoy la lista muestra la hora fija del evento; el jugador tiene que calcular cuánto falta. Agregar «en X min» junto a la hora, con el tick de 30 s que ya existe, sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.
-
 - [BL-077] [MEDIO] Cuentas → Mis cuentas: filtrar las tarjetas por expansión que la cuenta tenga — hoy solo se filtra por tipo (Principal/Alternativa/Gratuita) y por texto; no se puede dejar solo las cuentas con cierta expansión (por ejemplo solo las que tienen Visions of Eternity). Agregar chips de expansión (Core, HoT, PoF, EoD, SotO, VoE, Janthir) que filtren las tarjetas, combinables con el tipo y la búsqueda, sin pedidos nuevos. — 2026-11-28
     Qué ve el jugador: en Mis cuentas, chips de expansión para dejar solo las cuentas que tienen esa expansión, además del tipo.
 
 ## IN_PROGRESS
+
+- [BL-076] [MEDIO] Metas → «Próximas 3 horas»: mostrar el tiempo restante hasta cada meta y actualizarlo solo — hoy la lista muestra la hora fija del evento; el jugador tiene que calcular cuánto falta. Agregar «en X min» junto a la hora, con el tick de 30 s que ya existe, sin pedidos nuevos. — 2026-11-28
+    Qué ve el jugador: en «Próximas 3 horas», cada meta muestra «en X min» además de la hora, y se actualiza solo.
+    Pasos (3):
+    1. Plan (este ciclo): contrato y alcance. Sin código.
+    2. Implementación: agendaOf expone `mins` en cada slot; renderAgenda pinta «en X min» junto a la hora; CSS mínimo; test de regresión.
+    3. Review + cierre: riesgo, suite, bump versión meta.js, commit final.
+    Paso actual: 1/3 (plan).
 
 ## BLOCKED
 
