@@ -1,16 +1,14 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: orden v10 (Shiruvana, aprobada por Pablo) — paso 4/5 cerrado (molde «X compartido por enlace» cerrado + reglas B en DEC-008); próximo paso 5.
-Motivo: paso 4 cerrado: DEC-008 creado (molde cerrado + reglas B: versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas); README oportunidades actualizado. Prototipos activos: 1 (OP-003). Pasos restantes: 5. Ver Para tu información.
+Tarea actual: (ninguna — orden v10 cerrada 5/5)
+Motivo: orden v10 cerrada (5/5): paso 5 documentó el bache del 27/11 (sin ciclo post-23:00, resumen diario reconstruido) e info para Shiruvana DEV (BL-063/064/065/072 listos para portar). Suite sin cambios de código (1334/1340, 6 skipped).
 Etapa actual: Documentation (cierre)
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 15:05Z
-Próxima acción: paso 5 de orden v10 — bache 27/11 + info Shiruvana DEV (BL-063/065/064/072 a su DEV).
+Última actualización: 2026-11-28 18:32Z
+Próxima acción: próximo ciclo [B]: exploración o primera tarea READY (alternancia: último carril cerrado [N]). Si no hay READY, explorar.
 
 Archivos:
-- ai-memory/decisions/DEC-008-molde-compartido-por-enlace-y-reglas-b.md
-- ai-memory/oportunidades/README.md
 - ai-memory/status.md
 
 ## Esperando a Pablo
@@ -20,18 +18,21 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: (vacío). READY: (vacío). BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); este ciclo [N]. Fichas abiertas: 3 (OP-001, OP-002, OP-003); OP-004 y OP-005 ARCHIVO (orden v10 paso 2). Candidatas nuevas: rutina semanal compartida por enlace, turnos de guardia nocturna entre cuidadores. Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos, commit 6abda59). Laboratorio: existe (shiruna-gato-negro/laboratorio, HEAD 6abda59). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: sin cambios de código este ciclo (1335/1341, 6 skipped).
-- Orden v10 en ejecución (5 pasos): 1 (este ciclo) laboratorio existe → memoria actualizada; 2 OP-004/005 → ARCHIVO; 3 OP-003 → PROTOTIPO en laboratorio/divisor-gastos/; 4 molde «X compartido por enlace» cerrado + reglas B (docs/DEC); 5 bache 27/11 + info Shiruvana DEV.
+- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 3 (OP-001, OP-002, OP-003); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: rutina semanal compartida por enlace, turnos de guardia nocturna entre cuidadores. Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1334/1340, 6 skipped, 0 fail.
+- Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
-- Suite actual: 1272 pass / 1278 total, 6 skipped (0 fail; 3 smoke notes-refs cuarentenadas, entorno/red, preexistentes).
-- Orden v10 recibida 2026-11-28 (Shiruvana/Pablo): laboratorio existe (sacar acción de Esperando a Pablo); OP-004/005 ARCHIVO; OP-003 a PROTOTIPO en laboratorio/divisor-gastos/; molde «X compartido por enlace» cerrado (1 ficha activa); reglas B (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas); bache 27/11 a investigar; Shiruvana lleva BL-063/065/064/072 a su DEV.
+- Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
+- Info Shiruvana DEV: listos para portar a su DEV — BL-063 (Cámara: objetivos semanales responsive en celular), BL-064 (Armería: costo total de la cola de crafteo), BL-065 (Armería: copiar lista de materiales faltantes), BL-072 (Metas: marcar manualmente como Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
-- Exploración [B] cerrada: 3 tareas nuevas en READY (BL-072 MEDIO Metas marcar manualmente como Hecho, BL-073 BAJO borde de slot por rareza en Banco, BL-074 BAJO orden de lista en Cuentas). Todas con «Qué ve el jugador». Carril [B]. Suite sin cambios (1329/1335, 6 skipped).
 
 ## Resumen de la sesión
 
-- Orden v10 paso 4/5 (este ciclo): molde «X compartido por enlace» cerrado + reglas B en DEC-008 (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas); README oportunidades actualizado. Carril [N]. Suite sin cambios de código (1272/1278, 6 skipped). Próximo: paso 5 (bache 27/11 + info Shiruvana DEV). — 2026-11-28 15:05Z
+- Orden v10 paso 5/5 (este ciclo): bache 27/11 documentado (sin ciclo post-23:00, resumen diario reconstruido) + info Shiruvana DEV (BL-063/064/065/072 listos para portar). Carril [N] cerrado. Orden v10 completa. Suite sin cambios de código (1334/1340, 6 skipped). — 2026-11-28 18:32Z
+
+- Resumen del día 27/11 (reconstruido, no se escribió en su momento por falta de ciclo post-23:00): cerradas BL-070 (Armería catálogo responsive en celular), BL-071 (Materiales total de unidades), BL-072 (Metas marcar manualmente Hecho), BL-073 (Banco borde por rareza); exploración [B] abrió BL-072/073/074; exploraciones [N] T1/T2/T3 (3 señales candidatas: probabilidad de cartas, costo de viaje auto vs remis, rutina semanal compartida, turnos de guardia); BL-074 quedó para 28/11. Suite 1333/1339 (6 skipped). — 2026-11-28 18:32Z
+
+- Orden v10 paso 4/5 (ciclo anterior): molde «X compartido por enlace» cerrado + reglas B en DEC-008 (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas); README oportunidades actualizado. Carril [N]. Suite sin cambios de código (1272/1278, 6 skipped). Próximo: paso 5 (bache 27/11 + info Shiruvana DEV). — 2026-11-28 15:05Z
 - Orden v10 paso 3/5 (ciclo anterior): OP-003 → PROTOTIPO en laboratorio/divisor-gastos/ (commit laboratorio 6abda59): sitio estático HTML/CSS/JS, calc.js + tests 10/10, vitrina laboratorio/index.html. Prototipos activos: 1. Carril [N]. Próximo: paso 4 (molde cerrado + reglas B). — 2026-11-28 17:35Z
 - Orden v10 paso 2/5 (ciclo anterior): OP-004 y OP-005 → ARCHIVO (molde «X compartido por enlace» cerrado; solo OP-003 pasa a prototipo). Fichas abiertas: 3 (OP-001, OP-002, OP-003). Suite 1335/1341 (0 fail, 6 skipped). Carril [N]. Próximo: paso 3 (OP-003 → PROTOTIPO en laboratorio/divisor-gastos/). — 2026-11-28 17:02Z
 - Orden v10 paso 1/5 (ciclo anterior): laboratorio existe → acción «crear repo laboratorio» removida de Esperando a Pablo; memoria actualizada (Para tu información: laboratorio existe, HEAD 5c52469); carril [B]. Suite sin cambios (1272/1278, 6 skipped). Próximo: paso 2 (OP-004/005 → ARCHIVO). — 2026-11-28 16:30Z
