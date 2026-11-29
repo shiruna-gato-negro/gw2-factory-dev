@@ -4,9 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-081] [MEDIO] Armería Legendaria → catálogo: añadir o quitar una legendaria de «Mi cola» con un clic desde la tarjeta — botón «+ Cola»/«En cola ✓» en la tarjeta del catálogo (render-catologo.js) que llama al tracker para encolar/desencolar sin abrir la ficha; el estado se refleja en el catálogo y en «Mi cola». Sigue el patrón de BL-065 (copiar materiales) y BL-080 (copiar nodos). — 2026-11-29
-  Qué ve el jugador: en el catálogo de la Armería, cada tarjeta tiene un botón para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.
-
 - [BL-082] [MEDIO] Cámara del Brujo → Tienda: buscador por nombre de item en la lista — campo de búsqueda en wv-shop-ui.js que filtra las tarjetas de la Tienda por nombre del item (sin tildes, sin mayúsculas), combinable con los segmentos «Fijados primero / Todos / Me falta»; vacío muestra todos. — 2026-11-29
   Qué ve el jugador: en la Tienda de la Cámara, un buscador que deja solo los items cuyo nombre coincide, para encontrar rápido el que quiere comprar.
 
@@ -15,7 +12,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(none)
+- [BL-081] [MEDIO] Armería Legendaria → catálogo: toggle de cola desde la tarjeta — paso 1/3 (plan). — 2026-11-29
+  Qué ve el jugador: en el catálogo de la Armería, cada tarjeta tiene un botón para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.
+  Plan (3 pasos):
+  1. (este ciclo) Plan: renombrar el botón de la tarjeta a «+ Cola»/«En cola ✓» (hoy «+ A la cola»/«✓ En tu cola») y asegurar que el clic llame al tracker (toggleQueue) y repinte catálogo + «Mi cola»; tests a adaptar: armeria-catalogo.test.cjs (etiquetas + data-q); test nuevo que el botón refleje el estado.
+  2. Implementación: cambio de etiquetas en renderItemCard (render-catologo.js), adaptación de aserciones existentes y test de regresión (presencia + etiqueta según estado enCola).
+  3. Review + cierre: riesgo, bump de versión render-catologo si aplica, suite completa, commit y push.
 
 ## BLOCKED
 
