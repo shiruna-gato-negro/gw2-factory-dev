@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna — exploración [N] T3 cuarta pasada cerrada; T3 exhausto; próximo [B] exploración)
-Motivo: [N] Exploración T3 cuarta pasada cerrada: 3 señales evaluadas (conversor sueldo a valor real con inflación, costo por km de auto, dividir expensas por m²/habitante); ninguna pasa (hueco 1 en las tres: ya existen calculadoradeinflacion.com/Chequeado/INDEC, autocosts.info/drivvo, Spliteo). T3 considerado exhausto, como T1 y T2. Carril [N] cerrado; próximo ciclo [B] (exploración B, READY vacío).
+Tarea actual: (ninguna — exploración [B] cerrada: 3 hallazgos → BL-081, BL-082, BL-083; F2c cerrada)
+Motivo: [B] Exploración cerrada: 3 tareas MEDIO nuevas en READY (BL-081 Armería catálogo toggle de cola desde la tarjeta; BL-082 Cámara Tienda buscador por nombre; BL-083 Actividades Semana copiar piedras faltantes). F2c «Bóveda con criterio» cerrada (criterio cumplido por BL-078, BL-079, BL-080). Carril [B] cerrado; próximo ciclo [B] BL-081 paso 1/N (plan).
 Etapa actual: Documentation
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 06:00Z
-Próxima acción: [B] exploración (READY vacío). Carril [B].
+Última actualización: 2026-11-29 07:07Z
+Próxima acción: [B] BL-081 paso 1/N (plan) — Armería Legendaria → catálogo: toggle de cola desde la tarjeta. Carril [B].
 
 Archivos:
 - (ninguno — exploración sin código)
@@ -17,7 +17,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguno). READY: (vacío — tomar exploración [B]). BLOCKED: (vacío). Balance carriles: [B] cerró BL-080 (paso 1/1, review BAJO, 1345/1351). [N] cerró exploración T3 cuarta pasada (3 señales, ninguna pasa; T3 exhausto). Próximo ciclo [B] (exploración B). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1, T2 y T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguno). READY: BL-081, BL-082, BL-083 (3 MEDIO, flujo). BLOCKED: (vacío). Balance carriles: [B] cerró exploración (3 hallazgos: BL-081/082/083) y F2c cerrada (BL-078/079/080). [N] cerró exploración T3 cuarta pasada (T3 exhausto). Próximo ciclo [B] (BL-081 paso 1/N plan). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1345/1351, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -31,6 +31,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-081 Armería → catálogo: toggle de cola desde la tarjeta; BL-082 Cámara → Tienda: buscador por nombre; BL-083 Actividades → Semana: copiar piedras faltantes por moneda). F2c «Bóveda con criterio» cerrada (criterio cumplido por BL-078/079/080). Sin cambios de código. Suite 1352/1352 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] BL-081 paso 1/N (plan). — 2026-11-29 07:07Z
 
 - [N] Exploración T3 cuarta pasada cerrada: 3 señales evaluadas (conversor sueldo→valor real con inflación, costo por km de auto, dividir expensas por m²/habitante); ninguna pasa (hueco 1 en las tres). T3 considerado exhausto, como T1 y T2. Carril [N] cerrado; próximo ciclo [B] (exploración B, READY vacío). Sin cambios de código. Suite 1345/1351 (6 skipped, 0 fail). — 2026-11-29 06:00Z
 

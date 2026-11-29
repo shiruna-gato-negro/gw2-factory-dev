@@ -4,7 +4,14 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-(none — tomar exploración o nueva tarea)
+- [BL-081] [MEDIO] Armería Legendaria → catálogo: añadir o quitar una legendaria de «Mi cola» con un clic desde la tarjeta — botón «+ Cola»/«En cola ✓» en la tarjeta del catálogo (render-catologo.js) que llama al tracker para encolar/desencolar sin abrir la ficha; el estado se refleja en el catálogo y en «Mi cola». Sigue el patrón de BL-065 (copiar materiales) y BL-080 (copiar nodos). — 2026-11-29
+  Qué ve el jugador: en el catálogo de la Armería, cada tarjeta tiene un botón para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.
+
+- [BL-082] [MEDIO] Cámara del Brujo → Tienda: buscador por nombre de item en la lista — campo de búsqueda en wv-shop-ui.js que filtra las tarjetas de la Tienda por nombre del item (sin tildes, sin mayúsculas), combinable con los segmentos «Fijados primero / Todos / Me falta»; vacío muestra todos. — 2026-11-29
+  Qué ve el jugador: en la Tienda de la Cámara, un buscador que deja solo los items cuyo nombre coincide, para encontrar rápido el que quiere comprar.
+
+- [BL-083] [MEDIO] Actividades → Semana: copiar la lista de piedras vetustas que faltan (por moneda) al portapapeles — botón «Copiar las que me faltan» en act-week.js que arma el texto «Moneda: N» por cada moneda con faltantes, copia con fallback (clipboard → execCommand → GNBldShow.copy) y toast de confirmación, siguiendo el patrón de BL-065/BL-080. — 2026-11-29
+  Qué ve el jugador: en Actividades → Semana, un botón que copia la lista de piedras vetustas que todavía le faltan, agrupadas por moneda, para tenerla a mano fuera de la Bóveda.
 
 ## IN_PROGRESS
 
