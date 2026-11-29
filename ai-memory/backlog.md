@@ -4,12 +4,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — hoy la matriz cuentas × ítems del Multicuenta (inv-multi.js) exige deslizar horizontalmente en el teléfono; adaptar a una tarjeta por cuenta con los valores de cada set en pantallas angostas, manteniendo la tabla en escritorio. — 2026-11-29
-    Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.
+(none)
 
 ## IN_PROGRESS
 
-(none)
+- [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — plan (paso 1/3). Patrón BL-063 (wvd): envolver la tabla en `.im-wrap` (ya existe) y agregar `.im-cards` con una tarjeta por cuenta (nombre, tag, valor y lista de ítems con cantidad + botón `data-im-cell` para «dónde está») para pantallas angostas; CSS oculta la tabla y muestra las tarjetas bajo `@media (max-width:900px)`; función pura `cardsHTML(s, T)` exportada en `_pure` (testeable). Pasos:
+  - Paso 2/3 (implementación): cardsHTML + integración en `html()` + CSS (`.im-cards`, `.im-card`, `.im-card-head`, `.im-card-row`, `.im-card-val`, `.im-card-where`) + foco/aria; sin cambio de versión (BL-063 no bump).
+  - Paso 3/3 (review + cierre): test BL-086 en `tests/inv-multi.test.cjs` (cardsHTML presente en html, CSS media oculta tabla/muestra tarjetas, contraste themes sigue solo `--tx-1`/`--tx-2`), revisión riesgo BAJO, suite completa.
+  Carril [B]. Próximo: paso 2/3 implementación.
+    Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.
 
 
 ## BLOCKED
