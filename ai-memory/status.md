@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna) — exploración [N] T2 cuarta pasada cerrada. Carril [N].
-Motivo: T2 cuarta pasada: 3 señales evaluadas (drop prob geométrica, dice prob RPG, crafting recipe tree); ninguna pasa filtro+puntaje (drop prob hueco 1 por soluciones en español; dice prob hueco 1 + score 8; crafting tree score 8). T2 considerado exhausto (como T1). Cupo de fichas sigue 5/5 → Acción Pablo para liberar cupo.
-Etapa actual: Documentation
+Tarea actual: (ninguna — exploración [B] cerrada)
+Motivo: Exploración [B] cerrada: 3 hallazgos → 3 tareas nuevas en READY, todas MEDIO (BL-078 Builds: buscar entre builds guardadas; BL-079 Raids: marcar toda el ala; BL-080 Heredad: copiar nodos que faltan). Carril [B]. Suite sin cambios de código (1339/1345, 6 skipped). F2c «Bóveda con criterio» cumple su criterio de salida (BL-075, BL-076 y BL-077 cerradas).
+Etapa actual: Documentation (cierre)
 Inicio: 2026-11-28
-Última actualización: 2026-11-29 00:05Z
-Próxima acción: exploración [N] T3 (siguiente territorio) para proponer tareas; candidata fuerte: calculadora de cuotas (monto, tasa, cuotas → total e interés). Cupo 5/5 sigue lleno → Acción Pablo.
+Última actualización: 2026-11-29 00:41Z
+Próxima acción: tomar BL-078 (Builds → Mis builds: buscar entre las builds guardadas) por turno [B].
 
 Archivos:
 - ai-memory/status.md
@@ -18,8 +18,8 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: 0. BL-077 cerrada. BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-077; [N] hizo 7 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO, T2 cuarta pasada). Orden v10 (5 pasos) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 y T2 considerados exhaustos; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (vacío). READY: 3 (BL-078, BL-079, BL-080). BLOCKED: (vacío).
+- Balance carriles: [B] exploración cerrada (BL-078/079/080 en READY); [N] hizo 7 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO, T2 cuarta pasada). Orden v10 (5 pasos) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 y T2 considerados exhaustos; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -28,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- Exploración [B] cerrada: 3 hallazgos → 3 tareas nuevas en READY, todas MEDIO (BL-078 Builds → Mis builds: buscar entre las builds guardadas; BL-079 Raids → Encuentros: marcar toda el ala; BL-080 Heredad → Nodos: copiar nodos que faltan). Carril [B]. Suite sin cambios de código (1339/1345, 6 skipped). F2c cumple criterio de salida. — 2026-11-29 00:41Z
 
 - Exploración [N] T2 cuarta pasada cerrada: 3 señales evaluadas (drop prob geométrica/binomial, dice prob RPG de mesa, planificador de materiales de crafteo); ninguna pasa filtro+puntaje (drop prob hueco 1 por soluciones en español; dice prob hueco 1 + score 8; crafting tree score 8). T2 considerado exhausto (como T1). Sin cambios de código. Carril [N]. Próximo ciclo [N] T3 (cuotas calculator candidata). Cupo 5/5 sigue lleno → Acción Pablo. — 2026-11-29 00:05Z
 

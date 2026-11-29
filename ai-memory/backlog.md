@@ -4,6 +4,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
+- [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — hoy la pestaña Mis builds lista todas las builds guardadas sin búsqueda ni filtro; con más de una docena el jugador no encuentra la que quiere. Agregar un campo de búsqueda que filtre por nombre, profesión o notas (sin tildes ni mayúsculas), sin pedidos nuevos. — 2026-11-28
+    Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.
+
+- [BL-079] [MEDIO] Raids → Encuentros: marcar todos los encuentros de un ala como hechos de una vez — hoy cada encuentro se marca a mano (botón por encuentro); al limpiar un ala el jugador toca 4 o 5 botones. Agregar un botón «Marcar toda el ala» por ala que ponga la marca de esta semana a todos los encuentros de esa ala (y «Desmarcar toda el ala» para deshacer), sin cambiar la marca individual. — 2026-11-28
+    Qué ve el jugador: en Raids → Encuentros, un botón por ala para marcar o desmarcar de una vez todos sus encuentros de esta semana, además del botón individual.
+
+- [BL-080] [MEDIO] Heredad → Nodos: copiar la lista de nodos que me faltan desbloquear — hoy los nodos sin desbloquear se ven en la lista pero no se pueden sacar de la Bóveda; el jugador que quiere una lista para marcar afuera (o compartir) no la tiene. Agregar un botón «Copiar los que me faltan» que copie al portapapeles los nombres de los nodos sin desbloquear, agrupados por herramienta (minería, tala, cosecha, cofres, contratos), con copia por portapapeles y fallback, sin pedidos nuevos. — 2026-11-28
+    Qué ve el jugador: en Heredad → Nodos, un botón que copia la lista de nodos que todavía no desbloqueó, agrupada por herramienta, para tenerla a mano fuera de la Bóveda.
+
 ## IN_PROGRESS
 
 ## BLOCKED
