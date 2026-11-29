@@ -9,11 +9,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — paso 2/3 (implementación). Plan (3 pasos):
-    1. Plan (este ciclo): extraer el renderizado de grupo en `groupHTML(g)` puro; añadir botón `data-mt-markall` por expansión en el encabezado del grupo con etiqueta dinámica «Marcar todas»/«Deshacer todas» (pendientes vs. marcadas a mano); exponer `groupHTML` en `Meta._pure`. Sin código de producción aún (solo plan).
-    2. Implementación: función `markAllManual(exp)` que pone/quita la marca manual (BL-072, `gn:meta:done:<id>`) a todas las metas de la expansión (según `seed`), siguiendo la lógica de BL-079 (si hay pendientes → marcar; si no, si hay marcadas → desmarcar); cableado en `onClick` (`data-mt-markall`); expose en `Meta._view`.
-    3. Review + cierre: tests de regresión (botón en grupo con pendientes/marcadas; ausencia si no aplica), bump VERSION 4.0.2→4.0.3 (header + index.html cache-bust), techo size-budget meta.js actualizado, suite completa.
-    Qué ve el jugador: en Metas → Todas, un botón por expansión para marcar o desmarcar como hechas de una vez todas las metas de ese grupo, además del botón individual.
+(none)
 
 
 ## BLOCKED
@@ -25,6 +21,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, sigue patrón BL-079, sin regresión); tests de regresión (etiqueta dinámica «Marcar todas»/«Deshacer todas», ausencia sin expansión/sin metas, mixto); bump meta.js 4.0.2→4.0.3 (header + index.html cache-bust); techo size-budget meta.js sin cambio (70342 B); suite 1294/1300 (6 skipped, 0 fail). Versión meta.js 4.0.3. Carril [B] cerrado; próximo ciclo [B] (BL-086). — 2026-11-29
+    Qué ve el jugador: en Metas → Todas, un botón por expansión para marcar o desmarcar como hechas de una vez todas las metas de ese grupo, además del botón individual.
 
   - [BL-084] [MEDIO] Raids → Encuentros: buscador por nombre de encuentro o ala — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, sigue patrón BL-078/BL-082, sin regresión). Implementación (paso 2/3): helper puro fold(s) (toLowerCase + NFD + strip combining marks); input #rvSearch (data-rv-q) en viewHTML con CSS .rv-search/.rv-q; filtrado en buildModel combinable con filter/exp/onlyUncompleted (por name, nameEn, g.name, g.nameEn); reset en go(); wiring input data-rv-q con re-foco; q en st.ui y getSnapshot; tests BL-084 (fold + filtrado + viewHTML). Bump raids-view 1.7.1 → 1.7.2 (header + modules.json) + test raids-sheet adaptado a 1.7.2. Suite 1351/1357 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración N, cupo de fichas lleno → Acción Pablo). — 2026-11-29
     Qué ve el jugador: en Raids → Encuentros, un buscador que deja solo los encuentros cuyo nombre o ala coincide, para encontrar rápido el que quiere.

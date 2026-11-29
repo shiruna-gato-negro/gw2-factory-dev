@@ -70,6 +70,38 @@ test('BL-085: groupHTML está en _pure y pinta el botón data-mt-markall por exp
   assert.match(h, /Marcar todas/);
 });
 
+// BL-085 paso 3/3: regresión — etiqueta dinámica y ausencia del botón.
+test('BL-085: groupHTML pinta "Deshacer todas" si todas las metas están marcadas', () => {
+  const metas = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets', 'meta-events.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const Meta = load({ STORAGE_KEYS: {}, get: () => null, set() {}, remove() {} });
+  const P = Meta._pure;
+  const rows = metas.filter((m) => m.expansion === 'Core').slice(0, 2).map((m) => ({ meta: m, inst: { state: 'none', upcoming: [] }, done: null, manualDone: true, pin: false }));
+  const g = { exp: 'Core', label: 'Tyria Central', rows: rows };
+  const h = P.groupHTML(g);
+  assert.match(h, /data-mt-markall="Core"/);
+  assert.match(h, /Deshacer todas/);
+  assert.doesNotMatch(h, /Marcar todas/);
+});
+
+test('BL-085: groupHTML no pinta botón si no hay expansión', () => {
+  const metas = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets', 'meta-events.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const Meta = load({ STORAGE_KEYS: {}, get: () => null, set() {}, remove() {} });
+  const P = Meta._pure;
+  const rows = metas.filter((m) => m.expansion === 'Core').slice(0, 2).map((m) => ({ meta: m, inst: { state: 'none', upcoming: [] }, done: null, manualDone: false, pin: false }));
+  const g = { exp: '', label: 'Sin expansión', rows: rows };
+  const h = P.groupHTML(g);
+  assert.doesNotMatch(h, /data-mt-markall/);
+});
+
+test('BL-085: groupHTML no pinta botón si no hay metas', () => {
+  const Meta = load({ STORAGE_KEYS: {}, get: () => null, set() {}, remove() {} });
+  const P = Meta._pure;
+  const g = { exp: 'Core', label: 'Tyria Central', rows: [] };
+  const h = P.groupHTML(g);
+  assert.doesNotMatch(h, /data-mt-markall/);
+});
+
+// BL-085: markAllManual marca en bloque todas las metas de una expansión.
 test('BL-085: markAllManual marca en bloque todas las metas de una expansión', () => {
   const today = utcDay(new Date());
   const store = new Map();
