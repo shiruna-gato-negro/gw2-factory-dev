@@ -338,6 +338,23 @@ test('humo: la primera vez abre en Multicuenta, lee todas las cuentas con sus bo
   assert.equal(sb.InvView.getSnapshot().ui.tab, 'bank', 'una pestaña que llega tarde no te saca de la que elegiste');
 });
 
+test('BL-086: tarjetas por cuenta en el celular (cardsHTML en la vista y media que oculta la tabla)', () => {
+  const p = NOPREFS();
+  const s = { sets: SETS, accounts: [accA(), accB(), accC()], meta: { [ECTO]: { name: 'Pegote de ectoplasma', icon: 'https://render.guildwars2.com/e.png' } },
+    prices: PRICES, prefs: p, where: null, at: '01:40', hasKeys: true, loading: false };
+  const T = P.tableModel(s.accounts, [ECTO, MONEDA], PRICES, p);
+  const cards = P.cardsHTML(s, T);
+  assert.match(cards, /class="im-cards"/);
+  assert.match(cards, /class="im-card"/);
+  assert.match(cards, /class="im-card-head"/);
+  assert.match(cards, /class="im-card-row"/);
+  assert.match(cards, /class="im-card-val"/);
+  assert.match(cards, /data-im-cell="0:19721"/);
+  const h = P.html(s);
+  assert.match(h, /class="im-cards"/);
+  assert.match(P.CSS, /\.im-wrap\{display:none\}/);
+  assert.match(P.CSS, /\.im-cards\{display:block\}/);
+});
 test('humo: con una pestaña guardada abre esa; una cuenta que no se lee dice «sin datos»', async () => {
   const a = boot({ store: { 'gn:inventory:tab': JSON.stringify('armory') } });
   await flush();

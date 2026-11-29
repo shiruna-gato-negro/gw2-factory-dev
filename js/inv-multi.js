@@ -149,6 +149,41 @@
     }).join(' · ') + '.';
   }
 
+  // Tarjetas por cuenta para pantallas angostas (BL-086): una tarjeta por cuenta con
+  // nombre, tag, valor y la lista de ítems con cantidad; el número abre el «dónde está».
+  function cardsHTML(s, T) {
+    var meta = (s && s.meta) || {}, sets = s && s.sets, h = ['<div class="im-cards">'];
+    if (!T || !T.cols || !T.cols.length) { h.push('</div>'); return h.join(''); }
+    var rows = T.rows || [];
+    if (!rows.length) { h.push('<p class="iv-note">Sin cuentas.</p></div>'); return h.join(''); }
+    rows.forEach(function (r) {
+      var tag = r.a.tag, note = rowNote(r);
+      h.push('<article class="im-card">');
+      h.push('<header class="im-card-head">');
+      if (TAG_ICON[tag]) h.push('<img src="' + esc(TAG_ICON[tag]) + '" alt="" width="18" height="18">');
+      h.push('<span class="im-card-name">' + esc(r.a.label) + (TAG_TXT[tag] ? '<small>, ' + esc(TAG_TXT[tag]) + '</small>' : '') + '</span>');
+      h.push('<span class="im-card-val">' + (r.value == null ? '—' : coins(r.value)) + '</span>');
+      h.push('</header>');
+      if (note) h.push('<p class="im-card-note">' + esc(note) + '</p>');
+      h.push('<ul class="im-card-list">');
+      T.cols.forEach(function (id, k) {
+        var c = r.cells[k], nm = nameOf(id, meta, sets);
+        h.push('<li class="im-card-row">');
+        h.push('<span class="im-card-item">' + ico(id, meta, 18) + ' ' + esc(nm) + '</span>');
+        if (c == null) {
+          h.push('<span class="im-card-qty" aria-label="sin datos">—</span>');
+        } else {
+          h.push('<button type="button" class="im-n im-card-qty" id="imC-' + r.i + '-' + id + '" data-im-cell="' + r.i + ':' + id + '" aria-label="' +
+            esc(r.a.label + ', ' + nm + ': ' + fmtInt(c) + '. Ver dónde está') + '">' + fmtInt(c) + '</button>');
+        }
+        h.push('</li>');
+      });
+      h.push('</ul></article>');
+    });
+    h.push('</div>');
+    return h.join('');
+  }
+
   // ------------------------------------------------------------------ vista
   function nameOf(id, meta, sets) {
     if (meta && meta[id] && meta[id].name) return meta[id].name;
@@ -225,6 +260,7 @@
     h.push('<tr class="im-tot"><th scope="row">Total</th>');
     T.totals.forEach(function (n) { h.push('<td>' + fmtInt(n) + '</td>'); });
     h.push('<td class="im-v">' + coins(T.value) + '</td></tr></tbody></table></div>');
+    h.push(cardsHTML(s, T));
     h.push('<div class="im-where" aria-live="polite">');
     var w = s.where, wa = w && list(s.accounts)[w.i], wi = wa ? accIndex(wa) : null;
     if (wi) h.push('<p id="imWhereText" tabindex="-1">' + esc(whereText(wi, w.id, nameOf(w.id, meta, s.sets), wa.label)) + '</p><button type="button" class="iv-btn" id="imWhereSheet" data-inv-item="' + w.id + '" aria-haspopup="dialog">Ver la ficha</button>' +
@@ -263,12 +299,24 @@
     '.im-n{font:inherit;background:none;border:0;border-radius:6px;padding:2px 6px;color:var(--tx-1);cursor:pointer;min-height:28px;min-width:36px}',
     '.im-n:hover{background:var(--bg-2)}.im-n--0{color:var(--tx-2)}',
     '.im-v{font-size:.78rem;color:var(--tx-2)}.im-table td.im-v{color:var(--tx-2)}',
+    '.im-cards{display:none;margin-top:10px}',
+    '.im-card{border:1px solid var(--bd-1);border-radius:14px;background:var(--bg-1);padding:10px;margin-bottom:8px}',
+    '.im-card-head{display:flex;gap:8px;align-items:center;margin-bottom:6px}',
+    '.im-card-name{flex:1;font-weight:600;color:var(--tx-1)}',
+    '.im-card-name small{font-weight:400;color:var(--tx-2)}',
+    '.im-card-val{font-size:.86rem;color:var(--tx-1);font-weight:700}',
+    '.im-card-note{margin:0 0 6px;font-size:.78rem;color:var(--tx-2)}',
+    '.im-card-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}',
+    '.im-card-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd-1);padding:4px 0}',
+    '.im-card-item{display:flex;gap:6px;align-items:center;min-width:0;font-size:.84rem;color:var(--tx-1)}',
+    '.im-card-qty{font:inherit}',
+    '.im-card-where{margin-top:6px;font-size:.84rem;color:var(--tx-1)}',
     '.im-tot th,.im-tot td{font-weight:800;border-top:2px solid var(--bd-2);border-bottom:0}',
     '.im-where{margin-top:10px}.im-where:empty{display:none}',
     '.im-where p{display:inline;margin:0 10px 0 0;font-size:.86rem;color:var(--tx-1)}',
     '#ivRoot #imWhereText:focus{outline:2px solid var(--acc-1);outline-offset:2px}',
     '#ivRoot .im :is(input,summary,button):focus-visible{outline:2px solid var(--acc-1);outline-offset:2px}',
-    '@media (max-width:900px){.im-set,.im-opts label,.im-pick summary,.im-pick label,.im-sort,.im-n{min-height:44px}.im-val{margin-left:0;width:100%}}'
+    '@media (max-width:900px){.im-set,.im-opts label,.im-pick summary,.im-pick label,.im-sort,.im-n{min-height:44px}.im-val{margin-left:0;width:100%}.im-wrap{display:none}.im-cards{display:block}}'
   ].join('\n');
 
   // ------------------------------------------------------------------ datos y DOM
@@ -487,7 +535,7 @@
     read: function (path, tk, nocache) { return readJSON(path, String(tk || ''), !!nocache); },
     getSnapshot: snapshot,
     _pure: { esc: esc, fmtInt: fmtInt, coins: coins, readPrefs: readPrefs, activeSet: activeSet, tiersOf: tiersOf, allItems: allItems,
-      activeIds: activeIds, accIndex: accIndex, tableModel: tableModel, rowNote: rowNote, whereText: whereText, html: html, KEY: KEY, CSS: CSS }
+      activeIds: activeIds, accIndex: accIndex, tableModel: tableModel, rowNote: rowNote, whereText: whereText, html: html, cardsHTML: cardsHTML, KEY: KEY, CSS: CSS }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);

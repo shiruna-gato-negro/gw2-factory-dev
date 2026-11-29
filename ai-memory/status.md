@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: IN_PROGRESS
-Tarea actual: BL-086 paso 1/3 (plan) — Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular
-Motivo: READY tenía BL-086; plan de 3 pasos escrito en backlog.md (cardsHTML + CSS + integración; tests BL-086). Sin código.
-Etapa actual: Product/Architecture (plan)
+Tarea actual: BL-086 paso 2/3 (implementación) — Inventario → Multicuenta: tarjetas por cuenta en el celular
+Motivo: cardsHTML(s,T) + integración en html() + CSS (.im-cards, .im-card, .im-card-head, .im-card-row, .im-card-val, .im-card-where) + media que oculta la tabla y muestra las tarjetas; test BL-086. Suite 1295/1301 (6 skipped, 0 fail).
+Etapa actual: Development/Review
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 14:30Z
-Próxima acción: BL-086 paso 2/3 (implementación): cardsHTML + integración en html() + CSS responsive.
+Última actualización: 2026-11-29 15:04Z
+Próxima acción: BL-086 paso 3/3 (review + cierre): revisión riesgo BAJO, suite completa, sin bump de versión (BL-063 no bump).
 
 Archivos:
 - ai-memory/backlog.md
@@ -19,7 +19,7 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: BL-086 paso 1/3 (plan) — Inventario → Multicuenta tarjetas en celular. READY: (ninguno). BLOCKED: (vacío). Balance carriles: [B] en BL-085 cerrada (BL-086 siguiente); [N] bloqueado por cupos 5/5 + territorios exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1294/1300, 6 skipped, 0 fail.
+- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1295/1301, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -32,6 +32,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-086 paso 2/3 (implementación): cardsHTML(s,T) + integración en html() + CSS (.im-cards/.im-card/.im-card-head/.im-card-row/.im-card-val/.im-card-where) + media oculta tabla/muestra tarjetas + test BL-086. Suite 1295/1301 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-29 15:04Z
 
 - [B] BL-086 paso 1/3 (plan): plan escrito en backlog.md (cardsHTML + integración + CSS responsive + tests BL-086). Sin código. Suite sin cambios (1294/1300, 6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 14:30Z
 
