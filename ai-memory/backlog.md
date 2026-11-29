@@ -7,8 +7,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-091] [MEDIO] Cámara del Brujo → Objetivos: copiar la lista de objetivos no reclamados al portapapeles — Paso 1/3 (plan):
-    - Paso 2/3: implementación — (a) helper puro missingObjectivesText(list) en _pure que filtra los objetivos no reclamados (claimed === false) y arma «- Nombre (+N AA)» por línea; (b) copiarTextoPortapapeles en el módulo (GNBldShow.copy → clipboard → execCommand); (c) botón «Copiar los que me faltan» (data-wvo-copy-missing="1", data-wvo-kind) en viewHTML; (d) wiring en wire (click) + copiarObjectivesFaltantes(kind) con toast; (e) exportar missingObjectivesText en _pure. Sin bump (wv-objectives-ui 2.0.0).
+- [BL-091] [MEDIO] Cámara del Brujo → Objetivos: copiar la lista de objetivos no reclamados al portapapeles — Paso 2/3 (implementación):
     - Paso 3/3: review + cierre — test BL-091 (botón presente + missingObjectivesText en _pure arma «- Nombre (+N AA)» para no reclamados y excluye reclamados) + riesgo BAJO. Tests completos en verde.
     Qué ve el jugador: en la Cámara → Objetivos, un botón que copia la lista de objetivos que todavía no reclamó, para compartirla con el grupo.
 

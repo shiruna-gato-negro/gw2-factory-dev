@@ -100,6 +100,19 @@
     return g;
   }
 
+  // BL-091: arma el texto a copiar con los objetivos no reclamados.
+  function missingObjectivesText(list) {
+    list = Array.isArray(list) ? list : (list && Array.isArray(list.objectives) ? list.objectives : (list && Array.isArray(list.list) ? list.list : []));
+    var out = [];
+    (list || []).forEach(function (o) {
+      if (!o || o.claimed) return;
+      var title = o.title || o.name || '';
+      var aa = (typeof o.acclaim === 'number' ? o.acclaim : (o.rewardAA != null ? o.rewardAA : (o.reward_aa != null ? o.reward_aa : 0)));
+      out.push('- ' + title + ' (+' + fmtInt(aa) + ' AA)');
+    });
+    return out.join('\n');
+  }
+
   function metaInfo(data, kind) {
     if (!data || typeof data.meta_progress_current !== 'number' || typeof data.meta_progress_complete !== 'number') return null;
     var cur = data.meta_progress_current, tot = data.meta_progress_complete;
@@ -174,6 +187,7 @@
     h.push('<div class="wvo-search"><input id="wvoSearch" class="wvo-q" type="search" placeholder="Buscar objetivo" aria-label="Buscar en Objetivos" value="' + esc(qRaw) + '" data-wvo-q="1"></div>');
     h.push('<div class="wvo-sw"><button type="button" class="wvo-btn" role="switch" data-wv-sw="onlyUnclaimed" aria-checked="' + (onlyUnclaimed ? 'true' : 'false') + '" aria-pressed="' + (onlyUnclaimed ? 'true' : 'false') + '">Solo sin reclamar</button></div>');
     h.push(metaHTML(metaInfo(data, kind)));
+    h.push('<div class="wvo-copy"><button type="button" class="wvo-btn" data-wvo-copy-missing="1" data-wvo-kind="' + esc(kind || '') + '">Copiar los que me faltan</button></div>');
     if (g.ready.length) {
       h.push('<h3 class="wvo-grp wvo-grp--ready">Listos para reclamar · ' + g.ready.length +
         '<span>' + (g.readyAA ? aa(g.readyAA) + ' · ' : '') + 'se cobran dentro del juego</span></h3>');
@@ -273,7 +287,12 @@
           if (b && b.focus) b.focus();
           return;
         }
-        var sw = n.getAttribute && n.getAttribute('data-wv-sw');
+        var cm = n.getAttribute && n.getAttribute('data-wvo-copy-missing');
+        if (cm) {
+          var kind = n.getAttribute('data-wvo-kind') || st.lastKind;
+          copiarObjectivesFaltantes(kind);
+          return;
+        }
         if (sw) {
           st.onlyUnclaimed = !st.onlyUnclaimed;
           Object.keys(st.cache).forEach(paint);
@@ -293,6 +312,38 @@
       Object.keys(st.cache).forEach(paint);
       var inp = doc.getElementById('wvoSearch');
       if (inp && inp.focus) { inp.focus(); if (inp.setSelectionRange) inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  }
+
+  function legacyCopyText(text) {
+    var d = (typeof document !== 'undefined') ? document : null;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = (typeof root !== 'undefined' && root.GNBldShow) ? root.GNBldShow : ((typeof window !== 'undefined') ? window.GNBldShow : null);
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = (typeof window !== 'undefined') ? window.navigator : (root ? root.navigator : null);
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarObjectivesFaltantes(kind) {
+    kind = kind || st.lastKind || (Object.keys(st.cache)[0] || null);
+    var c = kind ? st.cache[kind] : null;
+    var list = c ? c.list : [];
+    var texto = missingObjectivesText(list);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      var t = (typeof window !== 'undefined' && typeof window.toast === 'function') ? window.toast : ((typeof root !== 'undefined' && typeof root.toast === 'function') ? root.toast : null);
+      if (t) t(ok ? 'success' : 'warn', ok ? 'Lista de objetivos que te faltan copiada.' : 'No pude copiar: seleccioná los objetivos a mano.', { ttl: 1800 });
     });
   }
 
@@ -339,7 +390,7 @@
     renderTab: renderTab,
     renderZero: renderZero,
     _pure: { normalizeObjectives: normalizeObjectives, modeOf: modeOf, statusOf: statusOf, modeCounts: modeCounts,
-      effectiveMode: effectiveMode, groupObjectives: groupObjectives, metaInfo: metaInfo, viewHTML: viewHTML, fmtInt: fmtInt, fold: fold, CSS: CSS }
+      effectiveMode: effectiveMode, groupObjectives: groupObjectives, metaInfo: metaInfo, viewHTML: viewHTML, fmtInt: fmtInt, fold: fold, CSS: CSS, missingObjectivesText: missingObjectivesText }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);

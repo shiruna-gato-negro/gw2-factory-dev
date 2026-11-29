@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-091 paso 1/3 (plan) — Cámara Objetivos copiar no reclamados
-Motivo: BL-090 cerrada; tomo BL-091 paso 1/3 (plan) en carril [B]. Sin código.
-Etapa actual: Product (plan)
+Tarea actual: BL-091 paso 2/3 (implementación) — completado; pendiente paso 3/3 (review + cierre)
+Motivo: BL-091 paso 2/3 implementado: missingObjectivesText(list) en _pure (filtra claimed===false, arma «- Nombre (+N AA)»), copiarTextoPortapapeles + copiarObjectivesFaltantes(kind) con toast, botón data-wvo-copy-missing en viewHTML con data-wvo-kind, wiring en wire(click). Test BL-091 agregado. Sin bump (wv-objectives-ui 2.0.0). Suite 1301/1307 (6 skipped, 0 fail).
+Etapa actual: Development
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 22:03Z
-Próxima acción: BL-091 paso 2/3 (implementación) en próximo ciclo [B].
+Última actualización: 2026-11-29 22:32Z
+Próxima acción: BL-091 paso 3/3 (review + cierre) en próximo ciclo [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -19,13 +19,14 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: BL-091 (paso 1/3 plan). READY: BL-092. BL-090 cerrada (paso 3/3). BLOCKED: (ninguna). Balance carriles: [B] BL-091 en curso; [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1362/1368, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- Suite gw2-factory-dev: 1301/1307, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-091 paso 2/3 (implementación): missingObjectivesText + copiarTextoPortapapeles + botón data-wvo-copy-missing + wiring + test BL-091. Sin bump (wv-objectives-ui 2.0.0). Suite 1301/1307 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-29 22:32Z
 - [B] BL-091 paso 1/3 (plan): plan escrito en backlog.md (missingObjectivesText + copiarTextoPortapapeles + botón data-wvo-copy-missing + wiring + tests). BL-091 movido a IN_PROGRESS; READY queda BL-092. Sin código. Suite sin cambios (1363/1369, 6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 22:03Z
 - [B] BL-090 paso 3/3 (review + cierre): helper missingMetasText + copiarTextoPortapapeles + boton data-mt-copy-missing + wiring + test meta-copy; techo size-budget meta.js 70342→74431 B. Sin bump (meta.js 4.0.3). Suite 1362/1368 (6 skipped, 0 fail). Riesgo BAJO. Carril [B] cerrado; próximo [B] BL-091 paso 1/3 plan. — 2026-11-29 21:32Z
 

@@ -204,3 +204,16 @@ test('BL-059: onlyUnclaimed en el estado, reset al cambiar de pestaña', () => {
   assert.match(SRC, /Solo sin reclamar/);
   assert.match(SRC, /onlyUnclaimed: false/);
 });
+
+test('BL-091: botón «Copiar los que me faltan» y texto con objetivo no reclamado', () => {
+  const x = load();
+  const host = x.nodes.wvTabDaily;
+  x.U.renderTab(host, DAILY, 'daily');
+  const h = host.innerHTML;
+  assert.match(h, /data-wvo-copy-missing="1"/, 'botón presente');
+  assert.match(h, /Copiar los que me faltan/, 'etiqueta del botón');
+  const txt = x.P.missingObjectivesText(x.P.normalizeObjectives(DAILY));
+  assert.ok(txt.length > 0, 'hay texto');
+  assert.match(txt, /- Completá 3 eventos \(\+80 AA\)/, 'objetivo no reclamado con AA');
+  assert.ok(!txt.includes('Matá 10 enemigos'), 'objetivo reclamado excluido');
+});
