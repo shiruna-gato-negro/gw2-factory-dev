@@ -10,13 +10,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-090] [MEDIO] Metas → Todas: copiar la lista de metas pendientes al portapapeles — helper puro missingMetasText(seed, filters) que arma el texto agrupado por expansión con «- Nombre» por meta no completada (incluidas las marcadas manualmente como no hechas); botón «Copiar las que me faltan» (data-mt-copy-missing) con copiarTextoPortapapeles (clipboard → execCommand) y toast. Sigue el patrón de BL-065/BL-080/BL-083/BL-088. — 2026-11-29
-    Qué ve el jugador: en Metas → Todas, un botón que copia la lista de metas que todavía no completó, agrupadas por expansión, para tenerla a mano fuera de la Bóveda.
-
-    Plan (3 pasos):
-    - Paso 1/3 (este): plan. Sin codigo.
-    - Paso 2/3: implementacion - (a) helper puro missingMetasText(seed, filters) en _pure; (b) copiarTextoPortapapeles en meta.js; (c) boton en shellHTML con data-mt-copy-missing=1; (d) wiring en onClick; (e) exportar missingMetasText en _pure. Sin bump.
-    - Paso 3/3: review + test BL-090 + cierre. Riesgo esperado BAJO.
+(none)
 
 ## BLOCKED
 
@@ -27,6 +21,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-090] [MEDIO] Metas → Todas: copiar la lista de metas pendientes al portapapeles — cerrada. Paso 3/3 (review + cierre): helper puro missingMetasText(seed, filters) agrupa por expansión (EXP_ORDER) con «- Nombre» por meta no completada (incluidas las marcadas manualmente como no hechas); copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + boton data-mt-copy-missing en shellHTML + wiring copiarMetasFaltantes + toast. Exportado en _pure. Test BL-090 en tests/meta-copy.test.cjs (boton+helper+copiarTextoPortapapeles+copiarMetasFaltantes presentes; missingMetasText en _pure arma texto agrupado; meta marcada excluida). Techo size-budget meta.js 70342 → 74431 B (regla v6). Sin bump de versión (meta.js 4.0.3). Suite 1362/1368 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-091 paso 1/N plan). — 2026-11-29
+    Qué ve el jugador: en Metas → Todas, un botón que copia la lista de metas que todavía no completó, agrupadas por expansión, para tenerla a mano fuera de la Bóveda.
 
   - [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — cerrada. Paso 2/2 (implementación + cierre): fold(s) (toLowerCase + NFD + strip combining marks) exportado en _pure; st.q (default ''); viewHTML filtra list por fold(title), combinable con mode + onlyUnclaimed; input #wvoSearch (data-wvo-q) en viewHTML con CSS .wvo-search/.wvo-q; reset de q al cambiar de kind (lastKind) y al cambiar de modo; wiring input data-wvo-q (re-foco). Sin bump de versión (wv-objectives-ui 2.0.0). Suite 1297/1303 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sigue patrón BL-084, sin regresión. Carril [B] cerrado; próximo ciclo [B] (exploración B, READY vacío). — 2026-11-29
     Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
