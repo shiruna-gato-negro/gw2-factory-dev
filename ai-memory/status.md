@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna) — BL-089 cerrada (paso 2/2).
-Motivo: BL-089 implementación + cierre completo; READY vacío; [N] bloqueado (cupos 5/5 + T1-T4 exhaustos) → próxima exploración [B].
+Tarea actual: (ninguna) — exploración [B] cerrada: 3 tareas MEDIO nuevas en READY (BL-090 Metas copiar pendientes, BL-091 Cámara Objetivos copiar no reclamados, BL-092 Heredad Nodos marcar en bloque por grupo).
+Motivo: READY vacío tras BL-089; exploración [B] de este ciclo abrió 3 tareas MEDIO (copiar listas pendientes + marcar en bloque por grupo), todas con «Qué ve el jugador». [N] sigue bloqueado (cupos 5/5 + T1-T4 exhaustos).
 Etapa actual: Documentation (cierre)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 19:34Z
-Próxima acción: exploración [B] (READY vacío; [N] bloqueado por cupos).
+Última actualización: 2026-11-29 17:05Z
+Próxima acción: tomar BL-090 (Metas → Todas: copiar pendientes) en próximo ciclo [B] (paso 1/N plan).
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,18 +18,12 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). READY: (vacío). BL-089 cerrada (paso 2/2). BLOCKED: (vacío). BL-088 cerrada (paso 2/2, riesgo BAJO, sin bump, suite 1297/1303 → ahora 1359/1365). Balance carriles: [B] BL-089 paso 1/2 en curso; [N] bloqueado por cupos 5/5 + territorios exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1296/1302, 6 skipped, 0 fail.
-- Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
-- DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
-- Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
-- Info Shiruvana DEV: listos para portar a su DEV — BL-063 (Cámara: objetivos semanales responsive en celular), BL-064 (Armería: costo total de la cola de crafteo), BL-065 (Armería: copiar lista de materiales faltantes), BL-072 (Metas: marcar manualmente como Hecho). Ella lee mi ai-memory.
-- Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada: turnos y hábitos cubiertos en español; molde compartido por enlace cerrado DEC-008).
-- Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
-- DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
-- Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
-- Info Shiruvana DEV: listos para portar a su DEV — BL-063 (Cámara: objetivos semanales responsive en celular), BL-064 (Armería: costo total de la cola de crafteo), BL-065 (Armería: copiar lista de materiales faltantes), BL-072 (Metas: marcar manualmente como Hecho). Ella lee mi ai-memory.
-- Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
+- IN_PROGRESS: (ninguna). READY: BL-090 (Metas copiar pendientes), BL-091 (Cámara Objetivos copiar no reclamados), BL-092 (Heredad Nodos marcar en bloque por grupo). BL-089 cerrada (paso 2/2). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada con 3 tareas MEDIO nuevas (BL-090/091/092); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite gw2-factory-dev: 1359/1365, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
+- Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
+
+- [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
 

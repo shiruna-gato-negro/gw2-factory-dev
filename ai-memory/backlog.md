@@ -2,6 +2,15 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
+- [BL-090] [MEDIO] Metas → Todas: copiar la lista de metas pendientes al portapapeles — helper puro missingMetasText(seed, filters) que arma el texto agrupado por expansión con «- Nombre» por meta no completada (incluidas las marcadas manualmente como no hechas); botón «Copiar las que me faltan» (data-mt-copy-missing) con copiarTextoPortapapeles (clipboard → execCommand) y toast. Sigue el patrón de BL-065/BL-080/BL-083/BL-088. — 2026-11-29
+    Qué ve el jugador: en Metas → Todas, un botón que copia la lista de metas que todavía no completó, agrupadas por expansión, para tenerla a mano fuera de la Bóveda.
+
+- [BL-091] [MEDIO] Cámara del Brujo → Objetivos: copiar la lista de objetivos no reclamados al portapapeles — helper puro missingObjectivesText(list) que arma «Diarias/Semanales/Especiales» con «- Nombre (+N AA)» por objetivo no reclamado; botón «Copiar los que me faltan» (data-wvo-copy-missing) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083/BL-088. — 2026-11-29
+    Qué ve el jugador: en la Cámara → Objetivos, un botón que copia la lista de objetivos que todavía no reclamó, agrupados por tipo, para compartirla con el grupo.
+
+- [BL-092] [MEDIO] Heredad → Nodos: marcar o desmarcar en bloque todos los nodos de un grupo (herramienta) como desbloqueados manualmente — botón «Marcar todo el grupo»/«Desmarcar todo el grupo» por grupo (data-hs-markall) con label dinámico, applyMarks bulk sobre los nodos del grupo, wiring + focusKey. Sigue el patrón de BL-079 (Raids). — 2026-11-29
+    Qué ve el jugador: en Heredad → Nodos, un botón por herramienta para marcar o desmarcar de una vez todos sus nodos como desbloqueados manualmente, además del botón individual.
+
 ## IN_PROGRESS
 
 ## BLOCKED
