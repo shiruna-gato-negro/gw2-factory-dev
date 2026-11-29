@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna) — BL-077 cerrada. Carril [B].
-Motivo: BL-077 cerrada: chips de expansión en Mis cuentas (acc-view 1.4.3), filterCards por exp, combinable con tipo y búsqueda. Suite acc-view 20/20, ai-memory 15/15, size-budget 0 errores. READY vacío → próximo exploración [N].
+Tarea actual: (ninguna) — exploración [N] T2 cuarta pasada cerrada. Carril [N].
+Motivo: T2 cuarta pasada: 3 señales evaluadas (drop prob geométrica, dice prob RPG, crafting recipe tree); ninguna pasa filtro+puntaje (drop prob hueco 1 por soluciones en español; dice prob hueco 1 + score 8; crafting tree score 8). T2 considerado exhausto (como T1). Cupo de fichas sigue 5/5 → Acción Pablo para liberar cupo.
 Etapa actual: Documentation
 Inicio: 2026-11-28
-Última actualización: 2026-11-28 23:50Z
-Próxima acción: exploración [N] (siguiente territorio) para proponer tareas; cupo de fichas lleno (5/5) → Acción Pablo para liberar cupo.
+Última actualización: 2026-11-29 00:05Z
+Próxima acción: exploración [N] T3 (siguiente territorio) para proponer tareas; candidata fuerte: calculadora de cuotas (monto, tasa, cuotas → total e interés). Cupo 5/5 sigue lleno → Acción Pablo.
 
 Archivos:
 - ai-memory/status.md
@@ -19,7 +19,7 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: (vacío). READY: 0. BL-077 cerrada. BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-074; [N] hizo 6 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO); orden v10 (5 pasos, carril [N] salvo paso 1 [B]) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 cuarta pasada sin nuevas; T1 considerado exhausto). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Balance carriles: [B] cerró BL-077; [N] hizo 7 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO, T2 cuarta pasada). Orden v10 (5 pasos) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 y T2 considerados exhaustos; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -29,7 +29,7 @@ Archivos:
 
 ## Resumen de la sesión
 
-- BL-077 paso 1/1 (implementación + cierre): chips de expansión en Mis cuentas (Core, HoT, PoF, EoD, SotO, VoE, Janthir), filterCards por exp combinable con tipo y búsqueda, estado ui.exp, wiring data-cv-exp. acc-view 1.4.2 → 1.4.3. Suite acc-view 20/20, ai-memory 15/15, size-budget 0 errores. Carril [B] cerrado; READY vacío. — 2026-11-28 23:50Z
+- Exploración [N] T2 cuarta pasada cerrada: 3 señales evaluadas (drop prob geométrica/binomial, dice prob RPG de mesa, planificador de materiales de crafteo); ninguna pasa filtro+puntaje (drop prob hueco 1 por soluciones en español; dice prob hueco 1 + score 8; crafting tree score 8). T2 considerado exhausto (como T1). Sin cambios de código. Carril [N]. Próximo ciclo [N] T3 (cuotas calculator candidata). Cupo 5/5 sigue lleno → Acción Pablo. — 2026-11-29 00:05Z
 
 - Exploración [N] T1 cuarta pasada cerrada: 5 señales sondeadas (generadores/utilidades, pizza, comidas, buscadores médicos IA, pizarras), ninguna pasa filtro+puntaje; T1 considerado exhausto. Sin cambios de código. Suite sin cambios (1339/1345, 6 skipped). Carril [N]. Próximo ciclo [B] (BL-077). — 2026-11-28 23:04Z
 
