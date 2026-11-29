@@ -4,9 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-083] [MEDIO] Actividades → Semana: copiar la lista de piedras vetustas que faltan (por moneda) al portapapeles — botón «Copiar las que me faltan» en act-week.js que arma el texto «Moneda: N» por cada moneda con faltantes, copia con fallback (clipboard → execCommand → GNBldShow.copy) y toast de confirmación, siguiendo el patrón de BL-065/BL-080. — 2026-11-29
-  Qué ve el jugador: en Actividades → Semana, un botón que copia la lista de piedras vetustas que todavía le faltan, agrupadas por moneda, para tenerla a mano fuera de la Bóveda.
-
 ## IN_PROGRESS
 
 ## BLOCKED
@@ -18,6 +15,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-083] [MEDIO] Actividades → Semana: copiar la lista de piedras vetustas que faltan (por moneda) al portapapeles — cerrada. Paso 1/1 (plan + implementación + cierre): botón «Copiar las que me faltan» (data-aw-copy-missing) en stonesHTML; helper puro missingStonesText(stones) arma «Moneda: N» por cada moneda con faltante (afford === false, !bought), N = cost - have formateado con fmtInt; copiarTextoPortapapeles con fallback (GNBldShow.copy → clipboard → execCommand); toast de confirmación. Wiring en onClick. Versión act-week 1.2.0 → 1.3.0 (header + modules.json). Test BL-083 (botón presente + texto por moneda). Suite 1286/1292 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo ciclo [N] (exploración, cupo de fichas lleno → Acción Pablo). — 2026-11-29
+    Qué ve el jugador: en Actividades → Semana, un botón que copia la lista de piedras vetustas que todavía le faltan, agrupadas por moneda, para tenerla a mano fuera de la Bóveda.
 
   - [BL-082] [MEDIO] Cámara del Brujo → Tienda: buscador por nombre (sin tildes ni mayúsculas) — cerrada. Paso 1/1: helper puro fold(s) en wv-shop-ui.js (toLowerCase + NFD + strip de combining marks, igual que BL-078); filterRows normaliza la query y el nombre del ítem; el input #wvShopSearch guarda la query normalizada; vacío muestra todos y sigue combinable con los segmentos y Legado. Test de regresión BL-082 (fold + acentos + combinable con «Me falta» + vacío). Suite 15/15 en wv-shop-ui. Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-083). — 2026-11-29
     Qué ve el jugador: en la Tienda de la Cámara, el buscador encuentra el ítem aunque escriba sin tildes ni mayúsculas.

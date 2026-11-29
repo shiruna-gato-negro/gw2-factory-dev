@@ -1,7 +1,7 @@
 /*!
  * js/act-week.js — Actividades, pestaña Semana: la llave del León Negro y las piedras de Leivas (BL-070, ACT-4)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.2.0 (2026-10-27) — BL-076 SHV-5c: sin mi globo, mi línea también dice «Lo sé por» · antes 1.1.0 (2026-10-25) — ACT-7c: sin el paso del −/+ de la pantalla vieja (retirada en ACT-7b)
+ * Versión: 1.3.0 (2026-11-29) — BL-083: botón «Copiar las que me faltan» en Piedras (lista por moneda con faltante) · antes 1.2.0 (2026-10-27) — BL-076 SHV-5c
  *
  * La pestaña Semana de js/act-view.js la dibuja este archivo:
  *  - Llave semanal: «Probable» con un personaje de nivel 10 o más creado desde el reset (cualquier profesión).
@@ -91,6 +91,21 @@
     return 'cuesta ' + cost + ' · tenés ' + amount(r, r.have) + (r.afford === false ? ' · te faltan ' + amount(r, r.cost - r.have) : '');
   }
 
+  // BL-083: arma el texto a copiar con las piedras que faltan (moneda que falta), una línea por moneda.
+  function missingStonesText(stones) {
+    stones = stones || {};
+    var rows = Array.isArray(stones.rows) ? stones.rows : (Array.isArray(stones) ? stones : []);
+    var out = [];
+    rows.forEach(function (r) {
+      if (!r || r.afford !== false || r.bought) return;
+      var name = r.name || r.label || '';
+      var n = (Number(r.cost) || 0) - (Number(r.have) || 0);
+      if (n <= 0) return;
+      out.push(name + ': ' + fmtInt(n));
+    });
+    return out.join('\n');
+  }
+
   var BADGE = { claimed: ['ok', 'Ya la sacaste'], pending: ['pend', 'Todavía no'], none: ['nd', 'Sin señal'], unknown: ['nd', 'Sin datos'] };
 
   function chip(on, yes, no, nd) {
@@ -158,7 +173,7 @@
         '<span class="aw-sn"><b>Con ' + esc(r.name) + '</b><small>' + esc(stoneNote(r)) + '</small></span>' +
         '<span class="av-sr">' + (r.bought ? ', comprada' : ', sin comprar') + '</span></button></li>';
     });
-    h += '</ul><div class="aw-acts"><button type="button" class="av-btn" data-aw-wp="1">Copiar el punto de ruta de Piedra Arbórea</button></div>';
+    h += '</ul><div class="aw-acts"><button type="button" class="av-btn" data-aw-copy-missing="1">Copiar las que me faltan</button><button type="button" class="av-btn" data-aw-wp="1">Copiar el punto de ruta de Piedra Arbórea</button></div>';
     var note = s.hasToken ? 'Marcá las que compraste: valen hasta el reset del ' + (s.weekly || 'lunes') + '.' : 'Con tu API Key marcás las que compraste y ves lo que tenés de cada moneda.';
     if (s.hasToken && s.walletState === 'error') note += ' No pude leer tu cartera: no sé cuánto tenés de cada moneda.';
     return h + '<p class="av-note">' + esc(note) + '</p></section>';
@@ -281,6 +296,35 @@
     if (wp && nav && nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(wp).then(function () { done(true); }, function () { done(false); });
     else done(false);
   }
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarPiedrasFaltantes() {
+    var tk = token(), now = Date.now(), mk = marks(now);
+    var s = stones(offers(), tk ? st.wallet[tk] || null : null, mk ? mk.stones : {}, st.data || {});
+    var texto = missingStonesText(s);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de piedras que te faltan copiada.' : 'No pude copiar: seleccioná las piedras a mano.', { ttl: 1800 });
+    });
+  }
 
   // Clics de la pestaña (act-view los pasa primero acá). true = ya lo atendí.
   function onClick(e) {
@@ -292,6 +336,7 @@
       var cur = Number(v), m = marks(Date.now());
       save('stone', { currency: cur, on: !(m && m.stones && m.stones[cur]) }); repaint(); return true;
     }
+    if (attr(t, 'data-aw-copy-missing') != null) { copiarPiedrasFaltantes(); return true; }
     if (attr(t, 'data-aw-wp') != null) { copyWp(); return true; }
     return false;
   }
@@ -300,7 +345,7 @@
 
   root.ActWeek = {
     version: VERSION, html: semana, afterRender: afterRender, onClick: onClick, state: state, refresh: refresh, onlyPending: false,
-    _pure: { signal: signal, keyModel: keyModel, keyVoice: keyVoice, stones: stones, stoneNote: stoneNote, keyHTML: keyHTML, guideHTML: guideHTML, stonesHTML: stonesHTML, html: html, CSS: CSS, STORE: STORE }
+    _pure: { signal: signal, keyModel: keyModel, keyVoice: keyVoice, stones: stones, stoneNote: stoneNote, missingStonesText: missingStonesText, keyHTML: keyHTML, guideHTML: guideHTML, stonesHTML: stonesHTML, html: html, CSS: CSS, STORE: STORE }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);

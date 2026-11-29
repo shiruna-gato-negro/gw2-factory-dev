@@ -2,15 +2,15 @@
 
 Estado: EN_ESPERA
 Tarea actual: (sin IN_PROGRESS)
-Motivo: BL-082 cerrada (paso 1/1). READY: BL-083. Carril [B].
+Motivo: BL-083 cerrada (paso 1/1). READY vacío. Carril [B] cerrado; próximo [N] (exploración).
 Etapa actual: (cierre)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 09:15Z
-Próxima acción: [B] BL-083 paso 1/1 (plan). Carril [B].
+Última actualización: 2026-11-29 09:35Z
+Próxima acción: [N] exploración T4 (segunda pasada): evaluar señales; cupo de fichas lleno (5/5) impide abrir fichas nuevas (Acción Pablo). Carril [N].
 
 Archivos:
-- js/wv-shop-ui.js
-- tests/wv-shop-ui.test.cjs
+- js/act-week.js
+- tests/act-week.test.cjs
 
 ## Esperando a Pablo
 
@@ -18,8 +18,8 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: BL-083 (1 MEDIO, flujo). BLOCKED: (vacío). Balance carriles: [B] cerró BL-082 (buscador por nombre sin tildes en Tienda). [N] cerró exploración T3 cuarta pasada (T3 exhausto). Próximo ciclo [B] (BL-083). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1345/1351, 6 skipped, 0 fail.
+- IN_PROGRESS: (vacío). READY: (vacío). BLOCKED: (vacío). Balance carriles: [B] cerró BL-083 (copiar piedras faltantes por moneda en Actividades → Semana). [N] cerró exploración T3 cuarta pasada (T3 exhausto). Próximo ciclo [N] (exploración T4). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1286/1292, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -32,6 +32,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-083 paso 1/1 (plan + implementación + cierre): botón «Copiar las que me faltan» (data-aw-copy-missing) en stonesHTML; helper puro missingStonesText(stones) arma «Moneda: N» por cada moneda con faltante (afford === false, !bought), N = cost - have formateado con fmtInt; copiarTextoPortapapeles con fallback (GNBldShow.copy → clipboard → execCommand); toast. Wiring en onClick. Versión act-week 1.2.0 → 1.3.0. Test BL-083. Suite 1286/1292 (6 skipped, 0 fail). Riesgo BAJO (aditivo, sin regresión). Carril [B] cerrado; próximo [N] (exploración T4). — 2026-11-29 09:35Z
 
 - [B] BL-082 paso 1/1 (implementación + cierre): helper fold en wv-shop-ui.js; filterRows normaliza query y nombre (sin tildes ni mayúsculas); input #wvShopSearch guarda la query normalizada; vacío muestra todos y sigue combinable con segmentos/Legado. Test BL-082. Suite 15/15 wv-shop-ui, 1284/1290 full (6 skipped, 0 fail). Riesgo BAJO. Carril [B] cerrado; próximo [B] (BL-083). — 2026-11-29 09:15Z
 

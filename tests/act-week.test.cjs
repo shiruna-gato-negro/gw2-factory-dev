@@ -35,9 +35,9 @@ const NORN = { name: 'Brok', level: 11, created: '2026-10-20T11:00:00Z', race: '
 
 test('archivo: presupuesto, manifiesto después de act-view, sin emojis ni almacenamiento propio; datos verificados', () => {
   assert.ok(Buffer.byteLength(SRC) <= 40 * 1024);
-  assert.match(SRC, /Versión: 1\.2\.0/);
+  assert.match(SRC, /Versión: 1\.3\.0/);
   assert.doesNotMatch(SRC, /\bActivities\b|oldCount|migrated/, 'ACT-7c: no lee la pantalla vieja de Actividades');
-  assert.equal(JSON.parse(read('js/modules.json')).modules.filter((m) => m.src === 'js/act-week.js')[0].v, '1.2.0');
+  assert.equal(JSON.parse(read('js/modules.json')).modules.filter((m) => m.src === 'js/act-week.js')[0].v, '1.3.0');
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, 'sin emojis');
   assert.doesNotMatch(SRC, /localStorage|sessionStorage/, 'guarda solo por Storage');
   const man = JSON.parse(read('js/modules.json')).modules.map((m) => m.src);
@@ -126,6 +126,21 @@ test('las piedras: una casilla por moneda, con lo que tenés; el oro en oro; sin
   const err = W.stonesHTML({ data: DATA, hasToken: true, migrated: true, walletState: 'error', stones: s });
   assert.match(err, /Marcá las que compraste: valen hasta el reset del lunes\. No pude leer tu cartera/);
   assert.doesNotMatch(err, /primeras casillas/, 'ACT-7c: el −/+ de antes ya no pasa');
+});
+
+test('BL-083: botón «Copiar las que me faltan» y texto por moneda con faltante', () => {
+  const wallet = [{ id: 1, value: 123456 }, { id: 2, value: 5000 }, { id: 68, value: 400 }];
+  const stones = W.stones(CAT.leivas.offers, wallet, {}, DATA);
+  const h = W.stonesHTML({ data: DATA, hasToken: true, weekly: 'lunes 07:30', stones: stones });
+  assert.match(h, /data-aw-copy-missing="1"/, 'botón presente');
+  assert.match(h, /Copiar las que me faltan/, 'etiqueta del botón');
+  const txt = W.missingStonesText(stones);
+  assert.ok(txt.length > 0, 'hay texto');
+  assert.match(txt, /karma: 2\.000/, 'karma faltante');
+  assert.match(txt, /monedas antiguas: 10/, 'monedas antiguas faltantes');
+  assert.match(txt, /esquirlas de magnetita: 10/, 'esquirlas faltantes');
+  assert.ok(!txt.includes('oro'), 'oro no falta (tiene suficiente)');
+  assert.ok(!txt.includes('favor imperial'), 'favor imperial no falta');
 });
 
 test('CSS: solo el texto del theme, foco visible, 44 px y sin teñir el fondo del texto', () => {
