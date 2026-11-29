@@ -32,6 +32,8 @@ Archivos:
 
 ## Resumen de la sesión
 
+- [B] BL-081 paso 1/3 (plan): plan escrito en backlog.md; BL-081 movido a IN_PROGRESS; READY queda BL-082, BL-083. Sin cambios de código. Suite 1283/1289 (6 skipped, 0 fail). Carril [B]. — 2026-11-29 07:35Z
+
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-081 Armería → catálogo: toggle de cola desde la tarjeta; BL-082 Cámara → Tienda: buscador por nombre; BL-083 Actividades → Semana: copiar piedras faltantes por moneda). F2c «Bóveda con criterio» cerrada (criterio cumplido por BL-078/079/080). Sin cambios de código. Suite 1352/1352 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] BL-081 paso 1/N (plan). — 2026-11-29 07:07Z
 
 - [N] Exploración T3 cuarta pasada cerrada: 3 señales evaluadas (conversor sueldo→valor real con inflación, costo por km de auto, dividir expensas por m²/habitante); ninguna pasa (hueco 1 en las tres). T3 considerado exhausto, como T1 y T2. Carril [N] cerrado; próximo ciclo [B] (exploración B, READY vacío). Sin cambios de código. Suite 1345/1351 (6 skipped, 0 fail). — 2026-11-29 06:00Z
