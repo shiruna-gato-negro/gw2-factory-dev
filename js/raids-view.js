@@ -1,22 +1,5 @@
-/*!
- * js/raids-view.js — Raids renovado: cabecera, pestañas Alas y Encuentros, tarjetas (BL-070, RAI-2)
- * Proyecto: Bóveda del Gato Negro
- * Versión: 1.7.2 (2026-11-29) — BL-084 paso 3/3: buscador por nombre en Encuentros (fold + input #rvSearch + filtrado combinable) Ú antes 1.7.1 (2026-11-29) — BL-079 paso 2/3: marcar toda el ala · antes 1.7.0 (2026-10-28) — BL-078 UNI-5: cabecera de las tarjetas de alas y encuentros con la franja del módulo, miniaturas más grandes, contador en píldora y barra de avance · antes 1.5.0 (2026-10-28) — BL-078 UNI-4b: íconos del juego en las pestañas Alas y Encuentros · antes 1.4.0 (2026-10-27) — BL-078 UNI-2: la cabecera muestra solo el reset semanal con el reloj común de la Bóveda (GNKit) · antes 1.3.0 (2026-10-27) — BL-076 SHV-5a: sin mi globo, mi línea también dice «Lo sé por» · antes 1.2.0 (2026-10-25) — RAI-6: estados y error legibles (AA) en los 19 themes · antes 1.1.0 (2026-10-24) — RAI-3: toda la fila abre la ficha (js/raids-sheet.js)
- *
- * Un solo módulo Raids, como el juego desde el 2026-02-03 (D1 de RAI-0):
- *  - Cabecera con el ícono del módulo, el reset semanal (lunes 07:30 UTC) con el reloj común (UNI-2),
- *    4 indicadores (alas, conocimiento legendario, fragmentos por cobrar, encuentros) y mi línea.
- *  - Pestaña Alas: las 8 alas de /v2/account/raids. Pestaña Encuentros: los 16 encuentros, que se
- *    marcan con los objetivos del logro semanal 9125; Forjando acero y Nexo de la Eternidad no
- *    están en la API y se marcan a mano por semana (D2, clave gn:raids:marks, vale hasta el reset).
- *  - Tarjetas con la miniatura oficial del jefe, lo que da (conocimiento legendario, fragmentos o
- *    cristales con sus íconos oficiales, modo desafío) y la dificultad del juego (1 a 5).
- * Datos: assets/data/raids/catalog.json (RAI-1). Pedidos: los mismos de raid-tracker.js
- * (getAccountRaids y la cartera, con su caché) más /v2/account/achievements, que Logros ya cachea.
- * Toma el panel #raidTrackerPanel y oculta lo viejo sin borrarlo; #/account/strikes lleva a
- * Encuentros. Toda la fila abre la ficha del encuentro (RaidsSheet, RAI-3). Se carga por
- * js/modules.json (DEC-035).
- */
+/* raids-view.js */
+/* Versión: 1.7.2 */
 (function (root) {
   'use strict';
 
@@ -141,6 +124,24 @@
 
   function isDone(s) { return s === 'done' || s === 'hand'; }
   function isPending(s) { return s === 'todo' || s === 'na'; }
+
+  // BL-088: arma el texto a copiar con los encuentros pendientes (todo/na), "ala · encuentro" por línea.
+  function missingEncountersText(m) {
+    m = m || {};
+    var groups = Array.isArray(m.groups) ? m.groups : [];
+    var out = [];
+    groups.forEach(function (G) {
+      G = G || {};
+      var g = G.g || {};
+      var rows = Array.isArray(G.allRows) ? G.allRows : (Array.isArray(G.rows) ? G.rows : []);
+      rows.forEach(function (r) {
+        if (!r || (r.s !== 'todo' && r.s !== 'na')) return;
+        var name = (r.e && r.e.name) ? r.e.name : '';
+        out.push((g.name || '') + ' · ' + name);
+      });
+    });
+    return out.join('\n');
+  }
 
   // Todo lo que muestra la pantalla, sin tocar el DOM.
   function buildModel(cat, data, ui) {
@@ -349,6 +350,7 @@
     h.push('</div><div class="rv-filters">' + segHTML('filter', STATES, m.filter, 'Mostrar'));
     h.push(segHTML('exp', [['all', 'Todas']].concat(m.exps.map(function (x) { return [x, EXP_SHORT[x] || x]; })), m.exp, 'Expansión') + '</div>');
     h.push('<div class="rv-search"><input id="rvSearch" class="rv-q" type="search" placeholder="Buscar encuentro o ala" aria-label="Buscar en Raids" value="' + esc(m.q || '') + '" data-rv-q="1"></div>');
+    h.push('<div class="rv-acts"><button type="button" class="rv-btn" data-rv-copy-missing="1">Copiar los que me faltan</button></div>');
     if (m.tab === 'enc') {
       var _on = !!m.onlyUncompleted;
       h.push('<div class="rv-sw"><button type="button" class="rv-btn rv-btn--sm" role="switch" data-rv-sw="onlyUncompleted" aria-checked="' + _on + '" aria-pressed="' + _on + '">Solo sin completar</button></div>');
@@ -515,7 +517,7 @@
   function focusKey() {
     var a = doc.activeElement;
     if (!a || !a.getAttribute) return null;
-    var keys = ['data-rv-tab', 'data-rv-filter', 'data-rv-exp', 'data-rv-mark', 'data-rv-markall', 'data-rv-open', 'data-rv', 'data-rv-sw', 'data-rv-q'];
+    var keys = ['data-rv-tab', 'data-rv-filter', 'data-rv-exp', 'data-rv-mark', 'data-rv-markall', 'data-rv-open', 'data-rv', 'data-rv-sw', 'data-rv-q', 'data-rv-copy-missing'];
     for (var i = 0; i < keys.length; i++) { var v = a.getAttribute(keys[i]); if (v) return '[' + keys[i] + '="' + v + '"]'; }
     return null;
   }
@@ -582,12 +584,41 @@
     render();
   }
 
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (!d.body || !d.body.appendChild) return false;
+    d.body.appendChild(t); t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarEncuentrosFaltantes() {
+    var m = buildModel(st.cat, st.data, st.ui);
+    var texto = missingEncountersText(m);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de encuentros que te faltan copiada.' : 'No pude copiar: seleccioná los encuentros a mano.', { ttl: 1800 });
+    });
+  }
+
   function actOf(t) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
       var a = { act: n.getAttribute('data-rv'), tab: n.getAttribute('data-rv-tab'), filter: n.getAttribute('data-rv-filter'),
-        exp: n.getAttribute('data-rv-exp'), mark: n.getAttribute('data-rv-mark'), markall: n.getAttribute('data-rv-markall'), open: n.getAttribute('data-rv-open'), sw: n.getAttribute('data-rv-sw') };
-      if (a.act || a.tab || a.filter || a.exp || a.mark || a.markall || a.open) return a;
+        exp: n.getAttribute('data-rv-exp'), mark: n.getAttribute('data-rv-mark'), markall: n.getAttribute('data-rv-markall'), open: n.getAttribute('data-rv-open'), sw: n.getAttribute('data-rv-sw'), copymissing: n.getAttribute('data-rv-copy-missing') };
+      if (a.act || a.tab || a.filter || a.exp || a.mark || a.markall || a.open || a.copymissing) return a;
     }
     return null;
   }
@@ -604,6 +635,7 @@
       else if (a.exp) { st.ui.exp = a.exp; render(); }
       else if (a.mark) mark(a.mark);
       else if (a.markall) markAll(a.markall);
+      else if (a.copymissing) copiarEncuentrosFaltantes();
       else if (a.sw) {
         var _nv = !st.ui.onlyUncompleted;
         st.ui.onlyUncompleted = _nv; st.ui.onlyPending = _nv; st.ui.onlyUndone = _nv; st.ui.onlyIncomplete = _nv; st.ui.onlyNotDone = _nv;
@@ -673,7 +705,7 @@
     getSnapshot: function () { return { cat: st.cat, data: st.data, ui: { tab: st.ui.tab, filter: st.ui.filter, exp: st.ui.exp, q: st.ui.q, onlyUncompleted: st.ui.onlyUncompleted, onlyPending: st.ui.onlyPending, onlyUndone: st.ui.onlyUndone, onlyIncomplete: st.ui.onlyIncomplete, onlyNotDone: st.ui.onlyNotDone } }; },
     _pure: { esc: esc, fmtInt: fmtInt, fold: fold, weekStart: weekStart, nextReset: nextReset, countdown: countdown, fingerprint: fingerprint,
       marksFor: marksFor, toggleMark: toggleMark, applyMarks: applyMarks, stateOf: stateOf, buildModel: buildModel, pickVoice: pickVoice, subtitle: subtitle,
-      viewHTML: viewHTML, rowHTML: rowHTML, groupHTML: groupHTML, CSS: CSS }
+      viewHTML: viewHTML, rowHTML: rowHTML, groupHTML: groupHTML, missingEncountersText: missingEncountersText, CSS: CSS }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);

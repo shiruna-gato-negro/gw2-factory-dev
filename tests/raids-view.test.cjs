@@ -367,3 +367,14 @@ test('BL-084: viewHTML incluye buscador', () => {
   assert.match(h, /id="rvSearch"/);
   assert.match(h, /data-rv-q="1"/);
 });
+
+test('BL-088: botón «Copiar los que me faltan» y texto con encuentro pendiente', () => {
+  const m = P.buildModel(CAT, sample(), { tab: 'enc' });
+  const h = P.viewHTML(m, MON);
+  assert.match(h, /data-rv-copy-missing="1"/, 'botón presente');
+  assert.match(h, /Copiar los que me faltan/, 'etiqueta del botón');
+  const txt = P.missingEncountersText(m);
+  assert.ok(txt.length > 0, 'hay texto');
+  assert.match(txt, /Sangre y Hielo · Fraenir de Jormag/, 'encuentro pendiente con ala · nombre');
+  assert.ok(!txt.includes('Paso de las Picosescalofriantes'), 'encuentro ya hecho no aparece');
+});

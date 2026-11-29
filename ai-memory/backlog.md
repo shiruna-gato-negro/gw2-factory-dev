@@ -7,10 +7,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — plan (paso 1/2). Patrón BL-065/BL-080/BL-083 (copiar los que me faltan): botón `data-rv-copy-missing="1"` «Copiar los que me faltan» en `viewHTML` + helper puro `missingEncountersText(m)` que arma el texto (ala · encuentro por cada encuentro pendiente, `todo`/`na`) + `copiarTextoPortapapeles` con fallback (Show.copy → clipboard → execCommand) + toast de confirmación. Pasos:
-  - Paso 2/2 (implementación + cierre): `missingEncountersText(m)` en `js/raids-view.js` (itera `m.groups`, por cada grupo usa `allRows`/`rows`, incluye solo encuentros con estado `todo`/`na`, arma «nombre del ala · nombre del encuentro» por línea); exportar en `root.RaidsView._pure`; botón en `viewHTML` (`.rv-acts`); `copiarTextoPortapapeles` + `copiarEncuentrosFaltantes()` que construye el modelo con `buildModel(st.cat, st.data, st.ui)` y copia; wiring en `wire()` (parsear `data-rv-copy-missing` en `actOf` + rama `copymissing`); toast «Lista de encuentros que te faltan copiada.» / aviso si no se pudo copiar. Test BL-088 en `tests/raids-view.test.cjs` (botón presente + texto incluye encuentro pendiente con ala · nombre y excluye el ya hecho). Review riesgo BAJO (aditivo, sin regresión). Sin bump de versión (raids-view queda 1.7.2). Carril [B]. Próximo: paso 2/2 implementación.
-    Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala · nombre) para compartirla con el grupo o tenerla a mano.
-
 ## BLOCKED
 
 ## CANCELLED
@@ -20,6 +16,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — cerrada. Paso 2/2 (implementación + cierre): missingEncountersText(m) (itera m.groups, allRows/rows, solo todo/na, «ala · encuentro» por línea) + botón data-rv-copy-missing="1" en viewHTML (.rv-acts) + copiarTextoPortapapeles (Show.copy → clipboard → execCommand) + copiarEncuentrosFaltantes() + wiring (actOf + rama copymissing) + toast. Test BL-088 en tests/raids-view.test.cjs. Sin bump de versión (raids-view 1.7.2). Techo size-budget: header recortado para entrar en 45 KB (regla v6, código visible sin cambio). Suite 1297/1303 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo [N] exploración. — 2026-11-29
+    Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala · nombre) para compartirla con el grupo o tenerla a mano.
 
   - [BL-087] [MEDIO] Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular — cerrada. Paso 2/3 (implementación): cardsHTML(rows, cols, all, selFp) + integración en matrixHTML (.wvp-wrap + .wvp-cards) + CSS (.wvp-cards display:none por defecto; .wvp-wrap{display:none}.wvp-cards{display:block} bajo 900px) + estilos de tarjeta. Paso 3/3 (review + cierre): test BL-087 en tests/wv-purchases-view.test.cjs (cardsHTML presente en matrixHTML, CSS media oculta tabla/muestra tarjetas); contraste themes sigue solo --tx-1/--tx-2 (wv-camara-a11y). Sin bump de versión (BL-063 no bump); versión wv-purchases-view 1.0.0. Suite 1296/1302 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sigue patrón BL-063/BL-086, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-088). — 2026-11-29
     Qué ve el jugador: en Compras fijadas, en el celular ve una tarjeta por cuenta con sus fijados y el AA disponible, en vez de una matriz que hay que deslizar horizontalmente.
