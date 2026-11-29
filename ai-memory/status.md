@@ -1,9 +1,9 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: BL-085 paso 1/3 (plan) — Metas → Todas: marcar en bloque por expansión
-Motivo: [N] bloqueado (cupos 5/5 + T1/T2/T3 exhaustos + T4 no productivo). Aplico v4: tomo [B] BL-085 (primera de READY). Plan escrito en backlog.md (3 pasos); sin código este ciclo.
-Etapa actual: Product (plan)
+Estado: EN_ESPERA
+Tarea actual: BL-085 paso 1/3 hecho (plan); próximo paso 2/3 (implementación)
+Motivo: Plan de 3 pasos escrito en backlog.md. Sin código este ciclo. Suite sin cambios (1351/1357, 6 skipped, 0 fail). Carril [B]. [N] sigue bloqueado (cupos 5/5 + territorios exhaustos).
+Etapa actual: Documentation (cierre)
 Inicio: 2026-11-29
 Última actualización: 2026-11-29 13:06Z
 Próxima acción: BL-085 paso 2/3 (implementación): groupHTML + markAllManual + wiring + tests. Luego BL-086.
