@@ -7,10 +7,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-091] [MEDIO] Cámara del Brujo → Objetivos: copiar la lista de objetivos no reclamados al portapapeles — Paso 2/3 (implementación):
-    - Paso 3/3: review + cierre — test BL-091 (botón presente + missingObjectivesText en _pure arma «- Nombre (+N AA)» para no reclamados y excluye reclamados) + riesgo BAJO. Tests completos en verde.
-    Qué ve el jugador: en la Cámara → Objetivos, un botón que copia la lista de objetivos que todavía no reclamó, para compartirla con el grupo.
-
 ## BLOCKED
 
 ## CANCELLED
@@ -20,6 +16,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-091] [MEDIO] Cámara del Brujo → Objetivos: copiar la lista de objetivos no reclamados al portapapeles — cerrada. Paso 3/3 (review + cierre): helper puro missingObjectivesText(list) filtra claimed===false y arma «- Nombre (+N AA)»; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + botón data-wvo-copy-missing en viewHTML con data-wvo-kind + wiring copiarObjectivesFaltantes(kind) + toast. Exportado en _pure. Test BL-091 en tests/wv-objectives-ui.test.cjs (botón presente + missingObjectivesText arma texto y excluye reclamados + wiring del switch intacto). Review detectó regresión: el bloque `var sw = n.getAttribute && n.getAttribute('data-wv-sw')` se había perdido en paso 2, rompiendo el switch «Solo sin reclamar»; restaurado. Sin bump (wv-objectives-ui 2.0.0). Suite 1310/1319 (3 viejas smoke notes-refs → BL-009, 6 skipped, 0 fail nuevos). Riesgo BAJO: aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-092 paso 1/N plan). — 2026-11-29
+    Qué ve el jugador: en la Cámara → Objetivos, un botón que copia la lista de objetivos que todavía no reclamó, para compartirla con el grupo.
 
   - [BL-090] [MEDIO] Metas → Todas: copiar la lista de metas pendientes al portapapeles — cerrada. Paso 3/3 (review + cierre): helper puro missingMetasText(seed, filters) agrupa por expansión (EXP_ORDER) con «- Nombre» por meta no completada (incluidas las marcadas manualmente como no hechas); copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + boton data-mt-copy-missing en shellHTML + wiring copiarMetasFaltantes + toast. Exportado en _pure. Test BL-090 en tests/meta-copy.test.cjs (boton+helper+copiarTextoPortapapeles+copiarMetasFaltantes presentes; missingMetasText en _pure arma texto agrupado; meta marcada excluida). Techo size-budget meta.js 70342 → 74431 B (regla v6). Sin bump de versión (meta.js 4.0.3). Suite 1362/1368 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-091 paso 1/N plan). — 2026-11-29
     Qué ve el jugador: en Metas → Todas, un botón que copia la lista de metas que todavía no completó, agrupadas por expansión, para tenerla a mano fuera de la Bóveda.

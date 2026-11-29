@@ -293,6 +293,7 @@
           copiarObjectivesFaltantes(kind);
           return;
         }
+        var sw = n.getAttribute && n.getAttribute('data-wv-sw');
         if (sw) {
           st.onlyUnclaimed = !st.onlyUnclaimed;
           Object.keys(st.cache).forEach(paint);

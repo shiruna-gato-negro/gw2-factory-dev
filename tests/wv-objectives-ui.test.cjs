@@ -216,4 +216,5 @@ test('BL-091: botón «Copiar los que me faltan» y texto con objetivo no reclam
   assert.ok(txt.length > 0, 'hay texto');
   assert.match(txt, /- Completá 3 eventos \(\+80 AA\)/, 'objetivo no reclamado con AA');
   assert.ok(!txt.includes('Matá 10 enemigos'), 'objetivo reclamado excluido');
+  assert.match(SRC, /var sw = n\.getAttribute && n\.getAttribute\('data-wv-sw'\)/, 'wiring del switch Solo sin reclamar intacto');
 });
