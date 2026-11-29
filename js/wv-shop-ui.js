@@ -50,6 +50,11 @@
   function rarityColor(r) { return r ? (RARITY_COLORS[String(r).toLowerCase()] || null) : null; }
   function typeLabel(t) { return TYPE_LABEL[String(t || '').toLowerCase()] || (t ? String(t) : '—'); }
 
+  // Normaliza para buscar sin tildes ni mayúsculas (igual que BL-078).
+  function fold(s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   // Unidades de un listado: lo que vio la API, lo marcado y lo que queda.
   function rowNumbers(row, marks) {
     var limit = typeof row.purchase_limit === 'number' ? row.purchase_limit : null;
@@ -79,13 +84,13 @@
 
   // Búsqueda, Legado, segmento y orden.
   function filterRows(list, o) {
-    var itemsById = o.itemsById || new Map(), pinned = o.pinned || {}, q = String(o.q || '').toLowerCase();
+    var itemsById = o.itemsById || new Map(), pinned = o.pinned || {}, q = fold(o.q || '').trim();
     var out = (list || []).filter(function (x) {
       if (o.legacy === 'hide' && String(x.type || '').toLowerCase() === 'legacy') return false;
       if (o.seg === 'need') { var n = rowNumbers(x, o.marks); if (n.limit == null || !n.left) return false; }
       if (!q) return true;
       var it = x.item_id != null ? itemsById.get(x.item_id) : null;
-      return itemName(x, it).toLowerCase().indexOf(q) >= 0 || String(x.id).indexOf(q) >= 0;
+      return fold(itemName(x, it)).indexOf(q) >= 0 || String(x.id).indexOf(q) >= 0;
     });
     var name = function (x) { return itemName(x, x.item_id != null ? itemsById.get(x.item_id) : null); };
     out.sort(function (a, b) {
@@ -353,7 +358,7 @@
     var q = host.querySelector('#wvShopSearch');
     var v = host.querySelector('#wvShopToggleView');
     var lf = host.querySelector('#wvLegacyFilter');
-    if (q) q.addEventListener('input', function () { st.q = (q.value || '').trim().toLowerCase(); WVShopUI.render(); });
+    if (q) q.addEventListener('input', function () { st.q = fold((q.value || '').trim()); WVShopUI.render(); });
     if (v) v.addEventListener('click', function () {
       st.view = (st.view === 'cards') ? 'table' : 'cards';
       try { Storage.set(Storage.STORAGE_KEYS.WV_SHOP_VIEW, st.view); } catch (_) {}
@@ -583,7 +588,7 @@
     syncShopToggleLabel: syncShopToggleLabel,
     _pure: { rowNumbers: rowNumbers, aaSummary: aaSummary, filterRows: filterRows, unitsHTML: unitsHTML, cardHTML: cardHTML,
       tableHTML: tableHTML, aaLineHTML: aaLineHTML, typeLabel: typeLabel, fmtInt: fmtInt, norm: norm, CSS: CSS,
-      shopSummary: shopSummary, aaSummaryLine: shopSummary, aaSummaryText: shopSummary, resumenAA: shopSummary, summaryLine: shopSummary }
+      shopSummary: shopSummary, aaSummaryLine: shopSummary, aaSummaryText: shopSummary, resumenAA: shopSummary, summaryLine: shopSummary, fold: fold }
   };
 
   root.WVShopUI = WVShopUI;

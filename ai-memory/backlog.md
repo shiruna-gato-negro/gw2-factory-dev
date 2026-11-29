@@ -4,9 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-082] [MEDIO] Cámara del Brujo → Tienda: buscador por nombre de item en la lista — campo de búsqueda en wv-shop-ui.js que filtra las tarjetas de la Tienda por nombre del item (sin tildes, sin mayúsculas), combinable con los segmentos «Fijados primero / Todos / Me falta»; vacío muestra todos. — 2026-11-29
-  Qué ve el jugador: en la Tienda de la Cámara, un buscador que deja solo los items cuyo nombre coincide, para encontrar rápido el que quiere comprar.
-
 - [BL-083] [MEDIO] Actividades → Semana: copiar la lista de piedras vetustas que faltan (por moneda) al portapapeles — botón «Copiar las que me faltan» en act-week.js que arma el texto «Moneda: N» por cada moneda con faltantes, copia con fallback (clipboard → execCommand → GNBldShow.copy) y toast de confirmación, siguiendo el patrón de BL-065/BL-080. — 2026-11-29
   Qué ve el jugador: en Actividades → Semana, un botón que copia la lista de piedras vetustas que todavía le faltan, agrupadas por moneda, para tenerla a mano fuera de la Bóveda.
 
@@ -21,6 +18,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-082] [MEDIO] Cámara del Brujo → Tienda: buscador por nombre (sin tildes ni mayúsculas) — cerrada. Paso 1/1: helper puro fold(s) en wv-shop-ui.js (toLowerCase + NFD + strip de combining marks, igual que BL-078); filterRows normaliza la query y el nombre del ítem; el input #wvShopSearch guarda la query normalizada; vacío muestra todos y sigue combinable con los segmentos y Legado. Test de regresión BL-082 (fold + acentos + combinable con «Me falta» + vacío). Suite 15/15 en wv-shop-ui. Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-083). — 2026-11-29
+    Qué ve el jugador: en la Tienda de la Cámara, el buscador encuentra el ítem aunque escriba sin tildes ni mayúsculas.
 
   - [BL-081] [MEDIO] Armeria Legendaria -> catalogo: toggle de cola desde la tarjeta - cerrada. Paso 3/3 (review + cierre): riesgo BAJO (cambio de etiquetas de texto en el boton de la tarjeta '+ A la cola' -> '+ Cola' y 'check En tu cola' -> 'En cola check'; el wiring toggleQueue -> renderCurrentMode ya existia). Bump render-catologo 1.6.1 -> 1.6.2 (header + index.html cache-bust) y techo size-budget actualizado a 65552 B (regla v6, no achicar codigo visible). Suite 1352/1352 (6 skipped, 0 fail). Carril [B] cerrado; proximo ciclo [B] (BL-082). - 2026-11-29
     Que ve el jugador: en el catalogo de la Armeria, cada tarjeta tiene un boton corto '+ Cola'/'En cola check' para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.

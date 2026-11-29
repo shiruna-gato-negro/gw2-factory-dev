@@ -383,6 +383,20 @@ test('BL-068: resumen AA en la Tienda (AA disponible · Costo de lo fijado · Te
   assert.match(f, /AA disponible: 500 · Costo de lo fijado: 1\.200 · Te faltan 700/);
 });
 
+test('BL-082: buscador por nombre sin tildes ni mayúsculas', () => {
+  const { P } = load();
+  assert.equal(P.fold('ÁÉÍÓÚ Ñ'), 'aeiou n');
+  assert.equal(P.fold('MÍSTICA'), 'mistica');
+  const base = { itemsById: ITEMS, pinned: {}, marks: {}, sort: 'name' };
+  const ids = (q) => P.filterRows(ROWS, Object.assign({}, base, { seg: 'all', q })).map((r) => r.id);
+  assert.deepEqual(ids('trebol'), [2]);
+  assert.deepEqual(ids('MISTICA'), [1]);
+  assert.deepEqual(ids(''), [4, 3, 1, 2]);
+  assert.deepEqual(ids('   '), [4, 3, 1, 2]);
+  // Combinable con el segmento «Me falta».
+  assert.deepEqual(P.filterRows(ROWS, Object.assign({}, base, { seg: 'need', q: 'cofre' })).map((r) => r.id), [1]);
+});
+
 test('reglas: escapa nombres, sin endpoints nuevos; la única lectura cruda es la tolerada de gw2_keys', () => {
   const { P } = load();
   const h = P.cardHTML({ id: 9, cost: 1, purchased: 0, purchase_limit: 1 }, { name: '<img src=x onerror=1>' }, { marks: {}, pinned: {} });
