@@ -147,6 +147,51 @@ test('Mis builds 1.5.0: las mismas filas en lista plana; cada una abre su ficha 
   assert.match(MP.viewHTML(mine), /<ul class="bld-mine">/, 'sin bld-rows: las tarjetas de antes');
 });
 
+test('BL-078 Mis builds: búsqueda por nombre, profesión o notas (sin tildes ni mayúsculas); contador y mensaje vacío', () => {
+  globalThis.GNBldRows = R;
+  const L = require('../js/bld-lib.js'), M = require('../js/bld-mine.js'), MP = M._pure;
+  const idx = L._pure.benchIndex(BENCH);
+  Object.assign(L._state, { cat: CAT, bidx: idx });
+  const src = CAT.builds.find((b) => L._pure.benchOf(b, idx));
+  const mine = [
+    { id: 'a1', code: src.code, title: 'Mi Paragón', profession: src.prof, updated: Date.UTC(2026, 9, 30), notes: 'build de prueba con notas' },
+    { id: 'a2', code: CAT.builds[1].code + 'x', title: 'Propia', profession: (src.prof === 1 ? 2 : 1), updated: 0, notes: '' }
+  ];
+  M._state.q = '';
+  // fold normaliza tildes y mayúsculas.
+  assert.equal(MP.fold('ÁÉÍÓÚ Ñ'), 'aeiou n');
+  assert.equal(MP.fold('MÍA'), 'mia');
+  // Sin búsqueda: contador simple.
+  let h = MP.viewHTML(mine);
+  assert.match(h, /^<p class="bld-muted">2 builds guardadas/);
+  // Búsqueda por nombre (mayúsculas/tildes).
+  M._state.q = 'paragon';
+  h = MP.viewHTML(mine);
+  assert.match(h, /1 de 2 builds guardadas/);
+  assert.match(h, /m%3Aa1/);
+  assert.doesNotMatch(h, /m%3Aa2/);
+  // Búsqueda por profesión (PROF_ES).
+  const profName = (globalThis.GNBldCode.PROF_ES || {})[mine[1].profession] || '';
+  M._state.q = profName.toLowerCase().slice(0, 4);
+  h = MP.viewHTML(mine);
+  assert.match(h, /1 de 2 builds guardadas/);
+  // Búsqueda por notas (con tilde).
+  M._state.q = 'prueba';
+  h = MP.viewHTML(mine);
+  assert.match(h, /1 de 2 builds guardadas/);
+  // Normalización de tilde en la query.
+  M._state.q = 'PRUEBA';
+  h = MP.viewHTML(mine);
+  assert.match(h, /1 de 2 builds guardadas/);
+  // Sin resultados: mensaje vacío.
+  M._state.q = 'zzzzzzzz';
+  h = MP.viewHTML(mine);
+  assert.match(h, /No hay builds con esa búsqueda\./);
+  // Restaurar estado.
+  M._state.q = '';
+  delete globalThis.GNBldRows;
+});
+
 test('CSS: tokens de los temas, tinte de la profesión al 8 % (como las tarjetas medidas en bld-ui), celular a una columna', () => {
   const css = RP.CSS;
   assert.doesNotMatch(css.replace(/var\(--[\w-]+,#[0-9a-fA-F]{3,8}\)/g, ''), /#[0-9a-fA-F]{3,8}\b/, 'sin colores fijos');

@@ -12,12 +12,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — IN_PROGRESS paso 2/3 (implementación). Agregar campo de búsqueda que filtre por nombre, profesión o notas (sin tildes ni mayúsculas). — 2026-11-28
-    Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.
-    Pasos (3):
-    - Paso 1/3 (hecho 2026-11-29): plan. Leído bld-mine.js (viewHTML, paint, render, onClick) y patrón fold de acc-view.js (NFD + strip diacríticos). Contrato: estado st.q (string); helper fold(s) = lower + NFD + strip; viewHTML filtra list por fold(title) + fold(PROF_ES[prof]) + fold(notes); input #bldMineQ con data-mine-f="q", debounce 200 ms como bld-lib; mensaje "No hay builds con esa búsqueda." si el filtrado queda vacío y q no vacío; contador "X de Y builds guardadas" solo cuando filtra, sino "Y builds guardadas". Sin cambios de código.
-    - Paso 2/3 (hecho este ciclo): implementación (st.q, fold, viewHTML filtrado, input, wiring input, CSS mínimo) + bump versión 1.5.0→1.6.0 (header + modules.json) + test de regresión en tests/bld-rows.test.cjs o bld-lib.test.cjs.
-    - Paso 3/3: review + cierre (riesgo BAJO esperado; aditivo).## BLOCKED
+## BLOCKED
 
 ## CANCELLED
 
@@ -26,6 +21,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, sin regresión). Implementación (paso 2/3): st.q, fold(s)=lower+NFD+strip, viewHTML filtra list por fold(title)+fold(PROF_ES[prof])+fold(notes), input #bldMineQ (data-mine-f="q", debounce 200 ms), mensaje "No hay builds con esa búsqueda." si el filtrado queda vacío y q no vacío, contador "X de Y builds guardadas" solo al filtrar (sino "Y builds guardadas"). Bump bld-mine 1.5.0→1.6.0 (header + modules.json). Test de regresión BL-078 en tests/bld-rows.test.cjs (fold + filtrado por nombre/profesión/notas + contador + mensaje vacío). Suite 1340/1346 (6 skipped, 0 fail). Versión bld-mine 1.6.0. Carril [B] cerrado; próximo ciclo [N] (exploración T3). — 2026-11-29
+    Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.
 
   - [BL-077] [MEDIO] Cuentas → Mis cuentas: filtrar las tarjetas por expansión que la cuenta tenga — cerrada. Chips de expansión (Todas, Core, HoT, PoF, EoD, SotO, VoE, Janthir) en cv-filters con data-cv-exp; filterCards filtra por exp/expansion/exps (alias de nombres); combinable con tipo y búsqueda. Estado ui.exp (default ''), reset al cambiar de pestaña. Versión acc-view 1.4.2 → 1.4.3, modules.json. Suite 20/20 acc-view, ai-memory 15/15, size-budget 0 errores. Riesgo BAJO: aditivo, sin regresión. — 2026-11-28
     Qué ve el jugador: en Mis cuentas, chips de expansión para dejar solo las cuentas que tienen esa expansión, además del tipo y la búsqueda.

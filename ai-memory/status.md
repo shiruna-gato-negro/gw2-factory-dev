@@ -1,16 +1,17 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: BL-078 paso 3/3 (review + cierre) — implementación commiteada; falta review y cierre.
-Motivo: Carril [B]. Paso 2/3 implementado (st.q, fold, viewHTML filtrado, input #bldMineQ, debounce 200 ms, mensaje vacío, contador X de Y, bump 1.5.0→1.6.0). Riesgo BAJO esperado (aditivo).
-Etapa actual: Review
+Estado: EN_ESPERA
+Tarea actual: (ninguna) — BL-078 cerrada; READY tiene BL-079 y BL-080 (carril [B]).
+Motivo: Carril [B]. BL-078 paso 3/3 (review + cierre) completado: riesgo BAJO, test de regresión agregado, suite 1340/1346 (6 skipped, 0 fail). Próximo ciclo por alternancia estricta es [N]: exploración T3 (cuotas calculator candidata) porque READY [N] está vacío.
+Etapa actual: Documentation
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 01:33Z
-Próxima acción: BL-078 paso 3/3 — review (riesgo BAJO esperado) + tests de regresión en tests/bld-rows.test.cjs/bld-lib.test.cjs + cierre; suite completa.
+Última actualización: 2026-11-29 02:05Z
+Próxima acción: exploración [N] T3 (cuotas calculator) — abrir ficha si pasa filtro+puntaje (cupo 5/5 sigue lleno → Acción Pablo); si no, seguir explorando T3. BL-079 y BL-080 quedan en READY para el próximo ciclo [B].
 
 Archivos:
 - ai-memory/status.md
 - ai-memory/backlog.md
+- tests/bld-rows.test.cjs
 
 ## Esperando a Pablo
 
@@ -18,9 +19,9 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: 1 (BL-078 paso 1/3). READY: 2 (BL-079, BL-080). BLOCKED: (vacío).
-- Balance carriles: [B] exploración cerrada (BL-078/079/080 en READY); [N] hizo 7 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO, T2 cuarta pasada). Orden v10 (5 pasos) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 y T2 considerados exhaustos; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
+- IN_PROGRESS: 0. READY: 2 (BL-079, BL-080). BLOCKED: (vacío).
+- Balance carriles: [B] cerró BL-078 (paso 3/3, review + cierre, riesgo BAJO). [N] hizo 7 ciclos. Próximo ciclo [N] (alternancia). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1340/1346, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -28,6 +29,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- BL-078 paso 3/3 (review + cierre): riesgo BAJO; test de regresión BL-078 en tests/bld-rows.test.cjs (fold + filtrado por nombre/profesión/notas + contador + mensaje vacío); suite 1340/1346 (6 skipped, 0 fail). Bump bld-mine 1.6.0 ya en paso 2. Carril [B] cerrado; próximo ciclo [N] (exploración T3). — 2026-11-29 02:05Z
 
 - Exploración [B] cerrada: 3 hallazgos → 3 tareas nuevas en READY, todas MEDIO (BL-078 Builds → Mis builds: buscar entre las builds guardadas; BL-079 Raids → Encuentros: marcar toda el ala; BL-080 Heredad → Nodos: copiar nodos que faltan). Carril [B]. Suite sin cambios de código (1339/1345, 6 skipped). F2c cumple criterio de salida. — 2026-11-29 00:41Z
 
