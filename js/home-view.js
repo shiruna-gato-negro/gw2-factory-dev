@@ -1,7 +1,7 @@
 /*!
  * js/home-view.js — La Heredad: tu casa y tu heredad de Janthir, módulo propio (BL-070 ACT-5, BL-055)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.4.0 (2026-10-28) — BL-078 UNI-4b: íconos del juego en las pestañas y en los 4 indicadores · antes 1.3.0 (2026-10-27) — BL-078 UNI-3: el reset diario con el reloj común de la Bóveda (GNKit) · antes 1.2.0 (2026-10-27) — BL-076 SHV-5b: sin mi globo, mi línea también dice «Lo sé por» · antes 1.1.0 (2026-10-25) — ACT-6: pestañas Glifos y Decoraciones (las dibuja js/home-extra.js); las
+ * Versión: 1.5.0 (2026-11-29) — BL-080: botón «Copiar los que me faltan» (nodos sin desbloquear agrupados por herramienta, copia con fallback) · antes 1.4.0 (2026-10-28) — BL-078 UNI-4b: íconos del juego en las pestañas y en los 4 indicadores · antes 1.3.0 (2026-10-27) — BL-078 UNI-3: el reset diario con el reloj común de la Bóveda (GNKit) · antes 1.2.0 (2026-10-27) — BL-076 SHV-5b: sin mi globo, mi línea también dice «Lo sé por» · antes 1.1.0 (2026-10-25) — ACT-6: pestañas Glifos y Decoraciones (las dibuja js/home-extra.js); las
  *          pestañas se recorren con las flechas, Inicio y Fin
  * Versión: 1.0.0 (2026-10-25) — ACT-5: módulo, ruta, barra lateral y la pestaña Nodos y gatos
  *
@@ -26,7 +26,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.4.0';
+  var VERSION = '1.5.0';
   var LOG = '[HomeView]';
   var PANEL = 'homesteadPanel';
   var ROUTE = '#/account/homestead'; // la misma que usa js/router.js
@@ -143,6 +143,26 @@
     return 'No pude leer ' + m.unread.map(function (x) { return UNREAD[x] || x; }).join(' ni ') + '. Revisá que la API Key tenga los permisos de cuenta, progreso y desbloqueos.';
   }
 
+  // BL-080: arma el texto a copiar con los nodos sin desbloquear, agrupados por herramienta.
+  function missingNodesText(m) {
+    m = m || {};
+    var nodes = m.nodes || [], groups = m.groups || [];
+    var out = [];
+    groups.forEach(function (g) {
+      var missing = nodes.filter(function (n) { return n.group === g[0] && n.have === false; });
+      if (!missing.length) return;
+      out.push(g[1]);
+      missing.forEach(function (n) { out.push('- ' + n.name); });
+      out.push('');
+    });
+    // otros sin grupo conocido
+    var known = {}; groups.forEach(function (g) { known[g[0]] = true; });
+    var other = nodes.filter(function (n) { return !known[n.group] && n.have === false; });
+    if (other.length) { out.push('Otros'); other.forEach(function (n) { out.push('- ' + n.name); }); out.push(''); }
+    while (out.length && out[out.length - 1] === '') out.pop();
+    return out.join('\n');
+  }
+
   function stat(label, value, note, bar) {
     label = kitIcon(HS_STAT[label], 16) + label;
     return '<div class="hs-st"><small>' + label + '</small><b>' + value + '</b>' + (bar != null ? '<div class="hs-bar" aria-hidden="true"><i style="--p:' + bar + '%"></i></div>' : '') + (note ? '<em>' + note + '</em>' : '') + '</div>';
@@ -190,7 +210,8 @@
     }).join('') + '</div>' +
       '<div class="hs-pills" role="group" aria-label="Mostrar">' + ONLY.map(function (o) { return '<button type="button" class="hs-pill" data-hs-only="' + o[0] + '" aria-pressed="' + (m.ui.only === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
       '<button type="button" class="hs-pill" role="switch" data-hs-sw="onlyUnowned" aria-checked="' + (m.ui.onlyUnowned ? 'true' : 'false') + '" aria-pressed="' + (m.ui.onlyUnowned ? 'true' : 'false') + '">Solo sin desbloquear</button>' +
-      '<label class="hs-q"><span class="hs-sr">Buscar un nodo</span><input type="search" id="hsQ" placeholder="Buscar un nodo" value="' + esc(m.ui.q) + '" autocomplete="off"></label></div>';
+      '<label class="hs-q"><span class="hs-sr">Buscar un nodo</span><input type="search" id="hsQ" placeholder="Buscar un nodo" value="' + esc(m.ui.q) + '" autocomplete="off"></label>' +
+      '<button type="button" class="hs-btn" data-hs-copy-missing="1">Copiar los que me faltan</button></div>';
     if (!m.shown.length) h += '<p class="hs-txt">' + (m.ui.only === 'pending' && m.stats.mine ? 'No te queda nada por recolectar hoy con estos filtros.' : 'No hay nodos con estos filtros.') + '</p>';
     else {
       var groups = (m.groups || []).filter(function (g) { return m.ui.group === 'all' || g[0] === m.ui.group; });
@@ -404,7 +425,7 @@
   }
 
   function focusSel(a) {
-    var ks = ['data-hs', 'data-hs-tab', 'data-hs-group', 'data-hs-only', 'data-hs-sw', 'data-hs-done', 'data-hs-own', 'data-hx-only', 'data-hx-more'];
+    var ks = ['data-hs', 'data-hs-tab', 'data-hs-group', 'data-hs-only', 'data-hs-sw', 'data-hs-done', 'data-hs-own', 'data-hs-copy-missing', 'data-hx-only', 'data-hx-more'];
     for (var i = 0; i < ks.length; i++) { var v = a.getAttribute(ks[i]); if (v) return '[' + ks[i] + '="' + v + '"]'; }
     return null;
   }
@@ -456,7 +477,7 @@
   function attrOf(t) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
-      var a = { act: n.getAttribute('data-hs'), group: n.getAttribute('data-hs-group'), only: n.getAttribute('data-hs-only'), sw: n.getAttribute('data-hs-sw'), done: n.getAttribute('data-hs-done'), own: n.getAttribute('data-hs-own') };
+      var a = { act: n.getAttribute('data-hs'), group: n.getAttribute('data-hs-group'), only: n.getAttribute('data-hs-only'), sw: n.getAttribute('data-hs-sw'), done: n.getAttribute('data-hs-done'), own: n.getAttribute('data-hs-own'), copy: n.getAttribute('data-hs-copy-missing') };
       if (a.act || a.group || a.only || a.sw || a.done || a.own) return a;
     }
     return null;
@@ -478,6 +499,35 @@
     return true;
   }
 
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarNodosFaltantes() {
+    var m = model();
+    var texto = missingNodesText(m);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de nodos que te faltan copiada.' : 'No pude copiar: seleccioná los nodos a mano.', { ttl: 1800 });
+    });
+  }
+
   function wire(host) {
     host.addEventListener('click', function (e) {
       var X = extra(), tb = null;
@@ -496,6 +546,7 @@
       else if (a.sw) { var _n = !st.ui.onlyUnowned; st.ui.onlyUnowned = _n; st.ui.onlyLocked = _n; st.ui.onlyMissing = _n; }
       else if (a.done) toggleDone(a.done);
       else if (a.own) toggleOwned(a.own);
+      else if (a.copy) copiarNodosFaltantes();
       render();
     });
     host.addEventListener('keydown', function (e) {
@@ -557,7 +608,8 @@
     getSnapshot: function () { return { data: st.data, ui: Object.assign({}, st.ui) }; },
     _pure: { esc: esc, fold: fold, dayKey: dayKey, untilReset: untilReset, fingerprint: fingerprint, doneToday: doneToday, setDone: setDone,
       ownedFor: ownedFor, setOwned: setOwned, buildModel: buildModel, pickVoice: pickVoice, errorText: errorText, statsHTML: statsHTML,
-      nodesHTML: nodesHTML, catsHTML: catsHTML, tabsHTML: tabsHTML, viewHTML: viewHTML, CSS: CSS, ROUTE: ROUTE, PANEL: PANEL, DONE_KEY: DONE_KEY, OWNED_KEY: OWNED_KEY }
+      nodesHTML: nodesHTML, catsHTML: catsHTML, tabsHTML: tabsHTML, viewHTML: viewHTML, CSS: CSS, ROUTE: ROUTE, PANEL: PANEL, DONE_KEY: DONE_KEY, OWNED_KEY: OWNED_KEY,
+      missingNodesText: missingNodesText }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);

@@ -26,13 +26,13 @@ const NOW = Date.UTC(2026, 9, 25, 18, 30); // 25/10 18:30 UTC: el reset diario e
 
 test('archivo: presupuesto, versión, manifiesto después de act-week, fuera de index.html y sin emojis ni localStorage', () => {
   assert.ok(Buffer.byteLength(SRC) <= 40 * 1024);
-  assert.match(SRC, /Versión: 1\.4\.0/);
+  assert.match(SRC, /Versión: 1\.5\.0/);
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);
   assert.doesNotMatch(SRC, /localStorage|sessionStorage/);
   const man = JSON.parse(read('js/modules.json')).modules;
   const i = man.findIndex((m) => m.src === 'js/home-view.js');
   assert.ok(i > man.findIndex((m) => m.src === 'js/act-week.js'));
-  assert.equal(man[i].v, '1.4.0');
+  assert.equal(man[i].v, '1.5.0');
   assert.doesNotMatch(read('index.html'), /home-view\.js/);
 });
 
@@ -247,7 +247,18 @@ test('en los 19 themes cada texto de la Heredad llega a 4.5:1 sobre las superfic
   assert.deepEqual(fails, []);
 });
 
-// ------------------------------------------------------------------ humo con DOM mínimo
+test('BL-080: botón «Copiar los que me faltan» y texto agrupado por herramienta', () => {
+  const m = P.buildModel(DATA(), CAT, {}, NOW);
+  const h = P.nodesHTML(m);
+  assert.match(h, /data-hs-copy-missing="1"/, 'botón presente');
+  assert.match(h, /Copiar los que me faltan/, 'etiqueta del botón');
+  const txt = P.missingNodesText(m);
+  assert.ok(txt.length > 0, 'hay texto');
+  // los nodos sin desbloquear agrupados: mithril (mining) debe aparecer bajo Minería
+  assert.match(txt, /Minería/, 'grupo minería');
+  assert.match(txt, /Nodo de mithril/, 'nodo sin desbloquear');
+  assert.ok(!txt.includes('Nodo de cuarzo'), 'nodo desbloqueado no aparece');
+});
 function fakeDom(withPanel) {
   const els = {};
   function el(id, tag) {

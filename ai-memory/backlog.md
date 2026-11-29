@@ -4,8 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-080] [MEDIO] Heredad → Nodos: copiar la lista de nodos que me faltan desbloquear — hoy los nodos sin desbloquear se ven en la lista pero no se pueden sacar de la Bóveda; el jugador que quiere una lista para marcar afuera (o compartir) no la tiene. Agregar un botón «Copiar los que me faltan» que copie al portapapeles los nombres de los nodos sin desbloquear, agrupados por herramienta (minería, tala, cosecha, cofres, contratos), con copia por portapapeles y fallback, sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en Heredad → Nodos, un botón que copia la lista de nodos que todavía no desbloqueó, agrupada por herramienta, para tenerla a mano fuera de la Bóveda.
+(none — tomar exploración o nueva tarea)
 
 ## IN_PROGRESS
 
@@ -20,6 +19,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-080] [MEDIO] Heredad → Nodos: copiar la lista de nodos que me faltan desbloquear — cerrada. Paso 1/1 (plan + implementación): botón «Copiar los que me faltan» (data-hs-copy-missing) en nodesHTML; helper puro missingNodesText(m) arma el texto agrupado por herramienta (minería, tala, cosecha, cofres, contratos, otros) con «- Nombre» por nodo; copiarTextoPortapapeles con fallback (clipboard → legacy execCommand, o GNBldShow.copy si existe); toast de confirmación. Wiring en click. Versión home-view 1.4.0 → 1.5.0 (header + modules.json). Tests home-view +1 (BL-080) y home-extra adaptado a 1.5.0. Suite 1283/1289 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo ciclo [N] (exploración). — 2026-11-29
+    Qué ve el jugador: en Heredad → Nodos, un botón que copia la lista de nodos que todavía no desbloqueó, agrupada por herramienta, para tenerla a mano fuera de la Bóveda.
 
   - [BL-079] [MEDIO] Raids → Encuentros: marcar todos los encuentros de un ala como hechos de una vez — cerrada. Paso 3/3 (review + cierre): riesgo BAJO — cambio aditivo, sin regresión. stateOf con prioridad de marcas manuales (hand gana sobre la API); applyMarks bulk (agrega/quita ids, reset semanal); botón «Marcar toda el ala»/«Desmarcar toda el ala» por grupo (data-rv-markall) con label dinámico; wiring markAll + focusKey; 4 tests nuevos; bump raids-view 1.7.0→1.7.1 (header + modules.json + size-budget advertencia). Suite 1344/1350 (6 skipped, 0 fail). Versión raids-view 1.7.1. Carril [B] cerrado; próximo ciclo [B] (BL-080). — 2026-11-29
     Qué ve el jugador: en Raids → Encuentros, un botón por ala para marcar o desmarcar de una vez todos sus encuentros de esta semana, además del botón individual.
