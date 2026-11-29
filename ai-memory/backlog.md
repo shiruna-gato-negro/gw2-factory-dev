@@ -12,7 +12,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-081] [MEDIO] Armería Legendaria → catálogo: toggle de cola desde la tarjeta — paso 1/3 (plan). — 2026-11-29
+- [BL-081] [MEDIO] Armería Legendaria → catálogo: toggle de cola desde la tarjeta — paso 2/3 (implementación). — 2026-11-29
   Qué ve el jugador: en el catálogo de la Armería, cada tarjeta tiene un botón para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.
   Plan (3 pasos):
   1. (este ciclo) Plan: renombrar el botón de la tarjeta a «+ Cola»/«En cola ✓» (hoy «+ A la cola»/«✓ En tu cola») y asegurar que el clic llame al tracker (toggleQueue) y repinte catálogo + «Mi cola»; tests a adaptar: armeria-catalogo.test.cjs (etiquetas + data-q); test nuevo que el botón refleje el estado.

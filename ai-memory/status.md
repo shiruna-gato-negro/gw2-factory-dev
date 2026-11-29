@@ -1,15 +1,17 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-081 paso 1/3 (plan) — Armería Legendaria → catálogo: toggle de cola desde la tarjeta. Plan escrito en backlog.md; sin cambios de código.
-Motivo: IN_PROGRESS = BL-081 (paso 1/3 plan). READY queda con BL-082 y BL-083. Carril [B].
-Etapa actual: Product
+Tarea actual: [B] BL-081 paso 2/3 (implementación) — renombrado botón a «+ Cola»/«En cola ✓» en renderItemCard; help text actualizado; tests adaptados + test BL-081. Carril [B].
+Motivo: IN_PROGRESS = BL-081 (paso 2/3 implementación). READY: BL-082, BL-083. Carril [B].
+Etapa actual: Development
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 07:35Z
-Próxima acción: [B] BL-081 paso 2/3 (implementación) — renombrar el botón a «+ Cola»/«En cola ✓» y adaptar tests. Carril [B].
+Última actualización: 2026-11-29 08:01Z
+Próxima acción: [B] BL-081 paso 3/3 (review + cierre) — riesgo, bump de versión si aplica, suite completa, commit y push. Carril [B].
 
 Archivos:
-- (ninguno — exploración sin código)
+- js/render-catologo.js
+- tests/armeria-catalogo.test.cjs
+- tests/armeria-cola-vista.test.cjs
 
 ## Esperando a Pablo
 
@@ -31,6 +33,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-081 paso 2/3 (implementación): renombrado botón a «+ Cola»/«En cola ✓» en renderItemCard; help text actualizado; tests adaptados + test BL-081. Suite 1284/1290 (6 skipped, 0 fail). Carril [B]. — 2026-11-29 08:01Z
 
 - [B] BL-081 paso 1/3 (plan): plan escrito en backlog.md; BL-081 movido a IN_PROGRESS; READY queda BL-082, BL-083. Sin cambios de código. Suite 1283/1289 (6 skipped, 0 fail). Carril [B]. — 2026-11-29 07:35Z
 

@@ -76,7 +76,7 @@ test('Mi cola: lista numerada en el orden de la cola, sin los filtros del catál
   assert.match(h, /data-arm-qopen="30703">Ver receta y materiales<\/button>/);
   assert.match(h, /data-arm-qrm="30703" aria-label="Quitar [^"]+ de tu cola">Quitar<\/button>/);
   assert.match(h, /data-qid="30689"[^]*?<span class="arm-own">✓ La tengo<\/span>/);
-  assert.match(h, /<p class="arm-note">Te queda 1 lugar\. Sumá legendarias desde el catálogo con «\+ A la cola»\./);
+  assert.match(h, /<p class="arm-note">Te queda 1 lugar\. Sumá legendarias desde el catálogo con «\+ Cola»\./);
   assert.doesNotMatch(h, /lt-queue-row|Cola de crafteo/, 'mis filas no se confunden con las del panel viejo');
 });
 
@@ -84,7 +84,7 @@ test('Mi cola: vacía, con lugares, completa; ids que ya no están en el catálo
   const v = cargar({ queue: [] });
   const h = v.r.filterBar({}, v.items);
   assert.match(h, /Tu cola <span>· 0 de 5<\/span>/);
-  assert.match(h, /<p>Tu cola está vacía\.<\/p><p>Sumá hasta 5 legendarias desde el catálogo con «\+ A la cola»: acá las tenés a mano, con su receta\.<\/p><button type="button" class="arm-btn arm-btn--pri" data-arm-tab="catalog">Ir al catálogo<\/button>/);
+  assert.match(h, /<p>Tu cola está vacía\.<\/p><p>Sumá hasta 5 legendarias desde el catálogo con «\+ Cola»: acá las tenés a mano, con su receta\.<\/p><button type="button" class="arm-btn arm-btn--pri" data-arm-tab="catalog">Ir al catálogo<\/button>/);
   const dos = cargar({ queue: [999999999, 30684, 30703] });
   const h2 = dos.r.filterBar({}, dos.items);
   assert.equal(rows(h2).length, 2);

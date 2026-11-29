@@ -642,13 +642,11 @@
     if (!items.length) {
       return '<section class="arm-qview" aria-labelledby="armQTitle">' + head +
         '<div class="arm-empty"><p>Tu cola está vacía.</p>' +
-        '<p>Sumá hasta ' + max + ' legendarias desde el catálogo con «+ A la cola»: acá las tenés a mano, con su receta.</p>' +
-        '<button type="button" class="arm-btn arm-btn--pri" data-arm-tab="catalog">Ir al catálogo</button></div></section>';
+        '<p>Sumá hasta ' + max + ' legendarias desde el catálogo con «+ Cola»: acá las tenés a mano, con su receta.</p>' +        '<button type="button" class="arm-btn arm-btn--pri" data-arm-tab="catalog">Ir al catálogo</button></div></section>';
     }
     var left = max - items.length;
     var foot = left > 0 ?
-      'Te ' + (left === 1 ? 'queda 1 lugar' : 'quedan ' + left + ' lugares') + '. Sumá legendarias desde el catálogo con «+ A la cola».' :
-      'Tu cola está completa: para sumar otra, quitá una.';
+      'Te ' + (left === 1 ? 'queda 1 lugar' : 'quedan ' + left + ' lugares') + '. Sumá legendarias desde el catálogo con «+ Cola».' :      'Tu cola está completa: para sumar otra, quitá una.';
     var priced = items.some(function (it) { return !(owned[it.id] > 0) && it.tpTradeable && it.tpSell > 0; });
     var d = priceDate();
     // Resumen de la cola: cuántas unidades de materiales faltan en total y el
@@ -916,7 +914,7 @@
     if (!isOwned || enCola) {
       var qLabel = enCola ? 'Quitar ' + name + ' de tu cola' : 'Agregar ' + name + ' a tu cola';
       qBtn = '<button type="button" class="lt-card-queue-btn arm-qbtn" data-card-queue="' + item.id + '" ' +
-        'aria-label="' + esc(qLabel) + '" title="' + esc(qLabel) + '">' + (enCola ? '✓ En tu cola' : '+ A la cola') + '</button>';
+        'aria-label="' + esc(qLabel) + '" title="' + esc(qLabel) + '">' + (enCola ? 'En cola ✓' : '+ Cola') + '</button>';
     }
 
     return '<article class="card lt-item-card" data-id="' + item.id + '" data-type="' + esc(item.type) + '"' +

@@ -111,11 +111,11 @@ test('tarjeta: artículo con el nombre como botón y la cola aparte; «La tengo�
   assert.doesNotMatch(own, /data-card-queue|coin/, 'la que tengo no muestra precio ni «A la cola»');
   const q = card(g, 30703);
   assert.match(q, /data-q="1"/);
-  assert.match(q, /data-card-queue="30703" aria-label="Quitar [^"]+ de tu cola" title="Quitar [^"]+ de tu cola">✓ En tu cola<\/button>/);
+  assert.match(q, /data-card-queue="30703" aria-label="Quitar [^"]+ de tu cola" title="Quitar [^"]+ de tu cola">En cola ✓<\/button>/);
   const libre = x.items.find((it) => it.tpTradeable && it.tpSell > 0 && it.id !== 30684 && it.id !== 30703);
   const p = card(g, libre.id);
   assert.match(p, /<span class="lt-tp-badge arm-price" title="Precio de referencia del bazar del 2026-10-02, no en vivo">≈ <span class="coin coin--g">/);
-  assert.match(p, /aria-label="Agregar [^"]+ a tu cola"[^>]*>\+ A la cola<\/button>/);
+  assert.match(p, /aria-label="Agregar [^"]+ a tu cola"[^>]*>\+ Cola<\/button>/);
   const ligada = x.items.find((it) => !it.tpTradeable);
   assert.match(card(g, ligada.id), /<span class="arm-nosell">No se vende<\/span>/);
   assert.match(g, /<p class="arm-note">≈ Precio de referencia del bazar del 2026-10-02, no en vivo\.<\/p>/);
@@ -164,6 +164,16 @@ test('estilos: grilla adaptable, una columna en el teléfono, 44 px, foco visibl
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.lt-skeleton-card,\.lt-skeleton-card \*\{animation:none!important\}\}/);
   assert.doesNotMatch(css, /(?:^|[;{])color:#/);
   assert.doesNotMatch(css, /repeat\(5/);
+});
+
+test('BL-081: el botón de cola refleja el estado (enCola) en la tarjeta', () => {
+  const x = cargar({ owned: { 30684: 1 }, queue: [30703] });
+  const g = x.r.catalogGrid(x.items, { 30684: 1 });
+  assert.match(g, /En cola ✓<\/button>/, 'encolado muestra «En cola ✓»');
+  assert.match(g, /\+ Cola<\/button>/, 'no encolado muestra «+ Cola»');
+  const q = card(g, 30703);
+  assert.match(q, /data-q="1"/);
+  assert.doesNotMatch(card(g, 30684), /data-card-queue/, 'la que tengo no muestra botón de cola');
 });
 
 test('BL-070: catalogo colapsa a 2 cols en el celular', () => {
