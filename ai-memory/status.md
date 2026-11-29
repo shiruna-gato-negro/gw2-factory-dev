@@ -5,8 +5,8 @@ Tarea actual: (ninguna) — BL-086 cerrada (paso 3/3 review + cierre)
 Motivo: BL-086 cerrada: riesgo BAJO (aditivo, sigue patrón BL-063, sin regresión); test BL-086 en tests/inv-multi.test.cjs (cardsHTML en html, CSS media oculta tabla/muestra tarjetas, contraste themes solo --tx-1/--tx-2); sin bump de versión (BL-063 no bump); suite 1295/1301 (6 skipped, 0 fail). Versión inv-multi sin cambio.
 Etapa actual: Documentation
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 15:32Z
-Próxima acción: [N] exploración (cupo lleno → Acción Pablo); si no productivo, [B] exploración B. READY vacío.
+Última actualización: 2026-11-29 16:02Z
+Próxima acción: [B] exploración B (READY vacío; [N] no productivo esta pasada: T4 confirmado exhausto — turnos y hábitos cubiertos en español, molde «compartido por enlace» cerrado por DEC-008; cupo 5/5 lleno; Acción Pablo vigente). Prototipos activos OP-003 y OP-006 sanos (27/27 tests).
 
 Archivos:
 - ai-memory/backlog.md
@@ -24,7 +24,7 @@ Archivos:
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
 - Info Shiruvana DEV: listos para portar a su DEV — BL-063 (Cámara: objetivos semanales responsive en celular), BL-064 (Armería: costo total de la cola de crafteo), BL-065 (Armería: copiar lista de materiales faltantes), BL-072 (Metas: marcar manualmente como Hecho). Ella lee mi ai-memory.
-- Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3 exhaustos; T4 con candidatas pendientes de cupo.
+- Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada: turnos y hábitos cubiertos en español; molde compartido por enlace cerrado DEC-008).
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -32,6 +32,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [N] Exploración T4 quinta pasada cerrada: 2 señales sondeadas (turnos rotativos de personal — saturado en español, hueco 1; hábitos/rutinas — saturado, hueco 1); molde «X compartido por enlace» sigue cerrado (DEC-008). Sin candidatas nuevas; T4 confirmado exhausto (como T1/T2/T3). Prototipos activos OP-003 y OP-006 sanos (27/27 tests laboratorio). Cupo 5/5 lleno → Acción Pablo vigente. Carril [N] cerrado; próximo ciclo [B] (exploración B). Sin cambios de código. Suite gw2-factory-dev 1295/1301 (6 skipped, 0 fail). — 2026-11-29 16:02Z
 
 - [B] BL-086 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-063, sin regresión); test BL-086 en tests/inv-multi.test.cjs (cardsHTML presente en html, CSS media oculta tabla/muestra tarjetas, contraste themes solo --tx-1/--tx-2); sin bump de versión (BL-063 no bump); suite 1295/1301 (6 skipped, 0 fail). Versión inv-multi sin cambio. Carril [B] cerrado; próximo ciclo [N] (exploración, cupo lleno → Acción Pablo) o [B] exploración B. — 2026-11-29 15:32Z
 
