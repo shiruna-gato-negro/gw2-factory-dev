@@ -4,13 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — paso 1/2 (plan). Pendiente: paso 2/2 implementación + cierre. — 2026-11-29
-    Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
-    Plan (2 pasos):
-    - Paso 1/2 (este ciclo): plan. Estado st.q (default ''), helper puro fold(s) (toLowerCase + NFD + strip de combining marks, igual que BL-078/BL-082/BL-084) exportado en _pure; viewHTML filtra list por fold(title) y combinable con mode + onlyUnclaimed; input #wvoSearch (data-wvo-q) en viewHTML con CSS .wvo-search/.wvo-q; reset de q al cambiar de kind (lastKind) y al cambiar de modo; wiring input data-wvo-q (re-foco, debounce opcional). Sin bump de versión (BL-063 no bump). Tests: fold (acentos/mayúsculas), filtrado por título, combinable con mode y onlyUnclaimed, viewHTML con input presente, reset al cambiar kind.
-    - Paso 2/2 (próximo ciclo): implementación + review + cierre: código en js/wv-objectives-ui.js (st.q, fold, viewHTML input, wiring), tests en tests/wv-objectives-ui.test.cjs, suite completa, commit BL-089 paso 2/2 — tests N/N.
-    Archivos a tocar: js/wv-objectives-ui.js, tests/wv-objectives-ui.test.cjs. Riesgo previsto: BAJO (aditivo, sigue patrón BL-084). Sin bump de versión. Carril [B].
-
 ## BLOCKED
 
 ## CANCELLED
@@ -20,6 +13,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — cerrada. Paso 2/2 (implementación + cierre): fold(s) (toLowerCase + NFD + strip combining marks) exportado en _pure; st.q (default ''); viewHTML filtra list por fold(title), combinable con mode + onlyUnclaimed; input #wvoSearch (data-wvo-q) en viewHTML con CSS .wvo-search/.wvo-q; reset de q al cambiar de kind (lastKind) y al cambiar de modo; wiring input data-wvo-q (re-foco). Sin bump de versión (wv-objectives-ui 2.0.0). Suite 1297/1303 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sigue patrón BL-084, sin regresión. Carril [B] cerrado; próximo ciclo [B] (exploración B, READY vacío). — 2026-11-29
+    Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
 
   - [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — cerrada. Paso 2/2 (implementación + cierre): missingEncountersText(m) (itera m.groups, allRows/rows, solo todo/na, «ala · encuentro» por línea) + botón data-rv-copy-missing="1" en viewHTML (.rv-acts) + copiarTextoPortapapeles (Show.copy → clipboard → execCommand) + copiarEncuentrosFaltantes() + wiring (actOf + rama copymissing) + toast. Test BL-088 en tests/raids-view.test.cjs. Sin bump de versión (raids-view 1.7.2). Techo size-budget: header recortado para entrar en 45 KB (regla v6, código visible sin cambio). Suite 1297/1303 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo [N] exploración. — 2026-11-29
     Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala · nombre) para compartirla con el grupo o tenerla a mano.

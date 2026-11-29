@@ -27,7 +27,7 @@
   var HOST_ID = { daily: 'wvTabDaily', weekly: 'wvTabWeekly', special: 'wvTabSpecial' };
 
   // Filtro y plegado: viven en memoria mientras la página está abierta.
-  var st = { mode: 'all', claimedOpen: false, onlyUnclaimed: false, lastKind: null, cache: {} };
+  var st = { mode: 'all', claimedOpen: false, onlyUnclaimed: false, lastKind: null, cache: {}, q: '' };
 
   // ------------------------------------------------------------------ puro
   function esc(s) {
@@ -40,6 +40,11 @@
     n = Math.round(Number(n) || 0);
     var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return (n < 0 ? '−' : '') + s;
+  }
+
+  // Normaliza para buscar sin tildes ni mayúsculas (BL-089).
+  function fold(s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function modeOf(track) {
@@ -153,15 +158,20 @@
     return h.join('');
   }
 
-  // Vista completa de una pestaña. opts: { mode, claimedOpen, zero }
+  // Vista completa de una pestaña. opts: { mode, claimedOpen, zero, q }
   function viewHTML(list, data, kind, opts) {
     opts = opts || {};
     var mode = effectiveMode(list, opts.mode);
     var onlyUnclaimed = (opts.onlyUnclaimed != null ? !!opts.onlyUnclaimed : !!st.onlyUnclaimed);
-    var g = groupObjectives(list, mode);
+    var qRaw = (opts.q != null ? opts.q : (opts.search != null ? opts.search : (opts.query != null ? opts.query : (st.q != null ? st.q : ''))));
+    var qn = fold(qRaw).trim();
+    var filtered = list;
+    if (qn) filtered = (list || []).filter(function (o) { return fold(o && o.title).indexOf(qn) >= 0; });
+    var g = groupObjectives(filtered, mode);
     var h = ['<div class="wvo">'];
     if (opts.zero) h.push('<p class="wvo-note">Reseteado: esperando el progreso nuevo…</p>');
     h.push(toolHTML(list, mode));
+    h.push('<div class="wvo-search"><input id="wvoSearch" class="wvo-q" type="search" placeholder="Buscar objetivo" aria-label="Buscar en Objetivos" value="' + esc(qRaw) + '" data-wvo-q="1"></div>');
     h.push('<div class="wvo-sw"><button type="button" class="wvo-btn" role="switch" data-wv-sw="onlyUnclaimed" aria-checked="' + (onlyUnclaimed ? 'true' : 'false') + '" aria-pressed="' + (onlyUnclaimed ? 'true' : 'false') + '">Solo sin reclamar</button></div>');
     h.push(metaHTML(metaInfo(data, kind)));
     if (g.ready.length) {
@@ -191,6 +201,8 @@
     '.wvo-note{margin:0 0 10px;font-size:.84rem;color:var(--tx-2)}',
     '.wvo-empty{margin:12px 0;font-size:.9rem;color:var(--tx-2)}',
     '.wvo-sw{margin:0 0 10px}',
+    '.wvo-search{margin:0 0 10px}',
+    '.wvo-q{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;border:1px solid var(--bd-2);border-radius:10px;background:var(--bg-1);color:var(--tx-1);padding:8px 12px;min-height:38px}',
     '.wvo-btn{font:inherit;font-size:.8rem;border:1px solid var(--bd-1);border-radius:999px;padding:4px 12px;background:transparent;color:var(--tx-2);cursor:pointer;min-height:32px}',
     '.wvo-btn[aria-checked=true],.wvo-btn[aria-pressed=true]{background:var(--bg-2);color:var(--tx-1);border-color:var(--bd-2);font-weight:600}',
     '.wvo-tool{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}',
@@ -244,7 +256,7 @@
   function paint(kind) {
     var c = st.cache[kind];
     if (!c || !c.host) return;
-    c.host.innerHTML = viewHTML(c.list, c.data, kind, { mode: st.mode, claimedOpen: st.claimedOpen, onlyUnclaimed: st.onlyUnclaimed, zero: c.zero });
+    c.host.innerHTML = viewHTML(c.list, c.data, kind, { mode: st.mode, claimedOpen: st.claimedOpen, onlyUnclaimed: st.onlyUnclaimed, zero: c.zero, q: st.q });
   }
 
   function wire(host) {
@@ -255,6 +267,7 @@
         var m = n.getAttribute && n.getAttribute('data-wvo-mode');
         if (m) {
           st.mode = m;
+          st.q = '';
           Object.keys(st.cache).forEach(paint);
           var b = host.querySelector && host.querySelector('[data-wvo-mode="' + m + '"]');
           if (b && b.focus) b.focus();
@@ -273,12 +286,20 @@
       var t = e.target;
       if (t && t.classList && t.classList.contains('wvo-done')) st.claimedOpen = !!t.open;
     }, true);
+    host.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute || !t.getAttribute('data-wvo-q')) return;
+      st.q = t.value;
+      Object.keys(st.cache).forEach(paint);
+      var inp = doc.getElementById('wvoSearch');
+      if (inp && inp.focus) { inp.focus(); if (inp.setSelectionRange) inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
   }
 
   function renderTab(host, data, kind) {
     if (!host) return;
     ensureCss();
-    if (kind && kind !== st.lastKind) { st.onlyUnclaimed = false; }
+    if (kind && kind !== st.lastKind) { st.onlyUnclaimed = false; st.q = ''; }
     if (kind) st.lastKind = kind;
     if (!data || !Array.isArray(data.objectives)) {
       host.innerHTML = '<p class="wvo-empty">Sin objetivos para mostrar.</p>';
@@ -318,7 +339,7 @@
     renderTab: renderTab,
     renderZero: renderZero,
     _pure: { normalizeObjectives: normalizeObjectives, modeOf: modeOf, statusOf: statusOf, modeCounts: modeCounts,
-      effectiveMode: effectiveMode, groupObjectives: groupObjectives, metaInfo: metaInfo, viewHTML: viewHTML, fmtInt: fmtInt, CSS: CSS }
+      effectiveMode: effectiveMode, groupObjectives: groupObjectives, metaInfo: metaInfo, viewHTML: viewHTML, fmtInt: fmtInt, fold: fold, CSS: CSS }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);

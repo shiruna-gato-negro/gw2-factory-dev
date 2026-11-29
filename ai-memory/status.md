@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: BL-089 paso 1/2 (plan) — Cámara del Brujo → Objetivos: buscador por nombre
-Motivo: BL-088 cerrado; READY tenía BL-089 (MEDIO). [N] bloqueado (cupos 5/5 + territorios T1-T4 exhaustos) → tomo [B] BL-089. Este ciclo solo planifica (paso 1/2), sin código. Carril [B].
-Etapa actual: Product → Architecture (plan)
+Estado: EN_ESPERA
+Tarea actual: (ninguna) — BL-089 cerrada (paso 2/2).
+Motivo: BL-089 implementación + cierre completo; READY vacío; [N] bloqueado (cupos 5/5 + T1-T4 exhaustos) → próxima exploración [B].
+Etapa actual: Documentation (cierre)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 19:01Z
-Próxima acción: BL-089 paso 2/2 (implementación + cierre) en el próximo ciclo.
+Última actualización: 2026-11-29 19:34Z
+Próxima acción: exploración [B] (READY vacío; [N] bloqueado por cupos).
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-089 paso 1/2 (plan) — buscador por nombre en Cámara → Objetivos. READY: (vacío). BLOCKED: (vacío). BL-088 cerrada (paso 2/2, riesgo BAJO, sin bump, suite 1297/1303 → ahora 1359/1365). Balance carriles: [B] BL-089 paso 1/2 en curso; [N] bloqueado por cupos 5/5 + territorios exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguna). READY: (vacío). BL-089 cerrada (paso 2/2). BLOCKED: (vacío). BL-088 cerrada (paso 2/2, riesgo BAJO, sin bump, suite 1297/1303 → ahora 1359/1365). Balance carriles: [B] BL-089 paso 1/2 en curso; [N] bloqueado por cupos 5/5 + territorios exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1296/1302, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -32,6 +32,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-089 paso 2/2 (implementación + cierre): fold + st.q + viewHTML input #wvoSearch + wiring + tests; sin bump. Suite 1297/1303 (6 skipped, 0 fail). Riesgo BAJO. Carril [B] cerrado; próximo [B] exploración. — 2026-11-29 19:34Z
 
 - [B] BL-089 paso 1/2 (plan): buscador por nombre en Cámara → Objetivos. Plan escrito en backlog.md (st.q + fold + viewHTML input #wvoSearch data-wvo-q + wiring + tests). Sin código. Carril [B]. Suite sin cambios (1359/1365, 6 skipped, 0 fail). Próximo: paso 2/2 implementación. — 2026-11-29 19:01Z
 
