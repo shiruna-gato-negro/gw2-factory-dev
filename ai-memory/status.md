@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: [N] OP-006 prototipo paso 2/3 (implementación) — probabilidad de cartas (hipergeométrica), T2.
-Motivo: Carril [N] por alternancia. Implementados calc.js (API completa: comb, hypergeomProb, probAtLeastOne, probAtLeast, probExactly, validate, formatPercent, formatOneInN) + 17 tests en laboratorio/probabilidad-cartas/ (commit laboratorio 15ae012) + index.html, styles.css, app.js con persistencia en URL hash. Suite laboratorio 17/17 verde. Suite gw2-factory-dev sin cambios (1340/1346).
-Etapa actual: Development
+Estado: EN_ESPERA
+Tarea actual: (ninguna en curso)
+Motivo: OP-006 prototipo cerrado (paso 3/3): vitrina + README + PROTOTIPO + review BAJO. Suite laboratorio 27/27 verde.
+Etapa actual: Documentation
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 03:02Z
-Próxima acción: paso 3/3 revisión + cierre: correr suite completa laboratorio, review riesgo, agregar tarjeta en vitrina laboratorio/index.html, actualizar README, marcar OP-006 como PROTOTIPO en OP-006.md, actualizar status.md a EN_ESPERA si no queda nada.
+Última actualización: 2026-11-29 03:32Z
+Próxima acción: [B] BL-079 paso 1/3 (plan) — Raids → Encuentros: marcar toda el ala. Carril [B] por alternancia.
 
 Archivos:
 - ai-memory/status.md
@@ -18,9 +18,8 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: OP-006 prototipo paso 1/3 (plan) — carril [N]. READY: 2 (BL-079, BL-080) — carril [B]. BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-078 (paso 3/3, review + cierre, riesgo BAJO). [N] hizo 7 ciclos y ahora prototipa OP-006 (paso 1/3, plan). Próximo ciclo [N] paso 2/3 (implementación). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 en prototipado paso 1/3. OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos) + OP-006 en prototipado. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs) + 17/17 (probabilidad-cartas calc.test.cjs). Suite gw2-factory-dev: 1340/1346, 6 skipped, 0 fail.
+- IN_PROGRESS: (vacío). READY: 2 (BL-079, BL-080) — carril [B]. BLOCKED: (vacío). Balance carriles: [N] cerró OP-006 prototipo (paso 3/3, review BAJO, 27/27 laboratorio). Próximo ciclo [B] (BL-079). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 ahora PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1340/1346, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -28,6 +27,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [N] OP-006 prototipo paso 3/3 (revisión + cierre): suite laboratorio 27/27 verde; review riesgo BAJO; tarjeta en vitrina laboratorio/index.html; README actualizado (comando `node --test`); OP-006 marcada PROTOTIPO. Prototipos activos: 2 (OP-003, OP-006). Carril [N] cerrado; próximo ciclo [B] (BL-079). — 2026-11-29 03:32Z
 
 - [N] OP-006 prototipo paso 2/3 (implementación): calc.js completo (comb, hypergeomProb, probAtLeastOne, probAtLeast, probExactly, validate, formatPercent, formatOneInN) + 17 tests en laboratorio/probabilidad-cartas/ + index.html, styles.css, app.js (persistencia URL hash). Commit laboratorio 15ae012, push ok. Suite laboratorio 17/17 verde; gw2-factory-dev sin cambios (1340/1346). Carril [N]. Próximo: paso 3/3 revisión + cierre (vitrina + README + marcar PROTOTIPO). — 2026-11-29 03:02Z
 
