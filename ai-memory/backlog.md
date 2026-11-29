@@ -12,12 +12,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-084] [MEDIO] Raids -> Encuentros: buscador por nombre de encuentro o ala - paso 2/3 implementacion. fold(s) + input #rvSearch (data-rv-q) + filtrado en buildModel combinable con filter/exp/onlyUncompleted + wiring + tests BL-084. Suite 1351/1357 (6 skipped, 0 fail).
-    Que ve el jugador: en Raids -> Encuentros, un buscador que deja solo los encuentros cuyo nombre o ala coincide, para encontrar rapido el que quiere.
-    Plan (3 pasos):
-    - Paso 1/3 (este ciclo): plan. Sin codigo.
-    - Paso 2/3: implementacion - estado ui.q + helper puro fold(s) en _pure; input #rvSearch (data-rv-q) en viewHTML; filtrado en buildModel combinable con filter/exp/onlyUncompleted; reset en go(); wiring input data-rv-q; tests.
-    - Paso 3/3: review + bump raids-view 1.7.1->1.7.2 + tests de regresion + cierre.
+(none)
 
 
 ## BLOCKED
@@ -29,6 +24,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-084] [MEDIO] Raids → Encuentros: buscador por nombre de encuentro o ala — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, sigue patrón BL-078/BL-082, sin regresión). Implementación (paso 2/3): helper puro fold(s) (toLowerCase + NFD + strip combining marks); input #rvSearch (data-rv-q) en viewHTML con CSS .rv-search/.rv-q; filtrado en buildModel combinable con filter/exp/onlyUncompleted (por name, nameEn, g.name, g.nameEn); reset en go(); wiring input data-rv-q con re-foco; q en st.ui y getSnapshot; tests BL-084 (fold + filtrado + viewHTML). Bump raids-view 1.7.1 → 1.7.2 (header + modules.json) + test raids-sheet adaptado a 1.7.2. Suite 1351/1357 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración N, cupo de fichas lleno → Acción Pablo). — 2026-11-29
+    Qué ve el jugador: en Raids → Encuentros, un buscador que deja solo los encuentros cuyo nombre o ala coincide, para encontrar rápido el que quiere.
 
   - [BL-083] [MEDIO] Actividades → Semana: copiar la lista de piedras vetustas que faltan (por moneda) al portapapeles — cerrada. Paso 1/1 (plan + implementación + cierre): botón «Copiar las que me faltan» (data-aw-copy-missing) en stonesHTML; helper puro missingStonesText(stones) arma «Moneda: N» por cada moneda con faltante (afford === false, !bought), N = cost - have formateado con fmtInt; copiarTextoPortapapeles con fallback (GNBldShow.copy → clipboard → execCommand); toast de confirmación. Wiring en onClick. Versión act-week 1.2.0 → 1.3.0 (header + modules.json). Test BL-083 (botón presente + texto por moneda). Suite 1286/1292 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo ciclo [N] (exploración, cupo de fichas lleno → Acción Pablo). — 2026-11-29
     Qué ve el jugador: en Actividades → Semana, un botón que copia la lista de piedras vetustas que todavía le faltan, agrupadas por moneda, para tenerla a mano fuera de la Bóveda.
