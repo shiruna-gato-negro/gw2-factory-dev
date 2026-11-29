@@ -2,13 +2,14 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-- [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — plan de 2 pasos: helper puro missingEncountersText (ala + nombre por cada encuentro no completado) + botón «Copiar los que me faltan» (data-rv-copy-missing) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-29
-    Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala + nombre) para compartirla con el grupo o tenerla a mano.
-
 - [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — plan de 2 pasos: input #wvoSearch (data-wvo-q) en renderTab + filtrado en normalize/render por título (fold sin tildes ni mayúsculas), combinable con el filtro por modo y «Solo sin reclamar». Sigue el patrón de BL-078/BL-082/BL-084. — 2026-11-29
     Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
 
 ## IN_PROGRESS
+
+- [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — plan (paso 1/2). Patrón BL-065/BL-080/BL-083 (copiar los que me faltan): botón `data-rv-copy-missing="1"` «Copiar los que me faltan» en `viewHTML` + helper puro `missingEncountersText(m)` que arma el texto (ala · encuentro por cada encuentro pendiente, `todo`/`na`) + `copiarTextoPortapapeles` con fallback (Show.copy → clipboard → execCommand) + toast de confirmación. Pasos:
+  - Paso 2/2 (implementación + cierre): `missingEncountersText(m)` en `js/raids-view.js` (itera `m.groups`, por cada grupo usa `allRows`/`rows`, incluye solo encuentros con estado `todo`/`na`, arma «nombre del ala · nombre del encuentro» por línea); exportar en `root.RaidsView._pure`; botón en `viewHTML` (`.rv-acts`); `copiarTextoPortapapeles` + `copiarEncuentrosFaltantes()` que construye el modelo con `buildModel(st.cat, st.data, st.ui)` y copia; wiring en `wire()` (parsear `data-rv-copy-missing` en `actOf` + rama `copymissing`); toast «Lista de encuentros que te faltan copiada.» / aviso si no se pudo copiar. Test BL-088 en `tests/raids-view.test.cjs` (botón presente + texto incluye encuentro pendiente con ala · nombre y excluye el ya hecho). Review riesgo BAJO (aditivo, sin regresión). Sin bump de versión (raids-view queda 1.7.2). Carril [B]. Próximo: paso 2/2 implementación.
+    Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala · nombre) para compartirla con el grupo o tenerla a mano.
 
 ## BLOCKED
 
