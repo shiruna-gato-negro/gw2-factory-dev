@@ -282,6 +282,38 @@
     renderAll();
   }
 
+  // BL-085: marcar/desmarcar en bloque las metas de una expansión (marcas manuales).
+  function currentSeed() {
+    try { if (typeof window !== 'undefined' && Array.isArray(window.__META_SEED__)) return window.__META_SEED__; } catch (_) {}
+    return seed;
+  }
+  function markAllManual(exp) {
+    var metas = currentSeed().filter(function (m) { return m && m.expansion === exp; });
+    if (!metas.length) return;
+    var now = new Date();
+    var pending = metas.filter(function (m) { return !readManualDone(m.id, now); });
+    var marked = metas.filter(function (m) { return readManualDone(m.id, now); });
+    var add;
+    if (pending.length > 0) add = true;
+    else if (marked.length > 0) add = false;
+    else return;
+    var target = add ? pending : marked;
+    var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+    if (!S) return;
+    target.forEach(function (m) {
+      var key = manualDoneKey(m.id);
+      try {
+        if (add) {
+          if (typeof S.set === 'function') S.set(key, utcDayKey(now));
+        } else {
+          if (typeof S.remove === 'function') S.remove(key);
+          else if (typeof S.set === 'function') S.set(key, null);
+        }
+      } catch (_) {}
+    });
+    renderAll();
+  }
+
   // ── ESTADO ──
   var seed = [];
   var favs = [];
@@ -623,6 +655,24 @@
     });
   }
 
+  // BL-085: renderizado puro de un grupo por expansión (extraído de renderCatalog).
+  function groupHTML(g) {
+    g = g || {};
+    var rowsG = Array.isArray(g.rows) ? g.rows : [];
+    var head = g.exp
+      ? '<img src="' + ICON + 'expansions/' + esc(EXP_ICON[expKeyOf({ expansion: g.exp })] || 'core.png') + '" alt="" width="22" height="22">'
+      : '';
+    var pending = rowsG.filter(function (r) { return !(r && r.manualDone); });
+    var marked = rowsG.filter(function (r) { return !!(r && r.manualDone); });
+    var showMarkAll = !!g.exp && (pending.length > 0 || marked.length > 0);
+    var markLabel = pending.length > 0 ? 'Marcar todas' : 'Deshacer todas';
+    var btn = showMarkAll ? '<button type="button" class="mt-act mt-act--ic" data-mt-markall="' + esc(g.exp) + '">' + esc(markLabel) + '</button>' : '';
+    return '<section class="mt-grp"><div class="mt-grph" style="--mt-x:' + (g.exp ? tint({ expansion: g.exp }) : 'var(--bd-2)') + '">' + head +
+      '<h4>' + esc(g.label) + '</h4><span class="mt-cnt">' + rowsG.length + '</span><span class="mt-line"></span>' + btn + '</div>' +
+      (g.exp ? '' : '<p class="mt-hint">Los templos de Orr dependen de los jugadores del mapa: no tienen hora.</p>') +
+      '<div class="mt-grid">' + rowsG.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div></section>';
+  }
+
   function renderCatalog() {
     var box = $('#mtAll', root); if (!box) return;
     var list = rows.filter(function (r) { return matches(r, filters); });
@@ -638,15 +688,7 @@
       box.innerHTML = '<div class="mt-empty">Ninguna meta coincide con lo que elegiste. <button type="button" class="mt-link" data-mt-act="reset">Ver todas</button></div>';
       return;
     }
-    box.innerHTML = groupByExp(list).map(function (g) {
-      var head = g.exp
-        ? '<img src="' + ICON + 'expansions/' + esc(EXP_ICON[expKeyOf({ expansion: g.exp })] || 'core.png') + '" alt="" width="22" height="22">'
-        : '';
-      return '<section class="mt-grp"><div class="mt-grph" style="--mt-x:' + (g.exp ? tint({ expansion: g.exp }) : 'var(--bd-2)') + '">' + head +
-        '<h4>' + esc(g.label) + '</h4><span class="mt-cnt">' + g.rows.length + '</span><span class="mt-line"></span></div>' +
-        (g.exp ? '' : '<p class="mt-hint">Los templos de Orr dependen de los jugadores del mapa: no tienen hora.</p>') +
-        '<div class="mt-grid">' + g.rows.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div></section>';
-    }).join('');
+    box.innerHTML = groupByExp(list).map(function (g) { return groupHTML(g); }).join('');
   }
 
   function renderFlags() {
@@ -828,6 +870,7 @@
     if ((b = t.closest('[data-mt-exp]'))) { filters.exp = b.getAttribute('data-mt-exp'); renderFilters(); renderCatalog(); return; }
     if ((b = t.closest('[data-mt-when]'))) { if (!b.disabled) { filters.when = b.getAttribute('data-mt-when'); renderFilters(); renderCatalog(); } return; }
     if ((b = t.closest('[data-mt-sw]'))) { var k = b.getAttribute('data-mt-sw'); filters[k] = !filters[k]; renderFilters(); renderCatalog(); return; }
+    if ((b = t.closest('[data-mt-markall]'))) { markAllManual(b.getAttribute('data-mt-markall')); return; }
     if ((b = t.closest('[data-mt-act]'))) {
       var act = b.getAttribute('data-mt-act'), card = b.closest('.mt-card'), id = card && card.getAttribute('data-id');
       if (act === 'pin' && id) togglePin(id);
@@ -1086,6 +1129,7 @@
   };
   window.Meta.toggleManualDone = toggleManualDone;
   window.Meta.markDone = toggleManualDone;
+  window.Meta.markAllManual = markAllManual;
   // Estado para la cabecera y mis mensajes (MET-2): datos, sin HTML.
   window.Meta.snapshot = function () {
     var now = new Date();
@@ -1102,11 +1146,11 @@
   };
   window.Meta._pure = {
     instanceAt: instanceAt, startsWithin: startsWithin, agendaOf: agendaOf, matches: matches, typeCounts: typeCounts,
-    expCounts: expCounts, groupByExp: groupByExp, isTracked: isTracked, doneOf: doneOf, hasDrop: hasDrop, hasPreview: hasPreview, fold: fold,
+    expCounts: expCounts, groupByExp: groupByExp, groupHTML: groupHTML, isTracked: isTracked, doneOf: doneOf, hasDrop: hasDrop, hasPreview: hasPreview, fold: fold,
     nextResetUTC: nextResetUTC, typeOne: typeOne, expName: expName,
     utcDayKey: utcDayKey, dayKey: utcDayKey, manualDoneKey: manualDoneKey, manualDoneOf: readManualDone, isManualDone: readManualDone, manualDone: readManualDone, readManualDone: readManualDone
   };
-  window.Meta._view = { dropHTML: dropHTML, previewOf: previewOf, showPreview: showPreview, hidePreview: hidePreview, badPreviews: badPreviews, toggleManualDone: toggleManualDone };
+  window.Meta._view = { dropHTML: dropHTML, previewOf: previewOf, showPreview: showPreview, hidePreview: hidePreview, badPreviews: badPreviews, toggleManualDone: toggleManualDone, markAllManual: markAllManual };
   window.Meta._debug = function () { return { inited: inited, flags: flags.state, rows: rows.length, open: Array.from(openIds), filters: Object.assign({}, filters) }; };
   window._metaFlags = flags;
 

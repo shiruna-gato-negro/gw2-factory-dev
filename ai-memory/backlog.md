@@ -9,7 +9,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — paso 1/3 (plan). Plan (3 pasos):
+- [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — paso 2/3 (implementación). Plan (3 pasos):
     1. Plan (este ciclo): extraer el renderizado de grupo en `groupHTML(g)` puro; añadir botón `data-mt-markall` por expansión en el encabezado del grupo con etiqueta dinámica «Marcar todas»/«Deshacer todas» (pendientes vs. marcadas a mano); exponer `groupHTML` en `Meta._pure`. Sin código de producción aún (solo plan).
     2. Implementación: función `markAllManual(exp)` que pone/quita la marca manual (BL-072, `gn:meta:done:<id>`) a todas las metas de la expansión (según `seed`), siguiendo la lógica de BL-079 (si hay pendientes → marcar; si no, si hay marcadas → desmarcar); cableado en `onClick` (`data-mt-markall`); expose en `Meta._view`.
     3. Review + cierre: tests de regresión (botón en grupo con pendientes/marcadas; ausencia si no aplica), bump VERSION 4.0.2→4.0.3 (header + index.html cache-bust), techo size-budget meta.js actualizado, suite completa.
