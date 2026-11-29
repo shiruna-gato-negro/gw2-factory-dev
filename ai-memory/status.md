@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna) — exploración [B] cerrada: 3 tareas MEDIO nuevas en READY (BL-090 Metas copiar pendientes, BL-091 Cámara Objetivos copiar no reclamados, BL-092 Heredad Nodos marcar en bloque por grupo).
-Motivo: READY vacío tras BL-089; exploración [B] de este ciclo abrió 3 tareas MEDIO (copiar listas pendientes + marcar en bloque por grupo), todas con «Qué ve el jugador». [N] sigue bloqueado (cupos 5/5 + T1-T4 exhaustos).
-Etapa actual: Documentation (cierre)
+Estado: EN_CURSO
+Tarea actual: BL-090 paso 1/3 (plan) - Metas -> Todas: copiar lista de metas pendientes.
+Motivo: primer paso (plan) de BL-090 (Metas copiar pendientes). Sin codigo. Carril [B].
+Etapa actual: Product (plan)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 17:05Z
-Próxima acción: tomar BL-090 (Metas → Todas: copiar pendientes) en próximo ciclo [B] (paso 1/N plan).
+Última actualización: 2026-11-29 20:35Z
+Próxima acción: BL-090 paso 2/3 (implementacion) en proximo ciclo [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). READY: BL-090 (Metas copiar pendientes), BL-091 (Cámara Objetivos copiar no reclamados), BL-092 (Heredad Nodos marcar en bloque por grupo). BL-089 cerrada (paso 2/2). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada con 3 tareas MEDIO nuevas (BL-090/091/092); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-090 (paso 1/3 plan). READY: BL-091 (Cámara Objetivos copiar no reclamados), BL-092 (Heredad Nodos marcar en bloque por grupo). BL-089 cerrada (paso 2/2). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada con 3 tareas MEDIO nuevas (BL-090/091/092); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1359/1365, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -27,6 +27,7 @@ Archivos:
 
 ## Resumen de la sesión
 
+- [B] BL-090 paso 1/3 (plan): plan escrito en backlog.md; BL-090 movido a IN_PROGRESS; READY queda BL-091, BL-092. Sin codigo. Suite sin cambios (1359/1365, 6 skipped, 0 fail). Carril [B]. — 2026-11-29 20:35Z
 - [B] BL-089 paso 2/2 (implementación + cierre): fold + st.q + viewHTML input #wvoSearch + wiring + tests; sin bump. Suite 1297/1303 (6 skipped, 0 fail). Riesgo BAJO. Carril [B] cerrado; próximo [B] exploración. — 2026-11-29 19:34Z
 
 - [B] BL-089 paso 1/2 (plan): buscador por nombre en Cámara → Objetivos. Plan escrito en backlog.md (st.q + fold + viewHTML input #wvoSearch data-wvo-q + wiring + tests). Sin código. Carril [B]. Suite sin cambios (1359/1365, 6 skipped, 0 fail). Próximo: paso 2/2 implementación. — 2026-11-29 19:01Z
