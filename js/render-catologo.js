@@ -1,6 +1,8 @@
 /*!
  * js/render-catologo.js — Render del catálogo y filtros
  * Proyecto: Bóveda del Gato Negro (GW2 Wallet Ligero)
+ * v1.6.2 (2026-11-29) — BL-081: etiquetas del botón de cola en la tarjeta:
+ *   «+ A la cola» → «+ Cola» y «✓ En tu cola» → «En cola ✓» (más cortas y claras).
  * v1.6.1 (2026-10-23) — BL-064: «Modo: Catálogo / Mi progreso» del tracker oculto de verdad
  *   (su display:flex en línea le ganaba a la regla; ahora va con !important). Las pestañas lo reemplazan.
  * v1.6.0 (2026-10-23) — BL-064, ARM-5: guarda de contraste de la Bienvenida sobre el panel (19 themes)

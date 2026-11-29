@@ -12,13 +12,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-081] [MEDIO] Armería Legendaria → catálogo: toggle de cola desde la tarjeta — paso 2/3 (implementación). — 2026-11-29
-  Qué ve el jugador: en el catálogo de la Armería, cada tarjeta tiene un botón para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.
-  Plan (3 pasos):
-  1. (este ciclo) Plan: renombrar el botón de la tarjeta a «+ Cola»/«En cola ✓» (hoy «+ A la cola»/«✓ En tu cola») y asegurar que el clic llame al tracker (toggleQueue) y repinte catálogo + «Mi cola»; tests a adaptar: armeria-catalogo.test.cjs (etiquetas + data-q); test nuevo que el botón refleje el estado.
-  2. Implementación: cambio de etiquetas en renderItemCard (render-catologo.js), adaptación de aserciones existentes y test de regresión (presencia + etiqueta según estado enCola).
-  3. Review + cierre: riesgo, bump de versión render-catologo si aplica, suite completa, commit y push.
-
 ## BLOCKED
 
 ## CANCELLED
@@ -29,6 +22,8 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## DONE
 
+  - [BL-081] [MEDIO] Armeria Legendaria -> catalogo: toggle de cola desde la tarjeta - cerrada. Paso 3/3 (review + cierre): riesgo BAJO (cambio de etiquetas de texto en el boton de la tarjeta '+ A la cola' -> '+ Cola' y 'check En tu cola' -> 'En cola check'; el wiring toggleQueue -> renderCurrentMode ya existia). Bump render-catologo 1.6.1 -> 1.6.2 (header + index.html cache-bust) y techo size-budget actualizado a 65552 B (regla v6, no achicar codigo visible). Suite 1352/1352 (6 skipped, 0 fail). Carril [B] cerrado; proximo ciclo [B] (BL-082). - 2026-11-29
+    Que ve el jugador: en el catalogo de la Armeria, cada tarjeta tiene un boton corto '+ Cola'/'En cola check' para encolar o desencolar esa legendaria con un clic, sin tener que abrir la ficha.
   - [BL-080] [MEDIO] Heredad → Nodos: copiar la lista de nodos que me faltan desbloquear — cerrada. Paso 1/1 (plan + implementación): botón «Copiar los que me faltan» (data-hs-copy-missing) en nodesHTML; helper puro missingNodesText(m) arma el texto agrupado por herramienta (minería, tala, cosecha, cofres, contratos, otros) con «- Nombre» por nodo; copiarTextoPortapapeles con fallback (clipboard → legacy execCommand, o GNBldShow.copy si existe); toast de confirmación. Wiring en click. Versión home-view 1.4.0 → 1.5.0 (header + modules.json). Tests home-view +1 (BL-080) y home-extra adaptado a 1.5.0. Suite 1283/1289 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sin regresión. Carril [B] cerrado; próximo ciclo [N] (exploración). — 2026-11-29
     Qué ve el jugador: en Heredad → Nodos, un botón que copia la lista de nodos que todavía no desbloqueó, agrupada por herramienta, para tenerla a mano fuera de la Bóveda.
 

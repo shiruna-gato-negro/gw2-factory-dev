@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: [B] BL-081 paso 2/3 (implementación) — renombrado botón a «+ Cola»/«En cola ✓» en renderItemCard; help text actualizado; tests adaptados + test BL-081. Carril [B].
-Motivo: IN_PROGRESS = BL-081 (paso 2/3 implementación). READY: BL-082, BL-083. Carril [B].
-Etapa actual: Development
+Estado: EN_ESPERA
+Tarea actual: (sin IN_PROGRESS)
+Motivo: BL-081 cerrada (paso 3/3). READY: BL-082, BL-083. Carril [B].
+Etapa actual: (cierre)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 08:01Z
-Próxima acción: [B] BL-081 paso 3/3 (review + cierre) — riesgo, bump de versión si aplica, suite completa, commit y push. Carril [B].
+Última actualización: 2026-11-29 08:30Z
+Próxima acción: [B] BL-082 paso 1/1 (plan). Carril [B].
 
 Archivos:
 - js/render-catologo.js
@@ -19,7 +19,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-081 paso 1/3 (plan). READY: BL-082, BL-083 (2 MEDIO, flujo). BLOCKED: (vacío). Balance carriles: [B] cerró exploración (3 hallazgos: BL-081/082/083) y F2c cerrada (BL-078/079/080). [N] cerró exploración T3 cuarta pasada (T3 exhausto). Próximo ciclo [B] (BL-081 paso 1/N plan). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (vacío). READY: BL-082, BL-083 (2 MEDIO, flujo). BLOCKED: (vacío). Balance carriles: [B] cerró exploración (3 hallazgos: BL-081/082/083) y F2c cerrada (BL-078/079/080). [N] cerró exploración T3 cuarta pasada (T3 exhausto). Próximo ciclo [B] (BL-081 paso 1/N plan). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1345/1351, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -33,6 +33,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-081 paso 3/3 (review + cierre): riesgo BAJO; bump render-catologo 1.6.1->1.6.2; techo size-budget 65552 B; suite 1352/1352 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] (BL-082). - 2026-11-29 08:30Z
 
 - [B] BL-081 paso 2/3 (implementación): renombrado botón a «+ Cola»/«En cola ✓» en renderItemCard; help text actualizado; tests adaptados + test BL-081. Suite 1284/1290 (6 skipped, 0 fail). Carril [B]. — 2026-11-29 08:01Z
 
