@@ -2,9 +2,14 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-## READY
+- [BL-087] [MEDIO] Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular — plan de 3 pasos: cardsHTML por cuenta (nombre, tag, AA disponible, reservada, balance y lista de fijados con estado) + integración en viewHTML (ocultar tabla/mostrar tarjetas bajo 900px) + tests BL-087. Sigue el patrón de BL-063/BL-086. — 2026-11-29
+    Qué ve el jugador: en Compras fijadas, en el celular ve una tarjeta por cuenta con sus fijados y el AA disponible, en vez de una matriz que hay que deslizar horizontalmente.
 
-(none)
+- [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — plan de 2 pasos: helper puro missingEncountersText (ala + nombre por cada encuentro no completado) + botón «Copiar los que me faltan» (data-rv-copy-missing) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-29
+    Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala + nombre) para compartirla con el grupo o tenerla a mano.
+
+- [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — plan de 2 pasos: input #wvoSearch (data-wvo-q) en renderTab + filtrado en normalize/render por título (fold sin tildes ni mayúsculas), combinable con el filtro por modo y «Solo sin reclamar». Sigue el patrón de BL-078/BL-082/BL-084. — 2026-11-29
+    Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
 
 ## IN_PROGRESS
 
