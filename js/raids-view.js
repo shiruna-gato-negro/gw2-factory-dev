@@ -48,6 +48,11 @@
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // Normaliza para buscar sin tildes ni mayusculas (BL-084).
+  function fold(s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
   // BL-078 UNI-4b: los íconos del juego vienen de GNKit (js/gn-kit.js, elegidos por Pablo); sin GNKit, sin ícono.
   function kitIcon(k, size) { var K = root.GNKit; return k && K && typeof K.icon === 'function' ? K.icon(k, size || 18) : ''; }
 
@@ -141,13 +146,15 @@
   function buildModel(cat, data, ui) {
     ui = ui || {};
     var onlyUncompletedFlag = !!(ui && (ui.onlyUncompleted || ui.onlyPending || ui.onlyUndone || ui.onlyIncomplete || ui.onlyNotDone));
-    var m = { tab: ui.tab === 'enc' ? 'enc' : 'wings', filter: ui.filter || 'all', exp: ui.exp || 'all',
+    var qRaw = (ui && (ui.q != null ? ui.q : (ui.search != null ? ui.search : ''))) || '';
+    var qn = fold(qRaw).trim();
+    var m = { tab: ui.tab === 'enc' ? 'enc' : 'wings', filter: ui.filter || 'all', exp: ui.exp || 'all', q: qRaw,
       loaded: !!(data && data.loaded), hasToken: !!(data && data.hasToken), groups: [], exps: [], voice: null,
       onlyUncompleted: onlyUncompletedFlag, onlyPending: onlyUncompletedFlag, onlyUndone: onlyUncompletedFlag, onlyIncomplete: onlyUncompletedFlag, onlyNotDone: onlyUncompletedFlag,
       stats: { wDone: 0, wTotal: 0, eDone: 0, eTotal: 0, eKnown: true, liPending: 0, magPending: 0, gaePending: 0, cmDone: 0, cmTotal: 0, challengeDone: 0, challengeTotal: 0, mdDone: 0, mdTotal: 0, modeDone: 0, modeTotal: 0 },
       li: data ? balance(data.wallet, cat && cat.currencies ? cat.currencies.li.id : 70) : null,
       errors: (data && data.errors) || [], cur: (cat && cat.currencies) || {}, expNames: (cat && cat.expansions) || {}, verified: (cat && cat.verified) || '',
-      ui: { tab: (ui.tab === 'enc' ? 'enc' : 'wings'), filter: ui.filter || 'all', exp: ui.exp || 'all', onlyUncompleted: onlyUncompletedFlag, onlyPending: onlyUncompletedFlag, onlyUndone: onlyUncompletedFlag, onlyIncomplete: onlyUncompletedFlag, onlyNotDone: onlyUncompletedFlag } };
+      ui: { tab: (ui.tab === 'enc' ? 'enc' : 'wings'), filter: ui.filter || 'all', exp: ui.exp || 'all', q: qRaw, onlyUncompleted: onlyUncompletedFlag, onlyPending: onlyUncompletedFlag, onlyUndone: onlyUncompletedFlag, onlyIncomplete: onlyUncompletedFlag, onlyNotDone: onlyUncompletedFlag } };
     if (!cat || !Array.isArray(cat.encounters) || !Array.isArray(cat.groups)) return m;
     var groups = {};
     cat.groups.forEach(function (g) { groups[g.id] = { g: g, rows: [], done: 0, total: 0, unknown: false }; });
@@ -182,6 +189,12 @@
         return true;
       });
       if (onlyUncompletedFlag) rows = rows.filter(function (r) { return isPending(r.s); });
+      if (qn) rows = rows.filter(function (r) {
+        return fold(r.e.name).indexOf(qn) >= 0 ||
+          fold(r.e.nameEn).indexOf(qn) >= 0 ||
+          fold(g.name).indexOf(qn) >= 0 ||
+          fold(g.nameEn).indexOf(qn) >= 0;
+      });
       if (rows.length) m.groups.push({ g: g, rows: rows, done: G.done, total: G.total, unknown: G.unknown, allRows: G.rows });
     });
     m.voice = pickVoice(cat, groups, m);
@@ -335,6 +348,7 @@
     });
     h.push('</div><div class="rv-filters">' + segHTML('filter', STATES, m.filter, 'Mostrar'));
     h.push(segHTML('exp', [['all', 'Todas']].concat(m.exps.map(function (x) { return [x, EXP_SHORT[x] || x]; })), m.exp, 'Expansión') + '</div>');
+    h.push('<div class="rv-search"><input id="rvSearch" class="rv-q" type="search" placeholder="Buscar encuentro o ala" aria-label="Buscar en Raids" value="' + esc(m.q || '') + '" data-rv-q="1"></div>');
     if (m.tab === 'enc') {
       var _on = !!m.onlyUncompleted;
       h.push('<div class="rv-sw"><button type="button" class="rv-btn rv-btn--sm" role="switch" data-rv-sw="onlyUncompleted" aria-checked="' + _on + '" aria-pressed="' + _on + '">Solo sin completar</button></div>');
@@ -374,6 +388,7 @@
     '.rv-tabs [role=tab][aria-selected=true]{color:var(--tx-1);font-weight:700;border-bottom-color:var(--rv-mod)}',
     '.rv-badge{font-size:.72rem;color:var(--tx-2);margin-left:6px;font-weight:600;border:1px solid var(--bd-1);border-radius:999px;padding:0 6px}',
     '.rv-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}',
+    '.rv-search{margin-bottom:12px}.rv-q{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;border:1px solid var(--bd-2);border-radius:10px;background:var(--bg-1);color:var(--tx-1);padding:8px 12px;min-height:38px}',
     '.rv-seg{display:inline-flex;border:1px solid var(--bd-2);border-radius:10px;overflow:hidden;flex-wrap:wrap}',
     '.rv-seg button{font:inherit;font-size:.82rem;background:none;border:0;border-right:1px solid var(--bd-1);padding:6px 12px;color:var(--tx-2);cursor:pointer;min-height:32px}',
     '.rv-seg button:last-child{border-right:0}.rv-seg button[aria-pressed=true]{background:var(--bg-2);color:var(--tx-1);font-weight:600}',
@@ -414,7 +429,7 @@
 
   // ------------------------------------------------------------------ DOM
   var doc = root.document;
-  var st = { cat: null, catP: null, data: null, ui: { tab: 'wings', filter: 'all', exp: 'all', onlyUncompleted: false, onlyPending: false, onlyUndone: false, onlyIncomplete: false, onlyNotDone: false }, voiceKey: null, timer: null, seq: 0 };
+  var st = { cat: null, catP: null, data: null, ui: { tab: 'wings', filter: 'all', exp: 'all', q: '', onlyUncompleted: false, onlyPending: false, onlyUndone: false, onlyIncomplete: false, onlyNotDone: false }, voiceKey: null, timer: null, seq: 0 };
 
   function byId(id) { return doc && doc.getElementById ? doc.getElementById(id) : null; }
   function isHidden(n) { return !n || n.hidden || (n.getAttribute && n.getAttribute('hidden') != null); }
@@ -500,7 +515,7 @@
   function focusKey() {
     var a = doc.activeElement;
     if (!a || !a.getAttribute) return null;
-    var keys = ['data-rv-tab', 'data-rv-filter', 'data-rv-exp', 'data-rv-mark', 'data-rv-markall', 'data-rv-open', 'data-rv', 'data-rv-sw'];
+    var keys = ['data-rv-tab', 'data-rv-filter', 'data-rv-exp', 'data-rv-mark', 'data-rv-markall', 'data-rv-open', 'data-rv', 'data-rv-sw', 'data-rv-q'];
     for (var i = 0; i < keys.length; i++) { var v = a.getAttribute(keys[i]); if (v) return '[' + keys[i] + '="' + v + '"]'; }
     return null;
   }
@@ -577,7 +592,7 @@
     return null;
   }
 
-  function go(tab) { st.ui.tab = tab === 'enc' ? 'enc' : 'wings'; st.ui.exp = 'all'; st.ui.onlyUncompleted = false; st.ui.onlyPending = false; st.ui.onlyUndone = false; st.ui.onlyIncomplete = false; st.ui.onlyNotDone = false; return render(); }
+  function go(tab) { st.ui.tab = tab === 'enc' ? 'enc' : 'wings'; st.ui.exp = 'all'; st.ui.q = ''; st.ui.onlyUncompleted = false; st.ui.onlyPending = false; st.ui.onlyUndone = false; st.ui.onlyIncomplete = false; st.ui.onlyNotDone = false; return render(); }
 
   function wire(host) {
     host.addEventListener('click', function (e) {
@@ -606,6 +621,14 @@
       go(to);
       var b = byId('rvTab-' + to);
       if (b && b.focus) b.focus();
+    });
+    host.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute || !t.getAttribute('data-rv-q')) return;
+      st.ui.q = t.value;
+      render();
+      var inp = byId('rvSearch');
+      if (inp && inp.focus) { inp.focus(); if (inp.setSelectionRange) inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
   }
 
@@ -647,8 +670,8 @@
 
   root.RaidsView = {
     version: VERSION, render: render, go: go, refresh: function () { return load(true); },
-    getSnapshot: function () { return { cat: st.cat, data: st.data, ui: { tab: st.ui.tab, filter: st.ui.filter, exp: st.ui.exp, onlyUncompleted: st.ui.onlyUncompleted, onlyPending: st.ui.onlyPending, onlyUndone: st.ui.onlyUndone, onlyIncomplete: st.ui.onlyIncomplete, onlyNotDone: st.ui.onlyNotDone } }; },
-    _pure: { esc: esc, fmtInt: fmtInt, weekStart: weekStart, nextReset: nextReset, countdown: countdown, fingerprint: fingerprint,
+    getSnapshot: function () { return { cat: st.cat, data: st.data, ui: { tab: st.ui.tab, filter: st.ui.filter, exp: st.ui.exp, q: st.ui.q, onlyUncompleted: st.ui.onlyUncompleted, onlyPending: st.ui.onlyPending, onlyUndone: st.ui.onlyUndone, onlyIncomplete: st.ui.onlyIncomplete, onlyNotDone: st.ui.onlyNotDone } }; },
+    _pure: { esc: esc, fmtInt: fmtInt, fold: fold, weekStart: weekStart, nextReset: nextReset, countdown: countdown, fingerprint: fingerprint,
       marksFor: marksFor, toggleMark: toggleMark, applyMarks: applyMarks, stateOf: stateOf, buildModel: buildModel, pickVoice: pickVoice, subtitle: subtitle,
       viewHTML: viewHTML, rowHTML: rowHTML, groupHTML: groupHTML, CSS: CSS }
   };

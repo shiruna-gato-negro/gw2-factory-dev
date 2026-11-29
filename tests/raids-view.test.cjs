@@ -344,3 +344,26 @@ test('humo: sin Key muestra el catálogo y pide la Key; #/account/strikes lleva 
   assert.equal(b.sb.RaidsView.getSnapshot().ui.tab, 'enc');
   assert.equal(b.D.els.rvRoot, undefined, 'no dibuja hasta que el router muestre Raids');
 });
+
+
+test('BL-084: fold normaliza tildes y mayusculas', () => {
+  assert.equal(P.fold('Monte Balrior'), 'monte balrior');
+  assert.equal(P.fold('Sangre y Hielo'), 'sangre y hielo');
+  assert.equal(P.fold('\u00c1\u00c9\u00cd\u00d3\u00da'), 'aeiou');
+});
+
+test('BL-084: buscador filtra encuentros por nombre o ala', () => {
+  const m = P.buildModel(CAT, sample(), { tab: 'wings', q: 'greer' });
+  const rows = m.groups.flatMap((g) => g.rows);
+  assert.ok(rows.length >= 1);
+  assert.ok(rows.every((r) => P.fold(r.e.name).includes('greer') || P.fold(r.e.nameEn || '').includes('greer')));
+  const m2 = P.buildModel(CAT, sample(), { tab: 'enc', q: 'sangre' });
+  assert.ok(m2.groups.some((g) => P.fold(g.g.name).includes('sangre') || P.fold(g.g.nameEn || '').includes('sangre')));
+});
+
+test('BL-084: viewHTML incluye buscador', () => {
+  const m = P.buildModel(CAT, sample(), { tab: 'enc' });
+  const h = P.viewHTML(m, MON);
+  assert.match(h, /id="rvSearch"/);
+  assert.match(h, /data-rv-q="1"/);
+});

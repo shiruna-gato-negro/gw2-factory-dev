@@ -12,7 +12,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-084] [MEDIO] Raids -> Encuentros: buscador por nombre de encuentro o ala - paso 1/3 plan. Sin codigo este ciclo.
+- [BL-084] [MEDIO] Raids -> Encuentros: buscador por nombre de encuentro o ala - paso 2/3 implementacion. fold(s) + input #rvSearch (data-rv-q) + filtrado en buildModel combinable con filter/exp/onlyUncompleted + wiring + tests BL-084. Suite 1351/1357 (6 skipped, 0 fail).
     Que ve el jugador: en Raids -> Encuentros, un buscador que deja solo los encuentros cuyo nombre o ala coincide, para encontrar rapido el que quiere.
     Plan (3 pasos):
     - Paso 1/3 (este ciclo): plan. Sin codigo.

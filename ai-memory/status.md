@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-084 paso 1/3 (plan) - Raids -> Encuentros: buscador por nombre
-Motivo: [N] bloqueado (cupos 5/5 + territorios exhaustos); tomo [B] BL-084 de READY por regla v4 (no frenarse). Paso 1/3 = plan, sin codigo.
-Etapa actual: Product (plan)
+Tarea actual: BL-084 paso 2/3 (implementacion) - Raids -> Encuentros: buscador por nombre
+Motivo: Paso 2/3 implementacion cerrada (fold + input #rvSearch + filtrado buildModel + wiring + tests BL-084). Suite 1351/1357 (6 skipped, 0 fail). Proximo paso 3/3 review + bump.
+Etapa actual: Development (paso 2/3 cerrado)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 11:05Z
-Próxima acción: BL-084 paso 2/3 (implementación) en próximo ciclo [B]. [N] sigue bloqueado hasta Acción Pablo (cupos).
+Última actualización: 2026-11-29 11:36Z
+Próxima acción: BL-084 paso 3/3 (review + bump raids-view 1.7.1->1.7.2 + tests de regresion + cierre) en próximo ciclo [B]. [N] sigue bloqueado hasta Acción Pablo (cupos).
 
 Archivos:
 - (sin cambios de código: solo ai-memory/backlog.md y ai-memory/status.md)
@@ -31,6 +31,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-084 paso 2/3 (implementacion): fold(s) + helper puro; input #rvSearch (data-rv-q) en viewHTML; filtrado en buildModel combinable con filter/exp/onlyUncompleted; reset en go(); wiring input data-rv-q; tests BL-084 (fold + filtrado + viewHTML). Suite 1351/1357 (6 skipped, 0 fail). Carril [B]. Proximo: paso 3/3 review + bump raids-view 1.7.1->1.7.2. — 2026-11-29 11:36Z
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-084 Raids → Encuentros: buscador por nombre de encuentro o ala; BL-085 Metas → Todas: marcar en bloque por expansión; BL-086 Inventario → Multicuenta: adaptar tabla a tarjetas en el celular). F2c ya cerrada; se abre F2c2 implícito (más tareas MEDIO). Sin cambios de código. Suite 1348/1354 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración N, cupo de fichas lleno → Acción Pablo). — 2026-11-29 10:45Z
 
