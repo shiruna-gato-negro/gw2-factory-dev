@@ -2,10 +2,13 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
+## IN_PROGRESS
+
 - [BL-092] [MEDIO] Heredad → Nodos: marcar o desmarcar en bloque todos los nodos de un grupo (herramienta) como desbloqueados manualmente — botón «Marcar todo el grupo»/«Desmarcar todo el grupo» por grupo (data-hs-markall) con label dinámico, applyMarks bulk sobre los nodos del grupo, wiring + focusKey. Sigue el patrón de BL-079 (Raids). — 2026-11-29
     Qué ve el jugador: en Heredad → Nodos, un botón por herramienta para marcar o desmarcar de una vez todos sus nodos como desbloqueados manualmente, además del botón individual.
-
-## IN_PROGRESS
+    Plan (BL-092, 3 pasos):
+    - Paso 2/3 (implementación): helper puro applyOwned(store, fp, ids, add) que agrega/quita ids en OWNED_KEY por cuenta (sin reset semanal, persistente); nodesHTML pinta botón data-hs-markall="<grupo>" en .hs-group-h solo si el grupo tiene nodos manuales (!api), label «Marcar todo el grupo» si hay algún manual sin marcar, «Desmarcar todo el grupo» si todos los manuales están marcados y hay al menos uno; wiring en click (markAll(groupId): ids de nodos manuales del grupo, pending vs marked, add, applyOwned, actualizar st.data.owned, render); attrOf + focusSel incluyen data-hs-markall; export applyOwned (y markAll si se expone) en _pure.
+    - Paso 3/3 (review + cierre): tests home-view (applyOwned agrega/quita; botón presente en grupo con manuales y ausente en grupo solo API; label dinámico; wiring) + bump home-view 1.5.0→1.6.0 (header + modules.json) si el cambio lo amerita + suite completa.
 
 ## BLOCKED
 
