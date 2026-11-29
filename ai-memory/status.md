@@ -1,19 +1,14 @@
 # Estado de Shiruna
 
-# Estado de Shiruna
-
-Estado: EN_ESPERA
-Tarea actual: (ninguna) — BL-084 cerrada (paso 3/3 review + bump + cierre)
-Motivo: BL-084 paso 3/3 cerrado: riesgo BAJO (aditivo, sigue patrón BL-078/BL-082, sin regresión). Bump raids-view 1.7.1 → 1.7.2 (header + modules.json) + test raids-sheet adaptado. Suite 1351/1357 (6 skipped, 0 fail). Carril [B] cerrado. READY queda BL-085, BL-086.
-Etapa actual: Documentation (cierre)
+Estado: EN_CURSO
+Tarea actual: BL-085 paso 1/3 (plan) — Metas → Todas: marcar en bloque por expansión
+Motivo: [N] bloqueado (cupos 5/5 + T1/T2/T3 exhaustos + T4 no productivo). Aplico v4: tomo [B] BL-085 (primera de READY). Plan escrito en backlog.md (3 pasos); sin código este ciclo.
+Etapa actual: Product (plan)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 12:35Z
-Próxima acción: próximo ciclo [N] (exploración N; cupo de fichas 5/5 lleno → Acción Pablo). Si no produce ficha, siguiente ciclo [B] (BL-085 Metas marcar en bloque por expansión). [N] sigue bloqueado hasta Acción Pablo (cupos).
+Última actualización: 2026-11-29 13:06Z
+Próxima acción: BL-085 paso 2/3 (implementación): groupHTML + markAllManual + wiring + tests. Luego BL-086.
 
 Archivos:
-- js/raids-view.js (VERSION 1.7.2 + header)
-- js/modules.json (v 1.7.2)
-- tests/raids-sheet.test.cjs (versión adaptada)
 - ai-memory/backlog.md
 - ai-memory/status.md
 
@@ -23,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguno). READY: BL-085, BL-086 (2 MEDIO, todos [B]). BLOCKED: (vacío). Balance carriles: [B] cerró BL-084 (buscador Raids). [N] bloqueado hasta Acción Pablo (cupos 5/5). Próximo ciclo [N] (exploración N). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-085 (paso 1/3, plan). READY: BL-086 (1 MEDIO, [B]). BLOCKED: (vacío). Balance carriles: [B] en BL-085 (plan, carril [N] bloqueado por cupos). [N] bloqueado hasta Acción Pablo (cupos 5/5). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1348/1354, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -37,6 +32,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-085 paso 1/3 (plan): [N] bloqueado (cupos + territorios exhaustos) → tomo [B] BL-085. Plan de 3 pasos escrito en backlog.md (groupHTML + markAllManual + wiring/tests). Sin código. Suite sin cambios (1351/1357, 6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 13:06Z
 
 - [B] BL-084 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-078/BL-082, sin regresión); bump raids-view 1.7.1 → 1.7.2 (header + modules.json); test raids-sheet adaptado a 1.7.2; Suite 1351/1357 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración N, cupo lleno → Acción Pablo). — 2026-11-29 12:35Z
 

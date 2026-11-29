@@ -4,15 +4,16 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — hoy cada meta se marca a mano con «Marcar hecha» (BL-072); al limpiar una expansión el jugador toca muchos botones. Agregar un botón por expansión («Marcar todas»/«Deshacer todas») que ponga o quite la marca manual de esta semana a todas las metas de esa expansión, sin cambiar la marca individual ni la de la API. — 2026-11-29
-    Qué ve el jugador: en Metas → Todas, un botón por expansión para marcar o desmarcar como hechas de una vez todas las metas de ese grupo, además del botón individual.
-
 - [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — hoy la matriz cuentas × ítems del Multicuenta (inv-multi.js) exige deslizar horizontalmente en el teléfono; adaptar a una tarjeta por cuenta con los valores de cada set en pantallas angostas, manteniendo la tabla en escritorio. — 2026-11-29
     Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.
 
 ## IN_PROGRESS
 
-(none)
+- [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — paso 1/3 (plan). Plan (3 pasos):
+    1. Plan (este ciclo): extraer el renderizado de grupo en `groupHTML(g)` puro; añadir botón `data-mt-markall` por expansión en el encabezado del grupo con etiqueta dinámica «Marcar todas»/«Deshacer todas» (pendientes vs. marcadas a mano); exponer `groupHTML` en `Meta._pure`. Sin código de producción aún (solo plan).
+    2. Implementación: función `markAllManual(exp)` que pone/quita la marca manual (BL-072, `gn:meta:done:<id>`) a todas las metas de la expansión (según `seed`), siguiendo la lógica de BL-079 (si hay pendientes → marcar; si no, si hay marcadas → desmarcar); cableado en `onClick` (`data-mt-markall`); expose en `Meta._view`.
+    3. Review + cierre: tests de regresión (botón en grupo con pendientes/marcadas; ausencia si no aplica), bump VERSION 4.0.2→4.0.3 (header + index.html cache-bust), techo size-budget meta.js actualizado, suite completa.
+    Qué ve el jugador: en Metas → Todas, un botón por expansión para marcar o desmarcar como hechas de una vez todas las metas de ese grupo, además del botón individual.
 
 
 ## BLOCKED
