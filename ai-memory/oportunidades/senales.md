@@ -145,3 +145,17 @@ Senales sondeadas en esta pasada:
 5. Pizarras colaborativas (Miro y similares, solo ingles) — app compleja, no sitio estatico simple; no cumple filtro de entrada. No pasa.
 
 Ninguna cumple el filtro de entrada ni el puntaje minimo (>=9, sin 1s). No se crea FICHA en este ciclo. T1 se considera exhausto; proximas exploraciones N conviene rotar a T2/T3 (menos exhaustos) o centrarse en prototipar fichas ya abiertas (OP-006, OP-007) hasta que Pablo libere cupo. Proxima exploracion N: T2 (cuarta pasada) segun rotacion (T1->T2->T3->T4->T1; despues de T1 viene T2). Proximo ciclo es [B] (alternancia estricta).
+
+## Territorio T4 - organizacion personal y grupos chicos (cuarta pasada, 2026-11-29)
+
+Senales evaluadas (web_search, sin ventana, v8). Limite de 5 fichas sigue vigente (OP-001, OP-002, OP-003, OP-006, OP-007) y 2 prototipos activos (OP-003, OP-006); aunque alguna pase el puntaje, no se abre ficha ni prototipo hasta que Pablo gradue/archive (Accion: Pablo). El molde "X compartido por enlace" sigue cerrado (DEC-008).
+
+Senales sondeadas en esta pasada (no compartidas por enlace, personal-only):
+1. Calculadora de ciclos de sueno (a que hora acostarse/despertar) - cubierto en castellano por calculadoradesueno.com, dormitorum.es, holacalm.com y similares. Hueco 1. No pasa.
+2. Planificador de limpieza del hogar con rotacion semanal - cubierto por canva.com, notion.com y edit.org (plantillas y sistemas). Hueco 1. No pasa.
+3. Turnos rotativos / guardias - cubierto por turnshift.app, kindoflost.com y simulacionymedicina.es (ya evaluado en pasadas anteriores). Hueco 1. No pasa.
+4. Rutinas y habitos (tracker con rachas) - cubierto por youware.com, clockify.me y schedulebuilder.net. Hueco 1. No pasa.
+
+Senales del molde cerrado (rutina semanal compartida por enlace, turnos de guardia compartidos por enlace) siguen bloqueadas por DEC-008 y quedan como candidatas.
+
+Ninguna cumple el filtro de entrada ni el puntaje minimo (>=9, sin 1s). No se crea FICHA en este ciclo. T4 se considera no productivo bajo las restricciones vigentes (molde cerrado + cobertura existente); no se declara exhausto definitivo, pero no se espera señal nueva hasta que se abra el molde o aparezca un nicho no cubierto. Carril [N] queda bloqueado hasta la Accion Pablo (graduar/archivar ficha o prototipo para liberar cupo). Proxima exploracion N: [B] tiene prioridad por alternancia (este ciclo fue [N]); si [B] tambien queda sin READY, exploracion B. Proximo ciclo es [B] (alternancia estricta).
