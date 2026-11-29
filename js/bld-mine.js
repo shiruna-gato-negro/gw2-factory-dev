@@ -1,6 +1,6 @@
 /*!
  * js/bld-mine.js — Builds: pestaña Mis builds (BL-082 BLD-6, B7)
- * Versión: 1.5.0 (2026-10-30) · EQ-3b: con js/bld-rows.js, la misma fila que la Biblioteca (emblema, nombre, élite, editada, DPS
+ * Versión: 1.6.0 (2026-11-29) · BL-078: buscar entre las builds guardadas (nombre, profesión, notas) · antes 1.5.0 (2026-10-30)
  *          de la build en que se basa) y cada una abre su ficha en pantalla propia (#/builds/ver/m:<id>, js/bld-sheet.js) con
  *          nombre y notas, Editar, Duplicar y Borrar; al volver, el foco vuelve a esa fila · antes 1.4.0 (2026-10-29) · BENCH-2: cada build muestra el bench de la build de la Biblioteca en que se basa o,
  *          si no hay, la «Referencia» medida más parecida (js/bld-bench.js), sin inventar su DPS · antes 1.3.0 BUI-6b: la tarjeta pasa su profesión al marco (franja con el arte de su élite,
@@ -14,11 +14,12 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.5.0';
-  var st = { open: '', confirm: '', view: {}, checks: {}, last: '', back: false, ctx: null };
+  var VERSION = '1.6.0';
+  var st = { open: '', confirm: '', view: {}, checks: {}, last: '', back: false, ctx: null, q: '', qT: null };
 
   function esc(s) { return root.GNBldShow ? root.GNBldShow.esc(s) : String(s == null ? '' : s); }
   function fmt(t) { try { return new Date(t).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (_) { return ''; } }
+  function fold(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
   // Élite de la build (tercera línea) leyendo su código; 0 si no se puede.
   function eliteOf(b) {
@@ -103,8 +104,30 @@
       return '<div class="bld-card"><p><b>Todavía no guardaste builds.</b></p><p class="bld-muted">Armá una en el <a href="#/builds/editor">Editor</a>, ' +
         'importá un código en <a href="#/builds/importar">Importar</a> o guardá una de la <a href="#/builds">Biblioteca</a>. Quedan en este navegador y viajan en tu respaldo.</p></div>';
     }
-    return '<p class="bld-muted">' + list.length + (list.length === 1 ? ' build guardada' : ' builds guardadas') + ' en este navegador · viajan en tu respaldo.</p>' +
-      (root.GNBldRows ? '<div class="bld-rlist is-flat">' + list.map(mineRowHTML).join('') + '</div>' : '<ul class="bld-mine">' + list.map(rowHTML).join('') + '</ul>');
+    var C = root.GNBldCode;
+    var q = fold(st.q || '');
+    var filtered = list;
+    if (q) {
+      filtered = list.filter(function (b) {
+        var prof = C ? (C.PROF_ES[b.profession] || '') : '';
+        return fold(b.title).indexOf(q) >= 0 ||
+               fold(prof).indexOf(q) >= 0 ||
+               fold(b.notes || '').indexOf(q) >= 0;
+      });
+    }
+    var counter;
+    if (q) {
+      counter = filtered.length + ' de ' + list.length + (list.length === 1 ? ' build guardada' : ' builds guardadas');
+    } else {
+      counter = list.length + (list.length === 1 ? ' build guardada' : ' builds guardadas');
+    }
+    var head = '<p class="bld-muted">' + counter + ' en este navegador · viajan en tu respaldo.</p>' +
+      '<input id="bldMineQ" class="bld-mine-q" type="search" data-mine-f="q" value="' + esc(st.q || '') + '" placeholder="Buscar build, profesión o notas" aria-label="Buscar entre mis builds">';
+    if (q && !filtered.length) {
+      return head + '<div class="bld-card"><p>No hay builds con esa búsqueda.</p></div>';
+    }
+    return head +
+      (root.GNBldRows ? '<div class="bld-rlist is-flat">' + filtered.map(mineRowHTML).join('') + '</div>' : '<ul class="bld-mine">' + filtered.map(rowHTML).join('') + '</ul>');
   }
 
   var CSS = [
@@ -138,17 +161,18 @@
     }, function (e) { ctx.toast('No pude traer los nombres del juego: ' + (e && e.message || ''), 'err'); });
   }
 
-  function paint(ctx) {
+  function paint(ctx, focus) {
     if (!ctx.host || !ctx.store) return;
-    var a = root.document && root.document.activeElement;
-    var keep = a && a.getAttribute ? [a.closest && a.closest('[data-id]') ? a.closest('[data-id]').getAttribute('data-id') : '', a.getAttribute('data-mine') || ''] : null;
-    ctx.host.innerHTML = viewHTML(ctx.store.list());
-    // BUI-4: lo del menú ⋯ ya no se ve al redibujar: el foco va a la confirmación o al botón principal.
-    if (keep) keep[1] = { del: 'del-yes', 'del-yes': 'copy', 'del-no': 'copy', dup: 'copy', edit: 'copy' }[keep[1]] || keep[1];
-    if (keep && keep[0] && keep[1]) {
-      var el = ctx.host.querySelector('[data-id="' + keep[0] + '"] [data-mine="' + keep[1] + '"]');
-      if (el && el.focus) el.focus();
+    var selector = focus || '';
+    if (!selector) {
+      var a = root.document && root.document.activeElement;
+      var keepId = a && a.closest && a.closest('[data-id]') ? a.closest('[data-id]').getAttribute('data-id') : '';
+      var keepAct = a && a.getAttribute ? (a.getAttribute('data-mine') || '') : '';
+      if (keepAct) keepAct = ({ del: 'del-yes', 'del-yes': 'copy', 'del-no': 'copy', dup: 'copy', edit: 'copy' })[keepAct] || keepAct;
+      if (keepId && keepAct) selector = '[data-id="' + keepId + '"] [data-mine="' + keepAct + '"]';
     }
+    ctx.host.innerHTML = viewHTML(ctx.store.list());
+    if (selector) { var el = ctx.host.querySelector(selector); if (el && el.focus) el.focus(); }
   }
 
   function onClick(ctx, e) {
@@ -187,6 +211,18 @@
     if (!host.__bldMine) {
       host.__bldMine = true;
       host.addEventListener('click', function (e) { onClick(st.ctx, e); });
+      host.addEventListener('change', function (e) {
+        var k = e.target && e.target.getAttribute && e.target.getAttribute('data-mine-f');
+        if (!k || k === 'q') return;
+        st[k] = e.target.value;
+        paint(st.ctx);
+      });
+      host.addEventListener('input', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-mine-f') === 'q') {
+          st.q = e.target.value; clearTimeout(st.qT);
+          st.qT = setTimeout(function () { paint(st.ctx, '#bldMineQ'); var i = st.ctx.host.querySelector('#bldMineQ'); if (i && i.setSelectionRange) i.setSelectionRange(i.value.length, i.value.length); }, 200);
+        }
+      });
       if (root.GNBldShow) root.GNBldShow.wire(host, function (btn) {
         var row = btn.closest('[data-id]'), item = row && st.ctx.store.get(row.getAttribute('data-id'));
         return item ? { code: item.code, title: item.title } : null;
@@ -200,7 +236,7 @@
   }
 
   var api = { version: VERSION, render: render, remember: remember,
-    _pure: { viewHTML: viewHTML, rowHTML: rowHTML, mineRowHTML: mineRowHTML, eliteOf: eliteOf, baseOf: baseOf, focusBack: focusBack, onClick: onClick }, _state: st };
+    _pure: { viewHTML: viewHTML, rowHTML: rowHTML, mineRowHTML: mineRowHTML, eliteOf: eliteOf, baseOf: baseOf, focusBack: focusBack, onClick: onClick, fold: fold }, _state: st };
   root.GNBldMine = api;
   if (root.GNBld && typeof root.GNBld.register === 'function') root.GNBld.register('mine', api);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

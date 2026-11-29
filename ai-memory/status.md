@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-078 paso 1/3 (plan) — Builds → Mis builds: buscar entre las builds guardadas
-Motivo: Carril [B]. Plan escrito en backlog.md (IN_PROGRESS). Sin cambios de código.
-Etapa actual: Product (plan)
+Tarea actual: BL-078 paso 3/3 (review + cierre) — implementación commiteada; falta review y cierre.
+Motivo: Carril [B]. Paso 2/3 implementado (st.q, fold, viewHTML filtrado, input #bldMineQ, debounce 200 ms, mensaje vacío, contador X de Y, bump 1.5.0→1.6.0). Riesgo BAJO esperado (aditivo).
+Etapa actual: Review
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 01:00Z
-Próxima acción: BL-078 paso 2/3 — implementación (st.q, fold, viewHTML filtrado, input, wiring, CSS) + bump 1.5.0→1.6.0 + test de regresión.
+Última actualización: 2026-11-29 01:33Z
+Próxima acción: BL-078 paso 3/3 — review (riesgo BAJO esperado) + tests de regresión en tests/bld-rows.test.cjs/bld-lib.test.cjs + cierre; suite completa.
 
 Archivos:
 - ai-memory/status.md

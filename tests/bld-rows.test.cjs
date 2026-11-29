@@ -118,7 +118,7 @@ test('Biblioteca 1.9.0: filtros en una barra (con bÃºsqueda), filas agrupadas, Â
 test('Mis builds 1.5.0: las mismas filas en lista plana; cada una abre su ficha (m:<id>); bench de la build en que se basa; foco de vuelta', () => {
   globalThis.GNBldRows = R;
   const L = require('../js/bld-lib.js'), M = require('../js/bld-mine.js'), MP = M._pure;
-  assert.equal(M.version, '1.5.0');
+  assert.equal(M.version, '1.6.0');
   const idx = L._pure.benchIndex(BENCH);
   Object.assign(L._state, { cat: CAT, bidx: idx });
   const src = CAT.builds.find((b) => L._pure.benchOf(b, idx));

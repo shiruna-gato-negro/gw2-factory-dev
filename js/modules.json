@@ -61,7 +61,7 @@
       { "src": "js/bld-sheet.js", "v": "1.6.0" },
       { "src": "js/bld-import.js", "v": "1.1.0" },
       { "src": "js/bld-editor.js", "v": "1.4.0" },
-      { "src": "js/bld-mine.js", "v": "1.5.0" }
+      { "src": "js/bld-mine.js", "v": "1.6.0" }
     ]
   }
 }

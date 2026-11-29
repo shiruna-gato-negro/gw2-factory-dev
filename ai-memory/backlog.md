@@ -12,11 +12,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — IN_PROGRESS paso 1/3 (plan). Agregar campo de búsqueda que filtre por nombre, profesión o notas (sin tildes ni mayúsculas). — 2026-11-28
+- [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — IN_PROGRESS paso 2/3 (implementación). Agregar campo de búsqueda que filtre por nombre, profesión o notas (sin tildes ni mayúsculas). — 2026-11-28
     Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.
     Pasos (3):
-    - Paso 1/3 (este ciclo): plan. Leído bld-mine.js (viewHTML, paint, render, onClick) y patrón fold de acc-view.js (NFD + strip diacríticos). Contrato: estado st.q (string); helper fold(s) = lower + NFD + strip; viewHTML filtra list por fold(title) + fold(PROF_ES[prof]) + fold(notes); input #bldMineQ con data-mine-f="q", debounce 200 ms como bld-lib; mensaje "No hay builds con esa búsqueda." si el filtrado queda vacío y q no vacío; contador "X de Y builds guardadas" solo cuando filtra, sino "Y builds guardadas". Sin cambios de código.
-    - Paso 2/3: implementación (st.q, fold, viewHTML filtrado, input, wiring input, CSS mínimo) + bump versión 1.5.0→1.6.0 (header + modules.json) + test de regresión en tests/bld-rows.test.cjs o bld-lib.test.cjs.
+    - Paso 1/3 (hecho 2026-11-29): plan. Leído bld-mine.js (viewHTML, paint, render, onClick) y patrón fold de acc-view.js (NFD + strip diacríticos). Contrato: estado st.q (string); helper fold(s) = lower + NFD + strip; viewHTML filtra list por fold(title) + fold(PROF_ES[prof]) + fold(notes); input #bldMineQ con data-mine-f="q", debounce 200 ms como bld-lib; mensaje "No hay builds con esa búsqueda." si el filtrado queda vacío y q no vacío; contador "X de Y builds guardadas" solo cuando filtra, sino "Y builds guardadas". Sin cambios de código.
+    - Paso 2/3 (hecho este ciclo): implementación (st.q, fold, viewHTML filtrado, input, wiring input, CSS mínimo) + bump versión 1.5.0→1.6.0 (header + modules.json) + test de regresión en tests/bld-rows.test.cjs o bld-lib.test.cjs.
     - Paso 3/3: review + cierre (riesgo BAJO esperado; aditivo).## BLOCKED
 
 ## CANCELLED
