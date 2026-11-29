@@ -1,7 +1,7 @@
 /*!
  * js/raids-view.js — Raids renovado: cabecera, pestañas Alas y Encuentros, tarjetas (BL-070, RAI-2)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.6.0 (2026-10-28) — BL-078 UNI-5: cabecera de las tarjetas de alas y encuentros con la franja del módulo, miniaturas más grandes, contador en píldora y barra de avance · antes 1.5.0 (2026-10-28) — BL-078 UNI-4b: íconos del juego en las pestañas Alas y Encuentros · antes 1.4.0 (2026-10-27) — BL-078 UNI-2: la cabecera muestra solo el reset semanal con el reloj común de la Bóveda (GNKit) · antes 1.3.0 (2026-10-27) — BL-076 SHV-5a: sin mi globo, mi línea también dice «Lo sé por» · antes 1.2.0 (2026-10-25) — RAI-6: estados y error legibles (AA) en los 19 themes · antes 1.1.0 (2026-10-24) — RAI-3: toda la fila abre la ficha (js/raids-sheet.js)
+ * Versión: 1.7.1 (2026-11-29) — BL-079 paso 2/3: marcar toda el ala · antes 1.7.0 (2026-10-28) — BL-078 UNI-5: cabecera de las tarjetas de alas y encuentros con la franja del módulo, miniaturas más grandes, contador en píldora y barra de avance · antes 1.5.0 (2026-10-28) — BL-078 UNI-4b: íconos del juego en las pestañas Alas y Encuentros · antes 1.4.0 (2026-10-27) — BL-078 UNI-2: la cabecera muestra solo el reset semanal con el reloj común de la Bóveda (GNKit) · antes 1.3.0 (2026-10-27) — BL-076 SHV-5a: sin mi globo, mi línea también dice «Lo sé por» · antes 1.2.0 (2026-10-25) — RAI-6: estados y error legibles (AA) en los 19 themes · antes 1.1.0 (2026-10-24) — RAI-3: toda la fila abre la ficha (js/raids-sheet.js)
  *
  * Un solo módulo Raids, como el juego desde el 2026-02-03 (D1 de RAI-0):
  *  - Cabecera con el ícono del módulo, el reset semanal (lunes 07:30 UTC) con el reloj común (UNI-2),
@@ -20,7 +20,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.7.0';
+  var VERSION = '1.7.1';
   var LOG = '[RaidsView]';
   var CATALOG = 'assets/data/raids/catalog.json';
   var ICON = 'assets/icons/raids/raid-icon.png';
@@ -92,6 +92,21 @@
     return next;
   }
 
+  // Marcado/desmarcado masivo de un grupo: agrega (add=true) o quita (add=false) los ids.
+  function applyMarks(store, fp, ids, add, now) {
+    var w = new Date(weekStart(now)).toISOString();
+    var next = { week: w, acc: {} };
+    if (store && store.week === w && store.acc) Object.keys(store.acc).forEach(function (k) { next.acc[k] = (store.acc[k] || []).slice(); });
+    var list = next.acc[fp] || (next.acc[fp] = []);
+    (ids || []).forEach(function (id) {
+      var i = list.indexOf(id);
+      if (add) { if (i < 0) list.push(id); }
+      else { if (i >= 0) list.splice(i, 1); }
+    });
+    if (!list.length) delete next.acc[fp];
+    return next;
+  }
+
   function balance(wallet, id) {
     if (!Array.isArray(wallet)) return null;
     var w = wallet.filter(function (x) { return x && x.id === id; })[0];
@@ -102,6 +117,8 @@
   // data: { hasToken, raids: [ids] | null, achs: [registros] | null, marks: [ids] }
   function stateOf(e, data) {
     if (!data || !data.hasToken) return 'nokey';
+    // Prioridad de marcas manuales: si está marcado a mano, vale sobre la API.
+    if (Array.isArray(data.marks) && data.marks.indexOf(e.id) >= 0) return 'hand';
     var t = e.track || {};
     if (t.by === 'account_raids') {
       if (!Array.isArray(data.raids)) return 'unknown';
@@ -270,11 +287,17 @@
     var sub = g.kind === 'wing' ? m.expNames[g.expansion] || '' : G.total + (G.total === 1 ? ' encuentro' : ' encuentros');
     // UNI-5: la cabecera se distingue del contenido: franja del módulo (verde si el grupo está completo) y barra de avance.
     var full = !!count && !G.unknown && G.done === G.total, pct = G.total ? Math.round(G.done * 100 / G.total) : 0;
+    var _pendingAll = (G.allRows || []).filter(function (r) { return r.s === 'todo' || r.s === 'na'; });
+    var _markedAll = (G.allRows || []).filter(function (r) { return r.s === 'hand'; });
+    var _showMarkAll = _pendingAll.length > 0 || _markedAll.length > 0;
+    var _markAllLabel = _pendingAll.length > 0 ? 'Marcar toda el ala' : 'Desmarcar toda el ala';
     var h = '<section class="rv-wing' + (full ? ' rv-wing--done' : '') + '" aria-labelledby="rvG-' + esc(g.id) + '"><div class="rv-wing-h"><span class="rv-stack" aria-hidden="true">';
     stack.forEach(function (r) { h += '<img src="' + esc(r.e.icon.src) + '" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer">'; });
     h += '</span><div class="rv-wn"><h3 id="rvG-' + esc(g.id) + '">' + esc(title) + '</h3><small>' + esc(sub) + '</small></div>' +
       (count ? '<span class="rv-cnt' + (full ? ' rv-cnt--ok' : '') + '">' + (full ? '✓ ' : '') + count + '</span>' : '') +
-      (count && !G.unknown ? '<span class="rv-wbar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' : '') + '</div><ul class="rv-list">';
+      (count && !G.unknown ? '<span class="rv-wbar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' : '') +
+      (_showMarkAll ? '<button type="button" class="rv-btn rv-btn--sm" data-rv-markall="' + esc(g.id) + '">' + esc(_markAllLabel) + '</button>' : '') +
+      '</div><ul class="rv-list">';
     G.rows.forEach(function (r) { h += rowHTML(r, m); });
     return h + '</ul></section>';
   }
@@ -477,7 +500,7 @@
   function focusKey() {
     var a = doc.activeElement;
     if (!a || !a.getAttribute) return null;
-    var keys = ['data-rv-tab', 'data-rv-filter', 'data-rv-exp', 'data-rv-mark', 'data-rv-open', 'data-rv', 'data-rv-sw'];
+    var keys = ['data-rv-tab', 'data-rv-filter', 'data-rv-exp', 'data-rv-mark', 'data-rv-markall', 'data-rv-open', 'data-rv', 'data-rv-sw'];
     for (var i = 0; i < keys.length; i++) { var v = a.getAttribute(keys[i]); if (v) return '[' + keys[i] + '="' + v + '"]'; }
     return null;
   }
@@ -520,12 +543,36 @@
     render();
   }
 
+  function markAll(groupId) {
+    var S = storage(), d = st.data;
+    if (!S || !d || !d.fp || !st.cat) return;
+    var encs = st.cat.encounters.filter(function (e) { return e.group === groupId; });
+    var ids = encs.map(function (e) { return e.id; });
+    var pending = ids.filter(function (id) {
+      var e = encs.filter(function (x) { return x.id === id; })[0];
+      return stateOf(e, d) === 'todo' || stateOf(e, d) === 'na';
+    });
+    var marked = ids.filter(function (id) {
+      var e = encs.filter(function (x) { return x.id === id; })[0];
+      return stateOf(e, d) === 'hand';
+    });
+    var add;
+    if (pending.length > 0) add = true;
+    else if (marked.length > 0) add = false;
+    else return;
+    var target = add ? pending : marked;
+    var next = applyMarks(S.get(MARKS_KEY), d.fp, target, add, Date.now());
+    S.set(MARKS_KEY, next);
+    d.marks = marksFor(next, d.fp, Date.now());
+    render();
+  }
+
   function actOf(t) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
       var a = { act: n.getAttribute('data-rv'), tab: n.getAttribute('data-rv-tab'), filter: n.getAttribute('data-rv-filter'),
-        exp: n.getAttribute('data-rv-exp'), mark: n.getAttribute('data-rv-mark'), open: n.getAttribute('data-rv-open'), sw: n.getAttribute('data-rv-sw') };
-      if (a.act || a.tab || a.filter || a.exp || a.mark || a.open) return a;
+        exp: n.getAttribute('data-rv-exp'), mark: n.getAttribute('data-rv-mark'), markall: n.getAttribute('data-rv-markall'), open: n.getAttribute('data-rv-open'), sw: n.getAttribute('data-rv-sw') };
+      if (a.act || a.tab || a.filter || a.exp || a.mark || a.markall || a.open) return a;
     }
     return null;
   }
@@ -541,6 +588,7 @@
       else if (a.filter) { st.ui.filter = a.filter; render(); }
       else if (a.exp) { st.ui.exp = a.exp; render(); }
       else if (a.mark) mark(a.mark);
+      else if (a.markall) markAll(a.markall);
       else if (a.sw) {
         var _nv = !st.ui.onlyUncompleted;
         st.ui.onlyUncompleted = _nv; st.ui.onlyPending = _nv; st.ui.onlyUndone = _nv; st.ui.onlyIncomplete = _nv; st.ui.onlyNotDone = _nv;
@@ -601,8 +649,8 @@
     version: VERSION, render: render, go: go, refresh: function () { return load(true); },
     getSnapshot: function () { return { cat: st.cat, data: st.data, ui: { tab: st.ui.tab, filter: st.ui.filter, exp: st.ui.exp, onlyUncompleted: st.ui.onlyUncompleted, onlyPending: st.ui.onlyPending, onlyUndone: st.ui.onlyUndone, onlyIncomplete: st.ui.onlyIncomplete, onlyNotDone: st.ui.onlyNotDone } }; },
     _pure: { esc: esc, fmtInt: fmtInt, weekStart: weekStart, nextReset: nextReset, countdown: countdown, fingerprint: fingerprint,
-      marksFor: marksFor, toggleMark: toggleMark, stateOf: stateOf, buildModel: buildModel, pickVoice: pickVoice, subtitle: subtitle,
-      viewHTML: viewHTML, rowHTML: rowHTML, CSS: CSS }
+      marksFor: marksFor, toggleMark: toggleMark, applyMarks: applyMarks, stateOf: stateOf, buildModel: buildModel, pickVoice: pickVoice, subtitle: subtitle,
+      viewHTML: viewHTML, rowHTML: rowHTML, groupHTML: groupHTML, CSS: CSS }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);

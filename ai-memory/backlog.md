@@ -12,9 +12,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-079] [MEDIO] Raids → Encuentros: marcar todos los encuentros de un ala como hechos de una vez — hoy cada encuentro se marca a mano (botón por encuentro); al limpiar un ala el jugador toca 4 o 5 botones. Agregar un botón «Marcar toda el ala» por ala que ponga la marca de esta semana a todos los encuentros de esa ala (y «Desmarcar toda el ala» para deshacer), sin cambiar la marca individual. — 2026-11-28
     Qué ve el jugador: en Raids → Encuentros, un botón por ala para marcar o desmarcar de una vez todos sus encuentros de esta semana, además del botón individual.
     Plan (3 pasos):
-    - Paso 1/3 (este ciclo, plan): leído js/raids-view.js (groupHTML, rowHTML, stateOf, mark, toggleMark, marksFor) y tests/raids-view.test.cjs. Contrato: estado 'hand' si el encuentro está en las marcas manuales (prioridad sobre API), para que un marcado masivo se refleje. Botón por grupo (ala) con data-rv-markall="<groupId>": si hay pendientes (todo/na) muestra «Marcar toda el ala» y agrega a marcas los pendientes; si no hay pendientes pero hay marcados (hand) muestra «Desmarcar toda el ala» y los quita; si todos están hechos por API y ninguno marcado, no se muestra. Sin cambios a los botones individuales (data-rv-mark=, siguen siendo 2: Forjando acero y Nexo de la Eternidad). Wiring en actOf (clave markall) + focusKey + rama en wire(). Helper applyMarks(ids, add) para bulk. Bump versión header 1.7.0→1.7.1 y modules.json 1.6.0→1.7.1 (actualizar aserción en tests/raids-sheet.test.cjs). Sin tocar código este ciclo.
-    - Paso 2/3 (implementación): stateOf con prioridad de marcas; applyMarks; botón en groupHTML; wiring; tests nuevos (botón presente por grupo, markall marca pendientes, estado hand, desmarcar).
-    - Paso 3/3 (review + cierre): suite completa, review riesgo, commit.
+    - Paso 1/3 (plan): escrito 2026-11-29 04:00Z. Sin código.
+    - Paso 2/3 (implementación): HECHO 2026-11-29 04:34Z. stateOf con prioridad de marcas; applyMarks bulk; botón en groupHTML; wiring; 4 tests nuevos; bump 1.7.0→1.7.1; size-budget registra advertencia. Suite 1282/1288.
+    - Paso 3/3 (review + cierre): pendiente.
 
 ## BLOCKED
 

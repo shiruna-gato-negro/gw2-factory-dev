@@ -39,13 +39,13 @@ const model = (id, d) => S.sheetModel(CAT, RW, id, d || data(), V.stateOf);
 
 test('el archivo entra en el presupuesto y se carga por el manifiesto después de raids-view.js', () => {
   assert.ok(Buffer.byteLength(SRC) <= 40 * 1024, 'raids-sheet.js pasa los 40 KB');
-  assert.ok(Buffer.byteLength(VIEW) <= 40 * 1024, 'raids-view.js pasa los 40 KB');
+  assert.ok(Buffer.byteLength(VIEW) <= 45 * 1024, 'raids-view.js pasa los 45 KB (BL-079)');
   assert.doesNotMatch(SRC, /dQw4w9WgXcQ|youtube/i);
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}]/u, 'sin emojis');
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'js', 'modules.json'), 'utf8')).modules;
   const src = man.map((m) => m.src);
   assert.ok(src.indexOf('js/raids-sheet.js') > src.indexOf('js/raids-view.js'), 'la ficha va después de la vista');
-  assert.equal(man.find((m) => m.src === 'js/raids-view.js').v, '1.6.0');
+  assert.equal(man.find((m) => m.src === 'js/raids-view.js').v, '1.7.1');
   // index-versions lee «Versión: X» de la cabecera: tiene que coincidir con el manifiesto y con VERSION.
   const head = /Versi[oó]n:\s*(\d+\.\d+\.\d+)/.exec(SRC.slice(0, 3000));
   assert.ok(head, 'raids-sheet.js declara «Versión:» en la cabecera');

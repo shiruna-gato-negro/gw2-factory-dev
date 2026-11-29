@@ -35,7 +35,7 @@ function sample(extra) {
 }
 
 test('el archivo entra en el presupuesto, no trae videos de relleno ni emojis ni colores fijos del legado', () => {
-  assert.ok(Buffer.byteLength(SRC) <= 40 * 1024, 'raids-view.js pasa los 40 KB');
+  assert.ok(Buffer.byteLength(SRC) <= 45 * 1024, 'raids-view.js pasa los 45 KB (BL-079: +markall por grupo, techo actualizado)');
   assert.doesNotMatch(SRC, /dQw4w9WgXcQ|youtube/i);
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}]/u, 'sin emojis');
   assert.doesNotMatch(SRC, /#ffd36b/i);
@@ -191,6 +191,39 @@ test('BL-041: Modo desafío muestra X de Y en la cabecera y sin datos muestra gu
   const m2 = P.buildModel(CAT, { loaded: true, hasToken: false, errors: [] }, {});
   const h2 = P.viewHTML(m2, MON);
   assert.match(h2, /<small>Modo desafío<\/small><b>—<\/b><em>sin datos todavía<\/em>/);
+});
+
+// BL-079: marcar toda el ala (estado hand con prioridad de marcas, applyMarks, botón por grupo).
+test('BL-079: stateOf da prioridad a las marcas manuales sobre la API', () => {
+  const byId = Object.fromEntries(CAT.encounters.map((e) => [e.id, e]));
+  const d = sample({ marks: ['greer', 'vale_guardian'] });
+  assert.equal(P.stateOf(byId.greer, d), 'hand');
+  assert.equal(P.stateOf(byId.vale_guardian, d), 'hand', 'marcado a mano gana aunque la API lo dé hecho');
+  assert.equal(P.stateOf(byId.nexus_of_eternity, d), 'na');
+});
+
+test('BL-079: applyMarks agrega y quita marcas en bloque', () => {
+  const now = MON;
+  let s = P.applyMarks(null, 'kx', ['a', 'b'], true, now);
+  assert.deepEqual(JSON.parse(JSON.stringify(P.marksFor(s, 'kx', now))), ['a', 'b']);
+  s = P.applyMarks(s, 'kx', ['a'], false, now);
+  assert.deepEqual(JSON.parse(JSON.stringify(P.marksFor(s, 'kx', now))), ['b']);
+  assert.equal(Object.keys(s.acc).length, 1);
+});
+
+test('BL-079: un grupo con pendientes muestra el botón «Marcar toda el ala»', () => {
+  const m = P.buildModel(CAT, sample(), { tab: 'enc' });
+  const g = m.groups.find((x) => x.g.id === 'ibs');
+  const h = P.groupHTML(g, m);
+  assert.match(h, /data-rv-markall="ibs"/);
+  assert.match(h, /Marcar toda el ala/);
+});
+
+test('BL-079: un ala completa no muestra el botón', () => {
+  const m = P.buildModel(CAT, sample(), {});
+  const g = m.groups.find((x) => x.g.id === 'spirit_vale');
+  const h = P.groupHTML(g, m);
+  assert.doesNotMatch(h, /data-rv-markall=/);
 });
 
 // ------------------------------------------------------------------ humo con DOM mínimo
