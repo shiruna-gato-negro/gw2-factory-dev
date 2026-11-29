@@ -2,10 +2,14 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-- [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — plan de 2 pasos: input #wvoSearch (data-wvo-q) en renderTab + filtrado en normalize/render por título (fold sin tildes ni mayúsculas), combinable con el filtro por modo y «Solo sin reclamar». Sigue el patrón de BL-078/BL-082/BL-084. — 2026-11-29
-    Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
-
 ## IN_PROGRESS
+
+- [BL-089] [MEDIO] Cámara del Brujo → Objetivos: buscador por nombre del objetivo — paso 1/2 (plan). Pendiente: paso 2/2 implementación + cierre. — 2026-11-29
+    Qué ve el jugador: en la Cámara → Objetivos, un buscador que deja solo los objetivos cuyo nombre coincide, para encontrar rápido el que quiere reclamar.
+    Plan (2 pasos):
+    - Paso 1/2 (este ciclo): plan. Estado st.q (default ''), helper puro fold(s) (toLowerCase + NFD + strip de combining marks, igual que BL-078/BL-082/BL-084) exportado en _pure; viewHTML filtra list por fold(title) y combinable con mode + onlyUnclaimed; input #wvoSearch (data-wvo-q) en viewHTML con CSS .wvo-search/.wvo-q; reset de q al cambiar de kind (lastKind) y al cambiar de modo; wiring input data-wvo-q (re-foco, debounce opcional). Sin bump de versión (BL-063 no bump). Tests: fold (acentos/mayúsculas), filtrado por título, combinable con mode y onlyUnclaimed, viewHTML con input presente, reset al cambiar kind.
+    - Paso 2/2 (próximo ciclo): implementación + review + cierre: código en js/wv-objectives-ui.js (st.q, fold, viewHTML input, wiring), tests en tests/wv-objectives-ui.test.cjs, suite completa, commit BL-089 paso 2/2 — tests N/N.
+    Archivos a tocar: js/wv-objectives-ui.js, tests/wv-objectives-ui.test.cjs. Riesgo previsto: BAJO (aditivo, sigue patrón BL-084). Sin bump de versión. Carril [B].
 
 ## BLOCKED
 
