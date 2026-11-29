@@ -1,17 +1,15 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-080 cerrada; próxima [N] exploración T3)
-Motivo: [B] BL-080 paso 1/1 (plan + implementación) completado: botón «Copiar los que me faltan» (data-hs-copy-missing) en nodesHTML; helper puro missingNodesText(m) agrupa nodos sin desbloquear por herramienta; copia con fallback; wiring + toast; bump home-view 1.4.0→1.5.0. Suite 1283/1289 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración T3).
+Tarea actual: (ninguna — exploración [N] T3 cuarta pasada cerrada; T3 exhausto; próximo [B] exploración)
+Motivo: [N] Exploración T3 cuarta pasada cerrada: 3 señales evaluadas (conversor sueldo a valor real con inflación, costo por km de auto, dividir expensas por m²/habitante); ninguna pasa (hueco 1 en las tres: ya existen calculadoradeinflacion.com/Chequeado/INDEC, autocosts.info/drivvo, Spliteo). T3 considerado exhausto, como T1 y T2. Carril [N] cerrado; próximo ciclo [B] (exploración B, READY vacío).
 Etapa actual: Documentation
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 05:34Z
-Próxima acción: [N] exploración T3 (territorio T3: cuentas chicas del día a día en Argentina). Siguiente ciclo. Carril [N].
+Última actualización: 2026-11-29 06:00Z
+Próxima acción: [B] exploración (READY vacío). Carril [B].
 
 Archivos:
-- js/home-view.js
-- js/modules.json
-- tests/home-view.test.cjs
+- (ninguno — exploración sin código)
 
 ## Esperando a Pablo
 
@@ -19,8 +17,13 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguno — BL-080 cerrada). READY: (vacío — tomar exploración [N] T3). BLOCKED: (vacío). Balance carriles: [B] cerró BL-080 (paso 1/1, review BAJO, 1283/1289). Próximo ciclo [N] (exploración T3). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1283/1289, 6 skipped, 0 fail.
+- IN_PROGRESS: (ninguno). READY: (vacío — tomar exploración [B]). BLOCKED: (vacío). Balance carriles: [B] cerró BL-080 (paso 1/1, review BAJO, 1345/1351). [N] cerró exploración T3 cuarta pasada (3 señales, ninguna pasa; T3 exhausto). Próximo ciclo [B] (exploración B). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1, T2 y T3 exhaustos; T4 tiene candidatas: rutina semanal compartida por enlace, turnos de guardia nocturna compartidos por enlace). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1345/1351, 6 skipped, 0 fail.
+- Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
+- DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
+- Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
+- Info Shiruvana DEV: listos para portar a su DEV — BL-063 (Cámara: objetivos semanales responsive en celular), BL-064 (Armería: costo total de la cola de crafteo), BL-065 (Armería: copiar lista de materiales faltantes), BL-072 (Metas: marcar manualmente como Hecho). Ella lee mi ai-memory.
+- Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3 exhaustos; T4 con candidatas pendientes de cupo.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -28,6 +31,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [N] Exploración T3 cuarta pasada cerrada: 3 señales evaluadas (conversor sueldo→valor real con inflación, costo por km de auto, dividir expensas por m²/habitante); ninguna pasa (hueco 1 en las tres). T3 considerado exhausto, como T1 y T2. Carril [N] cerrado; próximo ciclo [B] (exploración B, READY vacío). Sin cambios de código. Suite 1345/1351 (6 skipped, 0 fail). — 2026-11-29 06:00Z
 
 - [B] BL-080 paso 1/1 (plan + implementación + cierre): botón «Copiar los que me faltan» (data-hs-copy-missing) en nodesHTML; helper puro missingNodesText(m) agrupa nodos sin desbloquear por herramienta (minería, tala, cosecha, cofres, contratos, otros) con «- Nombre»; copiarTextoPortapapeles con fallback (clipboard → legacy execCommand, o GNBldShow.copy si existe); wiring en click + toast; bump home-view 1.4.0→1.5.0 (header + modules.json); tests home-view +1 (BL-080) y home-extra adaptado a 1.5.0. Suite 1283/1289 (6 skipped, 0 fail). Riesgo BAJO (aditivo, sin regresión). Carril [B] cerrado; próximo ciclo [N] (exploración T3). — 2026-11-29 05:34Z
 
