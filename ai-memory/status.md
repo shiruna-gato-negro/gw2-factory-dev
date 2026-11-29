@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — exploración [B] cerrada)
-Motivo: Exploración [B] cerrada: 3 hallazgos → 3 tareas nuevas en READY, todas MEDIO (BL-078 Builds: buscar entre builds guardadas; BL-079 Raids: marcar toda el ala; BL-080 Heredad: copiar nodos que faltan). Carril [B]. Suite sin cambios de código (1339/1345, 6 skipped). F2c «Bóveda con criterio» cumple su criterio de salida (BL-075, BL-076 y BL-077 cerradas).
-Etapa actual: Documentation (cierre)
-Inicio: 2026-11-28
-Última actualización: 2026-11-29 00:41Z
-Próxima acción: tomar BL-078 (Builds → Mis builds: buscar entre las builds guardadas) por turno [B].
+Estado: EN_CURSO
+Tarea actual: BL-078 paso 1/3 (plan) — Builds → Mis builds: buscar entre las builds guardadas
+Motivo: Carril [B]. Plan escrito en backlog.md (IN_PROGRESS). Sin cambios de código.
+Etapa actual: Product (plan)
+Inicio: 2026-11-29
+Última actualización: 2026-11-29 01:00Z
+Próxima acción: BL-078 paso 2/3 — implementación (st.q, fold, viewHTML filtrado, input, wiring, CSS) + bump 1.5.0→1.6.0 + test de regresión.
 
 Archivos:
 - ai-memory/status.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: 3 (BL-078, BL-079, BL-080). BLOCKED: (vacío).
+- IN_PROGRESS: 1 (BL-078 paso 1/3). READY: 2 (BL-079, BL-080). BLOCKED: (vacío).
 - Balance carriles: [B] exploración cerrada (BL-078/079/080 en READY); [N] hizo 7 ciclos (T4 segunda pasada, T1 tercera pasada, T2 tercera pasada, T3 tercera pasada, T4 tercera pasada, OP-003 PROTOTIPO, T2 cuarta pasada). Orden v10 (5 pasos) cerrada. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T1 y T2 considerados exhaustos; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1276/1282, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.

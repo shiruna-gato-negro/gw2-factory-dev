@@ -4,9 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — hoy la pestaña Mis builds lista todas las builds guardadas sin búsqueda ni filtro; con más de una docena el jugador no encuentra la que quiere. Agregar un campo de búsqueda que filtre por nombre, profesión o notas (sin tildes ni mayúsculas), sin pedidos nuevos. — 2026-11-28
-    Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.
-
 - [BL-079] [MEDIO] Raids → Encuentros: marcar todos los encuentros de un ala como hechos de una vez — hoy cada encuentro se marca a mano (botón por encuentro); al limpiar un ala el jugador toca 4 o 5 botones. Agregar un botón «Marcar toda el ala» por ala que ponga la marca de esta semana a todos los encuentros de esa ala (y «Desmarcar toda el ala» para deshacer), sin cambiar la marca individual. — 2026-11-28
     Qué ve el jugador: en Raids → Encuentros, un botón por ala para marcar o desmarcar de una vez todos sus encuentros de esta semana, además del botón individual.
 
@@ -15,7 +12,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-## BLOCKED
+- [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — IN_PROGRESS paso 1/3 (plan). Agregar campo de búsqueda que filtre por nombre, profesión o notas (sin tildes ni mayúsculas). — 2026-11-28
+    Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.
+    Pasos (3):
+    - Paso 1/3 (este ciclo): plan. Leído bld-mine.js (viewHTML, paint, render, onClick) y patrón fold de acc-view.js (NFD + strip diacríticos). Contrato: estado st.q (string); helper fold(s) = lower + NFD + strip; viewHTML filtra list por fold(title) + fold(PROF_ES[prof]) + fold(notes); input #bldMineQ con data-mine-f="q", debounce 200 ms como bld-lib; mensaje "No hay builds con esa búsqueda." si el filtrado queda vacío y q no vacío; contador "X de Y builds guardadas" solo cuando filtra, sino "Y builds guardadas". Sin cambios de código.
+    - Paso 2/3: implementación (st.q, fold, viewHTML filtrado, input, wiring input, CSS mínimo) + bump versión 1.5.0→1.6.0 (header + modules.json) + test de regresión en tests/bld-rows.test.cjs o bld-lib.test.cjs.
+    - Paso 3/3: review + cierre (riesgo BAJO esperado; aditivo).## BLOCKED
 
 ## CANCELLED
 
