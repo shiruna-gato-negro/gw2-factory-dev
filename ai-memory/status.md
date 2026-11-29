@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna) — exploración B cerrada (3 tareas MEDIO nuevas en READY: BL-087, BL-088, BL-089)
-Motivo: Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-087 Cámara Compras fijadas mobile cards; BL-088 Raids copiar encuentros pendientes; BL-089 Cámara Objetivos buscador). Sin cambios de código. Carril [B] cerrado; próximo ciclo [B] (BL-087 paso 1/3 plan) por alternancia ([N] bloqueado por cupo 5/5 + territorios exhaustos → Acción Pablo vigente). Suite 1295/1301 (6 skipped, 0 fail).
-Etapa actual: Documentation
+Estado: IN_PROGRESS
+Tarea actual: BL-087 paso 1/3 (plan) — Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular
+Motivo: READY tenía BL-087; plan de 3 pasos escrito en backlog.md (cardsHTML por cuenta + integración en matrixHTML + CSS responsive + tests BL-087). Sin código. Sigue patrón BL-063/BL-086.
+Etapa actual: Product/Architecture (plan)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 16:30Z
-Próxima acción: [B] BL-087 paso 1/3 (plan) — Cámara Compras fijadas: adaptar la matriz a tarjetas en el celular. Carril [B] (alternancia: [N] bloqueado por cupo 5/5 + territorios exhaustos → Acción Pablo vigente).
+Última actualización: 2026-11-29 17:03Z
+Próxima acción: BL-087 paso 2/3 (implementación): cardsHTML + integración en matrixHTML + CSS responsive (.wvp-wrap oculto / .wvp-cards visible bajo 900px).
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguno). READY: BL-087, BL-088, BL-089 (3 MEDIO, exploración B 2026-11-29). BLOCKED: (vacío). BL-086 cerrada (paso 3/3 review + cierre, riesgo BAJO, sin bump, suite 1295/1301). Balance carriles: [B] exploración B cerrada (3 tareas MEDIO nuevas); [N] bloqueado por cupos 5/5 + territorios exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-087 (paso 1/3 plan cerrado; paso 2/3 pendiente). READY: BL-088, BL-089 (2 MEDIO). BLOCKED: (vacío). BL-086 cerrada (paso 3/3 review + cierre, riesgo BAJO, sin bump, suite 1295/1301). Balance carriles: [B] exploración B cerrada (3 tareas MEDIO nuevas); [N] bloqueado por cupos 5/5 + territorios exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1295/1301, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -32,6 +32,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-087 paso 1/3 (plan): plan escrito en backlog.md (cardsHTML por cuenta + integración en matrixHTML + CSS responsive + tests BL-087). Sin código. Carril [B]. Suite sin cambios (1295/1301, 6 skipped, 0 fail). Próximo: paso 2/3 implementación. — 2026-11-29 17:03Z
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-087 Cámara Compras fijadas mobile cards; BL-088 Raids copiar encuentros pendientes; BL-089 Cámara Objetivos buscador). Sin cambios de código. Suite 1295/1301 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] (BL-087 paso 1/3 plan). — 2026-11-29 16:30Z
 

@@ -2,9 +2,6 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-- [BL-087] [MEDIO] Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular — plan de 3 pasos: cardsHTML por cuenta (nombre, tag, AA disponible, reservada, balance y lista de fijados con estado) + integración en viewHTML (ocultar tabla/mostrar tarjetas bajo 900px) + tests BL-087. Sigue el patrón de BL-063/BL-086. — 2026-11-29
-    Qué ve el jugador: en Compras fijadas, en el celular ve una tarjeta por cuenta con sus fijados y el AA disponible, en vez de una matriz que hay que deslizar horizontalmente.
-
 - [BL-088] [MEDIO] Raids → Encuentros: copiar la lista de encuentros que me faltan esta semana — plan de 2 pasos: helper puro missingEncountersText (ala + nombre por cada encuentro no completado) + botón «Copiar los que me faltan» (data-rv-copy-missing) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-29
     Qué ve el jugador: en Raids → Encuentros, un botón que copia al portapapeles la lista de encuentros pendientes (ala + nombre) para compartirla con el grupo o tenerla a mano.
 
@@ -13,7 +10,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(none)
+- [BL-087] [MEDIO] Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular — plan (paso 1/3). Patrón BL-063/BL-086 (wv-objectives/inv-multi): envolver la tabla en `.wvp-wrap` (ya existe) y agregar `.wvp-cards` con una tarjeta por cuenta (nombre, tag, AA disponible, reservada, balance y lista de fijados con estado) para pantallas angostas; CSS oculta la tabla y muestra las tarjetas bajo `@media (max-width:900px)`; función pura `cardsHTML(rows, cols, all, selFp)` exportada en `root.WVPurchasesView` (testeable). Pasos:
+  - Paso 2/3 (implementación): cardsHTML + integración en `matrixHTML` (`.wvp-wrap` + `.wvp-cards`) + CSS (`.wvp-cards`, `.wvp-card`, `.wvp-card-head`, `.wvp-card-row`, `.wvp-card-val`, `.wvp-card-*`) + foco/aria; sin cambio de versión (BL-063 no bump).
+  - Paso 3/3 (review + cierre): test BL-087 en `tests/wv-purchases-view.test.cjs` (cardsHTML presente en matrixHTML, CSS media oculta tabla/muestra tarjetas, contraste themes sigue solo `--tx-1`/`--tx-2`), revisión riesgo BAJO, suite completa.
+  Carril [B]. Próximo: paso 2/3 implementación.
+    Qué ve el jugador: en Compras fijadas, en el celular ve una tarjeta por cuenta con sus fijados y el AA disponible, en vez de una matriz que hay que deslizar horizontalmente.
 
 
 ## BLOCKED
