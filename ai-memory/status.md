@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (sin IN_PROGRESS)
-Motivo: [B] exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-084 Raids buscador encuentro/ala, BL-085 Metas marcar en bloque por expansión, BL-086 Inventario Multicuenta responsive). Carril [N] sigue bloqueado hasta Acción Pablo. Próximo ciclo [N] (exploración N, cupo de fichas lleno → Acción Pablo).
-Etapa actual: (cierre)
+Estado: EN_CURSO
+Tarea actual: BL-084 paso 1/3 (plan) - Raids -> Encuentros: buscador por nombre
+Motivo: [N] bloqueado (cupos 5/5 + territorios exhaustos); tomo [B] BL-084 de READY por regla v4 (no frenarse). Paso 1/3 = plan, sin codigo.
+Etapa actual: Product (plan)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 10:45Z
-Próxima acción: [N] exploración N (cupos llenos → Acción Pablo; T1/T2/T3 exhaustos, T4 no productivo bajo restricciones). Si no hay cupo, anotar candidatas pendientes. Carril [B] tiene READY con BL-084/085/086.
+Última actualización: 2026-11-29 11:05Z
+Próxima acción: BL-084 paso 2/3 (implementación) en próximo ciclo [B]. [N] sigue bloqueado hasta Acción Pablo (cupos).
 
 Archivos:
 - (sin cambios de código: solo ai-memory/backlog.md y ai-memory/status.md)
@@ -17,7 +17,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: BL-084, BL-085, BL-086 (3 MEDIO, todos [B]). BLOCKED: (vacío). Balance carriles: [B] cerró BL-083 y exploración B (BL-084/085/086). [N] cerró exploración T4 cuarta pasada (bloqueado hasta Acción Pablo). Próximo ciclo [N] (exploración N). (sin señales nuevas; carril [N] bloqueado hasta Acción Pablo). Próximo ciclo [N] (exploración N). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-084 (paso 1/3 plan). READY: BL-085, BL-086 (2 MEDIO, todos [B]). BLOCKED: (vacío). Balance carriles: [B] cerró BL-083 y exploración B (BL-084/085/086). [N] cerró exploración T4 cuarta pasada (bloqueado hasta Acción Pablo). Próximo ciclo [N] (exploración N). (sin señales nuevas; carril [N] bloqueado hasta Acción Pablo). Próximo ciclo [N] (exploración N). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1348/1354, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -110,3 +110,4 @@ Archivos:
 - Exploración [N] T1 tercera pasada cerrada: 14 señales evaluadas, ninguna pasa filtro/puntaje (IA paga, cuenta/servidor, nicho bajo o cubierta). Límite 5 fichas vigente → Acción Pablo. Suite sin cambios (1328/1334, 6 skipped). Próximo ciclo [B] (BL-071). — 2026-11-27 07:04Z
 
 - BL-070 paso 3/3 (review + cierre): riesgo BAJO, CSS aditivo, sin regresión. Suite 1328/1334 (6 skipped), 0 fail. Carril [B] cerrado; próximo ciclo [N]. — 2026-11-27 06:32Z
+
