@@ -9,12 +9,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-079] [MEDIO] Raids → Encuentros: marcar todos los encuentros de un ala como hechos de una vez — hoy cada encuentro se marca a mano (botón por encuentro); al limpiar un ala el jugador toca 4 o 5 botones. Agregar un botón «Marcar toda el ala» por ala que ponga la marca de esta semana a todos los encuentros de esa ala (y «Desmarcar toda el ala» para deshacer), sin cambiar la marca individual. — 2026-11-28
-    Qué ve el jugador: en Raids → Encuentros, un botón por ala para marcar o desmarcar de una vez todos sus encuentros de esta semana, además del botón individual.
-    Plan (3 pasos):
-    - Paso 1/3 (plan): escrito 2026-11-29 04:00Z. Sin código.
-    - Paso 2/3 (implementación): HECHO 2026-11-29 04:34Z. stateOf con prioridad de marcas; applyMarks bulk; botón en groupHTML; wiring; 4 tests nuevos; bump 1.7.0→1.7.1; size-budget registra advertencia. Suite 1282/1288.
-    - Paso 3/3 (review + cierre): pendiente.
+(none)
 
 ## BLOCKED
 
@@ -25,6 +20,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-079] [MEDIO] Raids → Encuentros: marcar todos los encuentros de un ala como hechos de una vez — cerrada. Paso 3/3 (review + cierre): riesgo BAJO — cambio aditivo, sin regresión. stateOf con prioridad de marcas manuales (hand gana sobre la API); applyMarks bulk (agrega/quita ids, reset semanal); botón «Marcar toda el ala»/«Desmarcar toda el ala» por grupo (data-rv-markall) con label dinámico; wiring markAll + focusKey; 4 tests nuevos; bump raids-view 1.7.0→1.7.1 (header + modules.json + size-budget advertencia). Suite 1344/1350 (6 skipped, 0 fail). Versión raids-view 1.7.1. Carril [B] cerrado; próximo ciclo [B] (BL-080). — 2026-11-29
+    Qué ve el jugador: en Raids → Encuentros, un botón por ala para marcar o desmarcar de una vez todos sus encuentros de esta semana, además del botón individual.
 
   - [BL-078] [MEDIO] Builds → Mis builds: buscar entre las builds guardadas — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, sin regresión). Implementación (paso 2/3): st.q, fold(s)=lower+NFD+strip, viewHTML filtra list por fold(title)+fold(PROF_ES[prof])+fold(notes), input #bldMineQ (data-mine-f="q", debounce 200 ms), mensaje "No hay builds con esa búsqueda." si el filtrado queda vacío y q no vacío, contador "X de Y builds guardadas" solo al filtrar (sino "Y builds guardadas"). Bump bld-mine 1.5.0→1.6.0 (header + modules.json). Test de regresión BL-078 en tests/bld-rows.test.cjs (fold + filtrado por nombre/profesión/notas + contador + mensaje vacío). Suite 1340/1346 (6 skipped, 0 fail). Versión bld-mine 1.6.0. Carril [B] cerrado; próximo ciclo [N] (exploración T3). — 2026-11-29
     Qué ve el jugador: en Mis builds, un buscador que deja solo las builds cuyo nombre, profesión o notas coinciden, para encontrar rápido la que quiere.

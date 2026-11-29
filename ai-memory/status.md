@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: [B] BL-079 paso 2/3 (implementación) — Raids → Encuentros: marcar toda el ala.
-Motivo: stateOf con prioridad de marcas (hand gana sobre la API); applyMarks bulk; botón «Marcar toda el ala»/«Desmarcar toda el ala» por grupo (data-rv-markall); wiring + focusKey; tests nuevos (4). Suite 1282/1288 verde; riesgo BAJO.
-Etapa actual: Development
+Estado: EN_ESPERA
+Tarea actual: (ninguna — BL-079 cerrada; próxima [B] BL-080)
+Motivo: [B] BL-079 paso 3/3 (review + cierre) completado: riesgo BAJO, sin regresión; suite 1344/1350 (6 skipped, 0 fail). Carril [B]. Próximo ciclo toma BL-080 (paso 1 plan).
+Etapa actual: Documentation
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 04:34Z
-Próxima acción: [B] BL-079 paso 3/3 (review + cierre): suite completa, review riesgo, commit final. Carril [B].
+Última actualización: 2026-11-29 05:05Z
+Próxima acción: [B] BL-080 paso 1/1 (plan + implementación): Heredad → Nodos: copiar la lista de nodos que me faltan desbloquear. Siguiente ciclo. Carril [B].
 
 Archivos:
 - js/raids-view.js
@@ -19,8 +19,8 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-079 (paso 1/3 plan). READY: 1 (BL-080) — carril [B]. BLOCKED: (vacío). Balance carriles: [N] cerró OP-006 prototipo (paso 3/3, review BAJO, 27/27 laboratorio). Próximo ciclo [B] (BL-079 paso 2/3). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 ahora PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1282/1288, 6 skipped, 0 fail.
+- IN_PROGRESS: (ninguno — BL-079 cerrada). READY: 1 (BL-080) — carril [B]. BLOCKED: (vacío). Balance carriles: [B] cerró BL-079 (paso 3/3, review BAJO, 1344/1350). Próximo ciclo [B] (BL-080). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1344/1350, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -28,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-079 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sin regresión); stateOf con prioridad de marcas; applyMarks bulk; botón «Marcar toda el ala»/«Desmarcar toda el ala» por grupo (data-rv-markall); wiring + focusKey; 4 tests nuevos; bump raids-view 1.7.0→1.7.1. Suite 1344/1350 (6 skipped, 0 fail). Versión raids-view 1.7.1. Carril [B] cerrado; próximo ciclo [B] (BL-080). — 2026-11-29 05:05Z
 
 - [B] BL-079 paso 2/3 (implementación): stateOf con prioridad de marcas; applyMarks bulk; botón «Marcar toda el ala»/«Desmarcar toda el ala» por grupo (data-rv-markall); wiring + focusKey; 4 tests nuevos; bump versión 1.7.0→1.7.1; size-budget registra raids-view.js en advertencia. Suite 1282/1288 (6 skipped, 0 fail). Riesgo BAJO. Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-29 04:34Z
 
