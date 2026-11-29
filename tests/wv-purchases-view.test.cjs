@@ -204,3 +204,18 @@ test('BL-069: cabeceras de 5 indicadores colapsan a 2 cols en el celular', () =>
   assert.match(V.CSS, /\.wvp-acc\{position:sticky;left:0/);
   assert.match(V.CSS, /\.wvp-step button\{width:36px;height:36px\}/, 'botones de 36 px en el celular');
 });
+
+test('BL-087: en pantallas angostas la matriz se ve como tarjetas por cuenta (tabla en escritorio)', () => {
+  const a = accounts();
+  const cols = V.itemColumns(a, metaOf);
+  const rows = V.arrangeRows(a, { sort: 'keys' });
+  const h = V.matrixHTML(rows, cols, a, 'K2-b…2222');
+  assert.match(h, /<div class="wvp-wrap">/, 'la tabla se mantiene para escritorio');
+  assert.match(h, /<div class="wvp-cards">/, 'hay tarjetas para celular');
+  assert.match(h, /<article class="wvp-card"/, 'una tarjeta por cuenta');
+  assert.match(h, /wvp-card-row/);
+  const cards = V.cardsHTML(rows, cols, a, 'K2-b…2222');
+  assert.match(cards, /Alter\.5678/);
+  assert.match(V.CSS, /\.wvp-cards\{display:none/, 'tarjetas ocultas en escritorio');
+  assert.match(V.CSS, /\.wvp-wrap\{display:none\}\.wvp-cards\{display:block\}/, 'en móvil se oculta la tabla y se muestran las tarjetas');
+});

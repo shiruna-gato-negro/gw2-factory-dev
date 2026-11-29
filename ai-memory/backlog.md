@@ -10,13 +10,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-087] [MEDIO] Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular — plan (paso 1/3). Patrón BL-063/BL-086 (wv-objectives/inv-multi): envolver la tabla en `.wvp-wrap` (ya existe) y agregar `.wvp-cards` con una tarjeta por cuenta (nombre, tag, AA disponible, reservada, balance y lista de fijados con estado) para pantallas angostas; CSS oculta la tabla y muestra las tarjetas bajo `@media (max-width:900px)`; función pura `cardsHTML(rows, cols, all, selFp)` exportada en `root.WVPurchasesView` (testeable). Pasos:
-  - Paso 2/3 (implementación): cardsHTML + integración en `matrixHTML` (`.wvp-wrap` + `.wvp-cards`) + CSS (`.wvp-cards`, `.wvp-card`, `.wvp-card-head`, `.wvp-card-row`, `.wvp-card-val`, `.wvp-card-*`) + foco/aria; sin cambio de versión (BL-063 no bump).
-  - Paso 3/3 (review + cierre): test BL-087 en `tests/wv-purchases-view.test.cjs` (cardsHTML presente en matrixHTML, CSS media oculta tabla/muestra tarjetas, contraste themes sigue solo `--tx-1`/`--tx-2`), revisión riesgo BAJO, suite completa.
-  Carril [B]. Próximo: paso 2/3 implementación.
-    Qué ve el jugador: en Compras fijadas, en el celular ve una tarjeta por cuenta con sus fijados y el AA disponible, en vez de una matriz que hay que deslizar horizontalmente.
-
-
 ## BLOCKED
 
 ## CANCELLED
@@ -26,6 +19,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-087] [MEDIO] Cámara del Brujo → Compras fijadas: adaptar la matriz a tarjetas en el celular — cerrada. Paso 2/3 (implementación): cardsHTML(rows, cols, all, selFp) + integración en matrixHTML (.wvp-wrap + .wvp-cards) + CSS (.wvp-cards display:none por defecto; .wvp-wrap{display:none}.wvp-cards{display:block} bajo 900px) + estilos de tarjeta. Paso 3/3 (review + cierre): test BL-087 en tests/wv-purchases-view.test.cjs (cardsHTML presente en matrixHTML, CSS media oculta tabla/muestra tarjetas); contraste themes sigue solo --tx-1/--tx-2 (wv-camara-a11y). Sin bump de versión (BL-063 no bump); versión wv-purchases-view 1.0.0. Suite 1296/1302 (6 skipped, 0 fail). Riesgo BAJO: aditivo, sigue patrón BL-063/BL-086, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-088). — 2026-11-29
+    Qué ve el jugador: en Compras fijadas, en el celular ve una tarjeta por cuenta con sus fijados y el AA disponible, en vez de una matriz que hay que deslizar horizontalmente.
 
   - [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-063, sin regresión); test BL-086 en tests/inv-multi.test.cjs (cardsHTML presente en html, CSS media oculta tabla/muestra tarjetas, contraste themes solo --tx-1/--tx-2); sin bump de versión (BL-063 no bump); suite 1295/1301 (6 skipped, 0 fail). Versión inv-multi sin cambio. Carril [B] cerrado. — 2026-11-29
     Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.

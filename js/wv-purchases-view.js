@@ -225,6 +225,59 @@
     return h + '</td>';
   }
 
+  // Tarjetas por cuenta para pantallas angostas (BL-087): una tarjeta por cuenta con
+  // nombre, tag, AA disponible, reservada, balance y la lista de fijados con estado.
+  function cardsHTML(rows, cols, all, selFp) {
+    var h = ['<div class="wvp-cards">'];
+    if (!cols || !cols.length) { h.push('<p class="wvp-empty">Todavía no fijaste compras en ninguna cuenta.</p></div>'); return h.join(''); }
+    if (!rows || !rows.length) { h.push('<p class="wvp-empty">Ninguna cuenta coincide.</p></div>'); return h.join(''); }
+    rows.forEach(function (a) {
+      var k = accountNumbers(a);
+      h.push('<article class="wvp-card' + (a.error ? ' wvp-card--err' : '') + '">');
+      h.push('<header class="wvp-card-head">');
+      h.push('<img src="' + esc(accountIcon(a.tag, a.token)) + '" alt="" width="24" height="24" loading="lazy">');
+      h.push('<span class="wvp-card-name">' + esc(a.name) + (TAG_LABEL[a.tag] ? '<small>' + TAG_LABEL[a.tag] + '</small>' : '') +
+        (a.fp === selFp ? '<small class="wvp-sel-acc">seleccionada</small>' : '') + '</span>');
+      h.push('<span class="wvp-card-val">' + (a.error ? '—' : aa(k.avail)) + '</span>');
+      h.push('</header>');
+      if (a.error) { h.push('<p class="wvp-warn">No se pudo leer</p>'); }
+      else {
+        h.push('<p class="wvp-card-sum"><small>AA disponible: ' + aa(k.avail) + ' · Reservada: ' + aa(k.reserved) + ' · Balance: ' +
+          '<span class="' + (k.diff < 0 ? 'wvp-bad' : 'wvp-good') + '">' + aa(k.diff, true) + '</span></small></p>');
+        h.push('<ul class="wvp-card-list">');
+        cols.forEach(function (c) {
+          var pinned = !!(a.pinned || {})[c.id], row = pinned ? findRow(a.rows, c.id) : null;
+          h.push('<li class="wvp-card-row">');
+          h.push('<span class="wvp-card-item">' + (c.icon ? '<img src="' + esc(c.icon) + '" alt="" width="18" height="18" loading="lazy">' : '') + esc(c.name) + '</span>');
+          if (!pinned || !row) {
+            var why = pinned ? 'No está en la tienda' : 'No fijado';
+            h.push('<span class="wvp-card-st wvp-mut">' + why + '</span>');
+          } else {
+            var n = units(row, a.marks);
+            if (n.limit == null) {
+              h.push('<span class="wvp-card-st">' + n.api + ' / ∞</span>');
+            } else {
+              h.push('<span class="wvp-card-st' + (n.done ? ' wvp-ok' : '') + '">' + n.api + (n.marked ? '<em>+' + n.marked + '</em>' : '') + ' / ' + n.limit +
+                (n.done ? ' Completo' : '') + '</span>');
+              if (!n.apiFull) {
+                var ids = ' data-fp="' + esc(a.fp) + '" data-id="' + esc(c.id) + '"';
+                h.push('<span class="wvp-step" role="group" aria-label="Compras marcadas por vos: ' + esc(c.name) + ' en ' + esc(a.name) + '">' +
+                  '<button type="button" data-wvp-step="-1"' + ids + ' aria-label="Una menos"' + (n.marked <= 0 ? ' disabled' : '') + '>−</button>' +
+                  '<output aria-live="polite">' + n.marked + '</output>' +
+                  '<button type="button" data-wvp-step="1"' + ids + ' aria-label="Una más"' + (n.marked >= n.max ? ' disabled' : '') + '>+</button></span>');
+              }
+            }
+          }
+          h.push('</li>');
+        });
+        h.push('</ul>');
+      }
+      h.push('</article>');
+    });
+    h.push('</div>');
+    return h.join('');
+  }
+
   function matrixHTML(rows, cols, all, selFp) {
     if (!cols.length) {
       return '<div class="wvp-empty"><p>Todavía no fijaste compras en ninguna cuenta: fijalas con ★ en la Tienda.</p>' +
@@ -261,7 +314,7 @@
       h.push('<td class="wvp-c">' + (t.left ? '<b>' + plural(t.left, 'compra', 'compras') + '</b><small>' + aa(t.aa) + ' · ' + plural(t.accounts, 'cuenta', 'cuentas') + '</small>'
         : '<b class="wvp-ok">Completo</b>') + '</td>');
     });
-    h.push('<td></td></tr></tfoot></table></div>');
+    h.push('<td></td></tr></tfoot></table></div>' + cardsHTML(rows, cols, all, selFp));
     return h.join('');
   }
 
@@ -326,6 +379,21 @@
     '.wvp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--bd-2);box-sizing:border-box;margin-right:6px;vertical-align:middle}',
     '.wvp-dot--on{background:var(--color-green,#3CC48A);border-color:var(--color-green,#3CC48A)}',
     '.wvp-wrap{overflow-x:auto;border:1px solid var(--bd-1);border-radius:12px;background:var(--bg-1)}',
+    '.wvp-cards{display:none;margin:0}',
+    '.wvp-card{border:1px solid var(--bd-1);border-radius:12px;background:var(--bg-1);padding:10px 12px;margin:0 0 10px}',
+    '.wvp-card--err{border-color:var(--color-amber,#F2B94B)}',
+    '.wvp-card-head{display:flex;align-items:center;gap:10px;margin:0 0 6px}',
+    '.wvp-card-head img{border-radius:6px;flex-shrink:0}',
+    '.wvp-card-name{flex:1;min-width:0;font-weight:600;color:var(--tx-1)}',
+    '.wvp-card-name small{display:block;font-size:.7rem;color:var(--tx-2);font-weight:500}',
+    '.wvp-card-val{font-size:1.05rem;font-weight:700;color:var(--tx-1);white-space:nowrap}',
+    '.wvp-card-sum{margin:0 0 8px;font-size:.78rem;color:var(--tx-2)}',
+    '.wvp-card-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}',
+    '.wvp-card-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--bd-1);padding:4px 0}',
+    '.wvp-card-item{display:flex;gap:6px;align-items:center;min-width:0;font-size:.84rem;color:var(--tx-1);flex:1 1 120px}',
+    '.wvp-card-item img{border-radius:6px;flex-shrink:0}',
+    '.wvp-card-st{font-size:.84rem;color:var(--tx-1);font-variant-numeric:tabular-nums}',
+    '.wvp-card-st em{font-style:normal;color:#9B7BFF;font-weight:700}',
     '.wvp-t{border-collapse:separate;border-spacing:0;width:100%;font-size:.84rem}',
     '.wvp-t th,.wvp-t td{border-bottom:1px solid var(--bd-1);padding:8px 10px;color:var(--tx-1);vertical-align:middle}',
     '.wvp-t thead th{vertical-align:bottom;font-weight:500;font-size:.72rem;color:var(--tx-2)}',
@@ -350,7 +418,7 @@
     '.wvp button:focus-visible,.wvp select:focus-visible,.wvp input:focus-visible{outline:2px solid var(--acc-1);outline-offset:2px}',
     '@media (max-width:900px){.wvp-stats{grid-template-columns:1fr 1fr;gap:6px}.wvp-st{padding:8px 10px}.wvp-st b{font-size:1.05rem}',
     '.wvp-chip,.wvp-q{min-height:40px}.wvp-q{flex:1 1 100%}.wvp-sync{margin-left:0;flex-basis:100%}.wvp-acc{min-width:128px}',
-    '.wvp-step button{width:36px;height:36px}.wvp-menu{min-width:240px}}',
+    '.wvp-step button{width:36px;height:36px}.wvp-menu{min-width:240px}.wvp-wrap{display:none}.wvp-cards{display:block}}',
     '@media (max-width:720px){.wvp-stats{grid-template-columns:1fr 1fr;gap:6px}.wvp-st{padding:8px 10px}.wvp-st b{font-size:1.05rem}}'
   ].join('\n');
 
@@ -359,6 +427,6 @@
     esc: esc, fmtInt: fmtInt, plural: plural, fpToken: fpToken, units: units, findRow: findRow,
     accountNumbers: accountNumbers, summarize: summarize, itemColumns: itemColumns, itemTotals: itemTotals,
     arrangeRows: arrangeRows, accountIcon: accountIcon, statsHTML: statsHTML, toolHTML: toolHTML, onlineHTML: onlineHTML,
-    cellHTML: cellHTML, matrixHTML: matrixHTML, undoHTML: undoHTML, viewHTML: viewHTML, CSS: CSS
+    cellHTML: cellHTML, matrixHTML: matrixHTML, cardsHTML: cardsHTML, undoHTML: undoHTML, viewHTML: viewHTML, CSS: CSS
   };
 })(typeof window !== 'undefined' ? window : this);
