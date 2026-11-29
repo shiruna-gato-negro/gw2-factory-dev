@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna en curso)
-Motivo: OP-006 prototipo cerrado (paso 3/3): vitrina + README + PROTOTIPO + review BAJO. Suite laboratorio 27/27 verde.
-Etapa actual: Documentation
+Estado: EN_CURSO
+Tarea actual: [B] BL-079 paso 1/3 (plan) — Raids → Encuentros: marcar toda el ala.
+Motivo: Plan escrito en backlog.md (3 pasos). Sin código este ciclo.
+Etapa actual: Architecture
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 03:32Z
-Próxima acción: [B] BL-079 paso 1/3 (plan) — Raids → Encuentros: marcar toda el ala. Carril [B] por alternancia.
+Última actualización: 2026-11-29 04:00Z
+Próxima acción: [B] BL-079 paso 2/3 (implementación) — stateOf con prioridad de marcas + botón «Marcar toda el ala» por grupo. Carril [B].
 
 Archivos:
 - ai-memory/status.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: 2 (BL-079, BL-080) — carril [B]. BLOCKED: (vacío). Balance carriles: [N] cerró OP-006 prototipo (paso 3/3, review BAJO, 27/27 laboratorio). Próximo ciclo [B] (BL-079). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 ahora PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-079 (paso 1/3 plan). READY: 1 (BL-080) — carril [B]. BLOCKED: (vacío). Balance carriles: [N] cerró OP-006 prototipo (paso 3/3, review BAJO, 27/27 laboratorio). Próximo ciclo [B] (BL-079 paso 2/3). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 ahora PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1340/1346, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -27,6 +27,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] BL-079 paso 1/3 (plan): leído js/raids-view.js y tests; plan de 3 pasos escrito en backlog.md (stateOf con prioridad de marcas + botón «Marcar toda el ala» por grupo + wiring + bump versión). Sin código. Suite sin cambios (1278/1284, 6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 04:00Z
 
 - [N] OP-006 prototipo paso 3/3 (revisión + cierre): suite laboratorio 27/27 verde; review riesgo BAJO; tarjeta en vitrina laboratorio/index.html; README actualizado (comando `node --test`); OP-006 marcada PROTOTIPO. Prototipos activos: 2 (OP-003, OP-006). Carril [N] cerrado; próximo ciclo [B] (BL-079). — 2026-11-29 03:32Z
 
