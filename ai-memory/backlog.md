@@ -8,11 +8,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — implementación (paso 2/3). Patrón BL-063 (wvd): envolver la tabla en `.im-wrap` (ya existe) y agregar `.im-cards` con una tarjeta por cuenta (nombre, tag, valor y lista de ítems con cantidad + botón `data-im-cell` para «dónde está») para pantallas angostas; CSS oculta la tabla y muestra las tarjetas bajo `@media (max-width:900px)`; función pura `cardsHTML(s, T)` exportada en `_pure` (testeable). Pasos:
-  - Paso 2/3 (implementación): cardsHTML + integración en `html()` + CSS (`.im-cards`, `.im-card`, `.im-card-head`, `.im-card-row`, `.im-card-val`, `.im-card-where`) + foco/aria; sin cambio de versión (BL-063 no bump). Hecho (suite 1295/1301).
-  - Paso 3/3 (review + cierre): test BL-086 en `tests/inv-multi.test.cjs` (cardsHTML presente en html, CSS media oculta tabla/muestra tarjetas, contraste themes sigue solo `--tx-1`/`--tx-2`), revisión riesgo BAJO, suite completa.
-  Carril [B]. Próximo: paso 3/3 review + cierre.
-    Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.
+(none)
 
 
 ## BLOCKED
@@ -24,6 +20,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-063, sin regresión); test BL-086 en tests/inv-multi.test.cjs (cardsHTML presente en html, CSS media oculta tabla/muestra tarjetas, contraste themes solo --tx-1/--tx-2); sin bump de versión (BL-063 no bump); suite 1295/1301 (6 skipped, 0 fail). Versión inv-multi sin cambio. Carril [B] cerrado. — 2026-11-29
+    Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.
 
   - [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — cerrada. Paso 3/3 review + cierre: riesgo BAJO (aditivo, sigue patrón BL-079, sin regresión); tests de regresión (etiqueta dinámica «Marcar todas»/«Deshacer todas», ausencia sin expansión/sin metas, mixto); bump meta.js 4.0.2→4.0.3 (header + index.html cache-bust); techo size-budget meta.js sin cambio (70342 B); suite 1294/1300 (6 skipped, 0 fail). Versión meta.js 4.0.3. Carril [B] cerrado; próximo ciclo [B] (BL-086). — 2026-11-29
     Qué ve el jugador: en Metas → Todas, un botón por expansión para marcar o desmarcar como hechas de una vez todas las metas de ese grupo, además del botón individual.
