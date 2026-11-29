@@ -1,17 +1,16 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna) — BL-078 cerrada; READY tiene BL-079 y BL-080 (carril [B]).
-Motivo: Carril [B]. BL-078 paso 3/3 (review + cierre) completado: riesgo BAJO, test de regresión agregado, suite 1340/1346 (6 skipped, 0 fail). Próximo ciclo por alternancia estricta es [N]: exploración T3 (cuotas calculator candidata) porque READY [N] está vacío.
-Etapa actual: Documentation
+Estado: EN_CURSO
+Tarea actual: [N] OP-006 prototipo paso 1/3 (plan) — probabilidad de cartas (hipergeométrica), T2.
+Motivo: Carril [N] por alternancia. Cupo 5/5 lleno y hay 2 fichas (OP-006, OP-007) listas para prototipar con slot disponible (1/2 prototipos activos); decidí prototipar OP-006 (T2, más simple y testeable) en lugar de re-explorar T3. Paso 1 = solo plan: API de calc.js + casos de test + UI + archivos, anotados en OP-006.md. Sin código. Suite gw2-factory-dev 1340/1346 (sin cambios).
+Etapa actual: Architecture
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 02:05Z
-Próxima acción: exploración [N] T3 (cuotas calculator) — abrir ficha si pasa filtro+puntaje (cupo 5/5 sigue lleno → Acción Pablo); si no, seguir explorando T3. BL-079 y BL-080 quedan en READY para el próximo ciclo [B].
+Última actualización: 2026-11-29 02:30Z
+Próxima acción: paso 2/3 implementar calc.js + tests/calc.test.cjs + index.html + styles.css + app.js en laboratorio/probabilidad-cartas/, luego paso 3/3 vitrina + README + marcar PROTOTIPO.
 
 Archivos:
 - ai-memory/status.md
-- ai-memory/backlog.md
-- tests/bld-rows.test.cjs
+- ai-memory/oportunidades/OP-006.md
 
 ## Esperando a Pablo
 
@@ -19,8 +18,8 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: 0. READY: 2 (BL-079, BL-080). BLOCKED: (vacío).
-- Balance carriles: [B] cerró BL-078 (paso 3/3, review + cierre, riesgo BAJO). [N] hizo 7 ciclos. Próximo ciclo [N] (alternancia). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007); OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: OP-006 prototipo paso 1/3 (plan) — carril [N]. READY: 2 (BL-079, BL-080) — carril [B]. BLOCKED: (vacío).
+- Balance carriles: [B] cerró BL-078 (paso 3/3, review + cierre, riesgo BAJO). [N] hizo 7 ciclos y ahora prototipa OP-006 (paso 1/3, plan). Próximo ciclo [N] paso 2/3 (implementación). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 en prototipado paso 1/3. OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna abierta — cupo lleno; T3 siguiente). Prototipos activos: 1 (OP-003, laboratorio/divisor-gastos) + OP-006 en prototipado. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite laboratorio: 10/10 (divisor-gastos calc.test.cjs). Suite gw2-factory-dev: 1340/1346, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
@@ -29,6 +28,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [N] OP-006 prototipo paso 1/3 (plan): decisión de prototipar OP-006 (probabilidad de cartas, T2) en lugar de re-explorar T3 (cupo 5/5 lleno, slot de prototipo disponible 1/2). Plan anotado en OP-006.md: API calc.js (hypergeomProb, probAtLeastOne, probAtLeast, probExactly, validate, formatPercent, formatOneInN, comb), 12 casos de test, UI inputs N/K/n/k, archivos en laboratorio/probabilidad-cartas/, vitrina. Sin código. Suite gw2-factory-dev 1340/1346 (sin cambios). Carril [N]. Próximo: paso 2/3 implementación. — 2026-11-29 02:30Z
 
 - BL-078 paso 3/3 (review + cierre): riesgo BAJO; test de regresión BL-078 en tests/bld-rows.test.cjs (fold + filtrado por nombre/profesión/notas + contador + mensaje vacío); suite 1340/1346 (6 skipped, 0 fail). Bump bld-mine 1.6.0 ya en paso 2. Carril [B] cerrado; próximo ciclo [N] (exploración T3). — 2026-11-29 02:05Z
 
