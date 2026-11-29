@@ -4,6 +4,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
+- [BL-084] [MEDIO] Raids → Encuentros: buscador por nombre de encuentro o ala — hoy la pestaña Encuentros filtra por estado (todos/solo con modo desafío) y switch «Solo sin completar», pero no hay búsqueda por texto; con un ala grande el jugador no encuentra el encuentro que busca. Agregar un campo de búsqueda que filtre por nombre del encuentro o del ala (sin tildes ni mayúsculas), combinable con los filtros existentes, sin pedidos nuevos. — 2026-11-29
+    Qué ve el jugador: en Raids → Encuentros, un buscador que deja solo los encuentros cuyo nombre o ala coincide, para encontrar rápido el que quiere.
+
+- [BL-085] [MEDIO] Metas → Todas: marcar en bloque todas las metas de una expansión como hechas — hoy cada meta se marca a mano con «Marcar hecha» (BL-072); al limpiar una expansión el jugador toca muchos botones. Agregar un botón por expansión («Marcar todas»/«Deshacer todas») que ponga o quite la marca manual de esta semana a todas las metas de esa expansión, sin cambiar la marca individual ni la de la API. — 2026-11-29
+    Qué ve el jugador: en Metas → Todas, un botón por expansión para marcar o desmarcar como hechas de una vez todas las metas de ese grupo, además del botón individual.
+
+- [BL-086] [MEDIO] Inventario → Multicuenta: adaptar la tabla de sets a tarjetas en el celular — hoy la matriz cuentas × ítems del Multicuenta (inv-multi.js) exige deslizar horizontalmente en el teléfono; adaptar a una tarjeta por cuenta con los valores de cada set en pantallas angostas, manteniendo la tabla en escritorio. — 2026-11-29
+    Qué ve el jugador: en Inventario → Multicuenta, en el celular ve una tarjeta por cuenta con los valores de cada set en vez de una tabla que hay que deslizar.
+
 ## IN_PROGRESS
 
 ## BLOCKED

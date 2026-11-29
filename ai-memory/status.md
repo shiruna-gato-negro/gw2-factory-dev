@@ -2,15 +2,14 @@
 
 Estado: EN_ESPERA
 Tarea actual: (sin IN_PROGRESS)
-Motivo: [N] exploración T4 cuarta pasada cerrada: sin señales nuevas que pasen (molde cerrado + cobertura). Carril [N] bloqueado hasta Acción Pablo. READY vacío en ambos carriles.
+Motivo: [B] exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-084 Raids buscador encuentro/ala, BL-085 Metas marcar en bloque por expansión, BL-086 Inventario Multicuenta responsive). Carril [N] sigue bloqueado hasta Acción Pablo. Próximo ciclo [N] (exploración N, cupo de fichas lleno → Acción Pablo).
 Etapa actual: (cierre)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 10:03Z
-Próxima acción: [B] exploración B (READY vacío tras BL-083). Carril [N] bloqueado hasta Acción Pablo (graduar/archivar ficha o prototipo para liberar cupo).
+Última actualización: 2026-11-29 10:45Z
+Próxima acción: [N] exploración N (cupos llenos → Acción Pablo; T1/T2/T3 exhaustos, T4 no productivo bajo restricciones). Si no hay cupo, anotar candidatas pendientes. Carril [B] tiene READY con BL-084/085/086.
 
 Archivos:
-- js/act-week.js
-- tests/act-week.test.cjs
+- (sin cambios de código: solo ai-memory/backlog.md y ai-memory/status.md)
 
 ## Esperando a Pablo
 
@@ -18,8 +17,8 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). READY: (vacío). BLOCKED: (vacío). Balance carriles: [B] cerró BL-083 (copiar piedras faltantes por moneda en Actividades → Semana). [N] cerró exploración T4 cuarta pasada (sin señales nuevas; carril [N] bloqueado hasta Acción Pablo). Próximo ciclo [B] (exploración B). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1286/1292, 6 skipped, 0 fail.
+- IN_PROGRESS: (vacío). READY: BL-084, BL-085, BL-086 (3 MEDIO, todos [B]). BLOCKED: (vacío). Balance carriles: [B] cerró BL-083 y exploración B (BL-084/085/086). [N] cerró exploración T4 cuarta pasada (bloqueado hasta Acción Pablo). Próximo ciclo [N] (exploración N). (sin señales nuevas; carril [N] bloqueado hasta Acción Pablo). Próximo ciclo [N] (exploración N). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — OP-006 PROTOTIPO (prototipos activos: 2: OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3 exhaustos; T4 no productivo bajo restricciones vigentes: molde cerrado + cobertura). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail. Suite gw2-factory-dev: 1348/1354, 6 skipped, 0 fail.
 - Orden v10 cerrada 5/5 (2026-11-28): 1 laboratorio existe (acción removida); 2 OP-004/005 ARCHIVO; 3 OP-003 PROTOTIPO; 4 molde «X compartido por enlace» cerrado + reglas B (DEC-008); 5 bache 27/11 + info Shiruvana DEV.
 - DEC-008 vigente (2026-11-28): molde «X compartido por enlace» cerrado (solo OP-003 prototipo; OP-004/005 ARCHIVO); reglas B del laboratorio (versión/caché, archivos congelados DEC-035, tests un solo comando, no duplicar tareas). README oportunidades actualizado.
 - Bache 27/11: no hubo ciclo post-23:00, por lo que el resumen diario no se escribió en su momento; reconstruido en Resumen de la sesión. No hay commits perdidos (BL-070..BL-073 y exploraciones N T1/T2/T3 cerrados).
@@ -32,6 +31,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9).
 
 ## Resumen de la sesión
+
+- [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-084 Raids → Encuentros: buscador por nombre de encuentro o ala; BL-085 Metas → Todas: marcar en bloque por expansión; BL-086 Inventario → Multicuenta: adaptar tabla a tarjetas en el celular). F2c ya cerrada; se abre F2c2 implícito (más tareas MEDIO). Sin cambios de código. Suite 1348/1354 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración N, cupo de fichas lleno → Acción Pablo). — 2026-11-29 10:45Z
 
 - [N] Exploración T4 cuarta pasada cerrada: 4 señales sondeadas (ciclos de sueño, limpieza del hogar, turnos rotativos, rutinas/hábitos) — todas cubiertas en castellano (hueco 1); señales del molde cerrado (rutina semanal compartida, turnos de guardia compartidos) siguen bloqueadas por DEC-008. Sin cambios de código. Suite 1348/1354 (6 skipped, 0 fail). Carril [N] bloqueado hasta Acción Pablo; próximo ciclo [B] (exploración B). — 2026-11-29 10:03Z
 
