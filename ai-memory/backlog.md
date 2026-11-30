@@ -4,10 +4,14 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-## READY
-
 - [BL-097] [MEDIO] Builds → Biblioteca: copiar la lista de builds que está viendo al portapapeles — botón que copia la lista de builds filtradas (nombre, profesión y dificultad), una por línea, para compartirla con el grupo o tenerla a mano fuera de la Bóveda. — 2026-11-30
   Qué ve el jugador: en la Biblioteca de Builds, un botón que copia la lista de builds que está viendo (nombre, profesión y dificultad), para compartirla.
+  Pasos (3):
+  1. (este ciclo) Plan: helper puro `visibleBuildsText(list)` (alias) arma «- Nombre · Profesión · dificultad X/5» por build de la lista filtrada; botón `data-lib-copy-visible` (y aliases data-attr) en viewHTML; `copiarTextoPortapapeles` + `copiarBuildsVisibles` (aliases) + toast; wiring en onClick; export en _pure. Tests BL-097.
+  2. Implementación: helper + botón + copiar + wiring + export + tests.
+  3. Review + cierre: bump bld-lib 1.14.0 → 1.15.0 (header + version + modules.json) + test de versión; riesgo BAJO.
+
+## READY
 
 - [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — botón por tipo (diaria, semanal, etc.) para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión (BL-085); sigue el patrón BL-079/BL-085/BL-092. — 2026-11-30
   Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.

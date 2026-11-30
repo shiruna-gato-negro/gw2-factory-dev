@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-096 cerrada)
-Motivo: BL-096 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sin regresión); bump acc-view 1.4.3 → 1.4.4 (header + modules.json); size-budget 48458 B (≤ 49152, advertencia); test BL-096 (21/21 acc-view). Suite 1310/1316 (6 skipped, 0 fail). Versión acc-view 1.4.4.
-Etapa actual: Cierre
+Estado: EN_CURSO
+Tarea actual: BL-097 paso 1/3 (plan)
+Motivo: BL-097 paso 1/3 (plan): plan escrito en backlog.md (3 pasos: plan, implementación, review+cierre); BL-097 movido a IN_PROGRESS. Sin código. Carril [B].
+Etapa actual: Planificación
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 09:00Z
-Próxima acción: BL-097 paso 1/3 (plan) — carril [B] (BL-096 cerrada; [N] bloqueado por cupo 5/5 + T1-T4 exhaustos).
+Última actualización: 2026-11-30 09:33Z
+Próxima acción: BL-097 paso 2/3 (implementación) — helper visibleBuildsText + botón data-lib-copy-visible + copiarBuildsVisibles + wiring + tests.
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). READY: BL-097 (Builds copiar visibles), BL-098 (Metas marcar por tipo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-096 cerrada; próximo [B] BL-097 (BL-096 fue el último [B]; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-097 paso 1/3 (plan). READY: BL-098 (Metas marcar por tipo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-097 en curso (BL-096 fue el último [B] cerrado; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1310/1316, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-097 paso 1/3 (plan): plan escrito en backlog.md (helper visibleBuildsText + botón data-lib-copy-visible + copiarBuildsVisibles + wiring + tests + bump 1.15.0 en paso 3). BL-097 movido a IN_PROGRESS; READY queda BL-098. Sin código. Carril [B]. Suite sin cambios (1310/1316, 6 skipped, 0 fail). — 2026-11-30 09:33Z
 - [B] BL-096 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sin regresión); bump acc-view 1.4.3→1.4.4 (header + modules.json); size-budget 48458 B (≤ 49152, advertencia); test BL-096 (21/21 acc-view). Suite 1310/1316 (6 skipped, 0 fail). Versión acc-view 1.4.4. Carril [B] cerrado; próximo [B] BL-097 paso 1/3 plan. — 2026-11-30 09:00Z
 - [B] BL-096 paso 2/3 (implementación): helper accountsNoKeyText (+ aliases) + botón data-cv-copy-nokey + copiarCuentasSinKey (+ aliases) + toast + wiring + export _pure + test BL-096. Suite 1310/1316 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-30 07:45Z
 - [N] Exploración T1 (5ª pasada) cerrada: sondeo en T1 (herramientas útiles sin versión en castellano) no encontró candidatas nuevas (resultados dominados por IA, fuera del filtro de entrada). Cupo 5/5 lleno + T1–T4 exhaustos. Carril [N] bloqueado hasta Acción Pablo (graduar/archivar fichas). Sin cambios de código. Suite 1371/1377 (6 skipped, 0 fail). — 2026-11-30 05:35Z
