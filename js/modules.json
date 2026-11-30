@@ -28,7 +28,7 @@
     { "src": "js/act-view.js", "v": "1.7.0" },
     { "src": "js/act-week.js", "v": "1.4.0" },
     { "src": "js/home-view.js", "v": "1.6.0" },
-    { "src": "js/home-extra.js", "v": "1.0.0" },
+    { "src": "js/home-extra.js", "v": "1.1.0" },
     { "src": "js/acc-model.js", "v": "1.0.0" },
     { "src": "js/acc-vault.js", "v": "1.0.0" },
     { "src": "js/acc-vault-view.js", "v": "1.2.1" },

@@ -4,9 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — IN_PROGRESS paso 2/3 (implementación). Helper puro `missingDecorationsText(decos, cats, owned)` (+ aliases `missingDecosText`/`decorationsMissingText`) arma texto agrupado por categoría de las decoraciones que me faltan (count 0 o ausente con owned presente), formato «Categoría:\n- Nombre»; botón `data-hx-copy-missing` «Copiar las que me faltan» en decorHTML (solo si owned presente); `copiarTextoPortapapeles` + `copiarDecoracionesFaltantes` + toast en home-extra.js; wiring en onClick; export en `_pure`; tests BL-100 (1 test). Sin bump (paso 3).
-  - Paso 3/3 (review + cierre): bump home-extra 1.0.0 → 1.1.0 (header + modules.json); adaptar tests home-extra (versión, manifiesto); review riesgo BAJO; suite completa verde.
-  Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
+(none)
 
 ## READY
 
@@ -21,6 +19,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090/BL-093/BL-096, sin regresión); bump home-extra 1.0.0 → 1.1.0 (header + modules.json); tests home-extra adaptados (versión 1.1.0, manifiesto); suite 1325/1331 (6 skipped, 0 fail). Implementación (paso 2/3): helper puro `missingDecorationsText(decos, cats, owned)` (+ aliases `missingDecosText`/`decorationsMissingText`) arma texto agrupado por categoría de las decoraciones que me faltan (count 0 o ausente con owned presente), formato «Categoría:\n- Nombre»; botón `data-hx-copy-missing` «Copiar las que me faltan» en decorHTML (solo si owned presente); `copiarTextoPortapapeles` + `copiarDecoracionesFaltantes` + toast en home-extra.js; wiring en onClick; export en `_pure`; test BL-100. Versión home-extra 1.1.0. Carril [B] cerrado; próximo [B] BL-101 paso 1/N (plan). — 2026-11-30
+    Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
 
   - [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-084/BL-089, sin regresión); fold(s) puro exportado en _pure; st.q (default ''); tableModel(accounts, ids, prices, prefs, q) filtra cuentas por fold(label) antes de hide.main/rows/sort y recalcula totales de lo visible; input #imSearch (data-im-q, placeholder «Buscar cuenta…») en .im-bar; wiring input → st.q + paint(); mensaje «No hay cuentas con esa búsqueda.» si q no vacío y sin filas; CSS .im-search; tests BL-099 (4 tests: fold + filtrado + input/mensaje vacío + combinable con hide.rows/sort) en tests/inv-multi.test.cjs; bump inv-multi 1.1.1 → 1.1.2 (header + modules.json); size-budget inv-multi.js 35818 B (≤ 40960). Suite 1330 tests, 0 fail (16 en inv-multi). Versión inv-multi 1.1.2. Carril [B] cerrado; próximo [B] BL-100 (Heredad → Decoraciones: copiar decoraciones que me faltan). — 2026-11-30
     Qué ve el jugador: en Inventario → Multicuenta, un buscador que deja solo las cuentas cuyo nombre coincide, para encontrar rápido la que quiere.

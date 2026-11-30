@@ -1,7 +1,7 @@
 /*!
  * js/home-extra.js — La Heredad: pestañas Glifos y Decoraciones (BL-070 ACT-6, BL-055)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.0.0 (2026-10-25) — ACT-6
+ * Versión: 1.1.0 (2026-11-30) — BL-100
  *
  * Se suma a js/home-view.js (1.1.0 o más), que dibuja las pestañas y me pide el contenido con
  * HomeExtra.html(tab, ctx); los clics, la búsqueda y el selector de categoría me los pasa a mí.
@@ -19,7 +19,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var LOG = '[HomeExtra]';
   var GLYPHS_URL = 'assets/data/homestead/glyphs.json';
   var API = 'https://api.guildwars2.com';
