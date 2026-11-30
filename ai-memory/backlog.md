@@ -10,13 +10,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — EN CURSO paso 2/3 (implementación).
-    Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.
-    Plan (3 pasos):
-    - Paso 1 (hecho): plan escrito. Sin código.
-    - Paso 2 (hecho, este ciclo): helper stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma texto agrupado por categoría `Categoría: Nombre x Cantidad` por cada material con count > 0 (orden de grupos/items como en materialsHTML). Botón data-iv-copy-stocked «Copiar los que tengo» en materialsHTML (junto al switch, en .iv-mat-tools). copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast. Wiring en click (data-iv-copy-stocked). legacyCopyText. Export del helper en _pure. Test BL-093 (botón + helper + aliases). Sin bump. Suite 1307/1313 (6 skipped, 0 fail).
-    - Paso 3 (próximo): review (riesgo BAJO esperado, aditivo) + cierre. Bump inv-view 1.7.4 → 1.7.5 si entra en presupuesto (≤ 40 KB; actual 39.7 KB).
-
 ## BLOCKED
 
 ## CANCELLED
@@ -26,6 +19,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión). Implementación (paso 2/3): helper puro stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma `Categoría: Nombre x Cantidad` por cada material con count > 0 (orden de grupos/items como en materialsHTML); botón data-iv-copy-stocked «Copiar los que tengo» en materialsHTML (en .iv-mat-tools); copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast; wiring en click (data-iv-copy-stocked); legacyCopyText; export en _pure. Test BL-093 (botón + helper + aliases). Bump inv-view 1.7.4 → 1.7.5 (header + modules.json); tamaño inv-view.js 39881 B (≤ 40960, saludable). Suite 1369/1375 (6 skipped, 0 fail). Versión inv-view 1.7.5. Carril [B] cerrado; próximo ciclo [B] (BL-094 paso 1/3 plan). — 2026-11-30
+    Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.
 
   - [BL-092] [MEDIO] Heredad → Nodos: marcar o desmarcar en bloque todos los nodos de un grupo (herramienta) como desbloqueados manualmente — cerrada. Paso 3/3 (review + cierre): helper puro applyOwned (agrega/quita ids en bloque por cuenta en OWNED_KEY) + botón data-hs-markall por grupo (label dinámico «Marcar todo el grupo»/«Desmarcar todo el grupo») solo en grupos con manuales; wiring markAll; attrOf + focusSel incluyen data-hs-markall; export applyOwned/markAll en _pure; bump home-view 1.5.0→1.6.0 (header + modules.json); tests BL-092 (applyOwned agrega/quita; botón presente en grupo con manuales y ausente en grupo solo API; label dinámico; wiring). Suite completa verde. Riesgo BAJO: aditivo, sigue patrón BL-079, sin regresión. Carril [B] cerrado; próximo ciclo [B] (exploración, READY vacío). — 2026-11-30
     Qué ve el jugador: en Heredad → Nodos, un botón por herramienta para marcar o desmarcar de una vez todos sus nodos como desbloqueados manualmente, además del botón individual.

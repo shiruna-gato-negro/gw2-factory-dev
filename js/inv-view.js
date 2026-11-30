@@ -1,7 +1,7 @@
 /*!
  * js/inv-view.js — Inventario y Personajes renovado: cabecera, pestañas Materiales, Banco y Armería legendaria (BL-070, INV-2)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.7.4 (2026-11-28) — BL-075: al buscar en Banco, tocar el resultado lleva al slot y lo resalta · antes 1.7.3 (2026-11-27) — BL-073
+ * Versión: 1.7.5 (2026-11-30) — BL-093: copiar la lista de materiales con stock al portapapeles (botón «Copiar los que tengo», helper stockedMaterialsText) · antes 1.7.4 (2026-11-28) — BL-075: al buscar en Banco, tocar el resultado lleva al slot y lo resalta · antes 1.7.3 (2026-11-27) — BL-073
  *          1.4.0 (2026-10-25) — INV-6: cada ítem es un botón (data-inv-item) que abre su ficha (js/inv-sheet.js)
  *          1.3.0 (2026-10-25) — INV-5: las pestañas sumadas con order de 100 o más van después de las propias (Personajes)
  *          1.2.0 (2026-10-25) — INV-4: una pestaña sumada puede traer su propio campo (tools) y recibe lo que se escribe; la segunda, Buscar
@@ -23,7 +23,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.7.4';
+  var VERSION = '1.7.5';
   var LOG = '[InvView]';
   var PANEL = 'inventoryPanel';
   var ICON = 'assets/icons/Welcome/358409.png';
