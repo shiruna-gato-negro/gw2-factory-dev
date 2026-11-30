@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-093 cerrada)
-Motivo: BL-093 paso 3/3 (review + cierre) completado: riesgo BAJO, bump inv-view 1.7.4 → 1.7.5, suite 1369/1375 verde.
-Etapa actual: Cierre
+Estado: EN_CURSO
+Tarea actual: BL-094 paso 1/3 (plan) — Logros → Casi listos: copiar lista de logros casi completos al portapapeles (data-ach-copy-near).
+Motivo: Primer paso del micro-ciclo: plan escrito en backlog.md, BL-094 movido a IN_PROGRESS; sin código. Carril [B].
+Etapa actual: Plan
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 02:35Z
-Próxima acción: BL-094 paso 1/3 (plan): Logros → Casi listos: copiar la lista de logros casi completos al portapapeles (data-ach-copy-near). Carril [B].
+Última actualización: 2026-11-30 03:00Z
+Próxima acción: BL-094 paso 2/3 (implementación): helper puro nearAchievementsText + aliases + botón data-ach-copy-near + copiarTextoPortapapeles + toast + wiring + tests. Carril [B].
 
 Archivos:
 - js/inv-view.js

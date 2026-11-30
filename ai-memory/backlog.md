@@ -2,15 +2,13 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-- [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — botón «Copiar los que me faltan» (data-ach-copy-near) que arma el texto con «- Nombre (X/Y, te falta N)» por cada logro casi completo (pct >= 0.8) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-30
-    Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.
-
 - [BL-095] [MEDIO] Actividades → Semana: buscador por nombre de piedra vetusta o moneda — fold(s) (toLowerCase + NFD + strip combining marks) exportado en _pure; input #awSearch (data-aw-q) en stonesHTML con CSS .aw-search/.aw-q; filtrado de las piedras por moneda/nombre combinable con el estado; reset al cambiar de pestaña; wiring input data-aw-q con re-foco. Sigue el patrón de BL-078/BL-084. — 2026-11-30
     Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
 
 ## IN_PROGRESS
 
-## BLOCKED
+- [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — Paso 1/3 (plan): leído ach-view.js, ach-cards.js, achievements.js y tests; definido helper puro `nearAchievementsText(rows)` (aliases `nearAchievementsCopyText`, `achievementsNearText`, `nearText`, `nearCopyText`, `nearLogrosText`, `logrosCasiListosText`, `copyNearText`) que toma la lista de logros (snap.rows o array de {r,meta,pr}) y arma «- Nombre (X/Y, te falta N)» por cada uno con pct >= 0.8 (NEAR), excluyendo completados; botón `data-ach-copy-near="1"` «Copiar los que me faltan» en la cabecera de Logros (ach-view headHTML) y en la barra de filtros (ach-cards), con `copiarTextoPortapapeles` (GNBldShow.copy → clipboard → execCommand) + toast; wiring en click; export en `_pure` de ambos módulos. Sin código. Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-30
+    Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.
 
 ## CANCELLED
 
