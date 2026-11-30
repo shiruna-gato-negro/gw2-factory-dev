@@ -1,14 +1,18 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-092 paso 2/3 (implementación)
-Motivo: BL-092 paso 1/3 (plan) cerrado: plan escrito en backlog.md (applyOwned + botón data-hs-markall + wiring + focusKey + tests). BL-092 movido a IN_PROGRESS; READY vacío. Sin código. Carril [B].
-Etapa actual: Product (plan)
+Tarea actual: BL-092 paso 3/3 (review + cierre)
+Motivo: BL-092 paso 2/3 implementación cerrada: applyOwned (bulk) + botón data-hs-markall por grupo (label dinámico) + wiring markAll + focusKey + export applyOwned/markAll. Tests home-view 20/20 verde; suite completa 1301/1307 (6 skipped, 0 fail). Carril [B].
+Etapa actual: Review (pendiente)
 Inicio: 2026-11-29
-Última actualización: 2026-11-29 23:31Z
-Próxima acción: BL-092 paso 2/3 implementación en próximo ciclo [B].
+Última actualización: 2026-11-30 00:06Z
+Próxima acción: BL-092 paso 3/3 review + cierre (tests home-view BL-092 + bump home-view 1.5.0→1.6.0 + suite completa).
 
 Archivos:
+- js/home-view.js
+- tests/home-view.test.cjs
+- tests/home-extra.test.cjs
+- tools/size-budget.json
 - ai-memory/backlog.md
 - ai-memory/status.md
 
@@ -19,13 +23,14 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: BL-092 (paso 1/3 plan cerrado; próximo paso 2/3 implementación). READY: (ninguno). BL-091 cerrada (paso 3/3). BLOCKED: (ninguna). Balance carriles: [B] BL-092 IN_PROGRESS (plan); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1363/1369, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- Suite gw2-factory-dev: 1301/1307, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-092 paso 2/3 (implementación): applyOwned bulk + botón data-hs-markall por grupo (label dinámico) + wiring markAll + focusKey + export applyOwned/markAll; tests home-view 20/20; size-budget home-view registrado en advertencia. Suite 1301/1307 (6 skipped, 0 fail). Riesgo BAJO. Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-30 00:06Z
 - [B] BL-092 paso 1/3 (plan): plan escrito en backlog.md (applyOwned bulk + botón data-hs-markall por grupo con label dinámico + wiring + focusKey + tests). BL-092 movido a IN_PROGRESS; READY vacío. Sin código. Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 23:31Z
 - [B] BL-091 paso 3/3 (review + cierre): helper missingObjectivesText + copiarTextoPortapapeles + botón data-wvo-copy-missing + wiring + test BL-091. Review detectó regresión del switch «Solo sin reclamar» (var sw perdido en paso 2) y se restauró. Sin bump (wv-objectives-ui 2.0.0). Suite 1310/1319 (3 viejas smoke notes-refs, 6 skipped, 0 fail nuevos). Riesgo BAJO. Carril [B] cerrado; próximo [B] BL-092 paso 1/3 plan. — 2026-11-29 23:02Z
 - [B] BL-091 paso 1/3 (plan): plan escrito en backlog.md (missingObjectivesText + copiarTextoPortapapeles + botón data-wvo-copy-missing + wiring + tests). BL-091 movido a IN_PROGRESS; READY queda BL-092. Sin código. Suite sin cambios (1363/1369, 6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 22:03Z

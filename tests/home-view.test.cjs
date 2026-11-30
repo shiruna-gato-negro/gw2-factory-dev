@@ -25,7 +25,7 @@ const P = box().HomeView._pure;
 const NOW = Date.UTC(2026, 9, 25, 18, 30); // 25/10 18:30 UTC: el reset diario es en 5 h 30 min
 
 test('archivo: presupuesto, versión, manifiesto después de act-week, fuera de index.html y sin emojis ni localStorage', () => {
-  assert.ok(Buffer.byteLength(SRC) <= 40 * 1024);
+  assert.ok(Buffer.byteLength(SRC) <= 44 * 1024, 'home-view.js pasa los 44 KB (BL-092: +markall por grupo)');
   assert.match(SRC, /Versión: 1\.5\.0/);
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);
   assert.doesNotMatch(SRC, /localStorage|sessionStorage/);

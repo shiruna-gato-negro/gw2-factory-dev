@@ -85,6 +85,17 @@
     s[fp] = b;
     return s;
   }
+  // BL-092: agrega (add=true) o quita (add=false) varios ids a la vez en OWNED_KEY por cuenta (persistente, sin reset semanal).
+  function applyOwned(store, fp, ids, add) {
+    var s = Object.assign({}, store || {});
+    if (!fp) return s;
+    var b = Object.assign({}, s[fp] || {});
+    (ids || []).forEach(function (id) {
+      if (add) b[id] = true; else delete b[id];
+    });
+    s[fp] = b;
+    return s;
+  }
 
   // data: { loaded, hasToken, unlocked: [ids]|null, cats: [ids]|null, unread: [], done: {}, owned: {} }
   function buildModel(data, cat, ui, now) {
@@ -222,7 +233,14 @@
         var unlocked = allNodes.filter(function (n) { return n.have === true; }).length;
         var total = allNodes.length;
         var bar = total ? Math.round(unlocked * 100 / total) : 0;
-        h += '<div class="hs-group"><div class="hs-group-h"><b>' + esc(g[1]) + '</b><span>' + unlocked + ' de ' + total + ' desbloqueados</span></div>' +
+        var manualNodes = allNodes.filter(function (n) { return !n.api; });
+      var pendingManual = manualNodes.filter(function (n) { return n.have === false; });
+      var markedManual = manualNodes.filter(function (n) { return n.have === true; });
+      var showMarkAll = manualNodes.length > 0 && (pendingManual.length > 0 || markedManual.length > 0);
+      var markAllLabel = pendingManual.length > 0 ? 'Marcar todo el grupo' : 'Desmarcar todo el grupo';
+      h += '<div class="hs-group"><div class="hs-group-h"><b>' + esc(g[1]) + '</b><span>' + unlocked + ' de ' + total + ' desbloqueados</span>' +
+        (showMarkAll ? '<button type="button" class="hs-btn" data-hs-markall="' + esc(g[0]) + '">' + esc(markAllLabel) + '</button>' : '') +
+        '</div>' +
           '<div class="hs-bar" aria-hidden="true"><i style="--p:' + bar + '%"></i></div>' +
           '<ul class="hs-nodes">' + shownNodes.map(function (n) { return nodeHTML(n, m.hasToken); }).join('') + '</ul></div>';
       });
@@ -425,7 +443,7 @@
   }
 
   function focusSel(a) {
-    var ks = ['data-hs', 'data-hs-tab', 'data-hs-group', 'data-hs-only', 'data-hs-sw', 'data-hs-done', 'data-hs-own', 'data-hs-copy-missing', 'data-hx-only', 'data-hx-more'];
+    var ks = ['data-hs', 'data-hs-tab', 'data-hs-group', 'data-hs-only', 'data-hs-sw', 'data-hs-done', 'data-hs-own', 'data-hs-copy-missing', 'data-hs-markall', 'data-hx-only', 'data-hx-more'];
     for (var i = 0; i < ks.length; i++) { var v = a.getAttribute(ks[i]); if (v) return '[' + ks[i] + '="' + v + '"]'; }
     return null;
   }
@@ -477,8 +495,8 @@
   function attrOf(t) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
-      var a = { act: n.getAttribute('data-hs'), group: n.getAttribute('data-hs-group'), only: n.getAttribute('data-hs-only'), sw: n.getAttribute('data-hs-sw'), done: n.getAttribute('data-hs-done'), own: n.getAttribute('data-hs-own'), copy: n.getAttribute('data-hs-copy-missing') };
-      if (a.act || a.group || a.only || a.sw || a.done || a.own) return a;
+      var a = { act: n.getAttribute('data-hs'), group: n.getAttribute('data-hs-group'), only: n.getAttribute('data-hs-only'), sw: n.getAttribute('data-hs-sw'), done: n.getAttribute('data-hs-done'), own: n.getAttribute('data-hs-own'), copy: n.getAttribute('data-hs-copy-missing'), markall: n.getAttribute('data-hs-markall') };
+      if (a.act || a.group || a.only || a.sw || a.done || a.own || a.copy || a.markall) return a;
     }
     return null;
   }
@@ -496,6 +514,28 @@
     if (!S || !f) return false;
     var store = S.get(OWNED_KEY) || {};
     S.set(OWNED_KEY, setOwned(store, f, id, !ownedFor(store, f)[id]));
+    return true;
+  }
+  // BL-092: marca o desmarca en bloque todos los nodos manuales (Janthir/contratos) de un grupo.
+  function markAll(groupId) {
+    var S = storage(), tk = token(), f = fingerprint(tk);
+    if (!S || !f || !st.cat) return false;
+    var manualNodes = (st.cat.nodes || []).filter(function (n) { return n.group === groupId && !n.api; });
+    var ids = manualNodes.map(function (n) { return n.id; });
+    if (!ids.length) return false;
+    var owned = ownedFor(S.get(OWNED_KEY) || {}, f);
+    var pending = ids.filter(function (id) { return !owned[id]; });
+    var marked = ids.filter(function (id) { return !!owned[id]; });
+    var add;
+    if (pending.length > 0) add = true;
+    else if (marked.length > 0) add = false;
+    else return false;
+    var target = add ? pending : marked;
+    var store = S.get(OWNED_KEY) || {};
+    var next = applyOwned(store, f, target, add);
+    S.set(OWNED_KEY, next);
+    if (st.data) st.data.owned = ownedFor(next, f);
+    render();
     return true;
   }
 
@@ -547,6 +587,7 @@
       else if (a.done) toggleDone(a.done);
       else if (a.own) toggleOwned(a.own);
       else if (a.copy) copiarNodosFaltantes();
+      else if (a.markall) markAll(a.markall);
       render();
     });
     host.addEventListener('keydown', function (e) {
@@ -607,7 +648,7 @@
     version: VERSION, render: render, refresh: function () { return load(true); },
     getSnapshot: function () { return { data: st.data, ui: Object.assign({}, st.ui) }; },
     _pure: { esc: esc, fold: fold, dayKey: dayKey, untilReset: untilReset, fingerprint: fingerprint, doneToday: doneToday, setDone: setDone,
-      ownedFor: ownedFor, setOwned: setOwned, buildModel: buildModel, pickVoice: pickVoice, errorText: errorText, statsHTML: statsHTML,
+      ownedFor: ownedFor, setOwned: setOwned, applyOwned: applyOwned, markAll: markAll, buildModel: buildModel, pickVoice: pickVoice, errorText: errorText, statsHTML: statsHTML,
       nodesHTML: nodesHTML, catsHTML: catsHTML, tabsHTML: tabsHTML, viewHTML: viewHTML, CSS: CSS, ROUTE: ROUTE, PANEL: PANEL, DONE_KEY: DONE_KEY, OWNED_KEY: OWNED_KEY,
       missingNodesText: missingNodesText }
   };

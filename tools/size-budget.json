@@ -65,6 +65,9 @@
         },
         "js/raids-view.js": {
             "nota": "BL-079 paso 2/3: boton Marcar toda el ala por grupo (data-rv-markall) + estado hand con prioridad de marcas + applyMarks bulk. Techo actualizado al nuevo tamano (regla v6: no achicar codigo visible)."
+        },
+        "js/home-view.js": {
+            "nota": "BL-092 paso 2/3: boton Marcar todo el grupo por herramienta (data-hs-markall) + applyOwned bulk sobre los nodos manuales (Janthir/contratos). Techo actualizado al nuevo tamano (regla v6: no achicar codigo visible)."
         }
     },
     "excepciones": {
