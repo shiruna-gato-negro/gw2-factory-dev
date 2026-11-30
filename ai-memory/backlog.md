@@ -4,10 +4,13 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-## READY
+- [BL-102] [MEDIO] Armería Legendaria → Mi cola: copiar la lista de materiales faltantes de toda la cola al portapapeles — 2026-11-30
+    Plan (3 pasos):
+    1. Plan: helper puro `missingQueueMaterialsText(rows)` que recibe las filas de `computeMaterials` de cada legendaria encolada (cada una con `itemId`, `name`, `missing`), las agrupa por `itemId` sumando los faltantes y arma «Nombre x Cantidad» por material (orden por nombre es), excluyendo los que no faltan. Exportado en `_arm` de render-catologo.js. (este paso)
+    2. Implementación: botón `data-arm-qcopy-missing` «Copiar lo que falta» en queueViewHTML (solo si hay materiales faltantes); función `copiarMaterialesFaltantesDeLaCola()` en legendary-tracker.js que arma las filas desde `computeMaterials` de cada encolado + stockMap() + copiarTextoPortapapeles con fallback + toast; wiring en el click delegado. Tests BL-102 (helper agrupa/suma + botón presente + wiring).
+    3. Review + cierre: riesgo BAJO (aditivo, sigue patrón BL-065), suite completa en verde. Sin bump de versión (render-catologo sin versión).
+    Qué ve el jugador: en Mi cola, un botón que copia la lista de materiales que todavía le faltan para toda la cola, agrupada y con cantidades, para pegarla en el chat o en una planilla al comprar.
 
-- [BL-102] [MEDIO] Armería Legendaria → Mi cola: copiar la lista de materiales faltantes de toda la cola al portapapeles — helper puro que agrega los materiales faltantes de cada legendaria encolada (agrupados por material, con cantidad y costo en el TP) + botón «Copiar lo que falta» en la vista de la cola + copiarTextoPortapapeles con fallback + toast — 2026-11-30
-    Qué ve el jugador: en Mi cola, un botón que copia la lista de materiales que todavía le faltan para toda la cola, agrupada y con costo en el TP, para pegarla en el chat o en una planilla al comprar.
 - [BL-103] [MEDIO] Metas → Todas: ordenar la lista por nombre, expansión o tipo — selector persistente (gn:meta:sort) con 4 criterios (por defecto, nombre, expansión, tipo) aplicado a las filas visibles, combinable con los filtros existentes y el buscador — 2026-11-30
     Qué ve el jugador: en Metas → Todas, puede elegir cómo ordenar la lista (por nombre, expansión o tipo) además de los filtros, y la elección se recuerda.
 - [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — botón por tarjeta que copia todos los campos de esa cuenta (nombre, cuenta GW2, contraseña, twitch, GeForce NOW y notas) con copiarTextoPortapapeles + toast y vaciado del portapapeles a los 30 s — 2026-11-30
