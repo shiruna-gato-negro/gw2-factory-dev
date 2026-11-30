@@ -4,12 +4,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(none)
+- [BL-101] [MEDIO] Cámara del Brujo → Tienda: copiar la lista de items fijados con su costo — IN_PROGRESS paso 1/3 (plan). Plan de 3 pasos:
+  1. (este ciclo) Plan: mover a IN_PROGRESS, escribir pasos. Sin código.
+  2. Implementación: helper puro `pinnedItemsText(rows, itemsById, pinned)` (+ aliases `fixedItemsText`/`copiedPinnedText`/`pinnedListText`/`fixedListText`) arma «- Nombre ×cantidad — X AA c/u» por cada item fijado (pinned[id] truthy), ordenado por nombre (es). Botón `data-wvs-copy-pinned` «Copiar los fijados» en toolHTML (solo si hay fijados). `copiarTextoPortapapeles` + `copiarItemsFijados` (+ aliases) + toast. Wiring en host click (data-wvs-copy-pinned). Export en `_pure`. Test BL-101 en tests/wv-shop-ui.test.cjs (helper arma texto y excluye no fijados; botón presente; aliases).
+  3. Review + cierre: riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090); sin bump de versión (wv-shop-ui 2.0.0, consistente con BL-082 sin bump); size-budget: wv-shop-ui.js no registrado; verificar ≤ 40 KB (saludable). Suite completa.
+  Qué ve el jugador: en la Cámara → Tienda, un botón que copia la lista de items fijados con su costo, para compartirla con el grupo.
 
 ## READY
 
-- [BL-101] [MEDIO] Cámara del Brujo → Tienda: copiar la lista de items fijados con su costo — no hay botón para copiar la lista de items fijados con su costo unitario y cantidad, para compartirla con el grupo; sigue el patrón BL-065/BL-080/BL-083/BL-088/BL-090. — 2026-11-30
-  Qué ve el jugador: en la Cámara → Tienda, un botón que copia la lista de items fijados con su costo, para compartirla con el grupo.
+(none)
 
 
 ## CANCELLED
