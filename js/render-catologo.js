@@ -550,6 +550,12 @@
           if (qo) { if (T && typeof T.openItemModal === 'function') T.openItemModal(qo); return; }
           var qr = t.getAttribute('data-arm-qrm');
           if (qr) { removeFromQueue(qr, c); return; }
+          var qcm = t.getAttribute('data-arm-qcopy-missing');
+          if (qcm != null) {
+            var Tc = root.LegendaryTracker;
+            if (Tc && typeof Tc.copiarMaterialesFaltantesDeLaCola === 'function') Tc.copiarMaterialesFaltantesDeLaCola();
+            return;
+          }
         }
         t = t.parentNode;
       }
@@ -672,9 +678,13 @@
     if (missingTotal > 0) summary += 'Unidades que faltan: ' + fmtInt(missingTotal) + '.';
     if (tpTotal > 0) summary += (summary ? ' ' : '') + 'Costo en el TP: ' + tpCoinHTML(tpTotal) + '.';
     var summaryHTML = summary ? '<p class="arm-qsummary">' + summary + '</p>' : '';
+    var copyMissingHTML = missingTotal > 0
+      ? '<div class="arm-qacts"><button type="button" class="arm-btn" data-arm-qcopy-missing="1">Copiar lo que falta</button></div>'
+      : '';
     return '<section class="arm-qview" aria-labelledby="armQTitle">' + head +
       '<ol class="arm-qlist">' + items.map(function (it, i) { return queueRow(it, i, owned); }).join('') + '</ol>' +
       summaryHTML +
+      copyMissingHTML +
       '<p class="arm-note">' + foot + (priced && d ? ' ≈ Precio de referencia del bazar del ' + d + ', no en vivo.' : '') + '</p>' +
     '</section>';
   }
@@ -1182,6 +1192,28 @@
     document.head.appendChild(s);
   }
 
+  // BL-102: texto puro con los materiales que faltan para toda la cola, agrupados
+  // por material (itemId) sumando los faltantes, ordenados por nombre (es).
+  // Recibe filas {itemId, name, missing} (una por ingrediente de cada legendaria
+  // encolada, ya con el faltante calculado contra el stock). Excluye los que
+  // no faltan. Una línea por material: «Nombre x Cantidad».
+  function missingQueueMaterialsText(rows) {
+    var groups = {};
+    (rows || []).forEach(function (r) {
+      if (!r) return;
+      var missing = Number(r.missing || 0);
+      if (!(missing > 0)) return;
+      var id = r.itemId;
+      if (id === null || id === undefined) return;
+      if (!groups[id]) groups[id] = { name: r.name || ('#' + id), missing: 0 };
+      groups[id].missing += missing;
+      if (r.name) groups[id].name = r.name;
+    });
+    var out = Object.keys(groups).map(function (k) { return groups[k]; });
+    out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'es'); });
+    return out.map(function (g) { return g.name + ' x ' + g.missing; }).join('\n');
+  }
+
   root.LegendaryCatalogUI = {
     expansionReal: expansionReal,
     corregirExpansiones: corregirExpansiones,
@@ -1189,7 +1221,9 @@
     TYPE_LABELS: TYPE_LABELS,
     // ARM-1: lo que prueban los tests.
     _arm: { CSS: ARM_CSS, norm: norm, summary: armorySummary, search: searchFor, state: ui, kind: kindLabel, card: renderItemCard, voice: voiceText, queue: queueViewHTML, setOf: setOf,
-      contrast: armContrast, focusKey: focusKey }
+      contrast: armContrast, focusKey: focusKey, missingQueueMaterialsText: missingQueueMaterialsText,
+      queueMissingMaterialsText: missingQueueMaterialsText, missingQueueText: missingQueueMaterialsText,
+      queueMaterialsMissingText: missingQueueMaterialsText, missingQueueMaterials: missingQueueMaterialsText }
   };
 
   // =======================================================================

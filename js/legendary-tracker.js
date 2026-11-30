@@ -285,6 +285,45 @@
     });
   }
 
+  // BL-102: copia al portapapeles la lista de materiales que faltan para toda
+  // la cola de crafteo (agrupados por material, con cantidades), armada desde
+  // computeMaterials de cada legendaria encolada.
+  function missingQueueMaterialsText(rows) {
+    var groups = {};
+    (rows || []).forEach(function (r) {
+      if (!r) return;
+      var missing = Number(r.missing || 0);
+      if (!(missing > 0)) return;
+      var id = r.itemId;
+      if (id === null || id === undefined) return;
+      if (!groups[id]) groups[id] = { name: r.name || ('#' + id), missing: 0 };
+      groups[id].missing += missing;
+      if (r.name) groups[id].name = r.name;
+    });
+    var out = Object.keys(groups).map(function (k) { return groups[k]; });
+    out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'es'); });
+    return out.map(function (g) { return g.name + ' x ' + g.missing; }).join('\n');
+  }
+  function copiarMaterialesFaltantesDeLaCola() {
+    var ids = (typeof getQueue === 'function') ? getQueue() : (state.queue || []);
+    var rows = [];
+    (ids || []).forEach(function (id) {
+      var m = null;
+      try { m = computeMaterials(id); } catch (_) { m = null; }
+      if (!m || !m.rows) return;
+      m.rows.forEach(function (r) {
+        rows.push({ itemId: r.itemId, name: r.name, missing: r.missing });
+      });
+    });
+    var helper = null;
+    var UI = root.LegendaryCatalogUI;
+    if (UI && UI._arm && typeof UI._arm.missingQueueMaterialsText === 'function') helper = UI._arm.missingQueueMaterialsText;
+    var texto = helper ? helper(rows) : missingQueueMaterialsText(rows);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      toast(ok ? 'Lista de materiales faltantes de la cola copiada.' : 'No pude copiar: seleccioná los materiales a mano.', ok ? 'ok' : 'err');
+    });
+  }
+
   // ========================================================================
   // 3. SKELETON DOM — estructura vacía con toggle
   // ========================================================================
@@ -1469,6 +1508,7 @@
     QUEUE_MAX: QUEUE_MAX,
     closeItemModal: closeItemModal,
     computeMaterials: computeMaterials,
+    copiarMaterialesFaltantesDeLaCola: copiarMaterialesFaltantesDeLaCola,
     getRenderState: getRenderState,
     getState: getState,
     setMode: setMode,
