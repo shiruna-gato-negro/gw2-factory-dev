@@ -409,3 +409,21 @@ test('BL-074: sortCards por criterio + SORT_KEY + selector en viewHTML', () => {
   assert.match(h, /id="cvSort"/);
   assert.match(h, /Puntos de logro/);
 });
+test('BL-096: accountsNoKeyText arma texto por cada nokey y excluye las ok; aliases y boton', () => {
+  const a = J(P.deriveCard(raw(), CAT, M, NOW));
+  const b = J(P.deriveCard(raw({ fp: 'bbbb', tag: 'alter', account: Object.assign({}, ACC, { name: 'Alt.9' }) }), CAT, M, NOW));
+  b.state = 'nokey';
+  const cards = [a, b];
+  const txt = P.accountsNoKeyText(cards);
+  assert.match(txt, /- Alt\.9 \(alter · Alternativa\)/);
+  assert.doesNotMatch(txt, /Gato Negro/);
+  assert.equal(P.missingKeysText(cards), txt);
+  assert.equal(P.noKeyAccountsText(cards), txt);
+  assert.equal(P.accountsWithoutKeyText(cards), txt);
+  assert.equal(P.noKeyCardsText(cards), txt);
+  assert.equal(P.cuentasSinKeyText(cards), txt);
+  const m = { cat: CAT, M, cards: cards, active: 'aaaa1111', activeName: 'Gato Negro.1234', ui: { tab: 'mine', type: 'all', q: '', onlyNoKey: false, onlyWithKey: false, sort: 'type', exp: '' }, loading: false, readAt: NOW, now: NOW };
+  const h = P.viewHTML(m);
+  assert.match(h, /data-cv-copy-nokey/);
+  assert.match(h, /Copiar las que no tienen Key/);
+});

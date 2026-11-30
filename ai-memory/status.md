@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-096 paso 1/3 (plan) — Cuentas → Mis cuentas: copiar lista de cuentas sin API Key
-Motivo: Exploración [B] (6ª pasada) encontró 3 hallazgos MEDIO nuevos (BL-096/097/098). Tomo BL-096 por turno (primera de READY). Este ciclo solo planifica (Paso 1/3), sin código.
-Etapa actual: Planificación
+Tarea actual: BL-096 paso 2/3 (implementación) — helper + botón copiar cuentas sin Key (hecho); próximo paso 3/3 (review + cierre)
+Motivo: Implementación hecha: accountsNoKeyText (+ aliases), botón data-cv-copy-nokey, copiarCuentasSinKey (+ aliases) + toast, wiring, export _pure, test BL-096. Suite verde (1310/1316, 6 skipped, 0 fail).
+Etapa actual: Review
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 06:35Z
-Próxima acción: BL-096 paso 2/3 (implementación) en el próximo ciclo.
+Última actualización: 2026-11-30 07:45Z
+Próxima acción: BL-096 paso 3/3 (review + cierre): bump acc-view 1.4.3→1.4.4, size-budget, riesgo BAJO, commit y push.
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,15 +18,15 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-096 paso 1/3 (plan). READY: BL-097 (Builds copiar visibles), BL-098 (Metas marcar por tipo). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-096 en curso (plan); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1371/1377, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- IN_PROGRESS: BL-096 paso 2/3 (implementación). READY: BL-097 (Builds copiar visibles), BL-098 (Metas marcar por tipo). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-096 en curso (paso 3 pendiente); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite gw2-factory-dev: 1310/1316, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
-- [B] Exploración B cerrada (6ª pasada): 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-096 Cuentas → copiar cuentas sin Key; BL-097 Builds → copiar builds visibles; BL-098 Metas → marcar por tipo). Sin cambios de código. Suite 1371/1377 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (exploración N, cupo lleno → Acción Pablo). — 2026-11-30 06:05Z
+- [B] BL-096 paso 2/3 (implementación): helper accountsNoKeyText (+ aliases) + botón data-cv-copy-nokey + copiarCuentasSinKey (+ aliases) + toast + wiring + export _pure + test BL-096. Suite 1310/1316 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-30 07:45Z
 - [N] Exploración T1 (5ª pasada) cerrada: sondeo en T1 (herramientas útiles sin versión en castellano) no encontró candidatas nuevas (resultados dominados por IA, fuera del filtro de entrada). Cupo 5/5 lleno + T1–T4 exhaustos. Carril [N] bloqueado hasta Acción Pablo (graduar/archivar fichas). Sin cambios de código. Suite 1371/1377 (6 skipped, 0 fail). — 2026-11-30 05:35Z
 - [B] BL-095 paso 2/3 + 3/3 (implementación + review + cierre): fold + st.q (act-view ui.q + root.ActWeek.q) + filtrado en stonesHTML combinable con onlyPending; input #awSearch (data-aw-q) + CSS .aw-search/.aw-q; reset al cambiar de pestaña + re-foco; onInput delegado desde act-view.wire; bump act-week 1.3.0→1.4.0 (header + VERSION + modules.json); tests BL-095 (fold + buscador filtra). Riesgo BAJO (aditivo, sigue patrón BL-084/BL-089, sin regresión). Suite 1309/1315 (6 skipped, 0 fail). Versión act-week 1.4.0. Carril [B] cerrado; próximo ciclo [N] exploración (cupos llenos). — 2026-11-30 05:04Z
 - [B] BL-095 paso 1/3 (plan): plan escrito en backlog.md (fold + st.q + input #awSearch data-aw-q + filtrado combinable con onlyPending + reset al cambiar de pestaña + wiring con re-foco + export en _pure + CSS .aw-search/.aw-q + tests + bump act-week 1.3.0→1.4.0 en paso 3). BL-095 movido a IN_PROGRESS; READY vacío. Sin código. Carril [B]. Suite sin cambios (1307/1313, 6 skipped, 0 fail). — 2026-11-30 04:30Z

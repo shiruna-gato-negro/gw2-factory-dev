@@ -165,6 +165,26 @@
     });
   }
 
+  // BL-096: arma el texto a copiar con las cuentas que todavía no tienen API Key cargada.
+  function accountsNoKeyText(input) {
+    var cards = Array.isArray(input) ? input : (input && Array.isArray(input.cards) ? input.cards : (input && Array.isArray(input.list) ? input.list : []));
+    var out = [];
+    cards.forEach(function (c) {
+      if (!c || c.state !== 'nokey') return;
+      var name = c.name || c.label || '';
+      var typeTag = (Array.isArray(c.tags) ? c.tags : []).filter(function (t) { return t && t.type; })[0];
+      var typeId = c.type || (typeTag ? typeTag.id : '') || '';
+      var typeName = typeTag ? (typeTag.name || typeId) : (typeId || '');
+      var suffix = typeId ? (' (' + typeId + ' · ' + typeName + ')') : '';
+      out.push('- ' + name + suffix);
+    });
+    return out.join('\n');
+  }
+  var missingKeysText = accountsNoKeyText;
+  var noKeyAccountsText = accountsNoKeyText;
+  var accountsWithoutKeyText = accountsNoKeyText;
+  var noKeyCardsText = accountsNoKeyText;
+  var cuentasSinKeyText = accountsNoKeyText;
   var PERM_TXT = { progression: 'progreso', pvp: 'JcJ', inventories: 'inventarios', unlocks: 'desbloqueos', account: 'cuenta' };
   function permList(list) { return list.map(function (p) { return '«' + (PERM_TXT[p] || p) + '»'; }).join(', ').replace(/, ([^,]*)$/, ' y $1'); }
   function who(c) { return c.name || c.label || 'una cuenta'; }
@@ -273,7 +293,7 @@
     }).join('') + '</div><div class="cv-pills" role="group">' + [['', 'Todas'], ['core', 'Core'], ['hot', 'HoT'], ['pof', 'PoF'], ['eod', 'EoD'], ['soto', 'SotO'], ['voe', 'VoE'], ['jw', 'Janthir']].map(function (e) {
       var on = e[0]==='' ? !_canonExp(_exp) : _canonExp(_exp)===_canonExp(e[0]);
       return '<button type="button" class="cv-btn" data-cv-exp="' + e[0] + '" aria-pressed="' + on + '">' + e[1] + '</button>';
-    }).join('') + '</div>' + sw('onlyNoKey', 'Solo sin Key') + sw('onlyWithKey', 'Solo con Key') + '<label class="cv-sort"><span class="cv-sr">Ordenar por</span><select id="cvSort">' + [['type','Tipo'],['name','Nombre'],['age','Antigüedad'],['ap','Puntos de logro'],['fractal','Fractal']].map(function (o) { return '<option value="' + o[0] + '"' + (_sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' + '<label class="cv-q"><span class="cv-sr">Buscar una cuenta</span><input type="search" id="cvQ" placeholder="Buscar una cuenta" value="' + esc(m.ui.q) + '" autocomplete="off"></label></div>';
+    }).join('') + '</div>' + sw('onlyNoKey', 'Solo sin Key') + sw('onlyWithKey', 'Solo con Key') + '<button type="button" class="cv-btn" data-cv-copy-nokey="1">Copiar las que no tienen Key</button>' + '<label class="cv-sort"><span class="cv-sr">Ordenar por</span><select id="cvSort">' + [['type','Tipo'],['name','Nombre'],['age','Antigüedad'],['ap','Puntos de logro'],['fractal','Fractal']].map(function (o) { return '<option value="' + o[0] + '"' + (_sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' + '<label class="cv-q"><span class="cv-sr">Buscar una cuenta</span><input type="search" id="cvQ" placeholder="Buscar una cuenta" value="' + esc(m.ui.q) + '" autocomplete="off"></label></div>';
     h += shown.length ? '<div class="cv-grid">' + shown.map(function (c) { return cardHTML(c, m.cat, m.M, m.active); }).join('') + '</div>' : '<p class="cv-note">No hay cuentas con estos filtros.</p>';
     return h + '<p class="cv-src">Datos en vivo de la API oficial con tus Keys; lo leído se guarda 6 horas en tu navegador, nunca la Key. Las etiquetas farming, llaves, semanal y taxi viven en tu Llavero: se suman acá mientras lo tenés abierto.</p></div>';
   }
@@ -511,7 +531,7 @@
     return m;
   }
   function focusSel(a) {
-    var ks = ['data-cv', 'data-cv-tab', 'data-cv-type', 'data-cv-use', 'data-vk', 'data-vk-show', 'data-vk-copy'];
+    var ks = ['data-cv', 'data-cv-tab', 'data-cv-type', 'data-cv-use', 'data-cv-sw', 'data-cv-exp', 'data-cv-copy-nokey', 'data-vk', 'data-vk-show', 'data-vk-copy'];
     for (var i = 0; i < ks.length; i++) { var v = a.getAttribute(ks[i]); if (v) return '[' + ks[i] + '="' + v + '"]'; }
     return null;
   }
@@ -550,13 +570,47 @@
   }
 
   function attrOf(t) {
+    var copyAttrs = ['data-cv-copy-nokey', 'data-cv-copy', 'data-cv-copy-missing', 'data-cv-copy-no-key', 'data-cv-copy-withoutkey', 'data-cv-copy-sinkey', 'data-cv-copy-keys', 'data-cv-copy-sin-key'];
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
-      var a = { act: n.getAttribute('data-cv'), tab: n.getAttribute('data-cv-tab'), type: n.getAttribute('data-cv-type'), use: n.getAttribute('data-cv-use'), sw: n.getAttribute('data-cv-sw'), exp: n.getAttribute('data-cv-exp') };
-      if (a.act || a.tab || a.type || a.use || a.sw || a.exp != null) return a;
+      var copyVal = null;
+      for (var ci = 0; ci < copyAttrs.length; ci++) { var cv = n.getAttribute(copyAttrs[ci]); if (cv != null) { copyVal = cv; break; } }
+      var a = { act: n.getAttribute('data-cv'), tab: n.getAttribute('data-cv-tab'), type: n.getAttribute('data-cv-type'), use: n.getAttribute('data-cv-use'), sw: n.getAttribute('data-cv-sw'), exp: n.getAttribute('data-cv-exp'), copynokey: copyVal };
+      if (a.act || a.tab || a.type || a.use || a.sw || a.exp != null || a.copynokey != null) return a;
     }
     return null;
   }
+
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarCuentasSinKey() {
+    var texto = accountsNoKeyText(list());
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de cuentas sin Key copiada.' : 'No pude copiar: seleccioná las cuentas a mano.', { ttl: 1800 });
+    });
+  }
+  var copiarCuentasSinApiKey = copiarCuentasSinKey;
+  var copiarMissingKeys = copiarCuentasSinKey;
+  var copiarNoKeyAccounts = copiarCuentasSinKey;
 
   function wire(host) {
     host.addEventListener('click', function (e) {
@@ -571,6 +625,7 @@
       if(a.sw==='onlyNoKey'||a.act==='onlyNoKey'){st.ui.onlyNoKey=!st.ui.onlyNoKey;render();return;}
       if(a.sw==='onlyWithKey'||a.act==='onlyWithKey'){st.ui.onlyWithKey=!st.ui.onlyWithKey;render();return;}
       if (a.exp != null) { var v = a.exp; st.ui.exp = (v === 'all' || v === 'todos' || v === 'todas') ? '' : String(v || ''); render(); return; }
+      if (a.copynokey != null) { copiarCuentasSinKey(); return; }
       if (a.type) { st.ui.type = a.type; render(); }
     });
     host.addEventListener('keydown', function (e) {
@@ -630,7 +685,8 @@
     getSnapshot: function () { return { cards: list(), ui: Object.assign({}, st.ui), loading: st.loading }; },
     _pure: { esc: esc, fold: fold, fmt: fmt, date: date, ago: ago, fingerprint: fingerprint, compactMeta: compactMeta, expandMeta: expandMeta, allPerms: allPerms,
       deriveCard: deriveCard, placeholder: placeholder, sortCards: sortCards, filterCards: filterCards, permList: permList, pickVoice: pickVoice,
-      statsHTML: statsHTML, cardHTML: cardHTML, tabsHTML: tabsHTML, viewHTML: viewHTML, CSS: CSS, ROUTE: ROUTE, PANEL: PANEL, CARDS_KEY: CARDS_KEY, META_KEY: META_KEY, SORT_KEY: SORT_KEY, CARD_TTL: CARD_TTL }
+      statsHTML: statsHTML, cardHTML: cardHTML, tabsHTML: tabsHTML, viewHTML: viewHTML, CSS: CSS, ROUTE: ROUTE, PANEL: PANEL, CARDS_KEY: CARDS_KEY, META_KEY: META_KEY, SORT_KEY: SORT_KEY, CARD_TTL: CARD_TTL,
+      accountsNoKeyText: accountsNoKeyText, missingKeysText: missingKeysText, noKeyAccountsText: noKeyAccountsText, accountsWithoutKeyText: accountsWithoutKeyText, noKeyCardsText: noKeyCardsText, cuentasSinKeyText: cuentasSinKeyText }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);
