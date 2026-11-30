@@ -161,7 +161,7 @@
       var on = !!m.onlyStock;
       return '<button type="button" class="iv-sw' + (on ? ' is-on' : '') + '" role="switch" data-iv-sw="' + k + '" aria-checked="' + on + '"><i aria-hidden="true"></i>' + esc(label) + '</button>';
     }
-    var h = '<div class="iv-mat-tools">' + sw('onlyStock', 'Solo con stock') + '</div>';
+    var h = '<div class="iv-mat-tools">' + sw('onlyStock', 'Solo con stock') + ' <button type="button" class="iv-btn" data-iv-copy-stocked="1">Copiar los que tengo</button></div>';
     h += '<p class="iv-note">' + fmtInt(totalTypes) + ' tipos de materiales · ' + fmtInt(totalUnits) + ' unidades en total · en ' + totalCats + (totalCats === 1 ? ' categoría' : ' categorías') + '</p>';
     var any = false;
     m.matGroups.forEach(function (g) {
@@ -480,11 +480,59 @@
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
       var a = { act: n.getAttribute('data-iv'), tab: n.getAttribute('data-iv-tab'), sw: n.getAttribute('data-iv-sw'),
-        bankTab: n.getAttribute('data-bank-tab'), bankSlot: n.getAttribute('data-bank-slot') };
+        bankTab: n.getAttribute('data-bank-tab'), bankSlot: n.getAttribute('data-bank-slot'),
+        copyStocked: n.getAttribute('data-iv-copy-stocked') };
       if (a.act || a.tab || a.sw || a.bankTab) return a;
     }
     return null;
   }
+
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  // BL-093: arma el texto a copiar con los materiales que el jugador tiene guardados, agrupados por categoría.
+  function stockedMaterialsText(m) {
+    m = m || {};
+    var groups = (m && m.matGroups) || [];
+    var out = [];
+    groups.forEach(function (g) {
+      var items = (g && g.items) || [];
+      items.forEach(function (it) {
+        if (!it || !(it.count > 0)) return;
+        var name = nameOf((m.items || {})[it.id], it.id);
+        out.push((g.name || '') + ': ' + name + ' x ' + fmtInt(it.count));
+      });
+    });
+    return out.join('\n');
+  }
+  var heldMaterialsText = stockedMaterialsText;
+  var materialsStockedText = stockedMaterialsText;
+  function copiarMaterialesConStock() {
+    var m = model();
+    var texto = stockedMaterialsText(m);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de materiales copiada.' : 'No pude copiar: seleccioná los materiales a mano.', { ttl: 1800 });
+    });
+  }
+  var copiarMaterialesQueTengo = copiarMaterialesConStock;
 
   function wire(host) {
     host.addEventListener('click', function (e) {
@@ -500,6 +548,9 @@
       else if (a.sw) {
         st.ui.onlyStock = !st.ui.onlyStock;
         renderList();
+      }
+      else if (a.copyStocked) {
+        copiarMaterialesConStock();
       }
       else if (a.bankTab) {
         var slotNum = a.bankSlot;
@@ -568,7 +619,8 @@
     version: VERSION, render: render, go: go, refresh: function () { return load(true); }, register: register, renderTab: renderTab,
     getSnapshot: function () { return { data: st.data, ui: { tab: st.ui.tab, q: st.ui.q, cat: st.ui.cat, onlyStock: st.ui.onlyStock, bankFocus: st.ui.bankFocus } }; },
     _pure: { esc: esc, fmtInt: fmtInt, buildModel: buildModel, pickVoice: pickVoice, errorText: errorText, subtitle: subtitle,
-      viewHTML: viewHTML, listHTML: listHTML, RARITY: RARITY, TABS: TABS, tabsAll: tabsAll, CSS: CSS }
+      viewHTML: viewHTML, listHTML: listHTML, RARITY: RARITY, TABS: TABS, tabsAll: tabsAll, CSS: CSS,
+      stockedMaterialsText: stockedMaterialsText, heldMaterialsText: heldMaterialsText, materialsStockedText: materialsStockedText }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);

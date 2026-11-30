@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-093 (Inventario → Materiales: copiar lista con stock) — paso 1/3 (plan)
-Motivo: primer paso del micro-ciclo: plan escrito en backlog.md; BL-093 movido a IN_PROGRESS. Sin código. Carril [B].
-Etapa actual: Product/Architecture (plan)
+Tarea actual: BL-093 (Inventario → Materiales: copiar lista con stock) — paso 2/3 (implementación)
+Motivo: helper stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma texto agrupado por categoría `Categoría: Nombre x Cantidad` por cada material con count > 0; botón data-iv-copy-stocked «Copiar los que tengo» en .iv-mat-tools; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast; wiring data-iv-copy-stocked; legacyCopyText añadido. Export en _pure. Test BL-093 (botón + helper + aliases). Sin bump (paso 3). Carril [B].
+Etapa actual: Development (implementación)
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 01:45Z
-Próxima acción: BL-093 paso 2/3 (implementación: helper + botón + wiring + copiarTextoPortapapeles + toast).
+Última actualización: 2026-11-30 02:15Z
+Próxima acción: BL-093 paso 3/3 (review + cierre: riesgo BAJO esperado, aditivo; bump inv-view 1.7.4 → 1.7.5 si entra en presupuesto ≤ 40 KB; size-budget si supera).
 
 Archivos:
 - js/inv-view.js
@@ -21,13 +21,14 @@ Archivos:
 ## Para tu información
 
 - IN_PROGRESS: BL-093 (paso 1/3 plan). READY: BL-094 (Logros Casi listos copiar near), BL-095 (Actividades Semana buscador piedras). BL-092 cerrada. BLOCKED: (ninguna). Balance carriles: [B] BL-093 en curso; [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1305/1311, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- Suite gw2-factory-dev: 1307/1313, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-093 paso 2/3 (implementación): helper stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma `Categoría: Nombre x Cantidad` por material con count > 0; botón data-iv-copy-stocked «Copiar los que tengo» en .iv-mat-tools; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast; wiring; legacyCopyText; export en _pure. Test BL-093 (botón + helper + aliases). Suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo paso 3/3 review + cierre. — 2026-11-30 02:15Z
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-093 Inventario → Materiales: copiar lista con stock; BL-094 Logros → Casi listos: copiar near; BL-095 Actividades → Semana: buscador piedras). Sin cambios de código. Suite sin cambios (1305/1311, 6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-093 paso 1/N (plan). — 2026-11-30 01:04Z
 - [B] BL-092 paso 3/3 (review + cierre): helper applyOwned + botón data-hs-markall por grupo (label dinámico) + wiring markAll + attrOf/focusSel + export applyOwned/markAll; bump home-view 1.5.0→1.6.0 (header + modules.json); tests BL-092 (applyOwned agrega/quita; botón presente en grupo con manuales y ausente en grupo solo API; label dinámico; wiring). Suite completa verde (0 fail, 6 skipped). Riesgo BAJO. Carril [B] cerrado; READY vacío → próximo ciclo exploración [B]. — 2026-11-30 00:34Z
 - [B] BL-092 paso 1/3 (plan): plan escrito en backlog.md (applyOwned bulk + botón data-hs-markall por grupo con label dinámico + wiring + focusKey + tests). BL-092 movido a IN_PROGRESS; READY vacío. Sin código. Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 23:31Z

@@ -10,13 +10,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — EN CURSO paso 1/3 (plan).
+- [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — EN CURSO paso 2/3 (implementación).
     Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.
     Plan (3 pasos):
-    - Paso 1 (este ciclo): plan escrito. Sin código.
-    - Paso 2: helper puro `stockedMaterialsText(m)` (alias `heldMaterialsText`/`materialsStockedText`) arma texto agrupado por categoría: línea `Categoría: Nombre x Cantidad` por cada material con count > 0 (orden de grupos y de items como en materialsHTML). Botón `data-iv-copy-stocked` «Copiar los que tengo» en materialsHTML (junto al switch, en `.iv-mat-tools`). `copiarTextoPortapapeles(text)` (GNBldShow.copy → clipboard → execCommand) + `copiarMaterialesConStock()` (alias `copiarMaterialesQueTengo`) + toast. Wiring en click handler (`data-iv-copy-stocked`). Export del helper en `_pure`.
-    - Paso 3: tests de regresión (botón presente + helper arma texto con formato `Categoría: Nombre x Cantidad` y excluye count 0) + review (riesgo BAJO esperado, aditivo) + cierre. Bump inv-view 1.7.4 → 1.7.5 si entra en el presupuesto (≤ 40 KB).
-    Nota tamaño: inv-view.js ~37 KB; margen ~2.6 KB. Mantener el código visible; si se supera, registrar advertencia, no achicar.
+    - Paso 1 (hecho): plan escrito. Sin código.
+    - Paso 2 (hecho, este ciclo): helper stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma texto agrupado por categoría `Categoría: Nombre x Cantidad` por cada material con count > 0 (orden de grupos/items como en materialsHTML). Botón data-iv-copy-stocked «Copiar los que tengo» en materialsHTML (junto al switch, en .iv-mat-tools). copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast. Wiring en click (data-iv-copy-stocked). legacyCopyText. Export del helper en _pure. Test BL-093 (botón + helper + aliases). Sin bump. Suite 1307/1313 (6 skipped, 0 fail).
+    - Paso 3 (próximo): review (riesgo BAJO esperado, aditivo) + cierre. Bump inv-view 1.7.4 → 1.7.5 si entra en presupuesto (≤ 40 KB; actual 39.7 KB).
 
 ## BLOCKED
 
