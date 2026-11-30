@@ -8,7 +8,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-(vacío)
+- [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — la tabla de sets no tiene buscador por nombre de cuenta; con muchas cuentas es difícil encontrar una. Filtro por nombre de cuenta (sin tildes ni mayúsculas), combinable con el orden y «Ocultar en cero», siguiendo el patrón BL-078/BL-084/BL-089. — 2026-11-30
+  Qué ve el jugador: en Inventario → Multicuenta, un buscador que deja solo las cuentas cuyo nombre coincide, para encontrar rápido la que quiere.
+
+- [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — no hay botón para copiar la lista de decoraciones que todavía no tiene (nombre + categoría), para tenerla a mano fuera de la Bóveda; sigue el patrón BL-080/BL-083/BL-088/BL-090/BL-093/BL-094. — 2026-11-30
+  Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
+
+- [BL-101] [MEDIO] Cámara del Brujo → Tienda: copiar la lista de items fijados con su costo — no hay botón para copiar la lista de items fijados con su costo unitario y cantidad, para compartirla con el grupo; sigue el patrón BL-065/BL-080/BL-083/BL-088/BL-090. — 2026-11-30
+  Qué ve el jugador: en la Cámara → Tienda, un botón que copia la lista de items fijados con su costo, para compartirla con el grupo.
+
 
 ## CANCELLED
 
