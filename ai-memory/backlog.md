@@ -4,12 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — botón por tipo (worldboss, meta, event, temple, etc.) para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión (BL-085); sigue el patrón BL-079/BL-085/BL-092. — 2026-11-30
-  Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.
-  Pasos (3):
-  1. (este ciclo) Plan: añadir markAllManualType(type) (alias markAllManualByType) que filtra currentSeed() por m.type === type y alterna marcas manuales (mismo patrón que markAllManual(exp)); UI con una fila de botones data-mt-markall-type="<type>" (uno por tipo presente en el seed) en la sección "Todas las metas", con etiqueta dinámica "Marcar todas"/"Deshacer todas" + typeMany(type); wiring en onClick; exportar en _pure y _view. Tests BL-098.
-  2. Implementación: helper + fila de botones + wiring + export + tests.
-  3. Review + cierre: bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); riesgo BAJO.
+(vacío)
 
 ## READY
 
@@ -22,6 +17,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-079/BL-085/BL-092, sin regresión); bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); techo size-budget meta.js 78346 B (sin cambio en este paso, ya actualizado en paso 2); tests BL-098 (5 tests en tests/meta-markall-type.test.cjs). Suite 1382/1388 (6 skipped, 0 fail). Versión meta.js 4.0.4. Carril [B] cerrado; próximo ciclo [N] exploración (bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo). — 2026-11-30
+    Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.
 
   - [BL-096] [MEDIO] Cuentas → Mis cuentas: copiar la lista de cuentas sin API Key al portapapeles — cerrada. Paso 2/3 (implementación): helper puro `accountsNoKeyText` (+ aliases) filtra cards con state === 'nokey' y arma «- Nombre (tipo · NombreTipo)»; botón `data-cv-copy-nokey` (aliases) en viewHTML; `copiarTextoPortapapeles` + `copiarCuentasSinKey` (+ aliases) + toast; wiring en click; export en `_pure`. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); bump acc-view 1.4.3 → 1.4.4 (header + modules.json); size-budget acc-view.js 48458 B (≤ 49152, advertencia); test BL-096 en tests/acc-view.test.cjs (botón presente + helper en _pure arma texto con «- Nombre» por cada nokey y excluye las ok; aliases). Suite 1310/1316 (6 skipped, 0 fail). Versión acc-view 1.4.4. Carril [B] cerrado; próximo ciclo [B] BL-097 paso 1/3 plan. — 2026-11-30
     Qué ve el jugador: en Cuentas → Mis cuentas, un botón que copia la lista de cuentas que todavía no tienen API Key cargada, para tenerla a mano fuera de la Bóveda.
