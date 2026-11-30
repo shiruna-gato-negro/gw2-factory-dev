@@ -1,7 +1,7 @@
 /*!
  * js/acc-view.js — Cuentas renovado: «Mis cuentas» en vivo y la puerta al Llavero (BL-070, paso 4, CTA-2)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.4.3
+ * Versión: 1.4.4
  *          1.3.0 (2026-10-27) · BL-076 SHV-5c: mi línea dice «Lo sé por», con la hora de la lectura
  *          1.2.0 (2026-10-26) · BL-074 BLS-3: las definiciones de logros (gn:accounts:achmeta) van a IndexedDB
  *          por js/gn-idb.js si está, y espero a que abra antes de leerlas.
@@ -26,7 +26,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.4.3';
+  var VERSION = '1.4.4';
   var LOG = '[AccView]';
   var PANEL = 'accountsPanel';
   var ROUTE = '#/account/accounts'; // la misma que usa js/router.js
