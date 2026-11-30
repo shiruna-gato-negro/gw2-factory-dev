@@ -4,17 +4,16 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-097] [MEDIO] Builds → Biblioteca: copiar la lista de builds que está viendo al portapapeles — botón que copia la lista de builds filtradas (nombre, profesión y dificultad), una por línea, para compartirla con el grupo o tenerla a mano fuera de la Bóveda. — 2026-11-30
-  Qué ve el jugador: en la Biblioteca de Builds, un botón que copia la lista de builds que está viendo (nombre, profesión y dificultad), para compartirla.
+- [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — botón por tipo (worldboss, meta, event, temple, etc.) para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión (BL-085); sigue el patrón BL-079/BL-085/BL-092. — 2026-11-30
+  Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.
   Pasos (3):
-  1. (este ciclo) Plan: helper puro `visibleBuildsText(list)` (alias) arma «- Nombre · Profesión · dificultad X/5» por build de la lista filtrada; botón `data-lib-copy-visible` (y aliases data-attr) en viewHTML; `copiarTextoPortapapeles` + `copiarBuildsVisibles` (aliases) + toast; wiring en onClick; export en _pure. Tests BL-097.
-  2. Implementación: helper + botón + copiar + wiring + export + tests.
-  3. Review + cierre: bump bld-lib 1.14.0 → 1.15.0 (header + version + modules.json) + test de versión; riesgo BAJO.
+  1. (este ciclo) Plan: añadir markAllManualType(type) (alias markAllManualByType) que filtra currentSeed() por m.type === type y alterna marcas manuales (mismo patrón que markAllManual(exp)); UI con una fila de botones data-mt-markall-type="<type>" (uno por tipo presente en el seed) en la sección "Todas las metas", con etiqueta dinámica "Marcar todas"/"Deshacer todas" + typeMany(type); wiring en onClick; exportar en _pure y _view. Tests BL-098.
+  2. Implementación: helper + fila de botones + wiring + export + tests.
+  3. Review + cierre: bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); riesgo BAJO.
 
 ## READY
 
-- [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — botón por tipo (diaria, semanal, etc.) para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión (BL-085); sigue el patrón BL-079/BL-085/BL-092. — 2026-11-30
-  Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.
+(vacío)
 
 ## CANCELLED
 
