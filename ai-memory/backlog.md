@@ -7,9 +7,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — Paso 2/3 (implementación): helper puro nearAchievementsText (aliases nearAchievementsCopyText, achievementsNearText, nearText, nearCopyText, nearLogrosText, logrosCasiListosText, copyNearText) arma «- Nombre (X/Y, te falta N)» por cada logro con pct >= 0.8 (NEAR), excluyendo completados; botón data-ach-copy-near="1" «Copiar los que me faltan» en ach-view headHTML y en la barra de filtros de ach-cards; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + toast; wiring en click (actOf + attr); export en _pure de ambos módulos. Sin bump (paso 3). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-30
-    Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.
-
 ## CANCELLED
 
 - [BL-011] [MEDIO] Restaurar .github/workflows/github-metrics-to-ga4.yml — cancelada por orden v6: GA4 solo corre en producción; test ga-loader marcado «no aplica en este repo». — 2026-11-24
@@ -17,6 +14,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión). Implementación (paso 2/3): helper puro nearAchievementsText (aliases nearAchievementsCopyText, achievementsNearText, nearText, nearCopyText, nearLogrosText, logrosCasiListosText, copyNearText) arma «- Nombre (X/Y, te falta N)» por cada logro con pct >= 0.8 (NEAR), excluyendo completados; botón data-ach-copy-near «Copiar los que me faltan» en ach-view headHTML y en la barra de filtros de ach-cards; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + toast; wiring en click (actOf + attr); export en _pure de ambos módulos. Sin bump de versión (ach-view 1.5.1, ach-cards 1.2.1). Suite 1307/1313 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] (BL-095 paso 1/3 plan). — 2026-11-30
+    Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.
 
   - [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión). Implementación (paso 2/3): helper puro stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma `Categoría: Nombre x Cantidad` por cada material con count > 0 (orden de grupos/items como en materialsHTML); botón data-iv-copy-stocked «Copiar los que tengo» en materialsHTML (en .iv-mat-tools); copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast; wiring en click (data-iv-copy-stocked); legacyCopyText; export en _pure. Test BL-093 (botón + helper + aliases). Bump inv-view 1.7.4 → 1.7.5 (header + modules.json); tamaño inv-view.js 39881 B (≤ 40960, saludable). Suite 1369/1375 (6 skipped, 0 fail). Versión inv-view 1.7.5. Carril [B] cerrado; próximo ciclo [B] (BL-094 paso 1/3 plan). — 2026-11-30
     Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.

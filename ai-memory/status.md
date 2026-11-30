@@ -1,16 +1,17 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: BL-094 paso 2/3 (implementación) — Logros → Casi listos: copiar lista de logros casi completos al portapapeles (data-ach-copy-near).
-Motivo: Implementación completada: helper nearAchievementsText + aliases + botón data-ach-copy-near en ach-view y ach-cards + copiarTextoPortapapeles + toast + wiring + export; tests BL-094 verdes; suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B].
-Etapa actual: Implementación
+Estado: EN_ESPERA
+Tarea actual: (ninguna — BL-094 cerrada)
+Motivo: BL-094 paso 3/3 (review + cierre) completado: riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); helper nearAchievementsText + botón data-ach-copy-near en ach-view y ach-cards + copiarTextoPortapapeles + toast + wiring + export; sin bump de versión (ach-view 1.5.1, ach-cards 1.2.1). Suite 1307/1313 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] (BL-095 paso 1/3 plan).
+Etapa actual: Cierre
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 03:33Z
-Próxima acción: BL-094 paso 3/3 (review + cierre): review de riesgos/regresiones, bump de versión si corresponde, tests. Carril [B].
+Última actualización: 2026-11-30 04:12Z
+Próxima acción: BL-095 paso 1/3 (plan): Actividades → Semana: buscador por nombre de piedra vetusta o moneda (data-aw-q). Carril [B].
 
 Archivos:
 - js/ach-view.js
 - js/ach-cards.js
+- ai-memory/status.md
 
 ## Esperando a Pablo
 
@@ -18,7 +19,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna — BL-093 cerrada). READY: BL-094 (Logros Casi listos copiar near), BL-095 (Actividades Semana buscador piedras). BL-093 cerrada (bump inv-view 1.7.5, suite 1369/1375). BLOCKED: (ninguna). Balance carriles: [B] BL-093 cerrada; próximo BL-094 paso 1/3 plan; [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguna — BL-094 cerrada). READY: BL-095 (Actividades Semana buscador piedras). BL-093 cerrada (bump inv-view 1.7.5, suite 1369/1375). BLOCKED: (ninguna). Balance carriles: [B] BL-093 cerrada; próximo BL-094 paso 1/3 plan; [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1307/1313, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -26,7 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
-- [B] BL-094 paso 2/3 (implementación): helper nearAchievementsText + aliases + botón data-ach-copy-near en ach-view y ach-cards + copiarTextoPortapapeles + toast + wiring + export; tests verdes; suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo paso 3/3 review + cierre. — 2026-11-30 03:33Z
+- [B] BL-094 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); helper nearAchievementsText + botón data-ach-copy-near en ach-view y ach-cards + copiarTextoPortapapeles + toast + wiring + export; sin bump (ach-view 1.5.1, ach-cards 1.2.1). Suite 1307/1313 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] BL-095 paso 1/3 plan. — 2026-11-30 04:12Z
 - [B] BL-093 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); bump inv-view 1.7.4 → 1.7.5 (header + modules.json); tamaño inv-view.js 39881 B (≤ 40960, saludable); tests BL-093 (botón + helper + aliases) verdes; suite completa 1369/1375 (6 skipped, 0 fail). Versión inv-view 1.7.5. Carril [B] cerrado; próximo ciclo [B] BL-094 paso 1/3 plan. — 2026-11-30 02:35Z
 - [B] BL-093 paso 2/3 (implementación): helper stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma `Categoría: Nombre x Cantidad` por material con count > 0; botón data-iv-copy-stocked «Copiar los que tengo» en .iv-mat-tools; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast; wiring; legacyCopyText; export en _pure. Test BL-093 (botón + helper + aliases). Suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo paso 3/3 review + cierre. — 2026-11-30 02:15Z
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-093 Inventario → Materiales: copiar lista con stock; BL-094 Logros → Casi listos: copiar near; BL-095 Actividades → Semana: buscador piedras). Sin cambios de código. Suite sin cambios (1305/1311, 6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-093 paso 1/N (plan). — 2026-11-30 01:04Z
