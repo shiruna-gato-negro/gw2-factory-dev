@@ -1,17 +1,18 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — exploración [B] cerrada: 3 tareas MEDIO nuevas en READY (BL-093 Inventario Materiales copiar stock, BL-094 Logros Casi listos copiar near, BL-095 Actividades Semana buscador piedras))
-Motivo: READY vacío tras BL-092; exploración [B] de este ciclo abrió 3 tareas MEDIO (copiar listas + buscador), todas con «Qué ve el jugador». [N] sigue bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-093 paso 1/N (plan).
-Etapa actual: Documentation (cierre)
-Inicio: 2026-11-29
-Última actualización: 2026-11-30 01:04Z
-Próxima acción: tomar BL-093 (Inventario → Materiales: copiar lista con stock) en próximo ciclo [B] (paso 1/N plan).
+Estado: EN_CURSO
+Tarea actual: BL-093 (Inventario → Materiales: copiar lista con stock) — paso 1/3 (plan)
+Motivo: primer paso del micro-ciclo: plan escrito en backlog.md; BL-093 movido a IN_PROGRESS. Sin código. Carril [B].
+Etapa actual: Product/Architecture (plan)
+Inicio: 2026-11-30
+Última actualización: 2026-11-30 01:45Z
+Próxima acción: BL-093 paso 2/3 (implementación: helper + botón + wiring + copiarTextoPortapapeles + toast).
 
 Archivos:
-- js/home-view.js
-- tests/home-view.test.cjs
+- js/inv-view.js
+- tests/inv-view.test.cjs
 - ai-memory/status.md
+- ai-memory/backlog.md
 
 ## Esperando a Pablo
 
@@ -19,7 +20,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguno). READY: BL-093 (Inventario Materiales copiar stock), BL-094 (Logros Casi listos copiar near), BL-095 (Actividades Semana buscador piedras). BL-092 cerrada (paso 3/3 review + cierre). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada con 3 tareas MEDIO nuevas (BL-093/094/095); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-093 (paso 1/3 plan). READY: BL-094 (Logros Casi listos copiar near), BL-095 (Actividades Semana buscador piedras). BL-092 cerrada. BLOCKED: (ninguna). Balance carriles: [B] BL-093 en curso; [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1305/1311, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).

@@ -2,9 +2,6 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-- [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — botón «Copiar los que tengo» (data-iv-copy-stocked) que arma el texto agrupado por categoría («Categoría: Nombre x Cantidad» por cada material con count > 0) con copiarTextoPortapapeles (clipboard → execCommand) y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-30
-    Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.
-
 - [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — botón «Copiar los que me faltan» (data-ach-copy-near) que arma el texto con «- Nombre (X/Y, te falta N)» por cada logro casi completo (pct >= 0.8) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-30
     Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.
 
@@ -12,6 +9,14 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
     Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
 
 ## IN_PROGRESS
+
+- [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — EN CURSO paso 1/3 (plan).
+    Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.
+    Plan (3 pasos):
+    - Paso 1 (este ciclo): plan escrito. Sin código.
+    - Paso 2: helper puro `stockedMaterialsText(m)` (alias `heldMaterialsText`/`materialsStockedText`) arma texto agrupado por categoría: línea `Categoría: Nombre x Cantidad` por cada material con count > 0 (orden de grupos y de items como en materialsHTML). Botón `data-iv-copy-stocked` «Copiar los que tengo» en materialsHTML (junto al switch, en `.iv-mat-tools`). `copiarTextoPortapapeles(text)` (GNBldShow.copy → clipboard → execCommand) + `copiarMaterialesConStock()` (alias `copiarMaterialesQueTengo`) + toast. Wiring en click handler (`data-iv-copy-stocked`). Export del helper en `_pure`.
+    - Paso 3: tests de regresión (botón presente + helper arma texto con formato `Categoría: Nombre x Cantidad` y excluye count 0) + review (riesgo BAJO esperado, aditivo) + cierre. Bump inv-view 1.7.4 → 1.7.5 si entra en el presupuesto (≤ 40 KB).
+    Nota tamaño: inv-view.js ~37 KB; margen ~2.6 KB. Mantener el código visible; si se supera, registrar advertencia, no achicar.
 
 ## BLOCKED
 
