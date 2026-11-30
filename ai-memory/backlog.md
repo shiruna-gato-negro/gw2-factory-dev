@@ -6,6 +6,17 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 (vacío)
 
+## READY
+
+- [BL-096] [MEDIO] Cuentas → Mis cuentas: copiar la lista de cuentas sin API Key al portapapeles — botón que copia la lista de cuentas que todavía no tienen API Key cargada (una por línea, con su tipo), para tenerla a mano fuera de la Bóveda; sigue el patrón BL-080/BL-083/BL-088/BL-090/BL-093/BL-094. — 2026-11-30
+  Qué ve el jugador: en Cuentas → Mis cuentas, un botón que copia la lista de cuentas que todavía no tienen API Key cargada, para tenerla a mano fuera de la Bóveda.
+
+- [BL-097] [MEDIO] Builds → Biblioteca: copiar la lista de builds que está viendo al portapapeles — botón que copia la lista de builds filtradas (nombre, profesión y dificultad), una por línea, para compartirla con el grupo o tenerla a mano fuera de la Bóveda. — 2026-11-30
+  Qué ve el jugador: en la Biblioteca de Builds, un botón que copia la lista de builds que está viendo (nombre, profesión y dificultad), para compartirla.
+
+- [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — botón por tipo (diaria, semanal, etc.) para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión (BL-085); sigue el patrón BL-079/BL-085/BL-092. — 2026-11-30
+  Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.
+
 ## CANCELLED
 
 - [BL-011] [MEDIO] Restaurar .github/workflows/github-metrics-to-ga4.yml — cancelada por orden v6: GA4 solo corre en producción; test ga-loader marcado «no aplica en este repo». — 2026-11-24
