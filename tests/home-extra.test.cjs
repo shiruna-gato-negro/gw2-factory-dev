@@ -122,6 +122,22 @@ test('vista: ícono y efecto por glifo, estado en texto por caja, decoraciones c
   assert.match(P.esc('<b>"x"</b>'), /^&lt;b&gt;&quot;x&quot;/);
 });
 
+
+test('BL-100: botón «Copiar las que me faltan» y texto agrupado por categoría', () => {
+  const m = P.decorModel(DECOS, CATS, OWN, {});
+  const h = P.decorHTML(m, { acct: 'ok', cat: 'ok' });
+  assert.match(h, /data-hx-copy-missing="1"/, 'botón presente');
+  assert.match(h, /Copiar las que me faltan/, 'etiqueta del botón');
+  const txt = P.missingDecorationsText(DECOS, CATS, OWN);
+  assert.ok(txt.length > 0, 'hay texto');
+  assert.match(txt, /Arquitectura/, 'grupo por categoría');
+  assert.match(txt, /Pared de madera/, 'decoración que falta');
+  assert.match(txt, /Columna élfica/, 'decoración que falta');
+  assert.ok(!txt.includes('Farol de piedra'), 'decoración que tengo no aparece');
+  assert.equal(P.missingDecosText(DECOS, CATS, OWN), txt, 'alias missingDecosText');
+  assert.equal(P.decorationsMissingText(DECOS, CATS, OWN), txt, 'alias decorationsMissingText');
+  assert.equal(P.missingDecorationsText(DECOS, CATS, null), '', 'sin lectura no hay texto');
+});
 test('CSS: solo el texto del theme, sin fondo en las etiquetas, foco del selector y 44 px en el celular', () => {
   const keys = new Set();
   P.CSS.replace(/(?:^|[;{])\s*color\s*:\s*var\((--[\w-]+)/g, (m, k) => { keys.add(k); return m; });

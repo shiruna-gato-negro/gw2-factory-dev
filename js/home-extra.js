@@ -82,6 +82,50 @@
       matched: list.length, shown: list.slice(0, limit), more: Math.max(0, list.length - limit), cats: catList, ui: { q: ui.q || '', only: only, cat: cat } };
   }
 
+  /** BL-100: arma el texto a copiar con las decoraciones que me faltan, agrupadas por categoría. */
+  function missingDecorationsText(decos, cats, owned) {
+    decos = Array.isArray(decos) ? decos : [];
+    cats = Array.isArray(cats) ? cats : [];
+    if (!owned || !Array.isArray(owned)) return '';
+    var cnt = {};
+    owned.forEach(function (o) { if (o && Number(o.count) > 0) cnt[o.id] = (cnt[o.id] || 0) + Number(o.count); });
+    var catName = {};
+    cats.forEach(function (c) { if (c) catName[c.id] = clean(c.name); });
+    var byCat = {};
+    cats.forEach(function (c) { if (c) byCat[c.id] = { name: catName[c.id] || ('Categoría ' + c.id), items: [] }; });
+    var other = [];
+    decos.forEach(function (d) {
+      if (!d) return;
+      if ((cnt[d.id] || 0) > 0) return; // ya la tengo
+      var name = clean(d.name);
+      var catsArr = Array.isArray(d.categories) ? d.categories : [];
+      if (!catsArr.length) { other.push(name); return; }
+      var matched = false;
+      catsArr.forEach(function (k) {
+        if (byCat[k]) { byCat[k].items.push(name); matched = true; }
+      });
+      if (!matched) other.push(name);
+    });
+    var out = [];
+    cats.forEach(function (c) {
+      if (!c) return;
+      var g = byCat[c.id];
+      if (!g || !g.items.length) return;
+      out.push(g.name);
+      g.items.forEach(function (n) { out.push('- ' + n); });
+      out.push('');
+    });
+    if (other.length) {
+      out.push('Otros');
+      other.forEach(function (n) { out.push('- ' + n); });
+      out.push('');
+    }
+    while (out.length && out[out.length - 1] === '') out.pop();
+    return out.join('\n');
+  }
+  function missingDecosText(decos, cats, owned) { return missingDecorationsText(decos, cats, owned); }
+  function decorationsMissingText(decos, cats, owned) { return missingDecorationsText(decos, cats, owned); }
+
   function statusText(s) {
     if (!s || s === 'ok') return '';
     if (s === 'nokey') return 'Cargá tu API Key para ver lo que tenés.';
@@ -126,6 +170,7 @@
       ONLY.forEach(function (o) { h += '<button type="button" class="hs-pill" data-hx-only="' + o[0] + '" aria-pressed="' + (m.ui.only === o[0]) + '">' + o[1] + '</button>'; });
       h += '</div>';
     }
+    if (m.haveTypes != null) h += '<button type="button" class="hs-btn" data-hx-copy-missing="1">Copiar las que me faltan</button>';
     h += '<label class="hs-q"><span class="hs-sr">Buscar decoración</span><input id="hxQ" type="search" placeholder="Buscar decoración" value="' + esc(m.ui.q) + '" autocomplete="off"></label></div>';
     if (!m.shown.length) return h + '<p class="hs-txt">No hay decoraciones con ese filtro.</p></section>';
     h += '<p class="hs-note" role="status">' + fmt(m.matched) + ' decoraciones</p><ul class="hx-dec">';
@@ -163,7 +208,7 @@
 
   // ------------------------------------------------------------------ estado y red
   var doc = root.document;
-  var st = { gd: null, gdP: null, gdErr: false, decos: null, cats: null, decP: null, decErr: false, acct: {}, ui: { cat: 'all', only: 'all', q: '', limit: SHOW } };
+  var st = { gd: null, gdP: null, gdErr: false, decos: null, cats: null, decP: null, decErr: false, acct: {}, ui: { cat: 'all', only: 'all', q: '', limit: SHOW }, decorOwned: null };
 
   function repaint() { if (root.HomeView && typeof root.HomeView.render === 'function') root.HomeView.render(); }
   function ensureCss() {
@@ -232,7 +277,9 @@
     }
     if (!st.decos && !st.decErr) loadDecor();
     var cs = st.decos ? 'ok' : (st.decErr ? 'error' : 'loading');
-    return decorHTML(decorModel(st.decos || [], st.cats || [], as === 'ok' ? data : null, st.ui), { acct: as, cat: cs });
+    var owned = as === 'ok' ? data : null;
+    if (tab === 'decor') st.decorOwned = owned;
+    return decorHTML(decorModel(st.decos || [], st.cats || [], owned, st.ui), { acct: as, cat: cs });
   }
 
   function attr(t, k) {
@@ -241,9 +288,10 @@
   }
   /** Devuelven true si el evento era mío (HomeView no hace nada más). */
   function onClick(e) {
-    var t = e && e.target, o = attr(t, 'data-hx-only'), more = attr(t, 'data-hx-more');
+    var t = e && e.target, o = attr(t, 'data-hx-only'), more = attr(t, 'data-hx-more'), copyMissing = attr(t, 'data-hx-copy-missing');
     if (o) { st.ui.only = o; st.ui.limit = SHOW; repaint(); return true; }
     if (more) { st.ui.limit += SHOW; repaint(); return true; }
+    if (copyMissing) { copiarDecoracionesFaltantes(); return true; }
     return false;
   }
   function onInput(e) {
@@ -258,7 +306,35 @@
     st.ui.cat = String(t.value || 'all'); st.ui.limit = SHOW; repaint();
     return true;
   }
-  function refresh() { st.acct = {}; st.decErr = false; st.gdErr = false; }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarDecoracionesFaltantes() {
+    var owned = st.decorOwned;
+    var texto = missingDecorationsText(st.decos || [], st.cats || [], owned);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de decoraciones que te faltan copiada.' : 'No pude copiar: seleccioná las decoraciones a mano.', { ttl: 1800 });
+    });
+  }
+  function refresh() { st.acct = {}; st.decErr = false; st.gdErr = false; st.decorOwned = null; }
 
   if (doc && doc.addEventListener) doc.addEventListener('gn:tokenchange', function () { st.acct = {}; });
 
@@ -266,7 +342,8 @@
     version: VERSION, html: html, onClick: onClick, onInput: onInput, onChange: onChange, refresh: refresh,
     tabs: [['glyphs', 'Glifos'], ['decor', 'Decoraciones']],
     _pure: { esc: esc, fold: fold, clean: clean, fmt: fmt, chunks: chunks, glyphModel: glyphModel, decorModel: decorModel, statusText: statusText,
-      glyphsHTML: glyphsHTML, decorHTML: decorHTML, CSS: CSS, SHOW: SHOW, MAXC: MAXC, GLYPHS_URL: GLYPHS_URL },
+      glyphsHTML: glyphsHTML, decorHTML: decorHTML, CSS: CSS, SHOW: SHOW, MAXC: MAXC, GLYPHS_URL: GLYPHS_URL,
+      missingDecorationsText: missingDecorationsText, missingDecosText: missingDecosText, decorationsMissingText: decorationsMissingText },
     _state: function () { return st; }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
