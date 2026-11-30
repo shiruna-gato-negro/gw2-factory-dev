@@ -2,10 +2,13 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-- [BL-095] [MEDIO] Actividades → Semana: buscador por nombre de piedra vetusta o moneda — fold(s) (toLowerCase + NFD + strip combining marks) exportado en _pure; input #awSearch (data-aw-q) en stonesHTML con CSS .aw-search/.aw-q; filtrado de las piedras por moneda/nombre combinable con el estado; reset al cambiar de pestaña; wiring input data-aw-q con re-foco. Sigue el patrón de BL-078/BL-084. — 2026-11-30
-    Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
-
 ## IN_PROGRESS
+
+- [BL-095] [MEDIO] Actividades → Semana: buscador por nombre de piedra vetusta o moneda — IN_PROGRESS (paso 1/3 plan). Plan de 3 pasos:
+  - Paso 1/3 (este ciclo): plan (sin código) — definir contrato fold(s), input #awSearch (data-aw-q), filtrado combinable con onlyPending, reset al cambiar de pestaña, wiring con re-foco, export en _pure, CSS .aw-search/.aw-q.
+  - Paso 2/3: implementación en js/act-week.js (fold + st.q + filtrado en stonesHTML + input + wiring onClick + reset en snapshot/semana + export) + tests de regresión.
+  - Paso 3/3: review + cierre (bump act-week 1.3.0→1.4.0 en header + modules.json; adaptar tests de versión; riesgo BAJO esperado).
+    Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
 
 ## CANCELLED
 
