@@ -4,12 +4,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(vacío)
+- [BL-096] [MEDIO] Cuentas → Mis cuentas: copiar la lista de cuentas sin API Key al portapapeles — Paso 1/3 (plan). Botón que copia la lista de cuentas que todavía no tienen API Key cargada (una por línea, con su tipo), sigue el patrón BL-080/BL-083/BL-088/BL-090/BL-093/BL-094. Plan de 3 pasos:
+  - Paso 2/3 (implementación): helper puro `accountsNoKeyText` (+ aliases `missingKeysText`, `noKeyAccountsText`, `accountsWithoutKeyText`, `noKeyCardsText`, `cuentasSinKeyText`) que filtra cards con state === 'nokey' y arma «- Nombre (tipo · NombreTipo)» por cuenta; botón `data-cv-copy-nokey` (aliases `data-cv-copy`, `data-cv-copy-missing`, `data-cv-copy-no-key`, `data-cv-copy-withoutkey`, `data-cv-copy-sinkey`, `data-cv-copy-keys`, `data-cv-copy-sin-key`) en viewHTML (filters/hero); `copiarTextoPortapapeles` (GNBldShow.copy → clipboard → execCommand) + `copiarCuentasSinKey` (+ aliases) + toast; wiring en click (attrOf lee cualquiera de los alias); export en `_pure`. Texto de botón «Copiar las que no tienen Key» (title con alias de etiquetas).
+  - Paso 3/3 (review + cierre): test BL-096 en tests/acc-view.test.cjs (botón presente + helper en _pure arma texto con «- Nombre» por cada nokey y excluye las ok; aliases); size-budget acc-view.js (actual 45128 B, techo 49152 B); bump acc-view 1.4.3 → 1.4.4 (header + modules.json) si el tamaño lo justifica; riesgo BAJO esperado (aditivo, sigue patrón). Carril [B].
+  Qué ve el jugador: en Cuentas → Mis cuentas, un botón que copia la lista de cuentas que todavía no tienen API Key cargada, para tenerla a mano fuera de la Bóveda.
 
 ## READY
-
-- [BL-096] [MEDIO] Cuentas → Mis cuentas: copiar la lista de cuentas sin API Key al portapapeles — botón que copia la lista de cuentas que todavía no tienen API Key cargada (una por línea, con su tipo), para tenerla a mano fuera de la Bóveda; sigue el patrón BL-080/BL-083/BL-088/BL-090/BL-093/BL-094. — 2026-11-30
-  Qué ve el jugador: en Cuentas → Mis cuentas, un botón que copia la lista de cuentas que todavía no tienen API Key cargada, para tenerla a mano fuera de la Bóveda.
 
 - [BL-097] [MEDIO] Builds → Biblioteca: copiar la lista de builds que está viendo al portapapeles — botón que copia la lista de builds filtradas (nombre, profesión y dificultad), una por línea, para compartirla con el grupo o tenerla a mano fuera de la Bóveda. — 2026-11-30
   Qué ve el jugador: en la Biblioteca de Builds, un botón que copia la lista de builds que está viendo (nombre, profesión y dificultad), para compartirla.

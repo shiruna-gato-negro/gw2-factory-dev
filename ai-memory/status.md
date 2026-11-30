@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — exploración [B] cerrada; READY: BL-096, BL-097, BL-098)
-Motivo: Exploración [B] (6ª pasada) encontró 3 hallazgos MEDIO nuevos para La Bóveda (BL-096 copiar cuentas sin Key, BL-097 copiar builds visibles, BL-098 marcar metas por tipo). Carril [N] sigue bloqueado: cupo 5/5 lleno + territorios T1–T4 exhaustos; Acción Pablo vigente.
-Etapa actual: Cierre
+Estado: EN_CURSO
+Tarea actual: BL-096 paso 1/3 (plan) — Cuentas → Mis cuentas: copiar lista de cuentas sin API Key
+Motivo: Exploración [B] (6ª pasada) encontró 3 hallazgos MEDIO nuevos (BL-096/097/098). Tomo BL-096 por turno (primera de READY). Este ciclo solo planifica (Paso 1/3), sin código.
+Etapa actual: Planificación
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 06:05Z
-Próxima acción: Próximo ciclo [N] (exploración N, cupo lleno → Acción Pablo); si no hay acción, el siguiente ciclo [B] toma BL-096 (plan). Acción Pablo vigente: graduar o archivar alguna de las 5 fichas abiertas (OP-001, OP-002, OP-003, OP-006, OP-007) para liberar cupo en el carril N.
+Última actualización: 2026-11-30 06:35Z
+Próxima acción: BL-096 paso 2/3 (implementación) en el próximo ciclo.
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). READY: BL-096 (Cuentas copiar sin Key), BL-097 (Builds copiar visibles), BL-098 (Metas marcar por tipo). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada (3 hallazgos MEDIO → BL-096/097/098); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-096 paso 1/3 (plan). READY: BL-097 (Builds copiar visibles), BL-098 (Metas marcar por tipo). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-096 en curso (plan); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1371/1377, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
