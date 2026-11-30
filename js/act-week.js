@@ -1,7 +1,7 @@
 /*!
  * js/act-week.js — Actividades, pestaña Semana: la llave del León Negro y las piedras de Leivas (BL-070, ACT-4)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.3.0 (2026-11-29) — BL-083: botón «Copiar las que me faltan» en Piedras (lista por moneda con faltante) · antes 1.2.0 (2026-10-27) — BL-076 SHV-5c
+ * Versión: 1.4.0 (2026-11-30) — BL-095: buscador por nombre de piedra o moneda en Semana (fold + input #awSearch) · antes 1.3.0 (2026-11-29) — BL-083
  *
  * La pestaña Semana de js/act-view.js la dibuja este archivo:
  *  - Llave semanal: «Probable» con un personaje de nivel 10 o más creado desde el reset (cualquier profesión).
@@ -18,7 +18,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.4.0';
   var LOG = '[ActWeek]';
   var DATA_URL = 'assets/data/activities/key-farm.json';
   var STORE = 'gn:activities:week';
@@ -35,6 +35,10 @@
     return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // Normaliza para buscar sin tildes ni mayúsculas (BL-095).
+  function fold(s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
   function dayText(ms) { var d = new Date(ms); return DIAS[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1); }
   function M() { return root.ActModel && root.ActModel._pure; }
 
@@ -163,9 +167,13 @@
 
   function stonesHTML(s) {
     var st = s.stones, onlyPending = !!(s && s.onlyPending) || !!root.ActWeek.onlyPending;
-    var rows = onlyPending ? st.rows.filter(function (r) { return !r.bought; }) : st.rows;
+    var qRaw = (s && s.q != null ? s.q : (root.ActWeek && root.ActWeek.q != null ? root.ActWeek.q : ''));
+    var qn = fold(qRaw).trim();
+    var rows = onlyPending ? st.rows.filter(function (r) { return !r.bought; }) : st.rows.slice();
+    if (qn) rows = rows.filter(function (r) { return fold(r && r.name).indexOf(qn) >= 0 || fold(r && r.label).indexOf(qn) >= 0; });
     var h = '<section class="av-card" aria-labelledby="awStT"><div class="av-card-h"><h3 id="awStT">Piedras de invocación vetustas</h3>' +
       '<small>Leivas, Piedra Arbórea · 5 por semana, una por moneda · ' + st.bought + ' de ' + st.total + ' compradas</small></div>' +
+      '<div class="aw-search"><input id="awSearch" class="aw-q" type="search" placeholder="Buscar piedra o moneda" aria-label="Buscar en Semana" value="' + esc(qRaw) + '" data-aw-q="1"></div>' +
       '<div class="aw-sw"><button type="button" class="av-btn" role="switch" data-act-sw="onlyPending" aria-checked="' + (onlyPending ? 'true' : 'false') + '">Solo con pendientes</button></div><ul class="aw-stones">';
     rows.forEach(function (r) {
       h += '<li><button type="button" class="aw-stone" data-aw-stone="' + r.currency + '" aria-pressed="' + r.bought + '"' + (s.hasToken ? '' : ' disabled') + '>' +
@@ -195,6 +203,8 @@
     '.aw-voice{margin-top:10px}.aw-voice:empty{display:none}.aw-voice .shv-voice{margin:0;padding:8px 12px;background:var(--bg-0)}',
     '.aw-voice .shv-voice__avatar{width:36px;height:36px}.aw-voice .shv-voice__label{font-size:.78rem}.aw-voice .shv-voice__body p{font-size:.86rem}',
     '.aw-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+    '.aw-search{margin:0 0 10px}',
+    '.aw-q{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;border:1px solid var(--bd-2);border-radius:10px;background:var(--bg-1);color:var(--tx-1);padding:8px 12px;min-height:38px}',
     R + ' .aw-acts .av-btn[aria-pressed=true]{background:var(--bg-2);border-color:var(--color-green,#3CC48A);font-weight:700}',
     '.aw-combo{display:flex;gap:10px;flex-wrap:wrap;align-items:center}',
     '.aw-pick{border:1px solid var(--bd-1);border-radius:10px;background:var(--bg-0);padding:6px 10px}.aw-pick small{display:block;font-size:.7rem;color:var(--tx-2)}.aw-pick b{font-size:.95rem;color:var(--tx-1)}',
@@ -273,7 +283,8 @@
     var v = view(), chars = v && v.data ? v.data.chars : null;
     return { data: d, hasToken: !!m.hasToken, loaded: !!m.loaded, mark: mk ? mk.key : undefined, weekly: m.clocks ? m.clocks.weekly : '', since: m.lastWeekly,
       key: keyModel(m.key, chars, d), stones: stones(offers(), tk ? st.wallet[tk] || null : null, mk ? mk.stones : {}, d),
-      walletState: tk ? st.walletState[tk] : null, onlyPending: root.ActWeek.onlyPending || !!(m && m.onlyPending) };
+      walletState: tk ? st.walletState[tk] : null, onlyPending: root.ActWeek.onlyPending || !!(m && m.onlyPending),
+      q: (root.ActWeek && root.ActWeek.q != null ? root.ActWeek.q : '') || (m && m.q != null ? m.q : '') };
   }
   function semana(m) { ensureCss(); loadData(); return html(snapshot(m)); }
 
@@ -341,11 +352,22 @@
     return false;
   }
 
+  // Entrada del buscador (input, no click). true = ya lo atendí.
+  function onInput(e) {
+    var t = e && e.target;
+    if (!t || !t.getAttribute || t.getAttribute('data-aw-q') == null) return false;
+    root.ActWeek.q = t.value;
+    repaint();
+    var inp = doc && doc.getElementById ? doc.getElementById('awSearch') : null;
+    if (inp && inp.focus) { inp.focus(); if (inp.setSelectionRange) inp.setSelectionRange(inp.value.length, inp.value.length); }
+    return true;
+  }
+
   function refresh() { return loadWallet(true); }
 
   root.ActWeek = {
-    version: VERSION, html: semana, afterRender: afterRender, onClick: onClick, state: state, refresh: refresh, onlyPending: false,
-    _pure: { signal: signal, keyModel: keyModel, keyVoice: keyVoice, stones: stones, stoneNote: stoneNote, missingStonesText: missingStonesText, keyHTML: keyHTML, guideHTML: guideHTML, stonesHTML: stonesHTML, html: html, CSS: CSS, STORE: STORE }
+    version: VERSION, html: semana, afterRender: afterRender, onClick: onClick, onInput: onInput, state: state, refresh: refresh, onlyPending: false, q: '',
+    _pure: { signal: signal, keyModel: keyModel, keyVoice: keyVoice, stones: stones, stoneNote: stoneNote, missingStonesText: missingStonesText, fold: fold, keyHTML: keyHTML, guideHTML: guideHTML, stonesHTML: stonesHTML, html: html, CSS: CSS, STORE: STORE }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);

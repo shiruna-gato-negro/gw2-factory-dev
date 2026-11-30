@@ -4,11 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-095] [MEDIO] Actividades → Semana: buscador por nombre de piedra vetusta o moneda — IN_PROGRESS (paso 1/3 plan). Plan de 3 pasos:
-  - Paso 1/3 (este ciclo): plan (sin código) — definir contrato fold(s), input #awSearch (data-aw-q), filtrado combinable con onlyPending, reset al cambiar de pestaña, wiring con re-foco, export en _pure, CSS .aw-search/.aw-q.
-  - Paso 2/3: implementación en js/act-week.js (fold + st.q + filtrado en stonesHTML + input + wiring onClick + reset en snapshot/semana + export) + tests de regresión.
-  - Paso 3/3: review + cierre (bump act-week 1.3.0→1.4.0 en header + modules.json; adaptar tests de versión; riesgo BAJO esperado).
-    Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
+(vacío)
 
 ## CANCELLED
 
@@ -17,6 +13,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-095] [MEDIO] Actividades → Semana: buscador por nombre de piedra vetusta o moneda — cerrada. Paso 2/3 (implementación): fold(s) (toLowerCase + NFD + strip combining marks) exportado en _pure; st.q en act-view (ui.q) + root.ActWeek.q; stonesHTML filtra rows por fold(name)/fold(label) combinable con onlyPending; input #awSearch (data-aw-q) con CSS .aw-search/.aw-q; reset de q al cambiar de pestaña (go) y re-foco tras input; wiring onInput delegado desde act-view.wire. Paso 3/3 (review + cierre): bump act-week 1.3.0→1.4.0 (header + VERSION + modules.json); tests BL-095 (fold + buscador filtra) en act-week.test.cjs. Riesgo BAJO: aditivo, sigue patrón BL-084/BL-089, sin regresión. Suite 1309/1315 (6 skipped, 0 fail). Versión act-week 1.4.0. Carril [B] cerrado; próximo ciclo [N] exploración (cupos llenos). — 2026-11-30
+    Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
 
   - [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión). Implementación (paso 2/3): helper puro nearAchievementsText (aliases nearAchievementsCopyText, achievementsNearText, nearText, nearCopyText, nearLogrosText, logrosCasiListosText, copyNearText) arma «- Nombre (X/Y, te falta N)» por cada logro con pct >= 0.8 (NEAR), excluyendo completados; botón data-ach-copy-near «Copiar los que me faltan» en ach-view headHTML y en la barra de filtros de ach-cards; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + toast; wiring en click (actOf + attr); export en _pure de ambos módulos. Sin bump de versión (ach-view 1.5.1, ach-cards 1.2.1). Suite 1307/1313 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] (BL-095 paso 1/3 plan). — 2026-11-30
     Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.

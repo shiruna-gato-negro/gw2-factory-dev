@@ -35,9 +35,9 @@ const NORN = { name: 'Brok', level: 11, created: '2026-10-20T11:00:00Z', race: '
 
 test('archivo: presupuesto, manifiesto después de act-view, sin emojis ni almacenamiento propio; datos verificados', () => {
   assert.ok(Buffer.byteLength(SRC) <= 40 * 1024);
-  assert.match(SRC, /Versión: 1\.3\.0/);
+  assert.match(SRC, /Versión: 1\.4\.0/);
   assert.doesNotMatch(SRC, /\bActivities\b|oldCount|migrated/, 'ACT-7c: no lee la pantalla vieja de Actividades');
-  assert.equal(JSON.parse(read('js/modules.json')).modules.filter((m) => m.src === 'js/act-week.js')[0].v, '1.3.0');
+  assert.equal(JSON.parse(read('js/modules.json')).modules.filter((m) => m.src === 'js/act-week.js')[0].v, '1.4.0');
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, 'sin emojis');
   assert.doesNotMatch(SRC, /localStorage|sessionStorage/, 'guarda solo por Storage');
   const man = JSON.parse(read('js/modules.json')).modules.map((m) => m.src);
@@ -141,6 +141,23 @@ test('BL-083: botón «Copiar las que me faltan» y texto por moneda con faltant
   assert.match(txt, /esquirlas de magnetita: 10/, 'esquirlas faltantes');
   assert.ok(!txt.includes('oro'), 'oro no falta (tiene suficiente)');
   assert.ok(!txt.includes('favor imperial'), 'favor imperial no falta');
+});
+
+test('BL-095: fold normaliza tildes y mayusculas', () => {
+  assert.equal(W.fold('Karma'), 'karma');
+  assert.equal(W.fold('Árborea'), 'arborea');
+  assert.equal(W.fold('MONEDAS'), 'monedas');
+});
+
+test('BL-095: buscador filtra piedras por nombre o moneda', () => {
+  const wallet = [{ id: 1, value: 123456 }, { id: 2, value: 5000 }, { id: 68, value: 400 }];
+  const stones = W.stones(CAT.leivas.offers, wallet, {}, DATA);
+  const hAll = W.stonesHTML({ data: DATA, hasToken: true, weekly: 'lunes 07:30', stones: stones, q: '' });
+  assert.match(hAll, /id="awSearch"/, 'input presente');
+  assert.match(hAll, /data-aw-q="1"/, 'data-aw-q presente');
+  const h = W.stonesHTML({ data: DATA, hasToken: true, weekly: 'lunes 07:30', stones: stones, q: 'karma' });
+  assert.match(h, /Con karma/, 'karma visible');
+  assert.doesNotMatch(h, /Con oro/, 'oro filtrado');
 });
 
 test('CSS: solo el texto del theme, foco visible, 44 px y sin teñir el fondo del texto', () => {

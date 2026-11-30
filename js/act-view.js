@@ -77,7 +77,8 @@
     var m = { tab: ui.tab === 'semana' ? 'semana' : 'hoy', loaded: !!d.loaded, hasToken: !!d.hasToken, unread: d.unread || [],
       items: d.items || {}, clocks: clocks(now), now: Number(now), crafting: null, fr: null, frProg: null,
       key: { state: 'unknown', chars: [] }, stones: null, stonesTotal: (c.leivas && c.leivas.perWeek) || 5, voice: null,
-      onlyPending: !!(ui && ui.onlyPending) };
+      onlyPending: !!(ui && ui.onlyPending),
+      q: (ui && ui.q != null ? ui.q : (root.ActWeek && root.ActWeek.q != null ? root.ActWeek.q : '')) };
     if (!P) return m;
     if (c.dailyCrafting) m.crafting = P.dailyCrafting(c.dailyCrafting.items, ok ? d.crafting : null);
     if (c.fractals && Array.isArray(d.fractals)) {
@@ -89,7 +90,7 @@
     m.lastWeekly = P.lastWeekly(now);
     if (ok && typeof d.stones === 'number') m.stones = Math.max(0, Math.min(m.stonesTotal, d.stones));
     m.voice = pickVoice(m);
-    m.ui = { tab: m.tab, onlyPending: m.onlyPending };
+    m.ui = { tab: m.tab, onlyPending: m.onlyPending, q: m.q };
     return m;
   }
 
@@ -320,7 +321,7 @@
 
   // ------------------------------------------------------------------ DOM
   var doc = root.document;
-  var st = { cat: null, catP: null, data: null, ui: { tab: 'hoy', onlyPending: false }, voiceKey: null, seq: 0, cache: {}, shown: false, tick: null, day: null };
+  var st = { cat: null, catP: null, data: null, ui: { tab: 'hoy', onlyPending: false, q: '' }, voiceKey: null, seq: 0, cache: {}, shown: false, tick: null, day: null };
 
   function byId(id) { return doc && doc.getElementById ? doc.getElementById(id) : null; }
   function isHidden(n) { return !n || n.hidden || (n.getAttribute && n.getAttribute('hidden') != null); }
@@ -453,7 +454,7 @@
   function model() {
     var W = root.ActWeek, wk = W && typeof W.state === 'function' ? W.state(Date.now()) : null;
     var d = Object.assign({}, st.data || {}, { stones: wk ? wk.bought : null, keyMark: wk ? wk.keyMark : undefined });
-    return buildModel(d, st.cat, { tab: st.ui.tab, onlyPending: st.ui.onlyPending }, now());
+    return buildModel(d, st.cat, { tab: st.ui.tab, onlyPending: st.ui.onlyPending, q: st.ui.q }, now());
   }
 
   // Para volver el foco al mismo botón después de redibujar (también los de la pestaña Semana).
@@ -489,7 +490,9 @@
     if (tab !== 'hoy' && tab !== 'semana') return null;
     st.ui.tab = tab;
     st.ui.onlyPending = false;
+    st.ui.q = '';
     if (root.ActWeek && root.ActWeek.onlyPending !== undefined) root.ActWeek.onlyPending = false;
+    if (root.ActWeek && root.ActWeek.q !== undefined) root.ActWeek.q = '';
     var m = render();
     return m;
   }
@@ -531,6 +534,9 @@
         if (root.ActWeek && typeof root.ActWeek.refresh === 'function') root.ActWeek.refresh();
         if (root.ActPsna && typeof root.ActPsna.refresh === 'function') root.ActPsna.refresh();
       } else if (a.tab) go(a.tab);
+    });
+    host.addEventListener('input', function (e) {
+      if (root.ActWeek && typeof root.ActWeek.onInput === 'function' && root.ActWeek.onInput(e)) return;
     });
     // Flechas, Inicio y Fin entre las pestañas (patrón tablist).
     host.addEventListener('keydown', function (e) {
