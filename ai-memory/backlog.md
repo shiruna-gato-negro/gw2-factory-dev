@@ -4,12 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-092] [MEDIO] Heredad → Nodos: marcar o desmarcar en bloque todos los nodos de un grupo (herramienta) como desbloqueados manualmente — botón «Marcar todo el grupo»/«Desmarcar todo el grupo» por grupo (data-hs-markall) con label dinámico, applyMarks bulk sobre los nodos del grupo, wiring + focusKey. Sigue el patrón de BL-079 (Raids). — 2026-11-29
-    Qué ve el jugador: en Heredad → Nodos, un botón por herramienta para marcar o desmarcar de una vez todos sus nodos como desbloqueados manualmente, además del botón individual.
-    Plan (BL-092, 3 pasos):
-    - Paso 2/3 (implementación): helper puro applyOwned(store, fp, ids, add) que agrega/quita ids en OWNED_KEY por cuenta (sin reset semanal, persistente); nodesHTML pinta botón data-hs-markall="<grupo>" en .hs-group-h solo si el grupo tiene nodos manuales (!api), label «Marcar todo el grupo» si hay algún manual sin marcar, «Desmarcar todo el grupo» si todos los manuales están marcados y hay al menos uno; wiring en click (markAll(groupId): ids de nodos manuales del grupo, pending vs marked, add, applyOwned, actualizar st.data.owned, render); attrOf + focusSel incluyen data-hs-markall; export applyOwned (y markAll si se expone) en _pure.
-    - Paso 3/3 (review + cierre): tests home-view (applyOwned agrega/quita; botón presente en grupo con manuales y ausente en grupo solo API; label dinámico; wiring) + bump home-view 1.5.0→1.6.0 (header + modules.json) si el cambio lo amerita + suite completa.
-
 ## BLOCKED
 
 ## CANCELLED
@@ -19,6 +13,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-092] [MEDIO] Heredad → Nodos: marcar o desmarcar en bloque todos los nodos de un grupo (herramienta) como desbloqueados manualmente — cerrada. Paso 3/3 (review + cierre): helper puro applyOwned (agrega/quita ids en bloque por cuenta en OWNED_KEY) + botón data-hs-markall por grupo (label dinámico «Marcar todo el grupo»/«Desmarcar todo el grupo») solo en grupos con manuales; wiring markAll; attrOf + focusSel incluyen data-hs-markall; export applyOwned/markAll en _pure; bump home-view 1.5.0→1.6.0 (header + modules.json); tests BL-092 (applyOwned agrega/quita; botón presente en grupo con manuales y ausente en grupo solo API; label dinámico; wiring). Suite completa verde. Riesgo BAJO: aditivo, sigue patrón BL-079, sin regresión. Carril [B] cerrado; próximo ciclo [B] (exploración, READY vacío). — 2026-11-30
+    Qué ve el jugador: en Heredad → Nodos, un botón por herramienta para marcar o desmarcar de una vez todos sus nodos como desbloqueados manualmente, además del botón individual.
 
   - [BL-091] [MEDIO] Cámara del Brujo → Objetivos: copiar la lista de objetivos no reclamados al portapapeles — cerrada. Paso 3/3 (review + cierre): helper puro missingObjectivesText(list) filtra claimed===false y arma «- Nombre (+N AA)»; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + botón data-wvo-copy-missing en viewHTML con data-wvo-kind + wiring copiarObjectivesFaltantes(kind) + toast. Exportado en _pure. Test BL-091 en tests/wv-objectives-ui.test.cjs (botón presente + missingObjectivesText arma texto y excluye reclamados + wiring del switch intacto). Review detectó regresión: el bloque `var sw = n.getAttribute && n.getAttribute('data-wv-sw')` se había perdido en paso 2, rompiendo el switch «Solo sin reclamar»; restaurado. Sin bump (wv-objectives-ui 2.0.0). Suite 1310/1319 (3 viejas smoke notes-refs → BL-009, 6 skipped, 0 fail nuevos). Riesgo BAJO: aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión. Carril [B] cerrado; próximo ciclo [B] (BL-092 paso 1/N plan). — 2026-11-29
     Qué ve el jugador: en la Cámara → Objetivos, un botón que copia la lista de objetivos que todavía no reclamó, para compartirla con el grupo.

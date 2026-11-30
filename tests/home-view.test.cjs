@@ -26,13 +26,13 @@ const NOW = Date.UTC(2026, 9, 25, 18, 30); // 25/10 18:30 UTC: el reset diario e
 
 test('archivo: presupuesto, versión, manifiesto después de act-week, fuera de index.html y sin emojis ni localStorage', () => {
   assert.ok(Buffer.byteLength(SRC) <= 44 * 1024, 'home-view.js pasa los 44 KB (BL-092: +markall por grupo)');
-  assert.match(SRC, /Versión: 1\.5\.0/);
+  assert.match(SRC, /Versión: 1\.6\.0/);
   assert.doesNotMatch(SRC, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u);
   assert.doesNotMatch(SRC, /localStorage|sessionStorage/);
   const man = JSON.parse(read('js/modules.json')).modules;
   const i = man.findIndex((m) => m.src === 'js/home-view.js');
   assert.ok(i > man.findIndex((m) => m.src === 'js/act-week.js'));
-  assert.equal(man[i].v, '1.5.0');
+  assert.equal(man[i].v, '1.6.0');
   assert.doesNotMatch(read('index.html'), /home-view\.js/);
 });
 
@@ -383,4 +383,66 @@ test('BL-066: resumen por grupo muestra X de Y desbloqueados con barra de progre
   const unlockedM = mining.filter((n) => n.have === true).length;
   assert.match(h2, new RegExp('Minería.*' + unlockedM + ' de ' + mining.length + ' desbloqueados', 's'));
   assert.doesNotMatch(h2, /<b>Tala<\/b><span>[^<]*desbloqueados/, 'grupo no filtrado sin resumen');
+});
+
+// BL-092: applyOwned agrega y quita ids en bloque por cuenta.
+test('BL-092: applyOwned agrega y quita ids en bloque por cuenta', () => {
+  const f = P.fingerprint('KEY-BL092');
+  let s = P.applyOwned({}, f, ['a', 'b'], true);
+  assert.deepEqual(J(P.ownedFor(s, f)), { a: true, b: true });
+  s = P.applyOwned(s, f, ['a'], false);
+  assert.deepEqual(J(P.ownedFor(s, f)), { b: true });
+  // sin fingerprint no cambia nada
+  assert.deepEqual(J(P.applyOwned(s, '', ['x'], true)), J(s));
+  // no toca otra cuenta
+  const f2 = P.fingerprint('OTRA-BL092');
+  const s2 = P.applyOwned(s, f2, ['z'], true);
+  assert.deepEqual(J(P.ownedFor(s2, f)), { b: true });
+  assert.deepEqual(J(P.ownedFor(s2, f2)), { z: true });
+  // ids vacíos no rompe
+  assert.deepEqual(J(P.applyOwned(s, f, [], true)), J(s));
+});
+
+// BL-092: botón data-hs-markall presente en grupo con manuales y ausente en grupo solo API.
+test('BL-092: botón data-hs-markall presente en grupo con manuales y ausente en grupo solo API', () => {
+  const m = P.buildModel(DATA(), CAT, {}, NOW);
+  const h = P.nodesHTML(m);
+  assert.match(h, /data-hs-markall="mining"/, 'mining tiene manuales');
+  assert.match(h, /data-hs-markall="mail"/, 'mail tiene manuales');
+  assert.match(h, /data-hs-markall="harvest"/, 'harvest tiene manuales');
+  assert.match(h, /data-hs-markall="logging"/, 'logging tiene manuales');
+  assert.doesNotMatch(h, /data-hs-markall="chest"/, 'chest solo API no tiene botón');
+  assert.doesNotMatch(h, /data-hs-markall="other"/, 'other solo API no tiene botón');
+});
+
+// BL-092: label dinámico del botón markall.
+test('BL-092: label dinámico del botón markall', () => {
+  const m = P.buildModel(DATA(), CAT, {}, NOW);
+  const h = P.nodesHTML(m);
+  // mining: todos pendientes → "Marcar todo el grupo"
+  assert.match(h, /data-hs-markall="mining">Marcar todo el grupo</);
+  // harvest: el único manual está marcado → "Desmarcar todo el grupo"
+  assert.match(h, /data-hs-markall="harvest">Desmarcar todo el grupo</);
+});
+
+// BL-092: wiring markAll actualiza OWNED_KEY al tocar data-hs-markall.
+test('BL-092: wiring markAll actualiza OWNED_KEY al tocar data-hs-markall', async () => {
+  const x = boot({ hash: '#/account/homestead', token: 'TOKEN-DE-PRUEBA' });
+  await flush();
+  const host = x.D.els.hsRoot;
+  const click = (attrs) => host.listeners.click[0]({ target: { getAttribute: (k) => attrs[k] || null, parentNode: null } });
+  // mining: 5 manuales, ninguno marcado → marca todos
+  click({ 'data-hs-markall': 'mining' });
+  const owned1 = JSON.parse(x.store['gn:homestead:owned']);
+  const f1 = Object.keys(owned1)[0];
+  assert.ok(Object.keys(owned1[f1]).includes('rotted_titan_amber'), 'rotted_titan_amber marcado');
+  assert.ok(Object.keys(owned1[f1]).includes('mursaat_obsidian_node'), 'mursaat_obsidian_node marcado');
+  assert.ok(Object.keys(owned1[f1]).includes('charged_titan_ore_node'), 'charged_titan_ore_node marcado');
+  assert.ok(Object.keys(owned1[f1]).includes('titan_heatstone_node'), 'titan_heatstone_node marcado');
+  // segunda pulsación: desmarca todos los de mining
+  click({ 'data-hs-markall': 'mining' });
+  const owned2 = JSON.parse(x.store['gn:homestead:owned']);
+  const f2 = Object.keys(owned2)[0];
+  assert.ok(!Object.keys(owned2[f2]).includes('rotted_titan_amber'), 'rotted_titan_amber desmarcado');
+  assert.ok(!Object.keys(owned2[f2]).includes('mursaat_obsidian_node'), 'mursaat_obsidian_node desmarcado');
 });
