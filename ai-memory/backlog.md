@@ -2,6 +2,15 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
+- [BL-093] [MEDIO] Inventario → Materiales: copiar la lista de materiales con stock al portapapeles — botón «Copiar los que tengo» (data-iv-copy-stocked) que arma el texto agrupado por categoría («Categoría: Nombre x Cantidad» por cada material con count > 0) con copiarTextoPortapapeles (clipboard → execCommand) y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-30
+    Qué ve el jugador: en Inventario → Materiales, un botón que copia la lista de materiales que tiene guardados (nombre + cantidad), agrupados por categoría, para tenerla a mano fuera de la Bóveda.
+
+- [BL-094] [MEDIO] Logros → Casi listos: copiar la lista de logros casi completos al portapapeles — botón «Copiar los que me faltan» (data-ach-copy-near) que arma el texto con «- Nombre (X/Y, te falta N)» por cada logro casi completo (pct >= 0.8) con copiarTextoPortapapeles y toast. Sigue el patrón de BL-065/BL-080/BL-083. — 2026-11-30
+    Qué ve el jugador: en Logros → Casi listos, un botón que copia la lista de logros que está por completar (nombre + progreso), para tenerla a mano fuera de la Bóveda.
+
+- [BL-095] [MEDIO] Actividades → Semana: buscador por nombre de piedra vetusta o moneda — fold(s) (toLowerCase + NFD + strip combining marks) exportado en _pure; input #awSearch (data-aw-q) en stonesHTML con CSS .aw-search/.aw-q; filtrado de las piedras por moneda/nombre combinable con el estado; reset al cambiar de pestaña; wiring input data-aw-q con re-foco. Sigue el patrón de BL-078/BL-084. — 2026-11-30
+    Qué ve el jugador: en Actividades → Semana, un buscador que deja solo las piedras vetustas cuyo nombre o moneda coincide, para encontrar rápido la que quiere marcar.
+
 ## IN_PROGRESS
 
 ## BLOCKED

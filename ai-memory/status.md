@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-092 cerrada)
-Motivo: BL-092 paso 3/3 (review + cierre) completado: helper applyOwned + botón data-hs-markall por grupo (label dinámico) + wiring + bump home-view 1.5.0→1.6.0 + tests BL-092; suite completa verde. Carril [B] cerrado; READY vacío.
-Etapa actual: Cierre
+Tarea actual: (ninguna — exploración [B] cerrada: 3 tareas MEDIO nuevas en READY (BL-093 Inventario Materiales copiar stock, BL-094 Logros Casi listos copiar near, BL-095 Actividades Semana buscador piedras))
+Motivo: READY vacío tras BL-092; exploración [B] de este ciclo abrió 3 tareas MEDIO (copiar listas + buscador), todas con «Qué ve el jugador». [N] sigue bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-093 paso 1/N (plan).
+Etapa actual: Documentation (cierre)
 Inicio: 2026-11-29
-Última actualización: 2026-11-30 00:34Z
-Próxima acción: exploración [B] (READY vacío) para abrir nuevas tareas MEDIO.
+Última actualización: 2026-11-30 01:04Z
+Próxima acción: tomar BL-093 (Inventario → Materiales: copiar lista con stock) en próximo ciclo [B] (paso 1/N plan).
 
 Archivos:
 - js/home-view.js
@@ -19,7 +19,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguno). READY: (ninguno). BL-092 cerrada (paso 3/3 review + cierre). BLOCKED: (ninguna). Balance carriles: [B] BL-092 DONE (cerrada); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguno). READY: BL-093 (Inventario Materiales copiar stock), BL-094 (Logros Casi listos copiar near), BL-095 (Actividades Semana buscador piedras). BL-092 cerrada (paso 3/3 review + cierre). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada con 3 tareas MEDIO nuevas (BL-093/094/095); [N] bloqueado por cupos 5/5 + territorios T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1305/1311, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -27,6 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-093 Inventario → Materiales: copiar lista con stock; BL-094 Logros → Casi listos: copiar near; BL-095 Actividades → Semana: buscador piedras). Sin cambios de código. Suite sin cambios (1305/1311, 6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-093 paso 1/N (plan). — 2026-11-30 01:04Z
 - [B] BL-092 paso 3/3 (review + cierre): helper applyOwned + botón data-hs-markall por grupo (label dinámico) + wiring markAll + attrOf/focusSel + export applyOwned/markAll; bump home-view 1.5.0→1.6.0 (header + modules.json); tests BL-092 (applyOwned agrega/quita; botón presente en grupo con manuales y ausente en grupo solo API; label dinámico; wiring). Suite completa verde (0 fail, 6 skipped). Riesgo BAJO. Carril [B] cerrado; READY vacío → próximo ciclo exploración [B]. — 2026-11-30 00:34Z
 - [B] BL-092 paso 1/3 (plan): plan escrito en backlog.md (applyOwned bulk + botón data-hs-markall por grupo con label dinámico + wiring + focusKey + tests). BL-092 movido a IN_PROGRESS; READY vacío. Sin código. Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-29 23:31Z
 - [B] BL-091 paso 3/3 (review + cierre): helper missingObjectivesText + copiarTextoPortapapeles + botón data-wvo-copy-missing + wiring + test BL-091. Review detectó regresión del switch «Solo sin reclamar» (var sw perdido en paso 2) y se restauró. Sin bump (wv-objectives-ui 2.0.0). Suite 1310/1319 (3 viejas smoke notes-refs, 6 skipped, 0 fail nuevos). Riesgo BAJO. Carril [B] cerrado; próximo [B] BL-092 paso 1/3 plan. — 2026-11-29 23:02Z
