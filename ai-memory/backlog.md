@@ -4,12 +4,13 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(vacío)
+- [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — paso 1/3 (plan). Pasos:
+  1. Plan (este ciclo): fold(s) puro + st.q + filtrado en tableModel por nombre de cuenta + input #imSearch (data-im-q) en .im-bar + wiring onEvent (input) + mensaje vacío + CSS + export fold. Sin bump.
+  2. Implementación: fold(s) puro exportado; st.q (default ''); tableModel(accounts, ids, prices, prefs, q) filtra cuentas por fold(label) antes de hide.main/rows/sort y recalcula totales de lo visible; input #imSearch (data-im-q, placeholder «Buscar cuenta…») en .im-bar; wiring input → st.q + paint(); mensaje «No hay cuentas con esa búsqueda.» si q no vacío y sin filas; CSS .im-search; export fold en _pure.
+  3. Review + cierre: tests BL-099 (fold + filtrado + input + combinable con hide.rows/sort + mensaje vacío) en tests/inv-multi.test.cjs; bump inv-multi 1.1.1 → 1.1.2 (header + modules.json); size-budget inv-multi.js ≤ 40 KB; riesgo BAJO; suite completa verde. — 2026-11-30
+  Qué ve el jugador: en Inventario → Multicuenta, un buscador que deja solo las cuentas cuyo nombre coincide, para encontrar rápido la que quiere.
 
 ## READY
-
-- [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — la tabla de sets no tiene buscador por nombre de cuenta; con muchas cuentas es difícil encontrar una. Filtro por nombre de cuenta (sin tildes ni mayúsculas), combinable con el orden y «Ocultar en cero», siguiendo el patrón BL-078/BL-084/BL-089. — 2026-11-30
-  Qué ve el jugador: en Inventario → Multicuenta, un buscador que deja solo las cuentas cuyo nombre coincide, para encontrar rápido la que quiere.
 
 - [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — no hay botón para copiar la lista de decoraciones que todavía no tiene (nombre + categoría), para tenerla a mano fuera de la Bóveda; sigue el patrón BL-080/BL-083/BL-088/BL-090/BL-093/BL-094. — 2026-11-30
   Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
