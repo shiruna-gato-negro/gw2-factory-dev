@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-101 cerrada)
-Motivo: BL-101 paso 3/3 (review + cierre) completado: helper puro pinnedItemsText (+ aliases) + botón data-wvs-copy-pinned «Copiar los fijados» + copiarTextoPortapapeles + copiarItemsFijados (+ aliases) + toast + wiring host click + export _pure; tests BL-101 (2 tests) en wv-shop-ui; riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090/BL-091/BL-093/BL-096/BL-100, sin regresión); sin bump (wv-shop-ui 2.0.0); tamaño wv-shop-ui.js 36549 B (≤ 40960, saludable); suite completa verde. Carril [B] cerrado; READY vacío.
+Tarea actual: (ninguna — exploración B cerrada)
+Motivo: Exploración [B] cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-102 Legendary → Mi cola: copiar materiales faltantes de toda la cola; BL-103 Metas → Todas: ordenar la lista; BL-104 Llavero: copiar el bloque completo de una cuenta). Sin cambios de código. Suite 1389/1395 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] BL-102 paso 1/N (plan).
 Etapa actual: Cierre
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 21:05Z
-Próxima acción: exploración [B] (READY vacío) para abrir nuevas tareas MEDIO. Carril [B].
+Última actualización: 2026-11-30 19:05Z
+Próxima acción: BL-102 paso 1/N (plan) [B]. Carril [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna — BL-101 cerrada). READY: (ninguna). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] BL-101 cerrada; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguna). READY: BL-102, BL-103, BL-104 (3 tareas MEDIO nuevas de exploración [B]: Legendary Mi cola copiar materiales faltantes; Metas Todas ordenar; Llavero copiar bloque completo). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada con 3 READY; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1394 tests, 0 fail (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-102 Legendary → Mi cola: copiar materiales faltantes de toda la cola; BL-103 Metas → Todas: ordenar la lista; BL-104 Llavero: copiar el bloque completo de una cuenta). Sin cambios de código. Suite 1389/1395 (6 skipped, 0 fail). Carril [B] cerrado; próximo [B] BL-102 paso 1/N (plan). — 2026-11-30 19:05Z
 - [B] BL-101 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090/BL-091/BL-093/BL-096/BL-100, sin regresión); helper puro pinnedItemsText (+ aliases) + botón data-wvs-copy-pinned «Copiar los fijados» + copiarTextoPortapapeles + copiarItemsFijados (+ aliases) + toast + wiring host click + export _pure; tests BL-101 (2 tests en wv-shop-ui); sin bump (wv-shop-ui 2.0.0); tamaño wv-shop-ui.js 36549 B (≤ 40960, saludable); suite 1388/1394 (6 skipped, 0 fail). Versión wv-shop-ui 2.0.0. Carril [B] cerrado; READY vacío → próximo [B] exploración. — 2026-11-30 21:05Z
 - [B] BL-100 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090/BL-093/BL-096, sin regresión); bump home-extra 1.0.0 → 1.1.0 (header + modules.json); tests home-extra adaptados (versión 1.1.0, manifiesto); suite 1325/1331 (6 skipped, 0 fail). Versión home-extra 1.1.0. Carril [B] cerrado; próximo [B] BL-101 paso 1/N (plan). — 2026-11-30 19:35Z
 - [B] BL-100 paso 2/3 (implementación): helper missingDecorationsText (+ aliases) agrupa por categoría las decoraciones que me faltan; botón data-hx-copy-missing en decorHTML (solo con owned); copiarDecoracionesFaltantes + copiarTextoPortapapeles + toast; wiring onClick; export _pure; test BL-100. Suite 1325/1331 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo: paso 3/3 review + cierre (bump 1.1.0). — 2026-11-30 15:42Z

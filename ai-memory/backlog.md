@@ -6,7 +6,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-(none)
+- [BL-102] [MEDIO] Armería Legendaria → Mi cola: copiar la lista de materiales faltantes de toda la cola al portapapeles — helper puro que agrega los materiales faltantes de cada legendaria encolada (agrupados por material, con cantidad y costo en el TP) + botón «Copiar lo que falta» en la vista de la cola + copiarTextoPortapapeles con fallback + toast — 2026-11-30
+    Qué ve el jugador: en Mi cola, un botón que copia la lista de materiales que todavía le faltan para toda la cola, agrupada y con costo en el TP, para pegarla en el chat o en una planilla al comprar.
+- [BL-103] [MEDIO] Metas → Todas: ordenar la lista por nombre, expansión o tipo — selector persistente (gn:meta:sort) con 4 criterios (por defecto, nombre, expansión, tipo) aplicado a las filas visibles, combinable con los filtros existentes y el buscador — 2026-11-30
+    Qué ve el jugador: en Metas → Todas, puede elegir cómo ordenar la lista (por nombre, expansión o tipo) además de los filtros, y la elección se recuerda.
+- [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — botón por tarjeta que copia todos los campos de esa cuenta (nombre, cuenta GW2, contraseña, twitch, GeForce NOW y notas) con copiarTextoPortapapeles + toast y vaciado del portapapeles a los 30 s — 2026-11-30
+    Qué ve el jugador: en el Llavero, un botón por cuenta que copia de una vez todos sus datos, para pegarlos donde los necesite, sin copiar campo por campo.
 
 
 ## CANCELLED
