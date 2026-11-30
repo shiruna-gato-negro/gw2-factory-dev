@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-098 cerrada)
-Motivo: BL-098 paso 3/3 (review + cierre) cerrado: bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); riesgo BAJO (aditivo, sigue patrón BL-079/BL-085/BL-092, sin regresión). Suite 1382/1388 (6 skipped, 0 fail). Versión meta.js 4.0.4. Carril [B] cerrado.
+Tarea actual: (ninguna — exploración [N] T2 5ª pasada cerrada)
+Motivo: Exploración [N] T2 (5ª pasada) cerrada: sondeo en T2 (jugadores de otros juegos: calculadoras, listas, planificadores que hoy se hacen en planillas) no encontró candidatas nuevas (resultados dominados por herramientas ya cubiertas/multi-idioma o fuera del filtro de entrada). Cupo 5/5 sigue lleno + T1-T4 exhaustos. Carril [N] bloqueado hasta Acción Pablo. Sin cambios de código. Suite 1382/1388 (6 skipped, 0 fail).
 Etapa actual: cerrado
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 12:05Z
-Próxima acción: exploración [N] (alternancia estricta; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo vigente). Si la exploración no produce nada nuevo, anotar bloqueo y el siguiente ciclo será exploración [B]. Carril [N].
+Última actualización: 2026-11-30 12:31Z
+Próxima acción: exploración [B] (alternancia; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo vigente). Carril [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (vacío). BL-098 cerrada (meta.js 4.0.4, botón por tipo en Metas → Todas). READY: (vacío). BL-097 cerrada (bld-lib 1.15.0, botón copiar lista que estoy viendo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-098 cerrada; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (vacío). BL-098 cerrada (meta.js 4.0.4, botón por tipo en Metas → Todas). READY: (vacío). BL-097 cerrada (bld-lib 1.15.0, botón copiar lista que estoy viendo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-098 cerrada; [N] T2 5ª pasada cerrada sin candidatas, bloqueado por cupos 5/5 + T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1382/1388, 6 skipped, 0 fail nuevos (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [N] Exploración T2 (5ª pasada) cerrada: sondeo en T2 (jugadores de otros juegos: calculadoras, listas, planificadores que hoy se hacen en planillas) no encontró candidatas nuevas (herramientas ya cubiertas/multi-idioma o fuera del filtro). Cupo 5/5 + T1-T4 exhaustos. Carril [N] bloqueado hasta Acción Pablo. Sin cambios de código. Suite 1382/1388 (6 skipped, 0 fail). Próximo ciclo [B] exploración. — 2026-11-30 12:31Z
 - [B] BL-098 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-079/BL-085/BL-092, sin regresión); bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); tests BL-098 (5 tests en tests/meta-markall-type.test.cjs). Suite 1382/1388 (6 skipped, 0 fail). Versión meta.js 4.0.4. Carril [B] cerrado; próximo ciclo [N] exploración (bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo). — 2026-11-30 12:05Z
 - [B] BL-098 paso 2/3 (implementación): markAllManualType + alias markAllManualByType (filtra currentSeed() por m.type === type, alterna marcas manuales); fila de botones data-mt-markall-type (uno por tipo presente) con etiqueta dinámica «Marcar todas»/«Deshacer todas» + typeMany(type); wiring en onClick; export en _pure/_view/window.Meta; helper puro typeMarkAllHTML (alias) + container #mtTypeMarkAll renderizado en renderCatalog; tests BL-098 (5 tests). Techo size-budget meta.js 74431 → 78346 B. Suite 1382/1388 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre (bump 4.0.4). — 2026-11-30 11:34Z
 - [B] BL-098 paso 1/3 (plan): plan escrito en backlog.md (markAllManualType + fila data-mt-markall-type + wiring + export + tests + bump 4.0.4 en paso 3); BL-098 movido a IN_PROGRESS; READY vacío. Sin código. Suite sin cambios (1377/1383, 6 skipped, 0 fail nuevos; 2 fail preexistentes en .github/scripts infra).. Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-30 11:06Z
