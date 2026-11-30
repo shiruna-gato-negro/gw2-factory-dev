@@ -1,19 +1,16 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-094 paso 1/3 (plan) — Logros → Casi listos: copiar lista de logros casi completos al portapapeles (data-ach-copy-near).
-Motivo: Primer paso del micro-ciclo: plan escrito en backlog.md, BL-094 movido a IN_PROGRESS; sin código. Carril [B].
-Etapa actual: Plan
+Tarea actual: BL-094 paso 2/3 (implementación) — Logros → Casi listos: copiar lista de logros casi completos al portapapeles (data-ach-copy-near).
+Motivo: Implementación completada: helper nearAchievementsText + aliases + botón data-ach-copy-near en ach-view y ach-cards + copiarTextoPortapapeles + toast + wiring + export; tests BL-094 verdes; suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B].
+Etapa actual: Implementación
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 03:00Z
-Próxima acción: BL-094 paso 2/3 (implementación): helper puro nearAchievementsText + aliases + botón data-ach-copy-near + copiarTextoPortapapeles + toast + wiring + tests. Carril [B].
+Última actualización: 2026-11-30 03:33Z
+Próxima acción: BL-094 paso 3/3 (review + cierre): review de riesgos/regresiones, bump de versión si corresponde, tests. Carril [B].
 
 Archivos:
-- js/inv-view.js
-- js/modules.json
-- tests/inv-view.test.cjs
-- ai-memory/status.md
-- ai-memory/backlog.md
+- js/ach-view.js
+- js/ach-cards.js
 
 ## Esperando a Pablo
 
@@ -29,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-094 paso 2/3 (implementación): helper nearAchievementsText + aliases + botón data-ach-copy-near en ach-view y ach-cards + copiarTextoPortapapeles + toast + wiring + export; tests verdes; suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo paso 3/3 review + cierre. — 2026-11-30 03:33Z
 - [B] BL-093 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); bump inv-view 1.7.4 → 1.7.5 (header + modules.json); tamaño inv-view.js 39881 B (≤ 40960, saludable); tests BL-093 (botón + helper + aliases) verdes; suite completa 1369/1375 (6 skipped, 0 fail). Versión inv-view 1.7.5. Carril [B] cerrado; próximo ciclo [B] BL-094 paso 1/3 plan. — 2026-11-30 02:35Z
 - [B] BL-093 paso 2/3 (implementación): helper stockedMaterialsText (alias heldMaterialsText/materialsStockedText) arma `Categoría: Nombre x Cantidad` por material con count > 0; botón data-iv-copy-stocked «Copiar los que tengo» en .iv-mat-tools; copiarTextoPortapapeles (GNBldShow.copy → clipboard → execCommand) + copiarMaterialesConStock (alias copiarMaterialesQueTengo) + toast; wiring; legacyCopyText; export en _pure. Test BL-093 (botón + helper + aliases). Suite 1307/1313 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo paso 3/3 review + cierre. — 2026-11-30 02:15Z
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-093 Inventario → Materiales: copiar lista con stock; BL-094 Logros → Casi listos: copiar near; BL-095 Actividades → Semana: buscador piedras). Sin cambios de código. Suite sin cambios (1305/1311, 6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-093 paso 1/N (plan). — 2026-11-30 01:04Z

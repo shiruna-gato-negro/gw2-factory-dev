@@ -51,6 +51,34 @@
 
   function missing(pr) { return Math.max(0, Math.round((Number(pr && pr.max) || 0) - (Number(pr && pr.cur) || 0))); }
 
+  // BL-094: arma el texto a copiar con los logros casi listos (pct >= NEAR), excluyendo completados.
+  function nearAchievementsText(rows) {
+    var out = [];
+    (rows || []).forEach(function (x) {
+      if (!x || !x.pr) return;
+      var pr = x.pr;
+      var pct = Number(pr.pct) || 0;
+      if (pct < NEAR) return;
+      if (pct >= 1) return;
+      var meta = x.meta || {};
+      var r = x.r || {};
+      var id = r.id;
+      var name = (meta && meta.name) ? meta.name : ('Logro #' + id);
+      var cur = Math.max(0, Math.round(Number(pr.cur) || 0));
+      var max = Math.max(0, Math.round(Number(pr.max) || 0));
+      var miss = Math.max(0, max - cur);
+      out.push('- ' + name + ' (' + fmtInt(cur) + '/' + fmtInt(max) + ', te falta ' + fmtInt(miss) + ')');
+    });
+    return out.join('\n');
+  }
+  var nearAchievementsCopyText = nearAchievementsText;
+  var achievementsNearText = nearAchievementsText;
+  var nearText = nearAchievementsText;
+  var nearCopyText = nearAchievementsText;
+  var nearLogrosText = nearAchievementsText;
+  var logrosCasiListosText = nearAchievementsText;
+  var copyNearText = nearAchievementsText;
+
   // Porcentaje que se muestra: nunca 100 si todavía falta algo.
   function shownPct(pr) { return Math.max(0, Math.min(99, Math.floor((Number(pr && pr.pct) || 0) * 100))); }
 
@@ -246,6 +274,7 @@
     bar.innerHTML = '<label class="achc-search"><span class="achc-sr">Buscar logro</span><input type="search" id="achcSearch" placeholder="Buscar logro…" autocomplete="off"></label>' +
       '<button type="button" class="achc-more" id="achcMore" data-achc-act="more" aria-expanded="false" aria-controls="achcCtrl">Filtros</button>' +
       '<button type="button" class="achc-sw" role="switch" data-ach-sw="onlyUncompleted" aria-checked="false">Solo sin completar</button>' +
+      '<button type="button" class="achc-btn" data-ach-copy-near="1">Copiar los que me faltan</button>' +
       '<div class="achc-ctrl" id="achcCtrl"></div><p class="achc-sr" id="achcCount" role="status" aria-live="polite"></p>';
     var parent = main.parentNode || byId('achievementsPanel');
     if (parent && parent.insertBefore) parent.insertBefore(bar, main);
@@ -332,15 +361,47 @@
     return null;
   }
 
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function legacyCopyText(text) {
+    var d = doc;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarLogrosCasiListos() {
+    var A = api();
+    var snap = A ? A.getSnapshot() : null;
+    var rows = (snap && Array.isArray(snap.rows)) ? snap.rows : [];
+    var texto = nearAchievementsText(rows);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de logros copiada.' : 'No pude copiar: seleccioná los logros a mano.', { ttl: 1800 });
+    });
+  }
+
   function wire(bar, main) {
     bar.addEventListener('click', function (e) {
       var A = api();
       if (!A) return;
-      var p = attr(e.target, 'data-achc-pct', bar), r = attr(e.target, 'data-achc-reward', bar), act = attr(e.target, 'data-achc-act', bar), sw = attr(e.target, 'data-ach-sw', bar);
+      var p = attr(e.target, 'data-achc-pct', bar), r = attr(e.target, 'data-achc-reward', bar), act = attr(e.target, 'data-achc-act', bar), sw = attr(e.target, 'data-ach-sw', bar), cp = attr(e.target, 'data-ach-copy-near', bar);
       if (p != null) A.setFilter({ pct: Number(p) });
       else if (r != null) A.setFilter({ reward: r });
       else if (act === 'more') { st.open = !st.open; render(); }
       else if (sw === 'onlyUncompleted') { st.onlyUncompleted = !st.onlyUncompleted; render(); }
+      else if (cp != null) { copiarLogrosCasiListos(); }
     });
     bar.addEventListener('change', function (e) {
       var A = api();
@@ -371,7 +432,10 @@
   root.AchCards = {
     version: VERSION, render: render,
     _pure: { fmtInt: fmtInt, missing: missing, shownPct: shownPct, coins: coins, rewardInfo: rewardInfo, missingIds: missingIds,
-      cardHTML: cardHTML, gridHTML: gridHTML, activeCount: activeCount, pendingCats: pendingCats, controlsHTML: controlsHTML, countText: countText, CSS: CSS, WIKI: WIKI },
+      cardHTML: cardHTML, gridHTML: gridHTML, activeCount: activeCount, pendingCats: pendingCats, controlsHTML: controlsHTML, countText: countText, CSS: CSS, WIKI: WIKI,
+      nearAchievementsText: nearAchievementsText, nearAchievementsCopyText: nearAchievementsCopyText,
+      achievementsNearText: achievementsNearText, nearText: nearText, nearCopyText: nearCopyText,
+      nearLogrosText: nearLogrosText, logrosCasiListosText: logrosCasiListosText, copyNearText: copyNearText },
     _state: st
   };
 
