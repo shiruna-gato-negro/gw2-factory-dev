@@ -82,6 +82,33 @@
     return it && it.name ? it.name : (row.item_id != null ? 'Ítem #' + row.item_id : (row.type || '—'));
   }
 
+  // BL-101: arma el texto a copiar con los items fijados y su costo.
+  function pinnedItemsText(rows, itemsById, pinned) {
+    rows = Array.isArray(rows) ? rows : [];
+    pinned = pinned || {};
+    var get = function (id) {
+      if (!itemsById) return null;
+      if (typeof itemsById.get === 'function') return itemsById.get(id);
+      return itemsById[id];
+    };
+    var out = rows.filter(function (r) { return !!(pinned && pinned[r.id]); }).map(function (r) {
+      var it = r.item_id != null ? get(r.item_id) : null;
+      var name = itemName(r, it);
+      var qty = (typeof r.item_count === 'number' && r.item_count > 1) ? r.item_count : null;
+      var cost = Number(r.cost) || 0;
+      var line = '-' + ' ' + name;
+      if (qty) line += ' ×' + qty;
+      line += ' — ' + fmtInt(cost) + ' AA c/u';
+      return { name: name, line: line };
+    });
+    out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'es'); });
+    return out.map(function (x) { return x.line; }).join('\n');
+  }
+  var fixedItemsText = pinnedItemsText;
+  var copiedPinnedText = pinnedItemsText;
+  var pinnedListText = pinnedItemsText;
+  var fixedListText = pinnedItemsText;
+
   // Búsqueda, Legado, segmento y orden.
   function filterRows(list, o) {
     var itemsById = o.itemsById || new Map(), pinned = o.pinned || {}, q = fold(o.q || '').trim();
@@ -327,6 +354,8 @@
 
   function toolHTML(st) {
     var legacyVis = st.legacyFilter || 'show', seg = st.shopSeg || 'pinned';
+    var pinnedCount = 0;
+    try { pinnedCount = Object.keys(st.pinned || {}).filter(function (k) { return st.pinned[k]; }).length; } catch (_) {}
     return '<div id="wvShopAA"></div>' +
       '<div class="wvs-tool">' +
       '<input id="wvShopSearch" class="wvs-q" type="search" placeholder="Buscar ítem (nombre o ID)…" aria-label="Buscar en la Tienda" value="' + esc(st.q || '') + '">' +
@@ -336,6 +365,7 @@
       '<label class="wvs-sel">Legado <select id="wvLegacyFilter"><option value="show"' + (legacyVis === 'show' ? ' selected' : '') + '>Mostrar</option>' +
       '<option value="hide"' + (legacyVis === 'hide' ? ' selected' : '') + '>Ocultar</option></select></label>' +
       '<button type="button" id="wvShopToggleView" class="wvs-btn" aria-label="Cambiar vista">' + viewLabel(st.view) + '</button>' +
+      (pinnedCount ? '<button type="button" class="wvs-btn" data-wvs-copy-pinned="1">Copiar los fijados</button>' : '') +
       '<div class="wvs-menu"><button type="button" class="wvs-btn" data-wvs-manage aria-haspopup="menu" aria-expanded="false" aria-controls="wvShopMenu">Gestionar ▾</button>' +
       '<div id="wvShopMenu" class="wvs-dd" role="menu" aria-label="Gestionar la Tienda" hidden></div></div>' +
       '</div><div id="wvShopUndo"></div>';
@@ -370,8 +400,9 @@
       WVShopUI.render();
     });
     host.addEventListener('click', function (e) {
-      var t = closest(e.target, '[data-wvs-seg],[data-wvs-manage],[data-wvs-act]');
+      var t = closest(e.target, '[data-wvs-seg],[data-wvs-manage],[data-wvs-act],[data-wvs-copy-pinned]');
       if (!t) return;
+      if (t.hasAttribute('data-wvs-copy-pinned')) { copiarItemsFijados(); return; }
       if (t.getAttribute('data-wvs-seg')) {
         st.shopSeg = t.getAttribute('data-wvs-seg');
         Array.prototype.forEach.call(host.querySelectorAll('[data-wvs-seg]'), function (b) {
@@ -579,6 +610,40 @@
   function shopSummary(s) {
     return 'AA disponible: ' + fmtInt(s.avail) + ' · Costo de lo fijado: ' + fmtInt(s.reserved) + ' · ' + (s.diff >= 0 ? 'Te sobran ' + fmtInt(s.diff) : 'Te faltan ' + fmtInt(-s.diff));
   }
+  function legacyCopyText(text) {
+    var d = (typeof document !== 'undefined') ? document : null;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = (typeof root !== 'undefined' && root.GNBldShow) ? root.GNBldShow : ((typeof window !== 'undefined') ? window.GNBldShow : null);
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = (typeof window !== 'undefined') ? window.navigator : (root ? root.navigator : null);
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarItemsFijados() {
+    var st = getState();
+    if (!st) return;
+    var texto = pinnedItemsText(st.merged, st.itemsById, st.pinned);
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      var t = (typeof root !== 'undefined' && typeof root.toast === 'function') ? root.toast : ((typeof window !== 'undefined' && typeof window.toast === 'function') ? window.toast : null);
+      if (t) t(ok ? 'success' : 'warn', ok ? 'Lista de fijados copiada.' : 'No pude copiar: selecciona los fijados a mano.', { ttl: 1800 });
+    });
+  }
+  var copiarFijados = copiarItemsFijados;
+  var copiarPinnedItems = copiarItemsFijados;
+  var copiarPinned = copiarItemsFijados;
+
   var WVShopUI = {
     version: VERSION,
     render: renderShopArea,
@@ -588,7 +653,8 @@
     syncShopToggleLabel: syncShopToggleLabel,
     _pure: { rowNumbers: rowNumbers, aaSummary: aaSummary, filterRows: filterRows, unitsHTML: unitsHTML, cardHTML: cardHTML,
       tableHTML: tableHTML, aaLineHTML: aaLineHTML, typeLabel: typeLabel, fmtInt: fmtInt, norm: norm, CSS: CSS,
-      shopSummary: shopSummary, aaSummaryLine: shopSummary, aaSummaryText: shopSummary, resumenAA: shopSummary, summaryLine: shopSummary, fold: fold }
+      shopSummary: shopSummary, aaSummaryLine: shopSummary, aaSummaryText: shopSummary, resumenAA: shopSummary, summaryLine: shopSummary, fold: fold,
+      pinnedItemsText: pinnedItemsText, fixedItemsText: fixedItemsText, copiedPinnedText: copiedPinnedText, pinnedListText: pinnedListText, fixedListText: fixedListText }
   };
 
   root.WVShopUI = WVShopUI;

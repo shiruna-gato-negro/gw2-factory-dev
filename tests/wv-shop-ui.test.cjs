@@ -407,3 +407,40 @@ test('reglas: escapa nombres, sin endpoints nuevos; la única lectura cruda es l
   assert.match(P.CSS, /@media \(max-width:900px\)\{[^\n]*\.wvs-seg\{display:flex;width:100%\}/);
   assert.match(P.CSS, /\.wvs-dd\{position:fixed;left:8px;right:8px;bottom:8px/, 'en el celular, «Gestionar» es una hoja inferior');
 });
+
+test('BL-101: pinnedItemsText arma la lista de fijados con costo y excluye los no fijados', () => {
+  const x = load();
+  const P = x.U._pure;
+  const text = P.pinnedItemsText(ROWS, ITEMS, { 1: true, 2: true });
+  assert.match(text, /Cofre de M\xedstica/);
+  assert.match(text, /Tr\xE9bol m\xedstico/);
+  assert.match(text, /600 AA c\/u/);
+  assert.match(text, /200 AA c\/u/);
+  const onlyOne = P.pinnedItemsText(ROWS, ITEMS, { 3: true });
+  assert.doesNotMatch(onlyOne, /Cofre de M\xedstica/);
+  assert.match(onlyOne, /Caja de infusiones/);
+  // aliases
+  assert.equal(P.fixedItemsText, P.pinnedItemsText);
+  assert.equal(P.copiedPinnedText, P.pinnedItemsText);
+  assert.equal(P.pinnedListText, P.pinnedItemsText);
+  assert.equal(P.fixedListText, P.pinnedItemsText);
+});
+
+test('BL-101: botón Copiar los fijados aparece solo si hay fijados y copia al portapapeles', async () => {
+  const x = load();
+  x.U.render();
+  assert.match(x.D.reg.wvShopToolbarHost._h, /data-wvs-copy-pinned="1"/);
+  assert.match(x.D.reg.wvShopToolbarHost._h, /Copiar los fijados/);
+  // sin fijados, no aparece (carga fresca)
+  const y = load({ state: { pinned: {} } });
+  y.U.render();
+  assert.doesNotMatch(y.D.reg.wvShopToolbarHost._h, /data-wvs-copy-pinned="1"/);
+  // wiring
+  x.st.pinned = { 1: true };
+  x.U.render();
+  const before = x.calls.length;
+  fire(x, 'wvShopToolbarHost', 'click', { 'data-wvs-copy-pinned': '1' });
+  await tick();
+  assert.ok(x.calls.length > before);
+  assert.ok(x.calls.some((c) => c[0] === 'toast'));
+});

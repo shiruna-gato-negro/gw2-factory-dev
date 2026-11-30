@@ -4,12 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-101] [MEDIO] Cámara del Brujo → Tienda: copiar la lista de items fijados con su costo — IN_PROGRESS paso 1/3 (plan). Plan de 3 pasos:
-  1. (este ciclo) Plan: mover a IN_PROGRESS, escribir pasos. Sin código.
-  2. Implementación: helper puro `pinnedItemsText(rows, itemsById, pinned)` (+ aliases `fixedItemsText`/`copiedPinnedText`/`pinnedListText`/`fixedListText`) arma «- Nombre ×cantidad — X AA c/u» por cada item fijado (pinned[id] truthy), ordenado por nombre (es). Botón `data-wvs-copy-pinned` «Copiar los fijados» en toolHTML (solo si hay fijados). `copiarTextoPortapapeles` + `copiarItemsFijados` (+ aliases) + toast. Wiring en host click (data-wvs-copy-pinned). Export en `_pure`. Test BL-101 en tests/wv-shop-ui.test.cjs (helper arma texto y excluye no fijados; botón presente; aliases).
-  3. Review + cierre: riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090); sin bump de versión (wv-shop-ui 2.0.0, consistente con BL-082 sin bump); size-budget: wv-shop-ui.js no registrado; verificar ≤ 40 KB (saludable). Suite completa.
-  Qué ve el jugador: en la Cámara → Tienda, un botón que copia la lista de items fijados con su costo, para compartirla con el grupo.
-
 ## READY
 
 (none)
@@ -22,6 +16,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-101] [MEDIO] Cámara del Brujo → Tienda: copiar la lista de items fijados con su costo — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090/BL-091/BL-093/BL-096/BL-100, sin regresión); helper puro `pinnedItemsText` (+ aliases `fixedItemsText`/`copiedPinnedText`/`pinnedListText`/`fixedListText`) arma «- Nombre ×cantidad — X AA c/u» por item fijado ordenado por nombre (es); botón `data-wvs-copy-pinned` «Copiar los fijados» en toolHTML solo si hay fijados; `copiarTextoPortapapeles` + `copiarItemsFijados` (+ aliases) + toast; wiring en host click; export en `_pure`. Tests BL-101 (2 tests en tests/wv-shop-ui.test.cjs: helper arma texto y excluye no fijados + aliases; botón presente/ausente + wiring + toast). Sin bump de versión (wv-shop-ui 2.0.0, consistente con BL-082); tamaño wv-shop-ui.js 36549 B (≤ 40960, saludable). Suite 1388/1394 (6 skipped, 0 fail). Versión wv-shop-ui 2.0.0. Carril [B] cerrado; próximo ciclo [B] (exploración, READY vacío). — 2026-11-30
+    Qué ve el jugador: en la Cámara → Tienda, un botón que copia la lista de items fijados con su costo, para compartirla con el grupo.
 
   - [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090/BL-093/BL-096, sin regresión); bump home-extra 1.0.0 → 1.1.0 (header + modules.json); tests home-extra adaptados (versión 1.1.0, manifiesto); suite 1325/1331 (6 skipped, 0 fail). Implementación (paso 2/3): helper puro `missingDecorationsText(decos, cats, owned)` (+ aliases `missingDecosText`/`decorationsMissingText`) arma texto agrupado por categoría de las decoraciones que me faltan (count 0 o ausente con owned presente), formato «Categoría:\n- Nombre»; botón `data-hx-copy-missing` «Copiar las que me faltan» en decorHTML (solo si owned presente); `copiarTextoPortapapeles` + `copiarDecoracionesFaltantes` + toast en home-extra.js; wiring en onClick; export en `_pure`; test BL-100. Versión home-extra 1.1.0. Carril [B] cerrado; próximo [B] BL-101 paso 1/N (plan). — 2026-11-30
     Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
