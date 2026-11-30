@@ -42,6 +42,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
     });
   }
+  // Normaliza para buscar sin tildes ni mayúsculas (BL-099).
+  function fold(s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
   function fmtInt(n) {
     n = Math.round(Number(n) || 0);
     return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -109,10 +113,13 @@
   }
 
   // La tabla: filtros, orden, totales y valor, como el Dashboard. accounts: [{label, tag, loaded, bagsPending, …}]
-  function tableModel(accounts, ids, prices, prefs) {
+  // q (opcional) filtra por nombre de cuenta antes de los demás filtros.
+  function tableModel(accounts, ids, prices, prefs, q) {
     var P = M(), accs = list(accounts);
     if (!P) return { cols: [], rows: [], totals: [], value: 0 };
+    var qn = fold(q == null ? '' : q).trim();
     var all = accs.map(function (a, i) { return { i: i, a: a, index: accIndex(a) }; });
+    if (qn) all = all.filter(function (r) { return fold(r.a.label).indexOf(qn) >= 0; });
     if (prefs.hide.main) all = all.filter(function (r) { return r.a.tag !== 'main'; });
     var first = P.multiTable(all.map(function (r) { return { label: r.a.label, index: r.index }; }), ids, prices);
     var cols = ids.filter(function (id, k) { return !prefs.hide.cols || first.totals[k] > 0; });
@@ -201,14 +208,17 @@
     if (!s.sets) return '<p class="iv-note">Cargando los sets…</p>';
     if (!s.hasKeys) return '<p class="iv-note">Todavía no hay cuentas cargadas. Sumalas en Cuentas y el Multicuenta las lee todas.</p>';
     var prefs = s.prefs, set = activeSet(s.sets, prefs), ids = activeIds(s.sets, prefs), meta = s.meta || {};
-    var T = tableModel(s.accounts, ids, s.prices, prefs), h = [];
+    var qRaw = (s && s.q != null ? s.q : (root.InvMulti && root.InvMulti.q != null ? root.InvMulti.q : (st.q != null ? st.q : '')));
+    var qn = fold(qRaw).trim();
+    var T = tableModel(s.accounts, ids, s.prices, prefs, qRaw), h = [];
     var read = list(s.accounts).filter(function (a) { return a.loaded; }).length, total = list(s.accounts).length;
     h.push('<div class="im"><div class="im-bar"><div class="im-sets" role="group" aria-label="Set">');
     s.sets.forEach(function (x) {
       h.push('<button type="button" class="im-set" id="imSet-' + esc(x.id) + '" data-im-set="' + esc(x.id) + '" aria-pressed="' + (x === set) + '">' +
         (x.icon ? '<img src="' + esc(x.icon) + '" alt="" width="18" height="18">' : '') + esc(x.name) + '</button>');
     });
-    h.push('</div><p class="im-val">Valor: <b>' + coins(T.value) + '</b><span class="iv-sr"> con el precio de venta del Bazar</span></p></div>');
+    h.push('</div><p class="im-val">Valor: <b>' + coins(T.value) + '</b><span class="iv-sr"> con el precio de venta del Bazar</span></p>' +
+      '<input id="imSearch" class="im-search" type="search" placeholder="Buscar cuenta…" aria-label="Buscar cuenta" value="' + esc(qRaw) + '" data-im-q="1"></div>');
     if (set && set.tiers) {
       var on = tiersOf(set, prefs);
       h.push('<fieldset class="im-opts"><legend>Tiers</legend>');
@@ -232,6 +242,7 @@
     var stTxt = s.loading ? 'Leyendo cuentas: ' + read + ' de ' + total + '…' : 'Leí ' + read + ' de ' + total + (total === 1 ? ' cuenta' : ' cuentas') + (s.at ? ' a las ' + s.at : '') + '.';
     h.push('<p class="im-status" role="status">' + esc(stTxt) + '</p>');
     if (!T.cols.length) { h.push('<p class="iv-note">' + (ids.length ? 'Todos los ítems están en cero.' : 'Elegí al menos un ítem.') + '</p></div>'); return h.join(''); }
+    if (qn && !T.rows.length) { h.push('<p class="iv-note">No hay cuentas con esa búsqueda.</p></div>'); return h.join(''); }
     h.push('<ul class="im-kpis">');
     T.cols.forEach(function (id, k) {
       var p = s.prices && s.prices[id], unit = p && p.sells ? p.sells.unit_price || 0 : 0;
@@ -275,6 +286,7 @@
     '.im-set{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;border:1px solid var(--bd-2);border-radius:999px;padding:5px 12px;background:transparent;color:var(--tx-2);cursor:pointer;min-height:34px}',
     '.im-set[aria-pressed=true]{background:var(--bg-2);color:var(--tx-1);font-weight:700;border-color:var(--iv-mod)}',
     '.im-val{margin:0 0 0 auto;font-size:.86rem;color:var(--tx-2)}.im-val b{color:var(--tx-1)}',
+    '.im-search{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;border:1px solid var(--bd-2);border-radius:10px;background:var(--bg-1);color:var(--tx-1);padding:8px 12px;min-height:38px;margin:8px 0 0}',
     '.im-opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;border:0;margin:0 0 8px;padding:0;font-size:.84rem;color:var(--tx-2)}',
     '.im-opts legend{float:left;margin-right:4px;font-weight:600;color:var(--tx-1)}.im-opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}',
     '.im-pick{margin:0 0 8px;font-size:.84rem;color:var(--tx-2)}.im-pick summary{cursor:pointer;color:var(--tx-1);min-height:32px;display:list-item}',
@@ -322,7 +334,7 @@
   // ------------------------------------------------------------------ datos y DOM
   var doc = root.document;
   var st = { sets: null, setsP: null, accounts: [], meta: {}, prices: {}, prefs: null, where: null, at: '', loading: false,
-    hasKeys: false, started: false, seq: 0, cache: {}, timer: null, pickOpen: false };
+    hasKeys: false, started: false, seq: 0, cache: {}, timer: null, pickOpen: false, q: '' };
 
   function storage() { var S = root.Storage; return S && typeof S.get === 'function' && typeof S.set === 'function' ? S : null; }
   function get(k) { var S = storage(); try { return S ? S.get(k) : null; } catch (e) { return null; } }
@@ -495,12 +507,16 @@
       }
       if ((v = attr(t, 'data-im-hide')) != null) { p.hide[v] = !!t.checked; saveHide(p); paint(); return true; }
     }
+    if (e.type === 'input') {
+      if (attr(t, 'data-im-q') != null) { st.q = String(t.value || ''); if (root.InvMulti) root.InvMulti.q = st.q; st.where = null; paint(); return true; }
+      return false;
+    }
     return false;
   }
 
   function snapshot() {
     return { sets: st.sets, accounts: st.accounts, meta: st.meta, prices: st.prices, prefs: prefs(), where: st.where, at: st.at,
-      hasKeys: st.hasKeys, loading: st.loading, pickOpen: st.pickOpen };
+      hasKeys: st.hasKeys, loading: st.loading, pickOpen: st.pickOpen, q: st.q };
   }
 
   function ensureCss() {
@@ -530,11 +546,11 @@
   if (doc && doc.addEventListener) doc.addEventListener('gn:tokenchange', function () { st.started = false; });
 
   root.InvMulti = {
-    version: VERSION, tab: TAB, refresh: TAB.refresh,
+    version: VERSION, tab: TAB, refresh: TAB.refresh, q: st.q,
     // Solo las dos lecturas que GW2Api no trae; la Key queda en memoria, nunca se guarda.
     read: function (path, tk, nocache) { return readJSON(path, String(tk || ''), !!nocache); },
     getSnapshot: snapshot,
-    _pure: { esc: esc, fmtInt: fmtInt, coins: coins, readPrefs: readPrefs, activeSet: activeSet, tiersOf: tiersOf, allItems: allItems,
+    _pure: { esc: esc, fmtInt: fmtInt, coins: coins, fold: fold, readPrefs: readPrefs, activeSet: activeSet, tiersOf: tiersOf, allItems: allItems,
       activeIds: activeIds, accIndex: accIndex, tableModel: tableModel, rowNote: rowNote, whereText: whereText, html: html, cardsHTML: cardsHTML, KEY: KEY, CSS: CSS }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);

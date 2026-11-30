@@ -355,6 +355,37 @@ test('BL-086: tarjetas por cuenta en el celular (cardsHTML en la vista y media q
   assert.match(P.CSS, /\.im-wrap\{display:none\}/);
   assert.match(P.CSS, /\.im-cards\{display:block\}/);
 });
+test('BL-099: fold normaliza tildes y mayusculas', () => {
+  assert.equal(P.fold('Alt Uno'), 'alt uno');
+  assert.equal(P.fold('Árbol'), 'arbol');
+  assert.equal(P.fold('PRINCIPAL'), 'principal');
+});
+
+test('BL-099: buscador filtra cuentas por nombre', () => {
+  const p = NOPREFS();
+  const T = P.tableModel([accA(), accB(), accC()], [ECTO, MONEDA], PRICES, p, 'alt');
+  assert.deepEqual(T.rows.map((r) => r.a.label), ['Alt Uno']);
+  assert.deepEqual(J(T.totals), [108, 13]);
+  const T2 = P.tableModel([accA(), accB(), accC()], [ECTO, MONEDA], PRICES, p, '');
+  assert.equal(T2.rows.length, 3);
+  const T3 = P.tableModel([accA(), accB(), accC()], [ECTO, MONEDA], PRICES, p, 'zzz');
+  assert.equal(T3.rows.length, 0);
+});
+
+test('BL-099: buscador en la vista (input + mensaje vacío)', () => {
+  const p = NOPREFS();
+  const s = { sets: SETS, accounts: [accA(), accB(), accC()], meta: { [ECTO]: { name: 'Pegote de ectoplasma', icon: 'https://render.guildwars2.com/e.png' } },
+    prices: PRICES, prefs: p, where: null, at: '01:40', hasKeys: true, loading: false, q: 'zzz' };
+  const h = P.html(s);
+  assert.match(h, /id="imSearch"/);
+  assert.match(h, /data-im-q="1"/);
+  assert.match(h, /placeholder="Buscar cuenta…"/);
+  assert.match(h, /No hay cuentas con esa búsqueda\./);
+  const h2 = P.html(Object.assign({}, s, { q: '' }));
+  assert.match(h2, /id="imSearch"/);
+  assert.match(P.CSS, /\.im-search/);
+});
+
 test('humo: con una pestaña guardada abre esa; una cuenta que no se lee dice «sin datos»', async () => {
   const a = boot({ store: { 'gn:inventory:tab': JSON.stringify('armory') } });
   await flush();

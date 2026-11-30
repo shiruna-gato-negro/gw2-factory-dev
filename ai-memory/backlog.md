@@ -4,7 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — paso 1/3 (plan). Pasos:
+- [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — paso 2/3 (implementación). Pasos:
   1. Plan (este ciclo): fold(s) puro + st.q + filtrado en tableModel por nombre de cuenta + input #imSearch (data-im-q) en .im-bar + wiring onEvent (input) + mensaje vacío + CSS + export fold. Sin bump.
   2. Implementación: fold(s) puro exportado; st.q (default ''); tableModel(accounts, ids, prices, prefs, q) filtra cuentas por fold(label) antes de hide.main/rows/sort y recalcula totales de lo visible; input #imSearch (data-im-q, placeholder «Buscar cuenta…») en .im-bar; wiring input → st.q + paint(); mensaje «No hay cuentas con esa búsqueda.» si q no vacío y sin filas; CSS .im-search; export fold en _pure.
   3. Review + cierre: tests BL-099 (fold + filtrado + input + combinable con hide.rows/sort + mensaje vacío) en tests/inv-multi.test.cjs; bump inv-multi 1.1.1 → 1.1.2 (header + modules.json); size-budget inv-multi.js ≤ 40 KB; riesgo BAJO; suite completa verde. — 2026-11-30
