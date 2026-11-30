@@ -4,12 +4,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(sin tareas en curso)
+- [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — IN_PROGRESS paso 1/3 (plan). Plan de 3 pasos:
+  - Paso 2/3 (implementación): helper puro `missingDecorationsText(decos, cats, owned)` (alias `missingDecosText`/`decorationsMissingText`) arma texto agrupado por categoría de las decoraciones que me faltan (count 0 o ausente con owned presente), formato «Categoría:\n- Nombre»; botón `data-hx-copy-missing` «Copiar las que me faltan» en decorHTML (solo si owned presente); `copiarTextoPortapapeles` en home-extra.js (GNBldShow.copy → clipboard → execCommand) + `copiarDecoracionesFaltantes` + toast; wiring en onClick de home-extra; export en `_pure`; tests BL-100.
+  - Paso 3/3 (review + cierre): bump home-extra 1.0.0 → 1.1.0 (header + modules.json); adaptar tests home-extra (versión, manifiesto); review riesgo BAJO; suite completa verde.
+  Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
 
 ## READY
-
-- [BL-100] [MEDIO] Heredad → Decoraciones: copiar la lista de decoraciones que me faltan — no hay botón para copiar la lista de decoraciones que todavía no tiene (nombre + categoría), para tenerla a mano fuera de la Bóveda; sigue el patrón BL-080/BL-083/BL-088/BL-090/BL-093/BL-094. — 2026-11-30
-  Qué ve el jugador: en Heredad → Decoraciones, un botón que copia la lista de decoraciones que todavía no tiene, agrupada por categoría, para tenerla a mano fuera de la Bóveda.
 
 - [BL-101] [MEDIO] Cámara del Brujo → Tienda: copiar la lista de items fijados con su costo — no hay botón para copiar la lista de items fijados con su costo unitario y cantidad, para compartirla con el grupo; sigue el patrón BL-065/BL-080/BL-083/BL-088/BL-090. — 2026-11-30
   Qué ve el jugador: en la Cámara → Tienda, un botón que copia la lista de items fijados con su costo, para compartirla con el grupo.
