@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: BL-099 paso 2/3 (implementación) — Inventario → Multicuenta: buscador por nombre de cuenta
-Motivo: Implementado fold + st.q + filtrado en tableModel + input #imSearch + mensaje vacío + CSS + tests BL-099. Suite 1385/1391 (6 skipped, 0 fail). Carril [B].
-Etapa actual: implementación
+Estado: EN_ESPERA
+Tarea actual: (ninguna) — BL-099 cerrada (inv-multi 1.1.2, buscador por nombre de cuenta)
+Motivo: BL-099 paso 3/3 completado (review + cierre: bump 1.1.2, tests 4, suite 1330/0 fail). Carril [B] cerrado. READY: BL-100, BL-101.
+Etapa actual: cierre
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 14:08Z
-Próxima acción: BL-099 paso 3/3 (review + cierre: bump inv-multi 1.1.1 → 1.1.2). Carril [B].
+Última actualización: 2026-11-30 14:35Z
+Próxima acción: BL-100 paso 1/N (plan). Carril [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,15 +18,15 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-099 (inv-multi 1.1.1, buscador por nombre de cuenta; paso 2/3 implementación). READY: BL-100 (Heredad → Decoraciones: copiar decoraciones que me faltan), BL-101 (Cámara → Tienda: copiar items fijados con costo). BL-098 cerrada (meta.js 4.0.4, botón por tipo en Metas → Todas). BL-097 cerrada (bld-lib 1.15.0, botón copiar lista que estoy viendo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-099 paso 2/3 implementación; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1382/1388, 6 skipped, 0 fail nuevos (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- IN_PROGRESS: (ninguna). READY: BL-100 (Heredad → Decoraciones: copiar decoraciones que me faltan), BL-101 (Cámara → Tienda: copiar items fijados con costo). BL-099 cerrada (inv-multi 1.1.2, buscador por nombre de cuenta). BL-098 cerrada (meta.js 4.0.4, botón por tipo en Metas → Todas). BL-097 cerrada (bld-lib 1.15.0, botón copiar lista que estoy viendo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-099 cerrada; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite gw2-factory-dev: 1330 tests, 0 fail (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
-- [B] BL-099 paso 2/3 (implementación): fold + st.q + filtrado en tableModel + input #imSearch + mensaje vacío + CSS + tests BL-099 (3 tests). Suite 1385/1391 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo: paso 3/3 review + cierre (bump 1.1.2). — 2026-11-30 14:08Z
+- [B] BL-099 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-084/BL-089, sin regresión); bump inv-multi 1.1.1 → 1.1.2 (header + modules.json); tests BL-099 (4 tests en tests/inv-multi.test.cjs: fold + filtrado + input/mensaje vacío + combinable con hide.rows/sort); size-budget inv-multi.js 35818 B (≤ 40960). Suite 1330 tests, 0 fail. Versión inv-multi 1.1.2. Carril [B] cerrado; próximo [B] BL-100 paso 1/N (plan). — 2026-11-30 14:35Z
 - [B] BL-099 paso 1/3 (plan): plan escrito en backlog.md (fold + st.q + input #imSearch + filtrado en tableModel + mensaje vacío + CSS + tests + bump 1.1.2 en paso 3); BL-099 movido a IN_PROGRESS; READY queda BL-100, BL-101. Sin código. Suite 1320/1326 (6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-30 13:33Z
 - [N] Exploración T2 (5ª pasada) cerrada: sondeo en T2 (jugadores de otros juegos: calculadoras, listas, planificadores que hoy se hacen en planillas) no encontró candidatas nuevas (herramientas ya cubiertas/multi-idioma o fuera del filtro). Cupo 5/5 + T1-T4 exhaustos. Carril [N] bloqueado hasta Acción Pablo. Sin cambios de código. Suite 1382/1388 (6 skipped, 0 fail). Próximo ciclo [B] exploración. — 2026-11-30 12:31Z
 - [B] BL-098 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-079/BL-085/BL-092, sin regresión); bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); tests BL-098 (5 tests en tests/meta-markall-type.test.cjs). Suite 1382/1388 (6 skipped, 0 fail). Versión meta.js 4.0.4. Carril [B] cerrado; próximo ciclo [N] exploración (bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo). — 2026-11-30 12:05Z

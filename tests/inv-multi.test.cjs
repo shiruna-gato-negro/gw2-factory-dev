@@ -386,6 +386,27 @@ test('BL-099: buscador en la vista (input + mensaje vacío)', () => {
   assert.match(P.CSS, /\.im-search/);
 });
 
+test('BL-099: buscador combinable con hide.rows y sort', () => {
+  const p = NOPREFS();
+  // accA tiene 108 ecto + 13 moneda; accB tiene 7 ecto + 50 moneda; accC sin datos
+  p.hide = { rows: true, cols: false, main: false };
+  p.sort = { column: MONEDA, direction: 'desc' };
+  // Filtrar por 'alt' deja solo Alt Uno (que tiene datos en MONEDA=13), no se oculta
+  const T = P.tableModel([accA(), accB(), accC()], [ECTO, MONEDA], PRICES, p, 'alt');
+  assert.deepEqual(T.rows.map((r) => r.a.label), ['Alt Uno']);
+  assert.equal(T.sortCol, MONEDA);
+  // Filtrar por 'principal' deja solo Principal (MONEDA=50), ordenado desc
+  const T2 = P.tableModel([accA(), accB(), accC()], [ECTO, MONEDA], PRICES, p, 'principal');
+  assert.deepEqual(T2.rows.map((r) => r.a.label), ['Principal']);
+  // Sin búsqueda, hide.rows oculta la cuenta vacía
+  const zero = { label: 'Vacía', tag: 'alter', loaded: true, bagsPending: false, bank: [], materials: [], shared: [], chars: [] };
+  const T3 = P.tableModel([zero, accA(), accC()], [ECTO], PRICES, p, '');
+  assert.deepEqual(T3.rows.map((r) => r.a.label), ['Alt Uno', 'Rota'], 'la vacía se oculta; la no leída, no');
+  // Con búsqueda que no matchea ninguna, resultado vacío
+  const T4 = P.tableModel([accA(), accB(), accC()], [ECTO, MONEDA], PRICES, p, 'zzz');
+  assert.equal(T4.rows.length, 0);
+});
+
 test('humo: con una pestaña guardada abre esa; una cuenta que no se lee dice «sin datos»', async () => {
   const a = boot({ store: { 'gn:inventory:tab': JSON.stringify('armory') } });
   await flush();

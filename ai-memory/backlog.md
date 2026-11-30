@@ -4,11 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — paso 2/3 (implementación). Pasos:
-  1. Plan (este ciclo): fold(s) puro + st.q + filtrado en tableModel por nombre de cuenta + input #imSearch (data-im-q) en .im-bar + wiring onEvent (input) + mensaje vacío + CSS + export fold. Sin bump.
-  2. Implementación: fold(s) puro exportado; st.q (default ''); tableModel(accounts, ids, prices, prefs, q) filtra cuentas por fold(label) antes de hide.main/rows/sort y recalcula totales de lo visible; input #imSearch (data-im-q, placeholder «Buscar cuenta…») en .im-bar; wiring input → st.q + paint(); mensaje «No hay cuentas con esa búsqueda.» si q no vacío y sin filas; CSS .im-search; export fold en _pure.
-  3. Review + cierre: tests BL-099 (fold + filtrado + input + combinable con hide.rows/sort + mensaje vacío) en tests/inv-multi.test.cjs; bump inv-multi 1.1.1 → 1.1.2 (header + modules.json); size-budget inv-multi.js ≤ 40 KB; riesgo BAJO; suite completa verde. — 2026-11-30
-  Qué ve el jugador: en Inventario → Multicuenta, un buscador que deja solo las cuentas cuyo nombre coincide, para encontrar rápido la que quiere.
+(sin tareas en curso)
 
 ## READY
 
@@ -26,6 +22,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-099] [MEDIO] Inventario → Multicuenta: buscador por nombre de cuenta — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-084/BL-089, sin regresión); fold(s) puro exportado en _pure; st.q (default ''); tableModel(accounts, ids, prices, prefs, q) filtra cuentas por fold(label) antes de hide.main/rows/sort y recalcula totales de lo visible; input #imSearch (data-im-q, placeholder «Buscar cuenta…») en .im-bar; wiring input → st.q + paint(); mensaje «No hay cuentas con esa búsqueda.» si q no vacío y sin filas; CSS .im-search; tests BL-099 (4 tests: fold + filtrado + input/mensaje vacío + combinable con hide.rows/sort) en tests/inv-multi.test.cjs; bump inv-multi 1.1.1 → 1.1.2 (header + modules.json); size-budget inv-multi.js 35818 B (≤ 40960). Suite 1330 tests, 0 fail (16 en inv-multi). Versión inv-multi 1.1.2. Carril [B] cerrado; próximo [B] BL-100 (Heredad → Decoraciones: copiar decoraciones que me faltan). — 2026-11-30
+    Qué ve el jugador: en Inventario → Multicuenta, un buscador que deja solo las cuentas cuyo nombre coincide, para encontrar rápido la que quiere.
 
   - [BL-098] [MEDIO] Metas → Todas: marcar en bloque todas las metas de un tipo como hechas — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-079/BL-085/BL-092, sin regresión); bump meta.js 4.0.3 → 4.0.4 (header + index.html cache-bust); techo size-budget meta.js 78346 B (sin cambio en este paso, ya actualizado en paso 2); tests BL-098 (5 tests en tests/meta-markall-type.test.cjs). Suite 1382/1388 (6 skipped, 0 fail). Versión meta.js 4.0.4. Carril [B] cerrado; próximo ciclo [N] exploración (bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo). — 2026-11-30
     Qué ve el jugador: en Metas → Todas, un botón por tipo para marcar o desmarcar de una vez todas las metas de ese grupo, además del botón por expansión.

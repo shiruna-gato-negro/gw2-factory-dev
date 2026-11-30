@@ -1,7 +1,8 @@
 /*!
  * js/inv-multi.js — Multicuenta: lo de valor de cada cuenta, set por set (BL-070, INV-3)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.1.1 (2026-10-25) — INV-7b: el lector oye dónde está (el foco va al detalle y vuelve al número)
+ * Versión: 1.1.2 (2026-11-30) — BL-099: buscador por nombre de cuenta
+ *          1.1.1 (2026-10-25) — INV-7b: el lector oye dónde está (el foco va al detalle y vuelve al número)
  *          1.1.0 (2026-10-25) — INV-7b: el nombre de cada ítem abre su ficha (precio del Bazar y dónde está)
  *          1.0.1 (2026-10-25) — INV-4: presta su lector (InvMulti.read) a Buscar, con la misma caché
  *          1.0.0 (2026-10-25) — INV-3: el Dashboard multicuenta como pestaña de Inventario y Personajes
@@ -24,7 +25,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
   var LOG = '[InvMulti]';
   var SETS_URL = 'assets/data/inventory-sets.json';
   var API = 'https://api.guildwars2.com';
