@@ -136,6 +136,26 @@
   // Cuántos filtros de «Más filtros» están puestos (para mostrarlo en el botón y abrirlo solo).
   function moreCount(f) { return ['weapon', 'damage', 'state', 'difficulty'].filter(function (k) { return f[k]; }).length; }
 
+  // BL-097: arma el texto a copiar con las builds que la Biblioteca está mostrando.
+  function visibleBuildsText(input) {
+    var list = Array.isArray(input) ? input : (input && Array.isArray(input.list) ? input.list : (input && Array.isArray(input.builds) ? input.builds : []));
+    var out = [];
+    var Cc = C();
+    (list || []).forEach(function (b) {
+      if (!b) return;
+      var name = b.name || '';
+      var prof = (Cc && Cc.PROF_ES && Cc.PROF_ES[b.prof]) || '';
+      var diff = (b.difficulty != null ? b.difficulty : '?');
+      out.push('- ' + name + ' · ' + prof + ' · dificultad ' + diff + '/5');
+    });
+    return out.join('\n');
+  }
+  var buildsVisibleText = visibleBuildsText;
+  var visibleBuildsCopyText = visibleBuildsText;
+  var copyVisibleBuildsText = visibleBuildsText;
+  var buildsVisiblesText = visibleBuildsText;
+  var libVisibleBuildsText = visibleBuildsText;
+
   // ---------------------------------------------------------------- vista
   function chips(label, key, map, cur) {
     return '<div class="bld-chips" role="group" aria-label="' + esc(label) + '">' +
@@ -195,7 +215,7 @@
       '<input id="bldLibQ" class="bld-q" type="search" data-lib-f="q" value="' + esc(f.q) + '" placeholder="Buscar build o élite" aria-label="Buscar build o élite"></div>' +
       elitesHTML(cat, f, id) + '<div class="bld-chiprow">' +
       (st.bidx && st.bidx.n ? '<div class="bld-chips" role="group" aria-label="Orden"><small class="bld-muted">Orden:</small>' + Object.keys(SORT).map(function (k) {
-        return '<button type="button" class="bld-chip" data-lib-p="sort" data-v="' + k + '" aria-pressed="' + ((f.sort || '') === k) + '">' + esc(SORT[k]) + '</button>'; }).join('') + '</div>' : '') + sw('onlyBench', 'Solo con bench de daño') + sw('onlyVigentes', 'Solo vigentes') + (st.notes ? sw('onlyNotes', 'Solo con notas') : '') + '</div>' +
+        return '<button type="button" class="bld-chip" data-lib-p="sort" data-v="' + k + '" aria-pressed="' + ((f.sort || '') === k) + '">' + esc(SORT[k]) + '</button>'; }).join('') + '</div>' : '') + sw('onlyBench', 'Solo con bench de daño') + sw('onlyVigentes', 'Solo vigentes') + (st.notes ? sw('onlyNotes', 'Solo con notas') : '') + '<button type="button" class="bld-btn" data-lib-copy-visible="1">Copiar la lista que estoy viendo</button></div>' +
       moreHTML(cat, f) + '</div>';
   }
   function cardHTML(b, latest) {
@@ -400,6 +420,39 @@ var cd = (function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); 
   }
   function clearFilters() { st.f = { prof: 0, elite: 0, mode: '', role: '', weapon: '', damage: '', state: '', difficulty: '', q: '', sort: st.f.sort || '', onlyBench: false, onlyVigentes: false, onlyNotes: false }; st.more = false; }
 
+  function legacyCopyText(text) {
+    var d = root.document;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = root.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  function copiarBuildsVisibles() {
+    var texto = visibleBuildsText(list());
+    copiarTextoPortapapeles(texto).then(function (ok) {
+      var t = root.toast;
+      if (t) t(ok ? 'success' : 'warn', ok ? 'Lista de builds copiada.' : 'No pude copiar: seleccioná las builds a mano.', { ttl: 1800 });
+    });
+  }
+  var copiarBuildsVisiblesLista = copiarBuildsVisibles;
+  var copiarListaBuildsVisibles = copiarBuildsVisibles;
+  var copiarBuildsFiltrados = copiarBuildsVisibles;
+  var copiarBuildsQueVeo = copiarBuildsVisibles;
+
   // Un clic: devuelve qué hizo (para los tests). La tarjeta se abre tocándola, salvo en botones, enlaces y el menú.
   function onClick(ctx, e) {
     var t = e.target, near = function (sel) { return t && t.closest ? t.closest(sel) : null; };
@@ -411,6 +464,8 @@ var cd = (function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); 
     if (x) { st.f[x.getAttribute('data-lib-p')] = x.getAttribute('data-v'); paint(ctx); return 'chip'; }
     x = near('[data-lib-sw]');
     if (x) { var sk = x.getAttribute('data-lib-sw'); st.f[sk] = !st.f[sk]; paint(ctx); return 'sw'; }
+    x = near('[data-lib-copy-visible],[data-lib-copy],[data-lib-copy-builds],[data-lib-copy-visible-builds],[data-lib-copiar-visible]');
+    if (x) { copiarBuildsVisibles(); return 'copyvisible'; }
     x = near('[data-lib]');
     if (x) {
       var k = x.getAttribute('data-lib');
@@ -474,7 +529,9 @@ var cd = (function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); 
 
   var api = { version: VERSION, render: render, preload: preload, list: list, byId: byId, remember: remember, _pure: { focusBack: focusBack, filter: filter, stateOf: stateOf, latestPatch: latestPatch, coverage: coverage, issueUrl: issueUrl, cardHTML: cardHTML, viewHTML: viewHTML,
     filtersHTML: filtersHTML, moreCount: moreCount, onClick: onClick, clearFilters: clearFilters, MODES: MODES, ROLES: ROLES, SUB: SUB, DAMAGE: DAMAGE, SORT: SORT, listHTML: listHTML, CSS: CSS,
-    benchKey: benchKey, benchIndex: benchIndex, benchOf: benchOf, benchHTML: benchHTML, sortBuilds: sortBuilds, fmtN: fmtN }, _state: st };
+    benchKey: benchKey, benchIndex: benchIndex, benchOf: benchOf, benchHTML: benchHTML, sortBuilds: sortBuilds, fmtN: fmtN,
+    visibleBuildsText: visibleBuildsText, buildsVisibleText: buildsVisibleText, visibleBuildsCopyText: visibleBuildsCopyText, copyVisibleBuildsText: copyVisibleBuildsText, buildsVisiblesText: buildsVisiblesText, libVisibleBuildsText: libVisibleBuildsText,
+    copiarTextoPortapapeles: copiarTextoPortapapeles, copiarBuildsVisibles: copiarBuildsVisibles, copiarBuildsVisiblesLista: copiarBuildsVisiblesLista, copiarListaBuildsVisibles: copiarListaBuildsVisibles, copiarBuildsFiltrados: copiarBuildsFiltrados, copiarBuildsQueVeo: copiarBuildsQueVeo }, _state: st };
   root.GNBldLib = api;
   if (root.GNBld && typeof root.GNBld.register === 'function') root.GNBld.register('lib', api);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
