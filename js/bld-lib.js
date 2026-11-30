@@ -1,6 +1,6 @@
 /*!
  * js/bld-lib.js — Builds: pestaña Biblioteca (BL-082 BLD-7, BLD-8, BLD-10 y BLD-15: A1–A6, C2, D4)
- * Versión: 1.14.0 (2026-11-25) · BL-048: filtro «Solo con notas» en la Biblioteca (carga notes.json en preload)
+ * Versión: 1.15.0 (2026-11-30) · BL-097: botón «Copiar la lista que estoy viendo» en la Biblioteca (visibleBuildsText + copiarBuildsVisibles) · antes 1.14.0 (2026-11-25) · BL-048: filtro «Solo con notas» en la Biblioteca (carga notes.json en preload)
  *          plano) y los filtros en una sola barra con la búsqueda; cada fila es un enlace a su ficha · antes 1.8.0 (2026-10-30) · EQ-3: «Ver ficha» y tocar la tarjeta abren la ficha en su pantalla (#/builds/ver/<id>,
  *          js/bld-sheet.js); al volver, la Biblioteca sigue igual y el foco vuelve a esa build; list() da lo que se ve
  *          · antes 1.7.0 (2026-10-29) · BENCH-2: sin bench exacto, la build de PvE que hace daño muestra la «Referencia» medida más
@@ -27,7 +27,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.14.0';
+  var VERSION = '1.15.0';
   var CATALOG = 'assets/data/builds/catalog.json';
   var WATCH = 'assets/data/builds/watch.json';
   var BENCH = 'assets/data/builds/bench.json';

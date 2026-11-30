@@ -1,18 +1,18 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: BL-097 paso 2/3 (implementación)
-Motivo: BL-097 paso 2/3 (implementación): helper visibleBuildsText (+ aliases) arma «- Nombre · Profesión · dificultad X/5»; botón data-lib-copy-visible en filtersHTML; copiarTextoPortapapeles + copiarBuildsVisibles (+ aliases) + toast; wiring en onClick; export en _pure; test BL-097 (5 tests). Registrado bld-lib.js en advertencia del size-budget (42868 B, regla v6). Sin bump (paso 3). Carril [B].
-Etapa actual: Desarrollo
+Tarea actual: BL-098 paso 1/3 (plan)
+Motivo: BL-097 cerrada (review + cierre): bump bld-lib 1.14.0 → 1.15.0 (header + version + modules.json); test de versión actualizado (bld-lib.test.cjs, bld-rows.test.cjs); riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión). Suite 1387/1396 (3 viejas → BL-009). Carril [B] cerrado; próximo [B] BL-098 paso 1/3 plan.
+Etapa actual: Planificación
 Inicio: 2026-11-30
-Última actualización: 2026-11-30 10:04Z
-Próxima acción: BL-097 paso 3/3 (review + cierre) — bump bld-lib 1.14.0 → 1.15.0 (header + version + modules.json) + test de versión; riesgo BAJO.
+Última actualización: 2026-11-30 10:53Z
+Próxima acción: BL-098 paso 1/3 (plan) — escribir plan en backlog.md, mover a IN_PROGRESS, sin código. Carril [B].
 
 Archivos:
 - js/bld-lib.js
-- tests/bld-lib-copy.test.cjs
-- tools/size-budget.json
-- ai-memory/backlog.md
+- js/modules.json
+- tests/bld-lib.test.cjs
+- tests/bld-rows.test.cjs
 - ai-memory/status.md
 
 ## Esperando a Pablo
@@ -21,14 +21,15 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-097 paso 2/3 (implementación). READY: BL-098 (Metas marcar por tipo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-097 en curso (BL-096 fue el último [B] cerrado; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos). Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1315/1321, 6 skipped, 0 fail. Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- IN_PROGRESS: BL-098 paso 1/3 (plan). READY: (vacío). BL-097 cerrada (bld-lib 1.15.0, botón copiar lista que estoy viendo). BL-096 cerrada (acc-view 1.4.4, botón copiar cuentas sin Key). BL-095 cerrada (act-week 1.4.0, buscador por nombre/moneda). BLOCKED: (ninguna). Balance carriles: [B] BL-097 cerrada, próximo BL-098; [N] bloqueado por cupos 5/5 + T1-T4 exhaustos. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite gw2-factory-dev: 1387/1396, 6 skipped, 3 fail (preexistentes notes-refs smoke por red). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-097 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); bump bld-lib 1.14.0 → 1.15.0 (header + VERSION + modules.json); tests de versión actualizados (bld-lib.test.cjs, bld-rows.test.cjs). Suite 1387/1396 (3 viejas notes-refs smoke por red, 6 skipped, 0 fail nuevos). Versión bld-lib 1.15.0. Carril [B] cerrado; próximo [B] BL-098 paso 1/3 plan. — 2026-11-30 10:30Z
 - [B] BL-097 paso 2/3 (implementación): helper visibleBuildsText (+ aliases) arma «- Nombre · Profesión · dificultad X/5»; botón data-lib-copy-visible en filtersHTML; copiarTextoPortapapeles + copiarBuildsVisibles (+ aliases) + toast; wiring en onClick; export en _pure; test BL-097 (5 tests). Registrado bld-lib.js en advertencia del size-budget (42868 B, regla v6). Sin bump (paso 3). Suite 1315/1321 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-30 10:04Z
 - [B] BL-096 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sin regresión); bump acc-view 1.4.3→1.4.4 (header + modules.json); size-budget 48458 B (≤ 49152, advertencia); test BL-096 (21/21 acc-view). Suite 1310/1316 (6 skipped, 0 fail). Versión acc-view 1.4.4. Carril [B] cerrado; próximo [B] BL-097 paso 1/3 plan. — 2026-11-30 09:00Z
 - [B] BL-096 paso 2/3 (implementación): helper accountsNoKeyText (+ aliases) + botón data-cv-copy-nokey + copiarCuentasSinKey (+ aliases) + toast + wiring + export _pure + test BL-096. Suite 1310/1316 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/3 review + cierre. — 2026-11-30 07:45Z
