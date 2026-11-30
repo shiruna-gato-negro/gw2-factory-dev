@@ -371,6 +371,35 @@
     renderAll();
   }
 
+  // BL-098: marcar/desmarcar en bloque las metas de un tipo (marcas manuales).
+  function markAllManualType(type) {
+    var metas = currentSeed().filter(function (m) { return m && m.type === type; });
+    if (!metas.length) return;
+    var now = new Date();
+    var pending = metas.filter(function (m) { return !readManualDone(m.id, now); });
+    var marked = metas.filter(function (m) { return readManualDone(m.id, now); });
+    var add;
+    if (pending.length > 0) add = true;
+    else if (marked.length > 0) add = false;
+    else return;
+    var target = add ? pending : marked;
+    var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+    if (!S) return;
+    target.forEach(function (m) {
+      var key = manualDoneKey(m.id);
+      try {
+        if (add) {
+          if (typeof S.set === 'function') S.set(key, utcDayKey(now));
+        } else {
+          if (typeof S.remove === 'function') S.remove(key);
+          else if (typeof S.set === 'function') S.set(key, null);
+        }
+      } catch (_) {}
+    });
+    renderAll();
+  }
+  function markAllManualByType(type) { return markAllManualType(type); }
+
   // ── ESTADO ──
   var seed = [];
   var favs = [];
@@ -730,6 +759,49 @@
       '<div class="mt-grid">' + rowsG.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div></section>';
   }
 
+  // BL-098: fila de botones para marcar/desmarcar en bloque por tipo.
+  function typeMarkAllHTML(input) {
+    var items = Array.isArray(input) ? input : (input == null ? currentSeed() : [input]);
+    var seen = {};
+    var types = [];
+    items.forEach(function (it) {
+      var m = (it && it.meta) ? it.meta : it;
+      var t = m && m.type;
+      if (t && !seen[t]) { seen[t] = true; types.push(t); }
+    });
+    if (!types.length) {
+      currentSeed().forEach(function (m) {
+        var t = m && m.type;
+        if (t && !seen[t]) { seen[t] = true; types.push(t); }
+      });
+    }
+    // orden estable: por cantidad descendente, luego label.
+    var counts = {};
+    currentSeed().forEach(function (m) { if (m && m.type) counts[m.type] = (counts[m.type] || 0) + 1; });
+    types.sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || String(typeMany(a)).localeCompare(String(typeMany(b)), 'es'); });
+    return types.map(function (t) {
+      var ms = currentSeed().filter(function (m) { return m && m.type === t; });
+      if (!ms.length) {
+        ms = items.map(function (it) { return (it && it.meta) ? it.meta : it; }).filter(function (m) { return m && m.type === t; });
+      }
+      if (!ms.length) return '';
+      var now = new Date();
+      var pending = ms.filter(function (m) { return !readManualDone(m.id, now); });
+      var marked = ms.filter(function (m) { return readManualDone(m.id, now); });
+      if (pending.length === 0 && marked.length === 0) return '';
+      var markLabel = pending.length > 0 ? 'Marcar todas' : 'Deshacer todas';
+      return '<button type="button" class="mt-act mt-act--ic" data-mt-markall-type="' + esc(t) + '">' + esc(markLabel) + ' ' + esc(typeMany(t)) + '</button>';
+    }).filter(Boolean).join('');
+  }
+  function markAllTypeHTML(input) { return typeMarkAllHTML(input); }
+  function typesMarkAllHTML(input) { return typeMarkAllHTML(input); }
+  function markAllByTypeHTML(input) { return typeMarkAllHTML(input); }
+  function renderTypeMarkAll() {
+    var box = $('#mtTypeMarkAll', root);
+    if (!box) return;
+    box.innerHTML = typeMarkAllHTML(currentSeed());
+  }
+
   function renderCatalog() {
     var box = $('#mtAll', root); if (!box) return;
     var list = rows.filter(function (r) { return matches(r, filters); });
@@ -746,6 +818,7 @@
       return;
     }
     box.innerHTML = groupByExp(list).map(function (g) { return groupHTML(g); }).join('');
+    renderTypeMarkAll();
   }
 
   function renderFlags() {
@@ -928,6 +1001,7 @@
     if ((b = t.closest('[data-mt-when]'))) { if (!b.disabled) { filters.when = b.getAttribute('data-mt-when'); renderFilters(); renderCatalog(); } return; }
     if ((b = t.closest('[data-mt-sw]'))) { var k = b.getAttribute('data-mt-sw'); filters[k] = !filters[k]; renderFilters(); renderCatalog(); return; }
     if ((b = t.closest('[data-mt-markall]'))) { markAllManual(b.getAttribute('data-mt-markall')); return; }
+    if ((b = t.closest('[data-mt-markall-type]'))) { markAllManualType(b.getAttribute('data-mt-markall-type')); return; }
     if ((b = t.closest('[data-mt-copy-missing]'))) { copiarMetasFaltantes(); return; }
     if ((b = t.closest('[data-mt-act]'))) {
       var act = b.getAttribute('data-mt-act'), card = b.closest('.mt-card'), id = card && card.getAttribute('data-id');
@@ -1123,6 +1197,7 @@
         '<div id="mtExps" class="mt-chips" role="group" aria-label="Expansión"></div>' +
         '<div class="mt-tools">' + sw('hideDone', 'Ocultar las hechas hoy') + sw('onlyDrop', 'Solo con infusión o drop') + sw('onlyPreview', 'Solo con vista previa') + sw('onlyPinned', 'Solo fijadas') + '</div>' +
         '<div class="mt-tools"><button type="button" class="mt-act" data-mt-copy-missing="1">Copiar las que me faltan</button></div>' +
+        '<div id="mtTypeMarkAll" class="mt-tools" aria-label="Marcar por tipo"></div>' +
         '<div id="mtCount" class="mt-count" aria-live="polite"></div><div id="mtAll"></div>' +
       '</section>';
   }
@@ -1218,6 +1293,8 @@
   window.Meta.toggleManualDone = toggleManualDone;
   window.Meta.markDone = toggleManualDone;
   window.Meta.markAllManual = markAllManual;
+  window.Meta.markAllManualType = markAllManualType;
+  window.Meta.markAllManualByType = markAllManualByType;
   // Estado para la cabecera y mis mensajes (MET-2): datos, sin HTML.
   window.Meta.snapshot = function () {
     var now = new Date();
@@ -1237,9 +1314,11 @@
     expCounts: expCounts, groupByExp: groupByExp, groupHTML: groupHTML, isTracked: isTracked, doneOf: doneOf, hasDrop: hasDrop, hasPreview: hasPreview, fold: fold,
     nextResetUTC: nextResetUTC, typeOne: typeOne, expName: expName,
     utcDayKey: utcDayKey, dayKey: utcDayKey, manualDoneKey: manualDoneKey, manualDoneOf: readManualDone, isManualDone: readManualDone, manualDone: readManualDone, readManualDone: readManualDone,
-    missingMetasText: missingMetasText
+    missingMetasText: missingMetasText,
+    markAllManualType: markAllManualType, markAllManualByType: markAllManualByType,
+    typeMarkAllHTML: typeMarkAllHTML, markAllTypeHTML: markAllTypeHTML, typesMarkAllHTML: typesMarkAllHTML, markAllByTypeHTML: markAllByTypeHTML
   };
-  window.Meta._view = { dropHTML: dropHTML, previewOf: previewOf, showPreview: showPreview, hidePreview: hidePreview, badPreviews: badPreviews, toggleManualDone: toggleManualDone, markAllManual: markAllManual };
+  window.Meta._view = { dropHTML: dropHTML, previewOf: previewOf, showPreview: showPreview, hidePreview: hidePreview, badPreviews: badPreviews, toggleManualDone: toggleManualDone, markAllManual: markAllManual, markAllManualType: markAllManualType, markAllManualByType: markAllManualByType };
   window.Meta._debug = function () { return { inited: inited, flags: flags.state, rows: rows.length, open: Array.from(openIds), filters: Object.assign({}, filters) }; };
   window._metaFlags = flags;
 
