@@ -18,6 +18,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## DONE
 
+  - [BL-118] [MEDIO] Alias fuera en wv-shop-ui.js (deuda v11-c) — cerrada. Paso 1/1 (plan + implementación + cierre): quité 11 alias muertos en js/wv-shop-ui.js (4 de texto pinnedItemsText: fixedItemsText, copiedPinnedText, pinnedListText, fixedListText; 4 de shopSummary: aaSummaryLine, aaSummaryText, resumenAA, summaryLine; 3 de copiar: copiarFijados, copiarPinnedItems, copiarPinned), dejando solo los canónicos pinnedItemsText y shopSummary (y copiarItemsFijados). Actualicé la exportación en _pure (quitando los 8 alias) y tests/wv-shop-ui.test.cjs (eliminé las 4 assertions de alias). Sin bump (alias muertos, sin cambio visible, sin regresión). Suite completa 1343/1349 (0 fail, 6 skipped). Carril [B].
+    Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
+    Antes: el módulo exponía 11 alias (4 de texto + 4 de shopSummary + 3 de copiar) que solo se usaban en tests o no se usaban.
+    Ahora: quedan solo los nombres canónicos (pinnedItemsText, shopSummary, copiarItemsFijados) y los tests usan esos nombres.
+
   - [BL-117] [MEDIO] Alias fuera en bld-lib.js (deuda v11-c) — cerrada. Paso 1/1 (plan + implementación + cierre): quité 9 alias muertos en js/bld-lib.js (5 de texto: buildsVisibleText, visibleBuildsCopyText, copyVisibleBuildsText, buildsVisiblesText, libVisibleBuildsText; 4 de copiar: copiarBuildsVisiblesLista, copiarListaBuildsVisibles, copiarBuildsFiltrados, copiarBuildsQueVeo), dejando solo los canónicos visibleBuildsText y copiarBuildsVisibles. Actualicé la exportación en _pure (quitando los 9 alias) y tests/bld-lib-copy.test.cjs (eliminé los bloques «aliases del helper» y «aliases de copiar»). Sin bump (alias muertos, sin cambio visible, sin regresión). Suite completa 1343/1349 (0 fail, 6 skipped). Carril [B].
     Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
     Antes: el módulo exponía 9 alias (5 de texto + 4 de copiar) que solo se usaban en tests o no se usaban.

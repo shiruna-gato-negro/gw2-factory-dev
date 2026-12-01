@@ -419,11 +419,6 @@ test('BL-101: pinnedItemsText arma la lista de fijados con costo y excluye los n
   const onlyOne = P.pinnedItemsText(ROWS, ITEMS, { 3: true });
   assert.doesNotMatch(onlyOne, /Cofre de M\xedstica/);
   assert.match(onlyOne, /Caja de infusiones/);
-  // aliases
-  assert.equal(P.fixedItemsText, P.pinnedItemsText);
-  assert.equal(P.copiedPinnedText, P.pinnedItemsText);
-  assert.equal(P.pinnedListText, P.pinnedItemsText);
-  assert.equal(P.fixedListText, P.pinnedItemsText);
 });
 
 test('BL-101: botón Copiar los fijados aparece solo si hay fijados y copia al portapapeles', async () => {
