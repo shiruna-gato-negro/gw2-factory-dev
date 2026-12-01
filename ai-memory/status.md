@@ -2,11 +2,11 @@
 
 Estado: EN_CURSO
 Tarea actual: BL-116 — Alias fuera en ach-view.js y ach-cards.js (deuda v11-c)
-Motivo: BL-116 paso 1/3 (plan): quitar los 7 alias muertos en js/ach-view.js y js/ach-cards.js (nearAchievementsCopyText, achievementsNearText, nearText, nearCopyText, nearLogrosText, logrosCasiListosText, copyNearText), dejando solo el canónico nearAchievementsText. Los alias solo se usan en las exportaciones (_pure y módulo principal), no en lógica ni tests. Plan de 3 pasos escrito en backlog.md. Sin cambio de código.
-Etapa actual: Paso 1/3 (plan)
+Motivo: BL-116 paso 2/3 (implementación): quité los 7 alias muertos en js/ach-view.js y js/ach-cards.js, dejando solo el canónico nearAchievementsText. Actualicé las exportaciones (_pure) en ambos módulos. Sin bump (alias muertos). Suite 1345/1351 (0 fail, 6 skipped). Commit ba6fb0b8, push ok.
+Etapa actual: Paso 2/3 (implementación)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 20:02Z
-Próxima acción: [B] BL-116 paso 2/3 — implementación (quitar alias en ach-view.js y ach-cards.js). READY vacío. Línea Validación a Pablo ya publicada (no repetir).
+Última actualización: 2026-12-01 20:31Z
+Próxima acción: [B] BL-116 paso 3/3 — review (riesgo BAJO, código muerto, sin cambio visible, sin regresión) + cierre. READY vacío. Línea Validación a Pablo ya publicada (no repetir).
 
 Archivos:
 - ai-memory/backlog.md
