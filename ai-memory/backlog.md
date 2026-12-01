@@ -4,7 +4,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(none)
+- [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta (ver el progreso de todas las cuentas en una sola pantalla) — una vista que carga las marcas de todas las cuentas con Key y muestra, por ala y por cuenta, qué encuentros tiene hechos y cuáles le faltan esta semana, con totales por cuenta y por ala, para no tener que cambiar de cuenta una por una — 2026-12-01
+    Qué ve el jugador: en Raids → Encuentros, una vista que muestra el progreso semanal de todas sus cuentas a la vez, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
+- [BL-106] [MEDIO] Armería Legendaria → Catálogo: resumen de progreso por expansión (cuántas tengo de cada una, con barra) — una sección en la cabecera del catálogo que desglosa el progreso por expansión (Core, HoT, PoF, EoD, SotO, JW, VoE) con «X de Y» y una barra por expansión, además del total global, para ver en qué expansión le falta más — 2026-12-01
+    Qué ve el jugador: en la Armería → Catálogo, ve cuántas legendarias tiene de cada expansión con su barra, además del total, para saber dónde le falta más.
+- [BL-107] [MEDIO] Metas → resumen semanal (cuántas metas quedan por día, con progreso) — una vista o sección que muestra, para la semana actual, cuántas metas quedan por cada día (lunes a domingo) con un contador «X de Y» y una barra, para ver de un vistazo qué días le quedan más cargados — 2026-12-01
+    Qué ve el jugador: en Metas, un resumen de la semana que muestra cuántas metas quedan por cada día, para planificar qué hacer cada día.
 
 
 ## CANCELLED
