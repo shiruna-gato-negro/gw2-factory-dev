@@ -6,6 +6,10 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 - [BL-103] [MEDIO] Metas → Todas: ordenar la lista por nombre, expansión o tipo — selector persistente (gn:meta:sort) con 4 criterios (por defecto, nombre, expansión, tipo) aplicado a las filas visibles, combinable con los filtros existentes y el buscador — 2026-11-30
     Qué ve el jugador: en Metas → Todas, puede elegir cómo ordenar la lista (por nombre, expansión o tipo) además de los filtros, y la elección se recuerda.
+    Plan (3 pasos):
+      - Paso 1/3 (este ciclo): plan. Leído js/meta.js (renderCatalog, groupByExp, byTime, matches, filters, shellHTML, onClick/onInput). Sin código.
+      - Paso 2/3: implementación. Estado `sort` (default 'default') + LS_SORT='gn:meta:sort' + loadSort/persistSort; función pura `sortMetas(rows, sort)` (+ aliases sortRows/sortBy/orderMetas/metaSort/sortList/sortAll/sortCatalog/sortMetasList/metasSort/sortItems/sortMeta) que ordena filas visibles por criterio (default identity, nombre, expansión por EXP_ORDER, tipo por typeOne), exportada en _pure; selector `<select id="mtSort">` en shellHTML con 4 opciones; wiring en onChange (change listener en root); renderCatalog usa sortMetas y renderiza plano si sort !== 'default', groupByExp si 'default'.
+      - Paso 3/3: review + cierre. Tests BL-103 en tests/meta-view.test.cjs (sortMetas por nombre/expansión/tipo/default + aliases + selector); bump meta.js 4.0.4→4.0.5 (header + index.html cache-bust + VERSION); techo size-budget meta.js actualizado con motivo. Suite completa verde.
 - [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — botón por tarjeta que copia todos los campos de esa cuenta (nombre, cuenta GW2, contraseña, twitch, GeForce NOW y notas) con copiarTextoPortapapeles + toast y vaciado del portapapeles a los 30 s — 2026-11-30
     Qué ve el jugador: en el Llavero, un botón por cuenta que copia de una vez todos sus datos, para pegarlos donde los necesite, sin copiar campo por campo.
 
