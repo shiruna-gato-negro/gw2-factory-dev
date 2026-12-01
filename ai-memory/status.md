@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-104 cerrada; próximo ciclo exploración)
-Motivo: BL-104 paso 3/3 cerrado: riesgo BAJO (aditivo, sigue patrón copy de BL-096, sin regresión); bump acc-vault-view 1.2.1 → 1.2.2 (header + VERSION + modules.json); test de versión adaptado (Versión: 1.2.2); suite 1402/1402 (1396 pass, 6 skipped, 0 fail). Vaciado portapapeles a los 30 s cubierto por copiarTextoPortapapeles + st.clip. Carril [B] cerrado. [N] bloqueado (cupos 5/5 + T1-T4 exhaustos → Acción Pablo).
+Tarea actual: (ninguna — [N] exploración 6ª pasada cerrada sin candidatas)
+Motivo: [N] exploración 6ª pasada (T3 sondeo: dividir gastos en grupo, cuotas de tarjeta, turnos rotativos) — todos cubiertos en castellano (Splitwise/Tricount, ikiwi cuotas, turnshift); sin señal nueva que pase filtro+puntaje (≥9, sin 1). Cupos 5/5 siguen llenos → Acción Pablo vigente. Prototipos OP-003 y OP-006 sanos (27/27 tests laboratorio). Carril [N] bloqueado hasta Acción Pablo.
 Etapa actual: Documentation (cierre)
 Inicio: 2026-11-30
-Última actualización: 2026-12-01 02:30Z
-Próxima acción: [N] exploración (6ª pasada) — cupos 5/5 + T1-T4 exhaustos → Acción Pablo; si no avanza, [B] exploración. Alternancia estricta: último ciclo [B].
+Última actualización: 2026-12-01 03:15Z
+Próxima acción: [B] exploración (alternancia: último ciclo [N] 6ª pasada; [N] bloqueado cupos 5/5 + T1-T4 exhaustos → Acción Pablo).
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). READY: (vacío). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] BL-104 cerrada (paso 3/3 review + cierre); [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguna). READY: (vacío). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] BL-104 cerrada (paso 3/3 review + cierre); [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos; 6ª pasada N cerrada sin candidatas: T3 sondeo cubierto). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1402 tests, 0 fail (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [N] Exploración T3 (6ª pasada) cerrada: sondeo en T3 (dividir gastos en grupo, cuotas de tarjeta, turnos rotativos) — todos cubiertos en castellano (Splitwise/Tricount/Hormi, ikiwi cuotas, turnshift). Sin señal nueva que pase filtro+puntaje (≥9, sin 1). Cupo 5/5 sigue lleno → Acción Pablo vigente. Prototipos OP-003 y OP-006 sanos (27/27 tests laboratorio). Sin cambios de código. Carril [N] bloqueado; próximo ciclo [B] exploración. — 2026-12-01 03:15Z
 - [B] BL-104 paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón copy de BL-096, sin regresión); bump acc-vault-view 1.2.1 → 1.2.2 (header + VERSION + modules.json); test de versión adaptado (Versión: 1.2.2); suite 1402/1402 (1396 pass, 6 skipped, 0 fail). Vaciado portapapeles a los 30 s cubierto por copiarTextoPortapapeles + st.clip. Carril [B] cerrado; próximo [N] exploración (cupos 5/5 + T1-T4 exhaustos → Acción Pablo) o [B] exploración. — 2026-12-01 02:30Z
 - [B] BL-104 paso 2/3 (implementación): helper accountBlockText (+ aliases vaultAccountBlockText/copyAccountBlockText/accountBlockCopyText) arma bloque con todos los campos presentes (Nombre, Cuenta GW2 + FIELDS en orden, omite vacíos y flags no vinculadas); botón data-vk-copy-all «Copiar todo» por tarjeta en cardHTML; copiarBloqueDeCuenta (+ aliases) + copiarTextoPortapapeles (vacía portapapeles a los 30 s) + wiring onClick + export _pure. Test BL-104 (botón presente + helper + wiring + toast). Suite 1335/1341 (6 skipped, 0 fail). Sin bump (paso 3). Carril [B]. Próximo: paso 3/3 review + cierre (bump 1.2.2). — 2026-12-01 02:05Z
 - [B] BL-104 paso 1/3 (plan): plan de 3 pasos escrito en backlog.md (helper accountBlockText + botón data-vk-copy-all + copiarBloqueDeCuenta + wiring + test BL-104 en paso 2; bump 1.2.1→1.2.2 + review en paso 3); BL-104 movido a IN_PROGRESS; READY vacío. Sin código. Suite sin cambios (1402/1402, 6 skipped, 0 fail). Carril [B]. Próximo: paso 2/3 implementación. — 2026-11-30 22:31Z
