@@ -8,10 +8,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-111] [MEDIO] Alias fuera en inv-view.js (deuda v11-c) — quitar alias que nadie llama: heldMaterialsText, materialsStockedText (canónico stockedMaterialsText) y copiarMaterialesQueTengo (canónico copiarMaterialesConStock). Verificado: 0 usos en js/ (solo tests). Plan: paso 1/3 (este ciclo) plan; paso 2/3 implementación (inv-view.js + tests/inv-view.test.cjs); paso 3/3 review + cierre. Carril [B]. — 2026-12-01
-    Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
-    Antes: el módulo expone 3 alias (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo) que solo se usan en tests.
-    Ahora: queda un solo nombre canónico por función (stockedMaterialsText, copiarMaterialesConStock) y los tests usan ese nombre.
+(sin tareas en curso)
 
 
 
@@ -24,6 +21,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-111] [MEDIO] Alias fuera en inv-view.js (deuda v11-c) — cerrada. Paso 3/3 (review + cierre): alias fuera en inv-view.js (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1407/1413 (0 fail, 6 skipped). Implementación (paso 2/3): quité alias heldMaterialsText/materialsStockedText (canónico stockedMaterialsText) y copiarMaterialesQueTengo (canónico copiarMaterialesConStock) en js/inv-view.js + exportación _pure; eliminé test de aliases en tests/inv-view.test.cjs. Carril [B]. — 2026-12-01
+    Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
+    Antes: el módulo expone 3 alias (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo) que solo se usan en tests.
+    Ahora: queda un solo nombre canónico por función (stockedMaterialsText, copiarMaterialesConStock) y los tests usan ese nombre.
 
   - [BL-110] [MEDIO] meta.js otra vez dentro del presupuesto (deuda v11-b) — cerrada. Paso 5/5 (review + cierre): riesgo BAJO (aditivo, delegación delgada, sin regresión); bump meta.js 4.0.6 → 4.0.7 (header + VERSION + index.html cache-bust) y meta-extra.js 1.0.0 → 1.1.0 (header + modules.json); techo size-budget meta.js 49.468 → 49.477 (trinquete, +9 B por el bump); suite completa 1408/1414 (0 fail, 6 skipped); index-versions ok. Implementación en 5 pasos: paso 2 movió helpers de vista previa (dropHTML, hintHTML, previewOf, noPreviewHTML, markMissing, showPreview, place, hidePreview) a meta-extra.js con delegación via window.Meta._ctx; paso 3 movió cardHTML + computeRows + renderNow/renderAgenda/renderPins/renderFilters; paso 4 movió renderCatalog/renderFlags/renderMiniNext + injectCSS + CSS. Meta.js 49.477 B (≤ 65.046 objetivo deuda ✓); meta-extra.js 68.739 B (congelado). Versión meta.js 4.0.7, meta-extra.js 1.1.0, boot.js 1.3.1. Carril [B] cerrado; próximo [B] exploración B (READY vacío). — 2026-12-01
     Qué ve el jugador: sin cambio visible; la Bóveda carga más rápido (menos JS en el primer paint), meta.js baja de 71 KB a 49 KB y el código movido vive en meta-extra.js cargado con versión.

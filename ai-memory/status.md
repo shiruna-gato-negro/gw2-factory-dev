@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_ESPERA
-Tarea actual: [B] BL-111 paso 2/3 (implementación) — cerrado; próximo paso 3/3 review + cierre
-Motivo: BL-111 paso 2/3 (implementación): quité alias heldMaterialsText/materialsStockedText (canónico stockedMaterialsText) y copiarMaterialesQueTengo (canónico copiarMaterialesConStock) en js/inv-view.js + exportación _pure; eliminé test de aliases en tests/inv-view.test.cjs. Suite 1407/1413 (0 fail, 6 skipped). Push 913d3ab6. Carril [B].
-Etapa actual: Implementación (paso 2/3)
+Tarea actual: (ninguna — BL-111 cerrada)
+Motivo: BL-111 paso 3/3 (review + cierre): alias fuera en inv-view.js (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1407/1413 (0 fail, 6 skipped). Carril [B]. BL-111 cerrada.
+Etapa actual: Cerrada
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 16:38Z
-Próxima acción: [B] BL-111 paso 3/3 (review + cierre).
+Última actualización: 2026-12-01 17:00Z
+Próxima acción: [N] (turno N) — prototipos OP-003 y OP-006 listos para piloto; línea Validación a Pablo ya publicada (no repetir); sin exploración N mientras haya 2 prototipos activos. READY vacío.
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,14 +18,15 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-111 (paso 2/3 implementación cerrada, próximo paso 3/3 review + cierre; alias fuera inv-view.js). BL-110 cerrada (meta.js 49.477 trinquete, meta-extra.js 1.1.0, boot.js 1.3.1). BL-108 cerrada (meta.js 71.689 trinquete, meta-extra.js 1.0.0, boot.js 1.3.1). BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11: backlog sin huecos cerrado; meta.js trinquete 49.477 (objetivo 65.046, cumplido ✓); alias en curso (BL-111 inv-view.js). [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1414 tests, 0 fail (1408 pass, 6 skipped); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- IN_PROGRESS: (ninguna). BL-111 cerrada (alias fuera inv-view.js: heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). BL-110 cerrada (meta.js 49.477 trinquete, meta-extra.js 1.1.0, boot.js 1.3.1). BL-108 cerrada (meta.js 71.689 trinquete, meta-extra.js 1.0.0, boot.js 1.3.1). BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11: backlog sin huecos cerrado; meta.js trinquete 49.477 (objetivo 65.046, cumplido ✓); alias en inv-view.js cerrado (BL-111). [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite gw2-factory-dev: 1413 tests, 0 fail (1407 pass, 6 skipped); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-111 paso 3/3 (review + cierre): alias fuera en inv-view.js (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1407/1413 (0 fail, 6 skipped). BL-111 cerrada. Carril [B]. - 2026-12-01 17:00Z
 - [B] BL-111 paso 2/3 (implementación): quité alias heldMaterialsText/materialsStockedText/copiarMaterialesQueTengo en js/inv-view.js + exportación _pure; eliminé test de aliases en tests/inv-view.test.cjs. Suite 1407/1413 (0 fail, 6 skipped). Carril [B]. Push 913d3ab6. Próximo: BL-111 paso 3/3 review + cierre. - 2026-12-01 16:38Z
 - [B] BL-111 paso 1/3 (plan): alias fuera en inv-view.js (deuda v11-c); plan de 3 pasos escrito en backlog.md; alias a quitar: heldMaterialsText, materialsStockedText (canónico stockedMaterialsText), copiarMaterialesQueTengo (canónico copiarMaterialesConStock); 0 usos en js/ (solo tests). Exploración B: no se encontraron candidatas que pasen el filtro v11 (moldes cerrados); ciclo usado para la deuda. Suite 1408/1414 (0 fail, 6 skipped). Carril [B]. Commit 31ba0866, push ok. Próximo: BL-111 paso 2/3 implementación. - 2026-12-01 16:11Z
 - [B] BL-110 paso 4/5 (implementación, sin commit previo, retomado): renderCatalog/renderFlags/renderMiniNext + injectCSS + CSS movidos a js/meta-extra.js con delegación delgada en meta.js + window.Meta._ctx (renderCatalog/renderFlags/renderMiniNext/injectCSS). meta.js 63.826 B → 49.468 B (trinquete); meta-extra.js 63.363 B → 68.739 B (congelado, regla v6). Tests meta-view + size-budget verdes. Suite 1408/1414 (0 fail, 6 skipped). Carril [B]. - 2026-12-01 14:17Z
