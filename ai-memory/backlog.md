@@ -6,6 +6,10 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 - [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — botón por tarjeta que copia todos los campos de esa cuenta (nombre, cuenta GW2, contraseña, twitch, GeForce NOW y notas) con copiarTextoPortapapeles + toast y vaciado del portapapeles a los 30 s — 2026-11-30
     Qué ve el jugador: en el Llavero, un botón por cuenta que copia de una vez todos sus datos, para pegarlos donde los necesite, sin copiar campo por campo.
+    Plan (3 pasos):
+    - Paso 1/3 (este ciclo): plan. Sin código.
+    - Paso 2/3: implementación. Helper puro `accountBlockText(acc)` (alias `vaultAccountBlockText`/`copyAccountBlockText`/`accountBlockCopyText`) que arma un bloque «Nombre: … / Cuenta GW2: … / Contraseña: … / Twitch: usuario … / GeForce NOW: Vinculada|No vinculada / Notas: …» con todos los campos presentes del FIELDS (usando root.AccVault.value), en el orden de FIELDS, omitiendo los vacíos y las flags no vinculadas; botón `data-vk-copy-all="<i>"` «Copiar todo» por tarjeta en cardHTML (al lado de los campos o en la cabecera de la tarjeta); función `copiarBloqueDeCuenta(i)` (alias `copiarCuentaCompleta`/`copiarTodoDeLaCuenta`/`copyAccountBlock`) que arma el bloque desde st.data.accounts[i], llama a copiarTextoPortapapeles (que ya vacía el portapapeles a los 30 s), muestra toast «Bloque de <nombre> copiado.» / «No pude copiar…»; wiring en onClick (rama `data-vk-copy-all`); export en _pure. Test BL-104 en tests/acc-vault-view.test.cjs (botón presente por tarjeta con datos + helper arma bloque con todos los campos presentes y omite los vacíos + wiring + toast). Sin bump (paso 3).
+    - Paso 3/3: review + cierre. Bump acc-vault-view 1.2.1 → 1.2.2 (header + modules.json si aplica; acc-vault-view no está en modules.json? verificar) + test de versión; suite completa; riesgo BAJO (aditivo, sigue patrón copy de BL-096, sin regresión); vaciado a los 30 s ya cubierto por copiarTextoPortapapeles + st.clip. Carril [B] cerrado; próximo [N] (bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo) o [B] exploración.
 
 
 ## CANCELLED
