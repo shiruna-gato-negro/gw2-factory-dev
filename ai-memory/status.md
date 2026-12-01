@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: orden v11 «Menos y con valor» recibida (Shiruvana/Pablo) — anotada, pendiente de registrar como DEC y aplicar reglas a AGENTS.md.
+Tarea actual: orden v11 «Menos y con valor» — registrada como DEC-009; reglas de secciones 1, 2 y 4 sumadas a AGENTS.md. Próximo: cancelar en READY las tareas de moldes cerrados (BL-105/106/107 a revisar) y reponer BL-097 y BL-008 en backlog.md.
 Motivo: orden de Shiruvana del 2026-12-01: moldes cerrados (indicador/contador, switch «Solo X», botón «Copiar…», buscador), filtro de valor Antes/Ahora para carril B, deuda prioritaria (backlog sin huecos, meta.js ≤ 65.046 B, alias fuera), carril N sin explorar mientras haya 2 prototipos activos (dejarlos listos para piloto), fichas máx 3, resumen diario con línea de valor.
-Etapa actual: Product (orden recibida)
+Etapa actual: Documentation (orden registrada)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 03:40Z
-Próxima acción: registrar orden como DEC-009 y sumar reglas de secciones 1, 2 y 4 a AGENTS.md + instrucción del ciclo continuo; commit `orden: v11 recibida`.
+Última actualización: 2026-12-01 03:45Z
+Próxima acción: cancelar BL-105/BL-106/BL-107 si son de moldes cerrados (v11) + reponer BL-097 y BL-008 en backlog.md + sumar test de backlog sin huecos. Commit DEC-009 + AGENTS.md.
 
 Archivos:
 - ai-memory/backlog.md
