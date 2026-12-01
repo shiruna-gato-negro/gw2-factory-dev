@@ -4,10 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta (ver el progreso de todas las cuentas en una sola pantalla) — una vista que carga las marcas de todas las cuentas con Key y muestra, por ala y por cuenta, qué encuentros tiene hechos y cuáles le faltan esta semana, con totales por cuenta y por ala, para no tener que cambiar de cuenta una por una — 2026-12-01
-    Qué ve el jugador: en Raids → Encuentros, una vista que muestra el progreso semanal de todas sus cuentas a la vez, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
-    Antes: el jugador cambiaba de cuenta una por una en Raids → Encuentros para ver qué le faltaba a cada una.
-    Ahora: una sola pantalla muestra el progreso semanal de todas sus cuentas a la vez, con totales por cuenta y por ala.
 - [BL-108] [MEDIO] meta.js otra vez dentro del presupuesto — mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y los contadores) a un módulo aparte `js/meta-extra.js`, cargado por `js/modules.json` con versión; meta.js vuelve a techo de 65.046 B o menos; mismo comportamiento y tests en verde. — 2026-12-01
     Qué ve el jugador: sin cambio visible; la Bóveda sigue igual, pero meta.js deja de pesar 81 KB.
     Antes: meta.js pesa 81.861 B (techo subido), por encima del presupuesto original de 65.046 B.
@@ -19,7 +15,17 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(none)
+- [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta (ver el progreso de todas las cuentas en una sola pantalla) — una vista que carga las marcas de todas las cuentas con Key y muestra, por ala y por cuenta, qué encuentros tiene hechos y cuáles le faltan esta semana, con totales por cuenta y por ala, para no tener que cambiar de cuenta una por una — 2026-12-01
+    Qué ve el jugador: en Raids, un botón «Ver todas las cuentas» abre una pantalla que muestra el progreso semanal de todas sus cuentas con Key a la vez, por ala y por cuenta, con totales por cuenta y por ala, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
+    Antes: el jugador cambiaba de cuenta una por una en Raids → Encuentros para ver qué le faltaba a cada una.
+    Ahora: una sola pantalla muestra el progreso semanal de todas sus cuentas a la vez, con totales por cuenta y por ala.
+    Plan (5 pasos):
+    - Paso 1/5 (este ciclo): plan. Sin código.
+    - Paso 2/5: esqueleto del módulo `js/raids-multicuenta.js` (patrón wv-objectives-dashboard): readKeys() desde localStorage gw2_keys; loadData() por lotes de 3 cuentas (GW2Api.getAccountRaids + marcas manuales por fingerprint vía storage raids-view); state.accounts con {name, tag, token, fp, raids, marks, error}; export root.RaidsMulticuenta (version, activate, refresh, _pure).
+    - Paso 3/5: render matrix: cargar catalog.json; mergeEncounters (alas/encuentros); matrixHTML con filas=alas/encuentros y columnas=cuentas (✓/pendiente/error); stats por cuenta y por ala; viewHTML con loading/error/empty.
+    - Paso 4/5: integración: panel en index.html; ruta `#/account/raids/multicuenta` en router.js; entrada en js/modules.json; botón «Ver todas las cuentas» en raids-view.js que navega a la ruta.
+    - Paso 5/5: tests raids-multicuenta.test.cjs (carga, render, matrix) + review + cierre (bump versión, size-budget si aplica).
+
 
 
 ## CANCELLED
