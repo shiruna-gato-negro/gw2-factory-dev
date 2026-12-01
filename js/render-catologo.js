@@ -1221,9 +1221,7 @@
     TYPE_LABELS: TYPE_LABELS,
     // ARM-1: lo que prueban los tests.
     _arm: { CSS: ARM_CSS, norm: norm, summary: armorySummary, search: searchFor, state: ui, kind: kindLabel, card: renderItemCard, voice: voiceText, queue: queueViewHTML, setOf: setOf,
-      contrast: armContrast, focusKey: focusKey, missingQueueMaterialsText: missingQueueMaterialsText,
-      queueMissingMaterialsText: missingQueueMaterialsText, missingQueueText: missingQueueMaterialsText,
-      queueMaterialsMissingText: missingQueueMaterialsText, missingQueueMaterials: missingQueueMaterialsText }
+      contrast: armContrast, focusKey: focusKey, missingQueueMaterialsText: missingQueueMaterialsText }
   };
 
   // =======================================================================

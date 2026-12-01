@@ -22,6 +22,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## DONE
 
+  - [BL-112] [MEDIO] Alias fuera en render-catologo.js (deuda v11-c) — cerrada. Paso 1/1 (plan + implementación + cierre): quité los 4 alias muertos en js/render-catologo.js (`queueMissingMaterialsText`, `missingQueueText`, `queueMaterialsMissingText`, `missingQueueMaterials`), dejando solo el canónico `missingQueueMaterialsText` en `_arm`. Actualicé tests/bl-102-armeria-cola-copy.test.cjs para verificar el canónico (v11: una función, un nombre). Sin bump (render-catologo sin versión). Suite completa en verde. Carril [B].
+    Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
+    Antes: el módulo `_arm` exponía 4 alias (queueMissingMaterialsText, missingQueueText, queueMaterialsMissingText, missingQueueMaterials) que solo se usaban en tests.
+    Ahora: queda un solo nombre canónico (`missingQueueMaterialsText`) y los tests usan ese nombre.
+
   - [BL-111] [MEDIO] Alias fuera en inv-view.js (deuda v11-c) — cerrada. Paso 3/3 (review + cierre): alias fuera en inv-view.js (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1407/1413 (0 fail, 6 skipped). Implementación (paso 2/3): quité alias heldMaterialsText/materialsStockedText (canónico stockedMaterialsText) y copiarMaterialesQueTengo (canónico copiarMaterialesConStock) en js/inv-view.js + exportación _pure; eliminé test de aliases en tests/inv-view.test.cjs. Carril [B]. — 2026-12-01
     Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
     Antes: el módulo expone 3 alias (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo) que solo se usan en tests.

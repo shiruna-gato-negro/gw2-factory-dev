@@ -71,10 +71,9 @@ test('BL-102 helper: agrupa por itemId sumando faltantes, excluye cero y ordena 
   assert.equal(txt, 'Alfa x 3\nZeta x 3');
 });
 
-test('BL-102 helper: aliases disponibles', () => {
+test('BL-102 helper: canónico disponible', () => {
   const x = cargar({});
-  assert.equal(typeof x.A.queueMissingMaterialsText, 'function');
-  assert.equal(typeof x.A.missingQueueText, 'function');
+  assert.equal(typeof x.A.missingQueueMaterialsText, 'function');
 });
 
 test('BL-102: boton presente cuando hay materiales faltantes', () => {
