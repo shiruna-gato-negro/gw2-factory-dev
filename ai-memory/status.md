@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — [B] exploración cerrada, 3 tareas nuevas en READY)
-Motivo: [B] exploración cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-105 Raids → Encuentros: vista multicuenta; BL-106 Armería → Catálogo: resumen de progreso por expansión; BL-107 Metas → resumen semanal). Sin cambios de código. Suite 1402/1402 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [B] BL-105 paso 1/N (plan).
-Etapa actual: Documentation (cierre)
-Inicio: 2026-11-30
-Última actualización: 2026-12-01 03:36Z
-Próxima acción: [B] BL-105 paso 1/N (plan).
+Estado: EN_CURSO
+Tarea actual: orden v11 «Menos y con valor» recibida (Shiruvana/Pablo) — anotada, pendiente de registrar como DEC y aplicar reglas a AGENTS.md.
+Motivo: orden de Shiruvana del 2026-12-01: moldes cerrados (indicador/contador, switch «Solo X», botón «Copiar…», buscador), filtro de valor Antes/Ahora para carril B, deuda prioritaria (backlog sin huecos, meta.js ≤ 65.046 B, alias fuera), carril N sin explorar mientras haya 2 prototipos activos (dejarlos listos para piloto), fichas máx 3, resumen diario con línea de valor.
+Etapa actual: Product (orden recibida)
+Inicio: 2026-12-01
+Última actualización: 2026-12-01 03:40Z
+Próxima acción: registrar orden como DEC-009 y sumar reglas de secciones 1, 2 y 4 a AGENTS.md + instrucción del ciclo continuo; commit `orden: v11 recibida`.
 
 Archivos:
 - ai-memory/backlog.md
