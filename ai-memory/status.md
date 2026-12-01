@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: ninguna (BL-105 cerrada; OP-003 listo para piloto)
-Motivo: [N] OP-003 paso piloto: divisor-gastos preparado para piloto (ejemplo cargado Ana/Beto/Carla, responsive 360 px, foco/contraste AA, textos en castellano llano, README con frase). Commit laboratorio c364a36. Suite laboratorio 27/27, 0 fail. Carril [N] cerrado.
-Etapa actual: Documentation (cierre)
+Estado: EN_CURSO
+Tarea actual: [B] BL-108 paso 1/5 (plan): mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y contadores) a js/meta-extra.js. Carril [B].
+Motivo: plan escrito en backlog.md (5 pasos); BL-108 movido a IN_PROGRESS; READY queda BL-109. Sin código.
+Etapa actual: Product/Architecture (plan)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 07:05Z
-Próxima acción: [B] BL-108 paso 1/N (plan): mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y contadores) a js/meta-extra.js cargado por js/modules.json con versión; meta.js vuelve a ≤ 65.046 B. Alternancia: ahora [B].
+Última actualización: 2026-12-01 07:30Z
+Próxima acción: [B] BL-108 paso 2/5 (implementación): crear js/meta-extra.js con las funciones movidas y delegación delgada en meta.js; actualizar tests meta-*.cjs para cargar meta-extra.js. Alternancia: [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). READY: BL-108, BL-109. BL-106 y BL-107 canceladas (molde cerrado, v11). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11 en curso (backlog sin huecos cerrado; meta.js y alias pendientes); [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006; OP-006 listo para piloto commit laboratorio cee82b6; OP-003 listo para piloto commit laboratorio c364a36). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-108 (paso 1/5 plan). READY: BL-109. BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11 en curso (backlog sin huecos cerrado; meta.js y alias pendientes); [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006; OP-006 listo para piloto commit laboratorio cee82b6; OP-003 listo para piloto commit laboratorio c364a36). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1415 tests, 0 fail (1409 pass, 6 skipped); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
