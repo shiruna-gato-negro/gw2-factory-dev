@@ -143,3 +143,18 @@ test('sin cuentas lo dice', async () => {
   assert.match(x.panel.innerHTML, /Todavía no agregaste cuentas/);
   assert.equal(x.calls.filter((c) => c[0] === 'getAccountRaids').length, 0);
 });
+
+test('BL-105 paso 3: matrixHTML muestra alas/encuentros por cuenta', () => {
+  const { M } = load({ keys: [] });
+  const P = M._pure;
+  const catalog = {
+    groups: [{ id: 'g1', kind: 'wing', name: 'Ala Uno' }],
+    encounters: [{ id: 'e1', group: 'g1', name: 'Jefe Uno', track: { by: 'account_raids', event: 'e1' } }]
+  };
+  const accounts = [{ name: 'Gato.1234', token: 'K1', raids: ['e1'], marks: [], error: null }];
+  const html = P.matrixHTML(catalog, accounts);
+  assert.match(html, /Ala Uno/);
+  assert.match(html, /Jefe Uno/);
+  assert.match(html, /Gato\.1234/);
+  assert.match(html, /✓/);
+});
