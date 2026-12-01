@@ -243,10 +243,6 @@
     });
     return lines.join('\n');
   }
-  var vaultAccountBlockText = accountBlockText;
-  var copyAccountBlockText = accountBlockText;
-  var accountBlockCopyText = accountBlockText;
-
   function legacyCopyText(text) {
     try {
       var t = doc.createElement('textarea');
@@ -288,10 +284,6 @@
       return false;
     });
   }
-  var copiarCuentaCompleta = copiarBloqueDeCuenta;
-  var copiarTodoDeLaCuenta = copiarBloqueDeCuenta;
-  var copyAccountBlock = copiarBloqueDeCuenta;
-
   function attr(t, name) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) { var v = n.getAttribute ? n.getAttribute(name) : null; if (v) return v; }
     return null;
@@ -375,10 +367,9 @@
     isOpen: isOpen, lock: lock, showLegacy: function () { return false; }, rerender: rerender, openData: openData,
     data: function () { return st.data; }, name: function () { return st.name; }, isDirty: function () { return st.dirty; }, commit: commit, saved: saved, openNew: openNew,
     copiarTextoPortapapeles: copiarTextoPortapapeles, copiarBloqueDeCuenta: copiarBloqueDeCuenta,
-    copiarCuentaCompleta: copiarCuentaCompleta, copiarTodoDeLaCuenta: copiarTodoDeLaCuenta, copyAccountBlock: copyAccountBlock,
     accountBlockText: accountBlockText,
     _pure: { esc: esc, fold: fold, clock: clock, CSS: CSS, IDLE: IDLE, IDLE_DIRTY: IDLE_DIRTY, REVEAL: REVEAL, CLIP: CLIP, LEGACY_KEY: LEGACY_KEY, V2_KEY: V2_KEY, state: function () { return st; },
-      accountBlockText: accountBlockText, vaultAccountBlockText: vaultAccountBlockText, copyAccountBlockText: copyAccountBlockText, accountBlockCopyText: accountBlockCopyText }
+      accountBlockText: accountBlockText }
   };
   if (root.console && root.console.info) root.console.info('[AccVaultView] ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);
