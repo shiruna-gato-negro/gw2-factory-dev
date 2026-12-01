@@ -8,16 +8,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-109] [MEDIO→GRANDE] Alias fuera — quitar los alias que nadie llama (buscar en `js/` y `tests/`), de a un módulo por paso. — 2026-12-01
-    Qué ve el jugador: sin cambio visible; menos deuda y menos confusión de nombres.
-    Antes: alias duplicados (onlyPending/onlyUndone/onlyIncomplete/onlyNotDone en raids-view; onlyLocked/onlyMissing en home-view; exp/expansion/exps/expansions/expansionFilter en acc-view) que nadie llama en js/ ni en tests/.
-    Ahora: una función, un nombre; los tests que pedían otro nombre se ajustan.
-    Plan (4 pasos):
-    - Paso 1/4 (este ciclo): plan. Identificados 3 módulos con alias muertos (verificados sin uso externo): raids-view.js (onlyUncompleted canónico, quitar onlyPending/onlyUndone/onlyIncomplete/onlyNotDone), home-view.js (onlyUnowned canónico, quitar onlyLocked/onlyMissing), acc-view.js (exp canónico, quitar expansion/exps/expansions/expansionFilter). Alias de funciones usados en tests (missingQueueText etc.) quedan fuera de este BL por ahora (se abordan si hay pasos libres).
-    - Paso 2/4: raids-view.js — quitar los 4 alias, mantener onlyUncompleted en buildModel/getSnapshot/ui/st/go/toggle. Suite completa. (cerrado 2026-12-01 11:32Z, commit siguiente)
-    - Paso 3/4: home-view.js — quitar onlyLocked/onlyMissing, mantener onlyUnowned. Suite completa.
-    - Paso 4/4: acc-view.js — quitar expansion/exps/expansions/expansionFilter, mantener exp. Review + cierre + bump si aplica. Suite completa.
-    Riesgo: BAJO (código muerto, sin consumidores externos verificados por grep en js/ y tests/).
+(sin tareas en progreso — BL-109 cerrada)
 
 
 
@@ -30,6 +21,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-109] [MEDIO→GRANDE] Alias fuera — quitar los alias que nadie llama (buscar en `js/` y `tests/`), de a un módulo por paso. — cerrada 2026-12-01. Paso 4/4: acc-view.js — quitar expansion/exps/expansions/expansionFilter, mantener exp (filterCards: expRaw = ui.exp). Sin bump (código muerto, sin consumidores externos). Suite 1408/1414 (6 skipped, 0 fail). Pasos 2 y 3 cerrados previamente (raids-view: onlyUncompleted; home-view: onlyUnowned). Carril [B]. Versión acc-view 1.4.4 sin cambio.
+    Qué ve el jugador: sin cambio visible; menos deuda y menos confusión de nombres.
 
   - [BL-108] [MEDIO] meta.js otra vez dentro del presupuesto — mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y los contadores) a `js/meta-extra.js`, cargado por `js/modules.json` con versión 1.0.0; meta.js baja de 81.861 B a 71.689 B (trinquete, ≤ 71.689 ✓). Implementación en 5 pasos: paso 2 creó meta-extra.js con delegación delgada + window.Meta._ctx; paso 3 movió contadores (manualDoneCount, manualTotal) y shellHTML; paso 4 registró meta-extra.js en modules.json (v 1.0.0), cache-bust meta.js 4.0.5 → 4.0.6, VERSION 4.0.6, boot.js MAX 40 → 45 (v 1.3.1) para alojarlo, size-budget techo meta.js 81.861 → 71.689 (trinquete). Paso 5 review: riesgo BAJO (aditivo, delegación delgada, sin regresión); suite completa 1408/1414 (0 fail, 6 skipped); index-versions ok. Objetivo original 65.046 B no alcanzado (gap ~6.6 KB: BL-076 agenda/render + wrappers); trinquete operativo 71.689 B. Versión meta.js 4.0.6, meta-extra.js 1.0.0, boot.js 1.3.1. Carril [B] cerrado; próximo [B] BL-109 paso 1/N (plan). — 2026-12-01
     Qué ve el jugador: sin cambio visible; la Bóveda sigue igual, pero meta.js deja de pesar 81 KB (ahora 71 KB) y el código movido vive en meta-extra.js cargado con versión.

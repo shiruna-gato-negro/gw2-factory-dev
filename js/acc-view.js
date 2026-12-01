@@ -154,7 +154,7 @@
     ui = ui || {};
     var q = fold(ui.q || ''), ty = ui.type || 'all';
     var onlyWith = !!(ui && ui.onlyWithKey);
-    var expRaw = ui.exp || ui.expansion || ui.exps || ui.expansions || ui.expansionFilter;
+    var expRaw = ui.exp;
     var expSel = Array.isArray(expRaw) ? expRaw : (expRaw == null || expRaw === '' ? [] : [expRaw]);
     return cards.filter(function (c) {
       if(ui&&ui.onlyNoKey&&c.state!=='nokey')return false;
