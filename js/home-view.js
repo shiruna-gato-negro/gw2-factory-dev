@@ -114,7 +114,7 @@
     var catIds = ok && Array.isArray(data.cats) ? data.cats.map(function (c) { return typeof c === 'object' && c ? c.id : c; }) : null;
     var catHas = {}; (catIds || []).forEach(function (id) { catHas[id] = true; });
     var cats = (cat.cats || []).map(function (c) { return { id: c.id, hint: c.hint, es: c.es, have: catIds ? !!catHas[c.id] : null }; });
-    var q = fold(ui.q || ''), group = ui.group || 'all', only = ui.only || 'all', onlyUnowned = !!(ui && (ui.onlyUnowned || ui.onlyLocked || ui.onlyMissing));
+    var q = fold(ui.q || ''), group = ui.group || 'all', only = ui.only || 'all', onlyUnowned = !!(ui && ui.onlyUnowned);
     var shown = nodes.filter(function (n) {
       if (group !== 'all' && n.group !== group) return false;
       if (only === 'missing' && n.have !== false) return false;
@@ -124,7 +124,7 @@
     });
     return {
       loaded: !!data.loaded, hasToken: !!data.hasToken, unread: data.unread || [], groups: cat.groups || [],
-      nodes: nodes, shown: shown, cats: cats, onlyUnowned: onlyUnowned, onlyLocked: onlyUnowned, onlyMissing: onlyUnowned, ui: { group: group, only: only, q: ui.q || '', onlyUnowned: onlyUnowned, onlyLocked: onlyUnowned, onlyMissing: onlyUnowned },
+      nodes: nodes, shown: shown, cats: cats, onlyUnowned: onlyUnowned, ui: { group: group, only: only, q: ui.q || '', onlyUnowned: onlyUnowned },
       stats: {
         api: unl ? api.filter(function (n) { return n.have; }).length : null, apiTotal: api.length,
         mine: mine.length, done: mine.filter(function (n) { return n.done; }).length,
@@ -341,7 +341,7 @@
 
   // ------------------------------------------------------------------ estado y DOM
   var doc = root.document;
-  var st = { cat: null, catP: null, data: null, ui: { group: 'all', only: 'all', q: '', tab: 'nodes', onlyUnowned: false, onlyLocked: false, onlyMissing: false }, cache: {}, shown: false, seq: 0, voiceKey: null, tick: null, day: null };
+  var st = { cat: null, catP: null, data: null, ui: { group: 'all', only: 'all', q: '', tab: 'nodes', onlyUnowned: false }, cache: {}, shown: false, seq: 0, voiceKey: null, tick: null, day: null };
 
   function byId(id) { return doc && doc.getElementById ? doc.getElementById(id) : null; }
   function isHidden(n) { return !n || n.hidden || (n.getAttribute && n.getAttribute('hidden') != null); }
@@ -476,7 +476,7 @@
   function tabIds() { var X = extra(); return ['nodes'].concat(X ? X.tabs.map(function (t) { return t[0]; }) : []); }
   function goTab(id, focus) {
     st.ui.tab = id;
-    st.ui.onlyUnowned = false; st.ui.onlyLocked = false; st.ui.onlyMissing = false;
+    st.ui.onlyUnowned = false;
     render();
     var b = focus && byId('hsTab-' + id);
     if (b && b.focus) b.focus();
@@ -583,7 +583,7 @@
       }
       if (a.group) st.ui.group = a.group;
       else if (a.only) st.ui.only = a.only;
-      else if (a.sw) { var _n = !st.ui.onlyUnowned; st.ui.onlyUnowned = _n; st.ui.onlyLocked = _n; st.ui.onlyMissing = _n; }
+      else if (a.sw) { var _n = !st.ui.onlyUnowned; st.ui.onlyUnowned = _n; }
       else if (a.done) toggleDone(a.done);
       else if (a.own) toggleOwned(a.own);
       else if (a.copy) copiarNodosFaltantes();
