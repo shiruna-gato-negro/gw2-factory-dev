@@ -96,6 +96,7 @@
     }).join('') + '</div>';
     var rows = V().FIELDS.filter(function (f) { return e.fields.indexOf(f.key) >= 0; });
     h += rows.length ? '<div class="vk-rows">' + rows.map(function (f) { return rowHTML(e, f); }).join('') + '</div>' : '<p class="cv-note">Esta cuenta no tiene datos guardados.</p>';
+    if (rows.length) h += '<div class="vk-acts" style="margin-top:6px"><button type="button" class="cv-btn" data-vk-copy-all="' + e.i + '">Copiar todo</button></div>';
     return h + '</article>';
   }
 
@@ -218,15 +219,86 @@
     }, function () { toast('error', 'No pude copiar: tocá «Ver» y copialo a mano.'); });
   }
 
+  // BL-104: arma un bloque de texto con todos los campos presentes de una cuenta.
+  function accountBlockText(acc) {
+    var AV = root.AccVault || V();
+    var lines = [];
+    var name = acc && acc.name != null ? String(acc.name) : '';
+    if (name) lines.push('Nombre: ' + name);
+    var gw = acc && acc.gw2 && acc.gw2.accountName != null ? String(acc.gw2.accountName) : '';
+    if (gw) lines.push('Cuenta GW2: ' + gw);
+    var F = AV && Array.isArray(AV.FIELDS) ? AV.FIELDS : (V() ? V().FIELDS : []);
+    F.forEach(function (f) {
+      if (!f) return;
+      var v = AV ? AV.value(acc, f.key) : (V() ? V().value(acc, f.key) : '');
+      if (f.kind === 'flag') {
+        if (v === true || v === 'true' || v === 'TRUE') lines.push(f.label + ': Vinculada');
+        // omitir las flags no vinculadas
+        return;
+      }
+      var s = v == null ? '' : String(v);
+      if (s !== '') lines.push(f.label + ': ' + s);
+    });
+    return lines.join('\n');
+  }
+  var vaultAccountBlockText = accountBlockText;
+  var copyAccountBlockText = accountBlockText;
+  var accountBlockCopyText = accountBlockText;
+
+  function legacyCopyText(text) {
+    try {
+      var t = doc.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'absolute'; t.style.left = '-9999px';
+      doc.body.appendChild(t); t.select();
+      var ok = false; try { ok = doc.execCommand('copy'); } catch (_) {}
+      if (doc.body && doc.body.removeChild) try { doc.body.removeChild(t); } catch (_) {}
+      return ok;
+    } catch (_) { return false; }
+  }
+
+  function copiarTextoPortapapeles(text) {
+    var Show = root.GNBldShow;
+    if (Show && typeof Show.copy === 'function') {
+      return Promise.resolve(Show.copy(text)).then(function (r) { return r !== false; }, function () { return false; });
+    }
+    var cb = root.navigator && root.navigator.clipboard;
+    if (cb && typeof cb.writeText === 'function') {
+      return cb.writeText(text).then(function () {
+        if (st.clip) root.clearTimeout(st.clip);
+        st.clip = root.setTimeout(function () { st.clip = null; if (!doc.hasFocus || doc.hasFocus()) cb.writeText('').catch(function () {}); }, CLIP);
+        return true;
+      }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+
+  function copiarBloqueDeCuenta(i) {
+    var a = acc(Number(i));
+    var accRaw = (st.data && Array.isArray(st.data.accounts)) ? st.data.accounts[Number(i)] : null;
+    var nombre = (a && a.name) ? a.name : (accRaw && accRaw.name ? accRaw.name : ('Cuenta ' + (Number(i) + 1)));
+    var texto = accountBlockText(accRaw);
+    return copiarTextoPortapapeles(texto).then(function (ok) {
+      if (ok) toast('success', 'Bloque de ' + nombre + ' copiado.');
+      else toast('error', 'No pude copiar…');
+      return ok;
+    }, function () {
+      toast('error', 'No pude copiar…');
+      return false;
+    });
+  }
+  var copiarCuentaCompleta = copiarBloqueDeCuenta;
+  var copiarTodoDeLaCuenta = copiarBloqueDeCuenta;
+  var copyAccountBlock = copiarBloqueDeCuenta;
+
   function attr(t, name) {
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) { var v = n.getAttribute ? n.getAttribute(name) : null; if (v) return v; }
     return null;
   }
 
   function onClick(e) {
-    var t = e && e.target, act = attr(t, 'data-vk'), show = attr(t, 'data-vk-show'), cp = attr(t, 'data-vk-copy');
+    var t = e && e.target, act = attr(t, 'data-vk'), show = attr(t, 'data-vk-show'), cp = attr(t, 'data-vk-copy'), cpAll = attr(t, 'data-vk-copy-all');
     if (isOpen() && E() && E().onClick(e)) { st.last = now(); return true; }
-    if (!act && !show && !cp) return false;
+    if (!act && !show && !cp && !cpAll) return false;
     st.last = now();
     if (act === 'open') openVault();
     else if (act === 'new') openNew();
@@ -234,6 +306,7 @@
     else if (act === 'tpl') { if (!(I() && I().template())) toast('error', 'No pude armar la plantilla. Recargá la página (Ctrl+F5).'); }
     else if (show) reveal(show);
     else if (cp) copy(cp);
+    else if (cpAll) copiarBloqueDeCuenta(cpAll);
     return true;
   }
   function onInput(e) {
@@ -299,7 +372,11 @@
     version: VERSION, html: html, decorate: decorate, onClick: onClick, onInput: onInput, onKeydown: onKeydown, onChange: onChange,
     isOpen: isOpen, lock: lock, showLegacy: function () { return false; }, rerender: rerender, openData: openData,
     data: function () { return st.data; }, name: function () { return st.name; }, isDirty: function () { return st.dirty; }, commit: commit, saved: saved, openNew: openNew,
-    _pure: { esc: esc, fold: fold, clock: clock, CSS: CSS, IDLE: IDLE, IDLE_DIRTY: IDLE_DIRTY, REVEAL: REVEAL, CLIP: CLIP, LEGACY_KEY: LEGACY_KEY, V2_KEY: V2_KEY, state: function () { return st; } }
+    copiarTextoPortapapeles: copiarTextoPortapapeles, copiarBloqueDeCuenta: copiarBloqueDeCuenta,
+    copiarCuentaCompleta: copiarCuentaCompleta, copiarTodoDeLaCuenta: copiarTodoDeLaCuenta, copyAccountBlock: copyAccountBlock,
+    accountBlockText: accountBlockText,
+    _pure: { esc: esc, fold: fold, clock: clock, CSS: CSS, IDLE: IDLE, IDLE_DIRTY: IDLE_DIRTY, REVEAL: REVEAL, CLIP: CLIP, LEGACY_KEY: LEGACY_KEY, V2_KEY: V2_KEY, state: function () { return st; },
+      accountBlockText: accountBlockText, vaultAccountBlockText: vaultAccountBlockText, copyAccountBlockText: copyAccountBlockText, accountBlockCopyText: accountBlockCopyText }
   };
   if (root.console && root.console.info) root.console.info('[AccVaultView] ready v' + VERSION);
 })(typeof window !== 'undefined' ? window : this);
