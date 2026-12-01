@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna — BL-115 cerrada)
-Motivo: BL-115 paso 1/1 (plan + implementación + cierre): alias fuera en home-extra.js (2 alias muertos: missingDecosText, decorationsMissingText), dejando solo el canónico missingDecorationsText. Actualicé la exportación en _pure y el test BL-100 (eliminé las assertions de alias). Sin bump (alias muertos). Suite completa en verde (1345 pass, 6 skipped, 0 fail). Carril [B].
-Etapa actual: Cerrada
+Estado: EN_CURSO
+Tarea actual: BL-116 — Alias fuera en ach-view.js y ach-cards.js (deuda v11-c)
+Motivo: BL-116 paso 1/3 (plan): quitar los 7 alias muertos en js/ach-view.js y js/ach-cards.js (nearAchievementsCopyText, achievementsNearText, nearText, nearCopyText, nearLogrosText, logrosCasiListosText, copyNearText), dejando solo el canónico nearAchievementsText. Los alias solo se usan en las exportaciones (_pure y módulo principal), no en lógica ni tests. Plan de 3 pasos escrito en backlog.md. Sin cambio de código.
+Etapa actual: Paso 1/3 (plan)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 19:40Z
-Próxima acción: [B] deuda v11-c — siguiente módulo con alias muertos (ach (7), bld-lib (5) o wv-shop-ui (4)). READY vacío. Línea Validación a Pablo ya publicada (no repetir).
+Última actualización: 2026-12-01 20:02Z
+Próxima acción: [B] BL-116 paso 2/3 — implementación (quitar alias en ach-view.js y ach-cards.js). READY vacío. Línea Validación a Pablo ya publicada (no repetir).
 
 Archivos:
 - ai-memory/backlog.md

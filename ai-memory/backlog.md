@@ -6,9 +6,14 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 (sin tareas listas — BL-109 movida a IN_PROGRESS)
 
-## IN_PROGRESS
-
-(sin tareas en curso)
+- [BL-116] [MEDIO] Alias fuera en ach-view.js y ach-cards.js (deuda v11-c) — IN_PROGRESS. Paso 1/3 (plan): quitar los 7 alias muertos (`nearAchievementsCopyText`, `achievementsNearText`, `nearText`, `nearCopyText`, `nearLogrosText`, `logrosCasiListosText`, `copyNearText`) en `js/ach-view.js` y `js/ach-cards.js`, dejando solo el canónico `nearAchievementsText`. Los alias solo se usan en las exportaciones (`_pure` y el objeto del módulo principal `window.AchView`/`window.AchCards`), no en lógica interna ni en tests (grep en js/ y tests/ sin matches fuera de las definiciones). Plan de 3 pasos:
+  - Paso 1/3 (este ciclo): plan + anotación. Sin cambio de código.
+  - Paso 2/3: quitar los 7 alias de `_pure` y del objeto principal en ambos archivos; verificar que los tests pasen (no usan alias).
+  - Paso 3/3: review (riesgo BAJO, código muerto, sin cambio visible, sin regresión) + cierre. Sin bump (alias muertos).
+  Sin cambio visible al jugador.
+  Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
+  Antes: cada módulo exponía 7 alias (nearAchievementsCopyText, achievementsNearText, nearText, nearCopyText, nearLogrosText, logrosCasiListosText, copyNearText) que solo se usaban en las exportaciones.
+  Ahora: queda un solo nombre canónico (nearAchievementsText) en ambos módulos.
 
 
 
