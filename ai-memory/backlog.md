@@ -4,14 +4,20 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-109] [MEDIO] Alias fuera — quitar los alias que nadie llama (buscar en `js/` y `tests/`), de a un módulo por paso. — 2026-12-01
-    Qué ve el jugador: sin cambio visible; menos deuda y menos confusión de nombres.
-    Antes: alias duplicados (onlyPending/onlyUndone/onlyIncomplete, missingQueueText/queueMissingMaterialsText) que nadie llama.
-    Ahora: una función, un nombre; los tests que pedían otro nombre se ajustan.
+(sin tareas listas — BL-109 movida a IN_PROGRESS)
 
 ## IN_PROGRESS
 
-(sin tareas en curso)
+- [BL-109] [MEDIO→GRANDE] Alias fuera — quitar los alias que nadie llama (buscar en `js/` y `tests/`), de a un módulo por paso. — 2026-12-01
+    Qué ve el jugador: sin cambio visible; menos deuda y menos confusión de nombres.
+    Antes: alias duplicados (onlyPending/onlyUndone/onlyIncomplete/onlyNotDone en raids-view; onlyLocked/onlyMissing en home-view; exp/expansion/exps/expansions/expansionFilter en acc-view) que nadie llama en js/ ni en tests/.
+    Ahora: una función, un nombre; los tests que pedían otro nombre se ajustan.
+    Plan (4 pasos):
+    - Paso 1/4 (este ciclo): plan. Identificados 3 módulos con alias muertos (verificados sin uso externo): raids-view.js (onlyUncompleted canónico, quitar onlyPending/onlyUndone/onlyIncomplete/onlyNotDone), home-view.js (onlyUnowned canónico, quitar onlyLocked/onlyMissing), acc-view.js (exp canónico, quitar expansion/exps/expansions/expansionFilter). Alias de funciones usados en tests (missingQueueText etc.) quedan fuera de este BL por ahora (se abordan si hay pasos libres).
+    - Paso 2/4: raids-view.js — quitar los 4 alias, mantener onlyUncompleted en buildModel/getSnapshot/ui/st/go/toggle. Suite completa.
+    - Paso 3/4: home-view.js — quitar onlyLocked/onlyMissing, mantener onlyUnowned. Suite completa.
+    - Paso 4/4: acc-view.js — quitar expansion/exps/expansions/expansionFilter, mantener exp. Review + cierre + bump si aplica. Suite completa.
+    Riesgo: BAJO (código muerto, sin consumidores externos verificados por grep en js/ y tests/).
 
 
 
