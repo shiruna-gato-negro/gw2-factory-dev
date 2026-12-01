@@ -8,7 +8,10 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(sin tareas en progreso)
+- [BL-111] [MEDIO] Alias fuera en inv-view.js (deuda v11-c) — quitar alias que nadie llama: heldMaterialsText, materialsStockedText (canónico stockedMaterialsText) y copiarMaterialesQueTengo (canónico copiarMaterialesConStock). Verificado: 0 usos en js/ (solo tests). Plan: paso 1/3 (este ciclo) plan; paso 2/3 implementación (inv-view.js + tests/inv-view.test.cjs); paso 3/3 review + cierre. Carril [B]. — 2026-12-01
+    Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
+    Antes: el módulo expone 3 alias (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo) que solo se usan en tests.
+    Ahora: queda un solo nombre canónico por función (stockedMaterialsText, copiarMaterialesConStock) y los tests usan ese nombre.
 
 
 
