@@ -6,10 +6,8 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 - [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta (ver el progreso de todas las cuentas en una sola pantalla) — una vista que carga las marcas de todas las cuentas con Key y muestra, por ala y por cuenta, qué encuentros tiene hechos y cuáles le faltan esta semana, con totales por cuenta y por ala, para no tener que cambiar de cuenta una por una — 2026-12-01
     Qué ve el jugador: en Raids → Encuentros, una vista que muestra el progreso semanal de todas sus cuentas a la vez, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
-- [BL-106] [MEDIO] Armería Legendaria → Catálogo: resumen de progreso por expansión (cuántas tengo de cada una, con barra) — una sección en la cabecera del catálogo que desglosa el progreso por expansión (Core, HoT, PoF, EoD, SotO, JW, VoE) con «X de Y» y una barra por expansión, además del total global, para ver en qué expansión le falta más — 2026-12-01
-    Qué ve el jugador: en la Armería → Catálogo, ve cuántas legendarias tiene de cada expansión con su barra, además del total, para saber dónde le falta más.
-- [BL-107] [MEDIO] Metas → resumen semanal (cuántas metas quedan por día, con progreso) — una vista o sección que muestra, para la semana actual, cuántas metas quedan por cada día (lunes a domingo) con un contador «X de Y» y una barra, para ver de un vistazo qué días le quedan más cargados — 2026-12-01
-    Qué ve el jugador: en Metas, un resumen de la semana que muestra cuántas metas quedan por cada día, para planificar qué hacer cada día.
+    Antes: el jugador cambiaba de cuenta una por una en Raids → Encuentros para ver qué le faltaba a cada una.
+    Ahora: una sola pantalla muestra el progreso semanal de todas sus cuentas a la vez, con totales por cuenta y por ala.
 
 
 ## CANCELLED
@@ -17,8 +15,16 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-011] [MEDIO] Restaurar .github/workflows/github-metrics-to-ga4.yml — cancelada por orden v6: GA4 solo corre en producción; test ga-loader marcado «no aplica en este repo». — 2026-11-24
 - [BL-012] [MEDIO] Actualizar datos de builds (vigentes) — cancelada por orden v6: los datos de Builds se actualizan en BL-101 de Shiruvana, no a mano. — 2026-11-24
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
+- [BL-106] [MEDIO] Armería Legendaria → Catálogo: resumen de progreso por expansión — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
+- [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-097] [MEDIO] Builds → Biblioteca: copiar la lista de builds visibles al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); helper puro `visibleBuildsText` (+ aliases) arma «- Nombre · Profesión · dificultad X/5»; botón `data-lib-copy-visible` en filtersHTML; `copiarTextoPortapapeles` + `copiarBuildsVisibles` (+ aliases) + toast; wiring en onClick; export en `_pure`; test BL-097 (5 tests). Bump bld-lib 1.14.0 → 1.15.0 (header + VERSION + modules.json). Suite 1387/1396 (3 viejas notes-refs smoke por red, 6 skipped, 0 fail nuevos). Versión bld-lib 1.15.0. Carril [B] cerrado; próximo [B] BL-098 paso 1/3 plan. — 2026-11-30
+    Qué ve el jugador: en la Biblioteca de Builds, un botón que copia la lista de builds visibles (nombre · profesión · dificultad), para tenerla a mano fuera de la Bóveda.
+
+  - [BL-008] [MEDIO] Reorganizar el menú «Enlaces» del topbar (dropdown con demasiados links) — cerrada. Reorganizado en 4 grupos (Comunidad: Wiki, Foros; Juego: Sitio oficial; Cuenta: Crear API Key; Ayuda: Ayuda de ArenaNet) con 5 menuitems intactos; estilos CSS (.gn-tb__group); linkIcons() ignora encabezados y solo iconiza elementos con href; tests de regresión (5 links, grupos, iconos, teclado) 37/37; review riesgo BAJO; suites gn-topbar + gn-kit-icons + ai-memory 37/37. — 2026-11-23
+    Qué ve el jugador: en el topbar, el menú Enlaces se despliega organizado en grupos, más fácil de navegar.
 
   - [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón copy de BL-096, sin regresión); bump acc-vault-view 1.2.1 → 1.2.2 (header + VERSION + modules.json); test de versión adaptado (Versión: 1.2.2); suite 1402/1402 (1396 pass, 6 skipped, 0 fail). Implementación (paso 2/3): helper puro `accountBlockText` (+ aliases `vaultAccountBlockText`/`copyAccountBlockText`/`accountBlockCopyText`) arma bloque con todos los campos presentes (Nombre, Cuenta GW2 + FIELDS en orden, omite vacíos y flags no vinculadas); botón `data-vk-copy-all` «Copiar todo» por tarjeta en cardHTML; `copiarBloqueDeCuenta` (+ aliases) + `copiarTextoPortapapeles` + wiring onClick + export `_pure`. Vaciado portapapeles a los 30 s cubierto por copiarTextoPortapapeles + st.clip. Versión acc-vault-view 1.2.2. Carril [B] cerrado; próximo [N] exploración (cupos 5/5 + T1-T4 exhaustos → Acción Pablo) o [B] exploración. — 2026-12-01
     Qué ve el jugador: en el Llavero, un botón por cuenta que copia de una vez todos sus datos, para pegarlos donde los necesite, sin copiar campo por campo.

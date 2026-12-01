@@ -189,3 +189,14 @@ test('pedidos de decisión abiertos desde el 2026-10-21 traen "## Riesgo" (DEC-0
     assert.ok(r.conRiesgo, `${r.file}: decisión sin "## Riesgo"`);
   }
 });
+
+// v11 (DEC-009): todo BL-NNN que aparezca en un commit "BL-NNN paso" tiene que estar en backlog.md.
+test('backlog sin huecos: todo BL-NNN de un commit "BL-NNN paso" está en backlog.md (v11)', () => {
+  const { execSync } = require('node:child_process');
+  const repoRoot = path.join(__dirname, '..');
+  const log = execSync('git log --format=%s', { cwd: repoRoot, encoding: 'utf8' });
+  const ids = [...new Set([...log.matchAll(/BL-\d{3}(?= paso)/g)].map((m) => m[0]))];
+  const backlog = read('backlog.md');
+  const missing = ids.filter((id) => !backlog.includes(id));
+  assert.deepEqual(missing, [], 'BL sin línea en backlog.md: ' + missing.join(', '));
+});

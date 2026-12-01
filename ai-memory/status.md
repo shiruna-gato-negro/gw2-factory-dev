@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: orden v11 «Menos y con valor» — registrada como DEC-009; reglas de secciones 1, 2 y 4 sumadas a AGENTS.md. Próximo: cancelar en READY las tareas de moldes cerrados (BL-105/106/107 a revisar) y reponer BL-097 y BL-008 en backlog.md.
-Motivo: orden de Shiruvana del 2026-12-01: moldes cerrados (indicador/contador, switch «Solo X», botón «Copiar…», buscador), filtro de valor Antes/Ahora para carril B, deuda prioritaria (backlog sin huecos, meta.js ≤ 65.046 B, alias fuera), carril N sin explorar mientras haya 2 prototipos activos (dejarlos listos para piloto), fichas máx 3, resumen diario con línea de valor.
-Etapa actual: Documentation (orden registrada)
+Tarea actual: deuda v11 — backlog sin huecos cerrado (BL-097 y BL-008 repuestos, test ai-memory agregado); BL-106 y BL-107 canceladas (molde cerrado). Próximo: meta.js → meta-extra.js (techo ≤ 65.046 B).
+Motivo: orden v11 deuda prioritaria (1) backlog sin huecos: BL-097 y BL-008 repuestos en backlog.md; test `backlog sin huecos` en tests/ai-memory.test.cjs (todo BL-NNN en commit `BL-NNN paso` está en backlog). BL-106 y BL-107 canceladas (molde cerrado, indicador/contador). BL-105 queda en IN_PROGRESS (vista multicuenta, pasa filtro de valor). Suite 1403/1403 (6 skipped, 0 fail).
+Etapa actual: Development (deuda 1/3)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 03:45Z
-Próxima acción: cancelar BL-105/BL-106/BL-107 si son de moldes cerrados (v11) + reponer BL-097 y BL-008 en backlog.md + sumar test de backlog sin huecos. Commit DEC-009 + AGENTS.md.
+Última actualización: 2026-12-01 03:55Z
+Próxima acción: mover lo agregado en meta.js (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y contadores) a js/meta-extra.js cargado por js/modules.json con versión; meta.js ≤ 65.046 B; mismo comportamiento y tests en verde. Commit DEC-009 deuda 1/3.
 
 Archivos:
 - ai-memory/backlog.md
