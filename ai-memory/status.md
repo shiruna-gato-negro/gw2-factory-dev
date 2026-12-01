@@ -5,7 +5,7 @@ Tarea actual: (ninguna — BL-111 cerrada)
 Motivo: BL-111 paso 3/3 (review + cierre): alias fuera en inv-view.js (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1407/1413 (0 fail, 6 skipped). Carril [B]. BL-111 cerrada.
 Etapa actual: Cerrada
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 17:00Z
+Última actualización: 2026-12-01 17:33Z
 Próxima acción: [N] (turno N) — prototipos OP-003 y OP-006 listos para piloto; línea Validación a Pablo ya publicada (no repetir); sin exploración N mientras haya 2 prototipos activos. READY vacío.
 
 Archivos:
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] Exploración B cerrada: 0 candidatas que pasen el filtro v11 (moldes cerrados; deuda alias verificada en acc-view/home-view/inv-view/raids-view sin nuevos aliases). Prototipos OP-003 y OP-006 verificados listos para piloto (360 px, foco, AA, castellano, ejemplo cargado, README frase). Suite 1345/1351 (0 fail, 6 skipped). Carril [B]. Próximo: [N] bloqueado (2 prototipos activos) -> piloto de Pablo o nueva exploración [B]. - 2026-12-01 17:33Z
 - [B] BL-111 paso 3/3 (review + cierre): alias fuera en inv-view.js (heldMaterialsText, materialsStockedText, copiarMaterialesQueTengo). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1407/1413 (0 fail, 6 skipped). BL-111 cerrada. Carril [B]. - 2026-12-01 17:00Z
 - [B] BL-111 paso 2/3 (implementación): quité alias heldMaterialsText/materialsStockedText/copiarMaterialesQueTengo en js/inv-view.js + exportación _pure; eliminé test de aliases en tests/inv-view.test.cjs. Suite 1407/1413 (0 fail, 6 skipped). Carril [B]. Push 913d3ab6. Próximo: BL-111 paso 3/3 review + cierre. - 2026-12-01 16:38Z
 - [B] BL-111 paso 1/3 (plan): alias fuera en inv-view.js (deuda v11-c); plan de 3 pasos escrito en backlog.md; alias a quitar: heldMaterialsText, materialsStockedText (canónico stockedMaterialsText), copiarMaterialesQueTengo (canónico copiarMaterialesConStock); 0 usos en js/ (solo tests). Exploración B: no se encontraron candidatas que pasen el filtro v11 (moldes cerrados); ciclo usado para la deuda. Suite 1408/1414 (0 fail, 6 skipped). Carril [B]. Commit 31ba0866, push ok. Próximo: BL-111 paso 2/3 implementación. - 2026-12-01 16:11Z
