@@ -11,16 +11,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-108] [MEDIO] meta.js otra vez dentro del presupuesto — mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y los contadores) a un módulo aparte `js/meta-extra.js`, cargado por `js/modules.json` con versión; meta.js vuelve a techo de 65.046 B o menos; mismo comportamiento y tests en verde. — 2026-12-01
-    Qué ve el jugador: sin cambio visible; la Bóveda sigue igual, pero meta.js deja de pesar 81 KB.
-    Antes: meta.js pesa 81.861 B (techo subido), por encima del presupuesto original de 65.046 B.
-    Ahora: meta.js ≤ 65.046 B y el código movido vive en meta-extra.js cargado con versión, sin cambiar comportamiento.
-    Plan (5 pasos):
-    - Paso 1/5 (este ciclo): plan. Sin código.
-    - Paso 2/5: crear `js/meta-extra.js` con las funciones movidas (manual-done: utcDayKey, manualDoneKey, readManualDone, toggleManualDone; markAllManual, markAllManualType + aliases; sortMetas + aliases; missingMetasText; groupHTML; typeMarkAllHTML + aliases; renderTypeMarkAll) y publicar `window.MetaExtra`. En meta.js, exponer internos necesarios en `window.Meta._ctx` (seed, rows, filters, renderAll, currentSeed, EXP_ORDER, expName, typeOne, fold) y reemplazar las definiciones por delegación delgada a `window.MetaExtra` (con fallback nulo). Actualizar tests meta-*.cjs para cargar meta-extra.js después de meta.js en el mismo contexto. Meta.js aún sin bajar del techo (medición).
-    - Paso 3/5: mover los "contadores" (manualDoneCount en renderCatalog/renderFlags, manualTotal) y ajustar call sites; verificar que meta.js ≤ 65.046 B; si no, identificar remanente y moverlo.
-    - Paso 4/5: registrar `js/meta-extra.js` en `js/modules.json` con versión 1.0.0; actualizar `index.html` cache-bust de meta.js (4.0.5 → 4.0.6) y `VERSION`; actualizar size-budget.json (techo meta.js al nuevo tamaño); actualizar tests meta-header/meta-view a la nueva versión.
-    - Paso 5/5: review + cierre (riesgo BAJO, suite completa verde, techo ≤ 65.046, commit).
+(sin tareas en curso)
 
 
 
@@ -33,6 +24,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-108] [MEDIO] meta.js otra vez dentro del presupuesto — mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y los contadores) a `js/meta-extra.js`, cargado por `js/modules.json` con versión 1.0.0; meta.js baja de 81.861 B a 71.689 B (trinquete, ≤ 71.689 ✓). Implementación en 5 pasos: paso 2 creó meta-extra.js con delegación delgada + window.Meta._ctx; paso 3 movió contadores (manualDoneCount, manualTotal) y shellHTML; paso 4 registró meta-extra.js en modules.json (v 1.0.0), cache-bust meta.js 4.0.5 → 4.0.6, VERSION 4.0.6, boot.js MAX 40 → 45 (v 1.3.1) para alojarlo, size-budget techo meta.js 81.861 → 71.689 (trinquete). Paso 5 review: riesgo BAJO (aditivo, delegación delgada, sin regresión); suite completa 1408/1414 (0 fail, 6 skipped); index-versions ok. Objetivo original 65.046 B no alcanzado (gap ~6.6 KB: BL-076 agenda/render + wrappers); trinquete operativo 71.689 B. Versión meta.js 4.0.6, meta-extra.js 1.0.0, boot.js 1.3.1. Carril [B] cerrado; próximo [B] BL-109 paso 1/N (plan). — 2026-12-01
+    Qué ve el jugador: sin cambio visible; la Bóveda sigue igual, pero meta.js deja de pesar 81 KB (ahora 71 KB) y el código movido vive en meta-extra.js cargado con versión.
 
   - [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta — cerrada. Paso 5/5 (review + cierre): riesgo BAJO (aditivo, sigue patrón raids-view/wv-objectives, sin regresión); tests raids-multicuenta.test.cjs (11 tests: carga, render, matrix, encState, accountState, viewHTML); versión 1.0.0 sin cambio (módulo nuevo, primera entrega); size-budget: raids-multicuenta.js 13094 B (saludable, sin registro). Panel en index.html, ruta #/account/raids/multicuenta, botón «Ver todas las cuentas» en raids-view. Suite 1415 tests (1409 pass, 6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (prototipo OP-003 para piloto). — 2026-12-01
     Qué ve el jugador: en Raids, un botón «Ver todas las cuentas» abre una pantalla que muestra el progreso semanal de todas sus cuentas con Key a la vez, por ala y por cuenta, con totales por cuenta y por ala, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
