@@ -71,13 +71,7 @@
     });
     return out.join('\n');
   }
-  var nearAchievementsCopyText = nearAchievementsText;
-  var achievementsNearText = nearAchievementsText;
-  var nearText = nearAchievementsText;
-  var nearCopyText = nearAchievementsText;
-  var nearLogrosText = nearAchievementsText;
-  var logrosCasiListosText = nearAchievementsText;
-  var copyNearText = nearAchievementsText;
+  // (alias eliminados — v11: una función, un nombre; canónico nearAchievementsText)
 
   // Porcentaje que se muestra: nunca 100 si todavía falta algo.
   function shownPct(pr) { return Math.max(0, Math.min(99, Math.floor((Number(pr && pr.pct) || 0) * 100))); }
@@ -433,9 +427,7 @@
     version: VERSION, render: render,
     _pure: { fmtInt: fmtInt, missing: missing, shownPct: shownPct, coins: coins, rewardInfo: rewardInfo, missingIds: missingIds,
       cardHTML: cardHTML, gridHTML: gridHTML, activeCount: activeCount, pendingCats: pendingCats, controlsHTML: controlsHTML, countText: countText, CSS: CSS, WIKI: WIKI,
-      nearAchievementsText: nearAchievementsText, nearAchievementsCopyText: nearAchievementsCopyText,
-      achievementsNearText: achievementsNearText, nearText: nearText, nearCopyText: nearCopyText,
-      nearLogrosText: nearLogrosText, logrosCasiListosText: logrosCasiListosText, copyNearText: copyNearText },
+      nearAchievementsText: nearAchievementsText },
     _state: st
   };
 

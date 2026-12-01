@@ -76,13 +76,7 @@
     });
     return out.join('\n');
   }
-  var nearAchievementsCopyText = nearAchievementsText;
-  var achievementsNearText = nearAchievementsText;
-  var nearText = nearAchievementsText;
-  var nearCopyText = nearAchievementsText;
-  var nearLogrosText = nearAchievementsText;
-  var logrosCasiListosText = nearAchievementsText;
-  var copyNearText = nearAchievementsText;
+  // (alias eliminados — v11: una función, un nombre; canónico nearAchievementsText)
 
   function apLeft(x, calc) {
     if (!calc || !x || !x.meta) return 0;
@@ -542,9 +536,7 @@
     version: VERSION, render: render, go: go, openCat: openCat, refresh: refreshNow,
     _pure: { fmtInt: fmtInt, missing: missing, summarize: summarize, tally: tally, pickVoice: pickVoice, activeTab: activeTab,
       subtitle: subtitle, buildModel: buildModel, headHTML: headHTML, CSS: CSS, ICON: ICON,
-      nearAchievementsText: nearAchievementsText, nearAchievementsCopyText: nearAchievementsCopyText,
-      achievementsNearText: achievementsNearText, nearText: nearText, nearCopyText: nearCopyText,
-      nearLogrosText: nearLogrosText, logrosCasiListosText: logrosCasiListosText, copyNearText: copyNearText },
+      nearAchievementsText: nearAchievementsText },
     _guard: applyGuard
   };
 
