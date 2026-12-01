@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: [B] BL-105 paso 5/5 (review + cierre) - Raids -> Encuentros: vista multicuenta
-Motivo: paso 4/5 cerrado: panel raidsMulticuentaPanel en index.html; ruta #/account/raids/multicuenta en router.js; entrada en js/modules.json; boton Ver todas las cuentas en raids-view.js. Techo size-budget: router.js 63097->63887 B e index.html congelado a 49558 B. Suite completa 1409/1409 (1403 pass, 6 skipped, 0 fail). Carril [B].
-Etapa actual: Development (cierre)
+Estado: EN_ESPERA
+Tarea actual: ninguna (BL-105 cerrada)
+Motivo: [B] BL-105 paso 5/5 cierre: review BAJO, tests raids-multicuenta 11/11 (carga, render, matrix, encState, accountState, viewHTML), versión 1.0.0 (sin bump, primera entrega), size-budget saludable (13094 B). Panel + ruta + botón integrados en paso 4. Suite completa 1415 tests (1409 pass, 6 skipped, 0 fail). Carril [B] cerrado.
+Etapa actual: Documentation (cierre)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 06:11Z
-Próxima acción: [B] BL-105 paso 5/5 (review + cierre). Alternancia: ahora [B].
+Última actualización: 2026-12-01 06:37Z
+Próxima acción: [N] preparar OP-003 (divisor-gastos) para piloto (celular 360 px; teclado y foco; contraste AA; textos en castellano llano; ejemplo cargado al abrir; README con «qué resuelve en una frase»). Alternancia: ahora [N].
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,14 +18,15 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-105 (paso 3/5 render matrix). READY: BL-108, BL-109. BL-106 y BL-107 canceladas (molde cerrado, v11). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11 en curso (backlog sin huecos cerrado; meta.js y alias pendientes); [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006; OP-006 listo para piloto commit laboratorio cee82b6; OP-003 pendiente). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
-- Suite gw2-factory-dev: 1402 tests, 0 fail (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
+- IN_PROGRESS: (ninguna). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). READY: BL-108, BL-109. BL-106 y BL-107 canceladas (molde cerrado, v11). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11 en curso (backlog sin huecos cerrado; meta.js y alias pendientes); [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006; OP-006 listo para piloto commit laboratorio cee82b6; OP-003 pendiente). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- Suite gw2-factory-dev: 1415 tests, 0 fail (1409 pass, 6 skipped); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-105 paso 5/5 (review + cierre): review BAJO (aditivo, sin regresión); tests raids-multicuenta.test.cjs 11/11 (carga, render, matrix, encState, accountState, viewHTML); versión 1.0.0 sin bump (primera entrega); size-budget saludable (13094 B). Suite 1415 tests (1409 pass, 6 skipped, 0 fail). Carril [B] cerrado; próximo [N] OP-003 para piloto. — 2026-12-01 06:37Z
 - [B] BL-105 paso 3/5 (render matrix): matrixHTML (filas=alas/encuentros, columnas=cuentas, ✓/pendiente/error) + encState/accountState + loadCatalog (fetch con guard) + CSS responsive + test matrix (6 tests). Suite 1409/1409 (6 skipped, 0 fail). Carril [B]. Próximo: paso 4/5 integración. — 2026-12-01 05:36Z
 - [B] BL-105 paso 2/5 (esqueleto): js/raids-multicuenta.js (readKeys, loadData por lotes de 3, GW2Api.getAccountRaids + marcas por fingerprint, state.accounts, activate/deactivate/refresh/_pure) + tests/raids-multicuenta.test.cjs (5 tests) + allowlist idea61. Suite 1402/1402 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/5 render matrix. — 2026-12-01 05:04Z
 - [N] OP-006 piloto preparado: ejemplo cargado al abrir (N=60,K=4,n=7), responsive 360px, foco/contraste AA, textos en castellano llano, README con frase. Commit laboratorio cee82b6. Tests 27/27. Carril [N] cerrado; próximo [B] BL-105 paso 1/N (plan). — 2026-12-01 01:30Z

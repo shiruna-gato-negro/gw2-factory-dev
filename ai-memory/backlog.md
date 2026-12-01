@@ -15,16 +15,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta (ver el progreso de todas las cuentas en una sola pantalla) — una vista que carga las marcas de todas las cuentas con Key y muestra, por ala y por cuenta, qué encuentros tiene hechos y cuáles le faltan esta semana, con totales por cuenta y por ala, para no tener que cambiar de cuenta una por una — 2026-12-01
-    Qué ve el jugador: en Raids, un botón «Ver todas las cuentas» abre una pantalla que muestra el progreso semanal de todas sus cuentas con Key a la vez, por ala y por cuenta, con totales por cuenta y por ala, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
-    Antes: el jugador cambiaba de cuenta una por una en Raids → Encuentros para ver qué le faltaba a cada una.
-    Ahora: una sola pantalla muestra el progreso semanal de todas sus cuentas a la vez, con totales por cuenta y por ala.
-    Plan (5 pasos):
-    - Paso 1/5 (este ciclo): plan. Sin código.
-    - Paso 2/5: esqueleto del módulo `js/raids-multicuenta.js` (patrón wv-objectives-dashboard): readKeys() desde localStorage gw2_keys; loadData() por lotes de 3 cuentas (GW2Api.getAccountRaids + marcas manuales por fingerprint vía storage raids-view); state.accounts con {name, tag, token, fp, raids, marks, error}; export root.RaidsMulticuenta (version, activate, refresh, _pure).
-    - Paso 3/5: render matrix: cargar catalog.json; mergeEncounters (alas/encuentros); matrixHTML con filas=alas/encuentros y columnas=cuentas (✓/pendiente/error); stats por cuenta y por ala; viewHTML con loading/error/empty.
-    - Paso 4/5: integración: panel en index.html; ruta `#/account/raids/multicuenta` en router.js; entrada en js/modules.json; botón «Ver todas las cuentas» en raids-view.js que navega a la ruta.
-    - Paso 5/5: tests raids-multicuenta.test.cjs (carga, render, matrix) + review + cierre (bump versión, size-budget si aplica).
+- (ninguna)
 
 
 
@@ -37,6 +28,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta — cerrada. Paso 5/5 (review + cierre): riesgo BAJO (aditivo, sigue patrón raids-view/wv-objectives, sin regresión); tests raids-multicuenta.test.cjs (11 tests: carga, render, matrix, encState, accountState, viewHTML); versión 1.0.0 sin cambio (módulo nuevo, primera entrega); size-budget: raids-multicuenta.js 13094 B (saludable, sin registro). Panel en index.html, ruta #/account/raids/multicuenta, botón «Ver todas las cuentas» en raids-view. Suite 1415 tests (1409 pass, 6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] (prototipo OP-003 para piloto). — 2026-12-01
+    Qué ve el jugador: en Raids, un botón «Ver todas las cuentas» abre una pantalla que muestra el progreso semanal de todas sus cuentas con Key a la vez, por ala y por cuenta, con totales por cuenta y por ala, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
 
   - [BL-097] [MEDIO] Builds → Biblioteca: copiar la lista de builds visibles al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-065/BL-080/BL-083/BL-088/BL-090, sin regresión); helper puro `visibleBuildsText` (+ aliases) arma «- Nombre · Profesión · dificultad X/5»; botón `data-lib-copy-visible` en filtersHTML; `copiarTextoPortapapeles` + `copiarBuildsVisibles` (+ aliases) + toast; wiring en onClick; export en `_pure`; test BL-097 (5 tests). Bump bld-lib 1.14.0 → 1.15.0 (header + VERSION + modules.json). Suite 1387/1396 (3 viejas notes-refs smoke por red, 6 skipped, 0 fail nuevos). Versión bld-lib 1.15.0. Carril [B] cerrado; próximo [B] BL-098 paso 1/3 plan. — 2026-11-30
     Qué ve el jugador: en la Biblioteca de Builds, un botón que copia la lista de builds visibles (nombre · profesión · dificultad), para tenerla a mano fuera de la Bóveda.

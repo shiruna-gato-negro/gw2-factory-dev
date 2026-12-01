@@ -1,4 +1,4 @@
-// Raids → Encuentros: vista multicuenta (BL-105, paso 2/5 esqueleto).
+// Raids → Encuentros: vista multicuenta (BL-105, paso 5/5 cierre).
 // js/raids-multicuenta.js 1.0.0 carga los raids y las marcas de todas las cuentas con Key.
 // Corre con: node --test tests/*.test.cjs
 'use strict';
@@ -157,4 +157,61 @@ test('BL-105 paso 3: matrixHTML muestra alas/encuentros por cuenta', () => {
   assert.match(html, /Jefe Uno/);
   assert.match(html, /Gato\.1234/);
   assert.match(html, /✓/);
+});
+
+test('BL-105 paso 5: encState clasifica done/hand/todo/error/unknown/na', () => {
+  const { M } = load({ keys: [] });
+  const P = M._pure;
+  const enc = { id: 'e1', track: { by: 'account_raids', event: 'e1' } };
+  assert.equal(P.encState(enc, { error: 'boom' }), 'error');
+  assert.equal(P.encState(enc, { marks: ['e1'], raids: [] }), 'hand');
+  assert.equal(P.encState(enc, { marks: [], raids: ['e1'] }), 'done');
+  assert.equal(P.encState(enc, { marks: [], raids: [] }), 'todo');
+  assert.equal(P.encState(enc, { marks: [], raids: null }), 'unknown');
+  const encAch = { id: 'e2', track: { by: 'weekly_achievement', event: 'e2' } };
+  assert.equal(P.encState(encAch, { marks: [], raids: [] }), 'unknown');
+  const encNa = { id: 'e3', track: { by: 'other' } };
+  assert.equal(P.encState(encNa, { marks: [], raids: [] }), 'na');
+});
+
+test('BL-105 paso 5: accountState copia solo los campos relevantes', () => {
+  const { M } = load({ keys: [] });
+  const P = M._pure;
+  const a = { name: 'Gato', token: 'K1', fp: 'kabc', raids: ['e1'], marks: ['e2'], error: null, extra: 9 };
+  assert.deepEqual(J(P.accountState(a)), { name: 'Gato', token: 'K1', fp: 'kabc', raids: ['e1'], marks: ['e2'], error: null });
+});
+
+test('BL-105 paso 5: matrixHTML muestra totales por cuenta y celda de error', () => {
+  const { M } = load({ keys: [] });
+  const P = M._pure;
+  const catalog = {
+    groups: [{ id: 'g1', name: 'Ala Uno' }],
+    encounters: [{ id: 'e1', group: 'g1', name: 'Jefe Uno', track: { by: 'account_raids', event: 'e1' } }]
+  };
+  const accounts = [
+    { name: 'Gato', token: 'K1', raids: ['e1'], marks: [], error: null },
+    { name: 'Alter', token: 'K2', raids: [], marks: [], error: '403' }
+  ];
+  const html = P.matrixHTML(catalog, accounts);
+  assert.match(html, /Gato: 1\/1/);
+  assert.match(html, /Alter: error/);
+  assert.match(html, /✕/);
+});
+
+test('BL-105 paso 5: viewHTML pinta la matriz cuando hay catálogo', () => {
+  const { M } = load({ keys: [] });
+  const P = M._pure;
+  const catalog = { groups: [{ id: 'g1', name: 'Ala' }], encounters: [{ id: 'e1', group: 'g1', name: 'Jefe', track: { by: 'account_raids', event: 'e1' } }] };
+  const st = { loading: false, error: null, accounts: [{ name: 'Gato', token: 'K1', raids: [], marks: [], error: null }], syncedAt: '12:00', catalog: catalog, catalogLoading: false, catError: null };
+  const html = P.viewHTML(st);
+  assert.match(html, /Ala/);
+  assert.match(html, /Jefe/);
+});
+
+test('BL-105 paso 5: viewHTML muestra carga del catálogo', () => {
+  const { M } = load({ keys: [] });
+  const P = M._pure;
+  const st = { loading: false, error: null, accounts: [{ name: 'Gato', token: 'K1', raids: [], marks: [], error: null }], syncedAt: '', catalog: null, catalogLoading: true, catError: null };
+  const html = P.viewHTML(st);
+  assert.match(html, /Cargando el catálogo de raids/);
 });
