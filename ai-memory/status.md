@@ -2,11 +2,11 @@
 
 Estado: EN_ESPERA
 Tarea actual: (ninguna)
-Motivo: BL-118 cerrada (alias fuera en wv-shop-ui.js: 11 alias muertos eliminados — 4 de texto pinnedItemsText + 4 de shopSummary + 3 de copiar — solo canónicos pinnedItemsText, shopSummary y copiarItemsFijados). Review riesgo BAJO, sin bump, sin cambio visible, sin regresión. Suite 1343/1349 (0 fail, 6 skipped). READY vacío. Deuda v11-c completada (todos los módulos con alias muertos limpios).
+Motivo: Exploración B cerrada (2026-12-01 23:03Z): 0 candidatas que pasen el filtro v11 (moldes cerrados; deuda v11-a/b/c completada). Suite gw2-factory-dev 1343/1349 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Carril [B]. Próximo [B] exploración o [N] si se libera slot.
 Etapa actual: Cerrada
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 22:35Z
-Próxima acción: READY vacío. Deuda v11-c completada (wv-shop-ui último módulo). Próximo ciclo: exploración B (buscar candidatas MEDIO que cambien un flujo) o [N] si se libera slot de prototipo. Línea Validación a Pablo ya publicada (no repetir).
+Última actualización: 2026-12-01 23:03Z
+Próxima acción: READY vacío y deuda v11 (a/b/c) completada. Exploración B (2026-12-01 23:03Z) no encontró candidatas que pasen el filtro v11 (moldes cerrados; Antes/Ahora sin cambio de flujo). Carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación a Pablo ya publicada, no repetir). Próximo ciclo: exploración B nueva pasada o [N] si Pablo valida un prototipo (libera slot). Prototipos sanos (laboratorio 27/27).
 
 Archivos:
 - ai-memory/backlog.md
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] Exploración B cerrada (2026-12-01 23:03Z): 0 candidatas que pasen el filtro v11 (moldes cerrados; deuda v11-a/b/c completada: backlog sin huecos, meta.js 49.477 B ≤ 65.046, alias fuera en todos los módulos). Verificación: suite gw2-factory-dev 1343/1349 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Prototipos OP-003/OP-006 sanos y listos para piloto. Carril [B]. Próximo: exploración B nueva pasada o [N] si Pablo valida un prototipo. - 2026-12-01 23:03Z
 - [B] BL-118 paso 1/1 (plan + implementación + cierre): alias fuera en wv-shop-ui.js (11 alias muertos eliminados: 4 de texto pinnedItemsText + 4 de shopSummary + 3 de copiar). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1343/1349 (0 fail, 6 skipped). Deuda v11-c completada. Carril [B]. Próximo: exploración B (READY vacío) o [N] si se libera slot. - 2026-12-01 22:35Z
 - [B] BL-116 paso 3/3 (review + cierre): alias fuera en ach-view.js y ach-cards.js (7 alias muertos eliminados, solo canónico nearAchievementsText). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1345/1351 (0 fail, 6 skipped). BL-116 cerrada. Carril [B]. Próximo: deuda v11-c siguiente módulo (bld-lib.js, 5 alias) o [N] si se libera slot. - 2026-12-01 20:35Z
 - [B] BL-115 paso 1/1 (plan + implementación + cierre): alias fuera en home-extra.js (2 alias muertos: missingDecosText, decorationsMissingText). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1345/1351 (0 fail, 6 skipped). Carril [B]. Próximo: [B] deuda v11-c siguiente módulo (ach (7), bld-lib (5) o wv-shop-ui (4)) o [N] si se libera slot. - 2026-12-01 19:40Z
