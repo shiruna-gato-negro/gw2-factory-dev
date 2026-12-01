@@ -25,7 +25,7 @@ const at = (iso) => new Date(iso);
 const flagsOk = (wb, mc) => ({ state: 'ok', worldbosses: new Set(wb || []), mapchests: new Set(mc || []) });
 
 test('versión 4.0.x y API pública', () => {
-  assert.equal(Meta.version, Meta._view ? '4.0.4' : '4.0.1');
+  assert.equal(Meta.version, Meta._view ? '4.0.5' : '4.0.1');
   for (const k of ['refresh', 'snapshot', '_expansionOptions']) assert.equal(typeof Meta[k], 'function', k);
   for (const k of ['instanceAt', 'startsWithin', 'agendaOf', 'matches', 'typeCounts', 'expCounts', 'groupByExp', 'doneOf', 'hasDrop', 'hasPreview', 'fold', 'nextResetUTC']) {
     assert.equal(typeof P[k], 'function', k);
