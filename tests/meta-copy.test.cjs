@@ -21,11 +21,11 @@ function load(Storage) {
 }
 
 test('BL-090: codigo trae el boton y el helper', () => {
-  assert.match(SRC, /data-mt-copy-missing/);
+  assert.match(SRC_EXTRA, /data-mt-copy-missing/);
   assert.match(SRC, /function missingMetasText/);
   assert.match(SRC, /function copiarTextoPortapapeles/);
   assert.match(SRC, /function copiarMetasFaltantes/);
-  assert.match(SRC, /Copiar las que me faltan/);
+  assert.match(SRC_EXTRA, /Copiar las que me faltan/);
 });
 
 test('BL-090: missingMetasText esta en _pure y arma texto agrupado', () => {

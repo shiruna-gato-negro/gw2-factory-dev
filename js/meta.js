@@ -668,7 +668,7 @@
     var cnt = $('#mtCount', root);
     var withPreview = seed.filter(hasPreview).length;
     var withDrop = seed.filter(hasDrop).length;
-    var manualDoneCount = rows.filter(function (r) { return r.manualDone; }).length;
+    var manualDoneCount = (window.MetaExtra && typeof window.MetaExtra.manualDoneCount === 'function') ? window.MetaExtra.manualDoneCount(rows) : rows.filter(function (r) { return r.manualDone; }).length;
     if (cnt) {
       if (filters.onlyPinned) cnt.textContent = list.length + ' fijadas';
       else cnt.textContent = list.length === rows.length ? rows.length + ' metas · ' + withPreview + ' con vista previa · ' + withDrop + ' con drop o infusión' + (manualDoneCount ? ' · ' + manualDoneCount + ' marcadas por vos' : '') : 'Mostrando ' + list.length + ' de ' + rows.length;
@@ -689,7 +689,7 @@
   function renderFlags() {
     var box = $('#mtFlags', root); if (!box) return;
     var tracked = seed.filter(isTracked), n = tracked.length;
-    var manualTotal = seed.filter(function (m) { return readManualDone(m.id, new Date()); }).length;
+    var manualTotal = (window.MetaExtra && typeof window.MetaExtra.manualTotal === 'function') ? window.MetaExtra.manualTotal(seed) : seed.filter(function (m) { return readManualDone(m.id, new Date()); }).length;
     var html;
     if (flags.state === 'ok') {
       var done = tracked.filter(function (m) { return doneOf(m, flags) === true; }).length;
@@ -1025,25 +1025,12 @@
   }
 
   function legacyCopyText(text) {
-    var d = (typeof document !== 'undefined') ? document : null;
-    if (!d || !d.createElement) return false;
-    var t = d.createElement('textarea');
-    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
-    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
-    t.select();
-    var ok = false;
-    try { ok = d.execCommand('copy'); } catch (_) {}
-    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
-    return ok;
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.legacyCopyText === 'function') ? ME.legacyCopyText(text) : false;
   }
   function copiarTextoPortapapeles(text) {
-    var Show = (typeof window !== 'undefined') ? window.GNBldShow : null;
-    if (Show && typeof Show.copy === 'function') return Show.copy(text);
-    var nav = (typeof window !== 'undefined') ? window.navigator : null;
-    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
-      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
-    }
-    return Promise.resolve(legacyCopyText(text));
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.copiarTextoPortapapeles === 'function') ? ME.copiarTextoPortapapeles(text) : Promise.resolve(false);
   }
   function copiarMetasFaltantes() {
     var texto = missingMetasText(seed, filters);
@@ -1054,27 +1041,8 @@
   }
 
   function shellHTML() {
-    function when(v, label) { return '<button type="button" data-mt-when="' + v + '" aria-pressed="false">' + label + '</button>'; }
-    function sw(k, label) { return '<button type="button" class="mt-sw" role="switch" data-mt-sw="' + k + '" aria-checked="false"><i aria-hidden="true"></i>' + label + '</button>'; }
-    return '<div id="mtFlags" class="mt-flags" aria-live="polite"></div>' +
-      '<div id="mtVoice" class="mt-voice"></div>' +
-      '<section class="mt-sec" aria-labelledby="mtNowT"><div class="mt-h"><h3 id="mtNowT">Ahora</h3><span class="mt-hint">En curso y lo que empieza en los próximos ' + SOON_MIN + ' minutos</span></div><div id="mtNow" class="mt-now"></div></section>' +
-      '<section class="mt-sec" aria-labelledby="mtAgT"><div class="mt-h"><h3 id="mtAgT">Próximas ' + AGENDA_H + ' horas</h3><span class="mt-hint">Tu hora local · ✓ hecho hoy · ★ fijada · tocá una para ir a su tarjeta</span></div><div id="mtAgenda" class="mt-agenda"></div></section>' +
-      '<section class="mt-sec" aria-labelledby="mtPinT"><div class="mt-h"><h3 id="mtPinT">Fijadas</h3><span id="mtPinsN" class="mt-hint"></span></div><div id="mtPins" class="mt-grid"></div></section>' +
-      '<section class="mt-sec mt-sec--all" aria-labelledby="mtAllT"><div class="mt-h"><h3 id="mtAllT">Todas las metas</h3><span class="mt-hint">Por expansión, en orden de salida; dentro de cada una, lo más cercano primero</span></div>' +
-        '<div class="mt-tools"><label class="mt-search"><span aria-hidden="true">🔍</span><input id="mtQ" type="search" placeholder="Buscar meta, jefe o mapa…" aria-label="Buscar meta, jefe o mapa" autocomplete="off"></label>' +
-        '<div class="mt-seg" role="group" aria-label="Mostrar">' + when('all', 'Todas') + when('hour', 'Próxima hora') + when('pending', 'Pendientes hoy') + '</div>' +
-        '<label class="mt-sort"><span class="mt-sr">Ordenar por</span><select id="mtSort">' +
-        [['default', 'Por defecto'], ['name', 'Nombre'], ['exp', 'Expansión'], ['type', 'Tipo']].map(function (o) {
-          return '<option value="' + o[0] + '"' + (sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
-        }).join('') + '</select></label></div>' +
-        '<div id="mtTypes" class="mt-chips" role="group" aria-label="Tipo"></div>' +
-        '<div id="mtExps" class="mt-chips" role="group" aria-label="Expansión"></div>' +
-        '<div class="mt-tools">' + sw('hideDone', 'Ocultar las hechas hoy') + sw('onlyDrop', 'Solo con infusión o drop') + sw('onlyPreview', 'Solo con vista previa') + sw('onlyPinned', 'Solo fijadas') + '</div>' +
-        '<div class="mt-tools"><button type="button" class="mt-act" data-mt-copy-missing="1">Copiar las que me faltan</button></div>' +
-        '<div id="mtTypeMarkAll" class="mt-tools" aria-label="Marcar por tipo"></div>' +
-        '<div id="mtCount" class="mt-count" aria-live="polite"></div><div id="mtAll"></div>' +
-      '</section>';
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.shellHTML === 'function') ? ME.shellHTML() : '';
   }
 
   function ensureShell() {
@@ -1224,7 +1192,13 @@
     setStatus: setStatus,
     el: el,
     LS_FAVS: LS_FAVS,
-    Storage: (typeof Storage !== 'undefined' ? Storage : null)
+    Storage: (typeof Storage !== 'undefined' ? Storage : null),
+    get sort() { return sort; },
+    get favs() { return favs; },
+    get openIds() { return openIds; },
+    SOON_MIN: SOON_MIN,
+    AGENDA_H: AGENDA_H,
+    MAX_PINS: MAX_PINS
   };
   window.Meta._pure = {
     instanceAt: instanceAt, startsWithin: startsWithin, agendaOf: agendaOf, matches: matches, typeCounts: typeCounts,

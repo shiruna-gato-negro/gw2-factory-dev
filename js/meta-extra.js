@@ -316,6 +316,70 @@
     box.innerHTML = typeMarkAllHTMLFn(currentSeedFn());
   }
 
+  // BL-108 paso 3: contadores extraídos de renderCatalog/renderFlags.
+  function manualDoneCount(rows) {
+    rows = Array.isArray(rows) ? rows : [];
+    return rows.filter(function (r) { return !!(r && r.manualDone); }).length;
+  }
+  function manualTotal(seed) {
+    seed = Array.isArray(seed) ? seed : [];
+    var now = new Date();
+    return seed.filter(function (m) { return readManualDone(m.id, now); }).length;
+  }
+
+
+  function legacyCopyText(text) {
+    var d = (typeof document !== 'undefined') ? document : null;
+    if (!d || !d.createElement) return false;
+    var t = d.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    if (d.body && d.body.appendChild) d.body.appendChild(t); else return false;
+    t.select();
+    var ok = false;
+    try { ok = d.execCommand('copy'); } catch (_) {}
+    if (d.body && d.body.removeChild) try { d.body.removeChild(t); } catch (_) {}
+    return ok;
+  }
+  function copiarTextoPortapapeles(text) {
+    var Show = (typeof window !== 'undefined') ? window.GNBldShow : null;
+    if (Show && typeof Show.copy === 'function') return Show.copy(text);
+    var nav = (typeof window !== 'undefined') ? window.navigator : null;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      return nav.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+
+  // BL-108 paso 3: shellHTML movido desde meta.js.
+  function shellHTML() {
+    var c = C();
+    var sort = (c.sort != null) ? c.sort : '';
+    var SOON_MIN = (c.SOON_MIN != null) ? c.SOON_MIN : 20;
+    var AGENDA_H = (c.AGENDA_H != null) ? c.AGENDA_H : 3;
+    var escFn = c.esc || function (s) { return String(s == null ? '' : s); };
+    function when(v, label) { return '<button type="button" data-mt-when="' + v + '" aria-pressed="false">' + label + '</button>'; }
+    function sw(k, label) { return '<button type="button" class="mt-sw" role="switch" data-mt-sw="' + k + '" aria-checked="false"><i aria-hidden="true"></i>' + label + '</button>'; }
+    return '<div id="mtFlags" class="mt-flags" aria-live="polite"></div>' +
+      '<div id="mtVoice" class="mt-voice"></div>' +
+      '<section class="mt-sec" aria-labelledby="mtNowT"><div class="mt-h"><h3 id="mtNowT">Ahora</h3><span class="mt-hint">En curso y lo que empieza en los próximos ' + SOON_MIN + ' minutos</span></div><div id="mtNow" class="mt-now"></div></section>' +
+      '<section class="mt-sec" aria-labelledby="mtAgT"><div class="mt-h"><h3 id="mtAgT">Próximas ' + AGENDA_H + ' horas</h3><span class="mt-hint">Tu hora local · ✓ hecho hoy · ★ fijada · tocá una para ir a su tarjeta</span></div><div id="mtAgenda" class="mt-agenda"></div></section>' +
+      '<section class="mt-sec" aria-labelledby="mtPinT"><div class="mt-h"><h3 id="mtPinT">Fijadas</h3><span id="mtPinsN" class="mt-hint"></span></div><div id="mtPins" class="mt-grid"></div></section>' +
+      '<section class="mt-sec mt-sec--all" aria-labelledby="mtAllT"><div class="mt-h"><h3 id="mtAllT">Todas las metas</h3><span class="mt-hint">Por expansión, en orden de salida; dentro de cada una, lo más cercano primero</span></div>' +
+        '<div class="mt-tools"><label class="mt-search"><span aria-hidden="true">🔍</span><input id="mtQ" type="search" placeholder="Buscar meta, jefe o mapa…" aria-label="Buscar meta, jefe o mapa" autocomplete="off"></label>' +
+        '<div class="mt-seg" role="group" aria-label="Mostrar">' + when('all', 'Todas') + when('hour', 'Próxima hora') + when('pending', 'Pendientes hoy') + '</div>' +
+        '<label class="mt-sort"><span class="mt-sr">Ordenar por</span><select id="mtSort">' +
+        [['default', 'Por defecto'], ['name', 'Nombre'], ['exp', 'Expansión'], ['type', 'Tipo']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select></label></div>' +
+        '<div id="mtTypes" class="mt-chips" role="group" aria-label="Tipo"></div>' +
+        '<div id="mtExps" class="mt-chips" role="group" aria-label="Expansión"></div>' +
+        '<div class="mt-tools">' + sw('hideDone', 'Ocultar las hechas hoy') + sw('onlyDrop', 'Solo con infusión o drop') + sw('onlyPreview', 'Solo con vista previa') + sw('onlyPinned', 'Solo fijadas') + '</div>' +
+        '<div class="mt-tools"><button type="button" class="mt-act" data-mt-copy-missing="1">Copiar las que me faltan</button></div>' +
+        '<div id="mtTypeMarkAll" class="mt-tools" aria-label="Marcar por tipo"></div>' +
+        '<div id="mtCount" class="mt-count" aria-live="polite"></div><div id="mtAll"></div>' +
+      '</section>';
+  }
+
   window.MetaExtra = {
     utcDayKey: utcDayKey, dayKey: utcDayKey,
     manualDoneKey: manualDoneKey,
@@ -330,6 +394,11 @@
     missingMetasText: missingMetasText,
     groupHTML: groupHTML,
     typeMarkAllHTML: typeMarkAllHTML, markAllTypeHTML: markAllTypeHTML, typesMarkAllHTML: typesMarkAllHTML, markAllByTypeHTML: markAllByTypeHTML,
-    renderTypeMarkAll: renderTypeMarkAll
+    renderTypeMarkAll: renderTypeMarkAll,
+    manualDoneCount: manualDoneCount,
+    manualTotal: manualTotal,
+    legacyCopyText: legacyCopyText,
+    copiarTextoPortapapeles: copiarTextoPortapapeles,
+    shellHTML: shellHTML
   };
 })();

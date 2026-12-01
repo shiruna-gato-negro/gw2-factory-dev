@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-108 paso 2/5 (implementación): meta-extra.js creado con las funciones movidas (utcDayKey, manualDoneKey, readManualDone, toggleManualDone, markAllManual, markAllManualType + alias, sortMetas + aliases, missingMetasText, groupHTML, typeMarkAllHTML + aliases, renderTypeMarkAll); meta.js con delegación delgada + window.Meta._ctx; tests meta-*.cjs cargan meta-extra.js. Carril [B].
-Motivo: delegadores en meta.js llaman a window.MetaExtra (fallback seguro si no está cargado); _ctx expone internos (seed, rows, filters, root, renderAll, currentSeed, EXP_ORDER, etc.); size-budget techo meta.js 74835 B (trinquete). Suite 1408/1408 (6 skipped, 0 fail). meta-extra.js 14956 B (saludable).
-Etapa actual: Development/Review (paso 2/5)
+Tarea actual: [B] BL-108 paso 3/5 (cierre): contadores y shellHTML movidos a meta-extra.js; meta.js 71689 B (trinquete); delegadores delgados en meta.js; _ctx ampliado (sort, favs, openIds, SOON_MIN, AGENDA_H, MAX_PINS). Carril [B].
+Motivo: manualDoneCount, manualTotal, legacyCopyText, copiarTextoPortapapeles y shellHTML ahora viven en js/meta-extra.js; meta.js delega con fallback seguro; tests meta-*.cjs apuntan a meta-extra donde correspondía. Suite 1409/1415 (6 skipped, 0 fail). meta-extra.js ~20 KB (saludable).
+Etapa actual: Development/Review (paso 3/5)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 08:30Z
-Próxima acción: [B] BL-108 paso 3/5: mover los contadores (manualDoneCount en renderCatalog/renderFlags, manualTotal) y ajustar call sites; verificar meta.js ≤ 65.046 B. Alternancia: [B].
+Última actualización: 2026-12-01 09:36Z
+Próxima acción: [B] BL-108 paso 4/5: registrar js/meta-extra.js en js/modules.json con versión 1.0.0; cache-bust meta.js 4.0.5→4.0.6; VERSION; size-budget techo (ya 71689 B); tests meta-header/meta-view a la nueva versión. Alternancia: [B].
 
 Archivos:
 - ai-memory/backlog.md

@@ -160,7 +160,7 @@ test('filtros: onlyPreview deja solo las metas con vista previa ok', () => {
 });
 
 test('BL-018: switch «Solo con vista previa» en la UI y hasPreview exportado', () => {
-  assert.match(SRC, /sw\('onlyPreview', 'Solo con vista previa'\)/);
+  assert.match(SRC_EXTRA, /sw\('onlyPreview', 'Solo con vista previa'\)/);
   assert.match(SRC, /onlyPreview: false/);
   assert.match(SRC, /hasPreview: hasPreview/);
   assert.match(SRC, /function hasPreview\(meta\)/);
@@ -190,7 +190,7 @@ test('filtros: onlyPinned deja solo las metas fijadas', () => {
 });
 
 test('BL-024: switch «Solo fijadas» en la UI y onlyPinned en filtros', () => {
-  assert.match(SRC, /sw\('onlyPinned', 'Solo fijadas'\)/);
+  assert.match(SRC_EXTRA, /sw\('onlyPinned', 'Solo fijadas'\)/);
   assert.match(SRC, /onlyPinned: false/);
   assert.match(SRC, /fijadas/);
 });
@@ -209,7 +209,7 @@ test('filtros: onlyDrop deja solo las metas con drop o infusión', () => {
 });
 
 test('BL-051: switch «Solo con infusión o drop» en la UI y onlyDrop en filtros', () => {
-  assert.match(SRC, /sw\('onlyDrop', 'Solo con infusión o drop'\)/);
+  assert.match(SRC_EXTRA, /sw\('onlyDrop', 'Solo con infusión o drop'\)/);
   assert.match(SRC, /onlyDrop: false/);
   assert.match(SRC, /hasDrop: hasDrop/);
   assert.match(SRC, /function hasDrop\(meta\)/);
@@ -412,5 +412,5 @@ test('BL-103: aliases de sortMetas y selector mtSort en el shell', () => {
   for (const k of ['sortMetas','sortRows','sortBy','orderMetas','metaSort','sortList','sortAll','sortCatalog','sortMetasList','metasSort','sortItems','sortMeta']) {
     assert.equal(typeof P[k], 'function', k);
   }
-  assert.ok(SRC.includes('id="mtSort"'));
+  assert.ok(SRC_EXTRA.includes('id="mtSort"'));
 });
