@@ -28,7 +28,7 @@ const at = (iso) => new Date(iso);
 const flagsOk = (wb, mc) => ({ state: 'ok', worldbosses: new Set(wb || []), mapchests: new Set(mc || []) });
 
 test('versión 4.0.x y API pública', () => {
-  assert.equal(Meta.version, Meta._view ? '4.0.6' : '4.0.1');
+  assert.equal(Meta.version, Meta._view ? '4.0.7' : '4.0.1');
   for (const k of ['refresh', 'snapshot', '_expansionOptions']) assert.equal(typeof Meta[k], 'function', k);
   for (const k of ['instanceAt', 'startsWithin', 'agendaOf', 'matches', 'typeCounts', 'expCounts', 'groupByExp', 'doneOf', 'hasDrop', 'hasPreview', 'fold', 'nextResetUTC']) {
     assert.equal(typeof P[k], 'function', k);
@@ -167,13 +167,13 @@ test('BL-018: switch «Solo con vista previa» en la UI y hasPreview exportado',
 });
 
 test('BL-020: contador de vistas previas en «Todas las metas»', () => {
-  assert.match(SRC, /metas · .* con vista previa/);
-  assert.match(SRC, /seed\.filter\(hasPreview\)\.length/);
+  assert.match(SRC_EXTRA, /metas · .* con vista previa/);
+  assert.match(SRC_EXTRA, /seed\.filter\(hasPreview\)\.length/);
 });
 
 test('BL-032: contador de drops/infusiones en «Todas las metas»', () => {
-  assert.match(SRC, /con drop o infusi/);
-  assert.match(SRC, /seed\.filter\(hasDrop\)\.length/);
+  assert.match(SRC_EXTRA, /con drop o infusi/);
+  assert.match(SRC_EXTRA, /seed\.filter\(hasDrop\)\.length/);
 });
 
 test('filtros: onlyPinned deja solo las metas fijadas', () => {

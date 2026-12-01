@@ -1,6 +1,6 @@
 /*!
  * js/meta.js — Metas y Eventos · Bóveda del Gato Negro
- * Versión: 4.0.6 (2026-11-30) — BL-103
+ * Versión: 4.0.7 (2026-12-01) — BL-110 paso 5/5
  * 4.0.1 (MET-1c, DEC-031): vistas previas desde assets/previews/; si falta o no carga, «Sin vista previa»
  *   limpio (nunca la imagen rota ni el texto alternativo suelto).
  * 4.0.0 (MET-1): Ahora, Próximas 3 horas, Fijadas (6) y Todas las metas por expansión; filtros desde los
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '4.0.6';
+  var VERSION = '4.0.7';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -549,54 +549,9 @@
     if (ME && typeof ME.renderTypeMarkAll === 'function') ME.renderTypeMarkAll();
   }
 
-  function renderCatalog() {
-    var box = $('#mtAll', root); if (!box) return;
-    var list = rows.filter(function (r) { return matches(r, filters); });
-    var cnt = $('#mtCount', root);
-    var withPreview = seed.filter(hasPreview).length;
-    var withDrop = seed.filter(hasDrop).length;
-    var manualDoneCount = (window.MetaExtra && typeof window.MetaExtra.manualDoneCount === 'function') ? window.MetaExtra.manualDoneCount(rows) : rows.filter(function (r) { return r.manualDone; }).length;
-    if (cnt) {
-      if (filters.onlyPinned) cnt.textContent = list.length + ' fijadas';
-      else cnt.textContent = list.length === rows.length ? rows.length + ' metas · ' + withPreview + ' con vista previa · ' + withDrop + ' con drop o infusión' + (manualDoneCount ? ' · ' + manualDoneCount + ' marcadas por vos' : '') : 'Mostrando ' + list.length + ' de ' + rows.length;
-    }
-    if (!list.length) {
-      box.innerHTML = '<div class="mt-empty">Ninguna meta coincide con lo que elegiste. <button type="button" class="mt-link" data-mt-act="reset">Ver todas</button></div>';
-      return;
-    }
-    var ordered = sortMetas(list, sort);
-    if (sort && sort !== 'default') {
-      box.innerHTML = '<div class="mt-grid">' + ordered.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div>';
-    } else {
-      box.innerHTML = groupByExp(ordered).map(function (g) { return groupHTML(g); }).join('');
-    }
-    renderTypeMarkAll();
-  }
-
-  function renderFlags() {
-    var box = $('#mtFlags', root); if (!box) return;
-    var tracked = seed.filter(isTracked), n = tracked.length;
-    var manualTotal = (window.MetaExtra && typeof window.MetaExtra.manualTotal === 'function') ? window.MetaExtra.manualTotal(seed) : seed.filter(function (m) { return readManualDone(m.id, new Date()); }).length;
-    var html;
-    if (flags.state === 'ok') {
-      var done = tracked.filter(function (m) { return doneOf(m, flags) === true; }).length;
-      html = '<b>Hoy en tu cuenta: ' + done + ' de ' + n + '</b> <span>que la API puede seguir · leído ' + esc(flags.lastHuman) + '</span>' +
-        (manualTotal ? ' <span>· ' + manualTotal + ' marcadas por vos</span>' : '');
-    } else if (flags.state === 'loading') html = '<span>Leyendo lo que hiciste hoy…</span>';
-    else if (flags.state === 'noperm') html = '<span>Tu API Key no tiene el permiso <code>progression</code>: no puedo saber qué hiciste hoy. Los horarios funcionan igual.</span>';
-    else if (flags.state === 'error') html = '<span>No se pudo leer qué hiciste hoy.</span>';
-    else html = '<span>Elegí una cuenta para ver qué hiciste hoy. Los horarios funcionan igual.</span>';
-    box.innerHTML = html + (flags.state === 'none' || flags.state === 'loading' ? '' :
-      '<button type="button" class="mt-act" data-mt-act="flags">↻ ' + (flags.state === 'error' ? 'Reintentar' : 'Actualizar') + '</button>');
-  }
-
-  function renderMiniNext() {
-    if (!el.miniNext) return;
-    var next = rows.filter(function (r) { return r.inst.state === 'active' || r.inst.state === 'soon'; }).sort(byTime).slice(0, 3);
-    el.miniNext.innerHTML = next.length
-      ? next.map(function (r) { return '<div class="mini-next-item">• <strong>' + esc(r.meta.name) + '</strong> ' + (r.inst.state === 'active' ? '— En curso' : '— Empieza ' + hhmm(r.inst.start)) + '</div>'; }).join('')
-      : '<div class="mini-next-item muted">Sin eventos próximos</div>';
-  }
+  function renderCatalog() { var ME = window.MetaExtra; if (ME && typeof ME.renderCatalog === 'function') ME.renderCatalog(); }
+  function renderFlags() { var ME = window.MetaExtra; if (ME && typeof ME.renderFlags === 'function') ME.renderFlags(); }
+  function renderMiniNext() { var ME = window.MetaExtra; if (ME && typeof ME.renderMiniNext === 'function') ME.renderMiniNext(); }
 
   // Redibuja todo sin perder el foco del teclado (el tick corre cada 30 s).
   function renderAll() {
@@ -745,107 +700,7 @@
   }
 
   // ── ESTRUCTURA Y ESTILOS ──
-  var CSS = [
-'#metaPanel.mt-on .meta-filters,#metaPanel.mt-on .panel__body .hr-hairline,#metaPanel.mt-on #metaFavBlock,#metaPanel.mt-on #metaList{display:none}',
-'.mt{display:grid;gap:4px;color:var(--tx-1)}',
-'.mt-flags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg-1);border:1px solid var(--bd-1);border-radius:12px;padding:8px 12px;font-size:.85rem}',
-'.mt-flags span{color:var(--tx-3)}.mt-flags .mt-act{margin-left:auto}',
-'.mt-voice:empty{display:none}',
-'.mt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:18px 0 10px}',
-'.mt-h h3{margin:0;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-3)}',
-'.mt-hint{font-size:.78rem;color:var(--tx-3);margin:0 0 8px}.mt-h .mt-hint{margin:0}',
-'.mt-sec--all{margin-top:14px;padding-top:6px;border-top:1px solid var(--bd-1)}.mt-sec--all .mt-h h3{color:var(--tx-1);font-size:.88rem}',
-'.mt-now{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}',
-'.mt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}',
-'.mt-empty{color:var(--tx-3);font-size:.88rem;margin:4px 0;padding:10px 12px;border:1px dashed var(--bd-1);border-radius:12px}',
-'.mt-link{background:none;border:0;padding:0;color:var(--acc-1);font:inherit;text-decoration:underline;cursor:pointer}',
-'.mt-card{position:relative;background:var(--bg-0);border:1px solid var(--bd-1);border-radius:14px;padding:12px 12px 10px 15px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s,transform .15s}',
-'.mt-card::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--mt-x)}',
-'.mt-card:hover{border-color:var(--bd-2)}.mt-card[data-where="grid"],.mt-card[data-where="pin"]{cursor:pointer}',
-'.mt-card--active{border-color:var(--color-green)}.mt-card--soon{border-color:var(--color-amber)}',
-'.mt-card--done{opacity:.75}.mt-card--big{padding:14px 16px 12px 18px;border-radius:16px}',
-'.mt-flash{box-shadow:0 0 0 2px var(--acc-1)}',
-'.mt-top{display:flex;align-items:center;gap:10px;min-width:0}',
-'.mt-exi{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0;background:var(--bg-2);box-shadow:0 0 0 1px var(--mt-x)}',
-'.mt-card--big .mt-exi{width:48px;height:48px}',
-'.mt-exi--txt{display:grid;place-items:center;font-weight:800;color:var(--mt-x)}',
-'.mt-id{flex:1;min-width:0}.mt-id h4{margin:0;font-size:.92rem;line-height:1.25;overflow-wrap:anywhere}.mt-card--big .mt-id h4{font-size:1.02rem}',
-'.mt-sub{font-size:.75rem;color:var(--tx-3)}',
-'.mt-big{text-align:right;flex-shrink:0}.mt-big b{font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}.mt-big small{font-size:.75rem;color:var(--tx-3);margin-left:3px}.mt-big span{display:block;font-size:.72rem;color:var(--tx-3)}',
-'.mt-pin{background:none;border:0;color:var(--tx-3);font-size:1.1rem;line-height:1;cursor:pointer;padding:6px;border-radius:8px;align-self:flex-start}.mt-pin:hover{color:var(--tx-1);background:var(--bg-2)}.mt-pin.is-on{color:var(--gn-gold)}',
-'.mt-bar{height:6px;border-radius:999px;background:var(--bg-2);overflow:hidden}.mt-bar i{display:block;height:100%;background:var(--color-green);border-radius:inherit}',
-'.mt-sts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
-'.mt-st{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--tx-2);background:var(--bg-1);border:1px solid var(--bd-1);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}',
-'.mt-st i{font-style:normal;font-size:.7rem;color:var(--tx-3)}',
-'.mt-st--on{border-color:var(--color-green);background:var(--color-green-bg)}.mt-st--on i{color:var(--color-green)}',
-'.mt-st--soon{border-color:var(--color-amber);background:var(--color-amber-bg)}.mt-st--soon i{color:var(--color-amber)}',
-'.mt-dn{font-size:.74rem;border:1px dashed var(--bd-2);border-radius:999px;padding:3px 9px;color:var(--tx-2)}',
-'.mt-dn--ok{border-style:solid;border-color:var(--color-green);color:var(--color-green)}',
-'.mt-drop{display:flex;align-items:center;gap:8px;min-width:0;background:var(--bg-1);border:1px solid var(--bd-1);border-radius:10px;padding:5px 8px}',
-'.mt-drop--prev{cursor:zoom-in}.mt-drop--prev:hover,.mt-drop--prev:focus-visible{border-color:var(--gn-gold)}',
-'.mt-dtag{font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:2px 7px;flex-shrink:0;border:1px solid var(--bd-2);color:var(--tx-2)}',
-'.mt-dtag--inf{border-color:var(--gn-gold);color:var(--gn-gold)}',
-'.mt-dico{width:24px;height:24px;border-radius:5px;flex-shrink:0}',
-'.mt-dthumb{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid var(--bd-1);flex-shrink:0}',
-'.mt-dname{flex:1;min-width:0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-'.mt-dhint{font-size:.7rem;color:var(--tx-3);flex-shrink:0}',
-'.mt-drop--nopv{cursor:help}.mt-dhint--none{border:1px dashed var(--bd-2);border-radius:999px;padding:1px 7px}',
-'.mt-pv.is-loading img{position:absolute;opacity:0;width:1px;height:1px}',
-'.mt-pv-load{display:block;padding:18px 22px;font-size:.8rem;color:var(--tx-3)}',
-'.mt-pvx{display:flex;align-items:center;gap:12px;max-width:300px;padding:8px 10px 8px 6px}',
-'.mt-pvx-ic{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;border:1px dashed var(--bd-2);background:var(--bg-2);color:var(--gn-gold);font-size:1.2rem;font-style:normal}',
-'.mt-pvx b{display:block;font-size:.85rem;color:var(--tx-1)}.mt-pvx span{display:block;font-size:.8rem;color:var(--tx-2);overflow-wrap:anywhere}',
-'.mt-pvx small{display:block;margin-top:4px;font-size:.74rem;color:var(--tx-3)}',
-'.mt-next{font-size:.78rem;color:var(--tx-2);font-variant-numeric:tabular-nums}.mt-next span{color:var(--tx-3)}',
-'.mt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px}',
-'.mt-acts{display:flex;flex-wrap:wrap;gap:6px}',
-'.mt-act{display:inline-flex;align-items:center;gap:6px;background:var(--bg-1);border:1px solid var(--bd-1);color:var(--tx-2);border-radius:10px;padding:5px 10px;font:inherit;font-size:.78rem;cursor:pointer;text-decoration:none}',
-'.mt-act img{width:20px;height:20px}.mt-act:hover{border-color:var(--acc-1);color:var(--tx-1)}',
-'.mt-act--ic{padding:4px}.mt-act--ic img{width:24px;height:24px}',
-'.mt-tog{margin-left:auto;background:none;border:0;color:var(--tx-3);font:inherit;font-size:.76rem;cursor:pointer;padding:4px 6px;border-radius:8px}.mt-tog:hover{color:var(--tx-1)}',
-'.mt-more{display:grid;gap:4px;font-size:.8rem;color:var(--tx-2);border-top:1px solid var(--bd-1);padding-top:8px}',
-'.mt-lbl{font-size:.7rem;color:var(--tx-3);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}',
-'.mt-ws{display:flex;flex-wrap:wrap;gap:4px}.mt-w{font-size:.75rem;border:1px solid var(--bd-1);border-radius:8px;padding:1px 6px;font-variant-numeric:tabular-nums}.mt-w--next{border-color:var(--color-amber);color:var(--color-amber)}',
-'.mt-agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}',
-'.mt-ag{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:14px;padding:10px 12px}',
-'.mt-ag h4{margin:0 0 6px;font-size:.88rem;display:flex;justify-content:space-between;align-items:baseline}.mt-ag h4 span{font-size:.72rem;color:var(--tx-3);font-weight:500}',
-'.mt-ag ol{list-style:none;margin:0;padding:0}',
-'.mt-ag li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px solid var(--bd-1)}.mt-ag li:first-child{border-top:0}',
-'.mt-ag time{width:42px;flex-shrink:0;font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums;padding-top:3px}',
-'.mt-agns{display:flex;flex-wrap:wrap;gap:4px;min-width:0}',
-'.mt-agn{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:var(--bg-1);border:1px solid var(--bd-1);color:var(--tx-2);border-radius:999px;padding:2px 9px 2px 7px;font:inherit;font-size:.76rem;cursor:pointer;text-align:left}',
-'.mt-agn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mt-x);flex-shrink:0}.mt-agn:hover{border-color:var(--acc-1);color:var(--tx-1)}',
-'.mt-ag-ok{color:var(--color-green);font-weight:700}.mt-ag-pin{color:var(--gn-gold)}',
-'.mt-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}',
-'.mt-sort{display:inline-flex;align-items:center;gap:6px;background:var(--bg-0);border:1px solid var(--bd-1);border-radius:10px;padding:4px 8px}',
-'.mt-sort select{background:none;border:0;color:var(--tx-1);font:inherit;outline:none;cursor:pointer}',
-'.mt-search:focus-within{border-color:var(--acc-1)}.mt-search input{background:none;border:0;outline:none;color:var(--tx-1);font:inherit;width:100%;padding:0}',
-'.mt-seg{display:inline-flex;border:1px solid var(--bd-1);border-radius:10px;overflow:hidden}',
-'.mt-seg button{background:var(--bg-0);border:0;color:var(--tx-3);padding:7px 11px;font:inherit;font-size:.8rem;cursor:pointer}',
-'.mt-seg button.is-on{background:var(--bg-2);color:var(--tx-1);box-shadow:inset 0 -2px 0 var(--acc-1)}.mt-seg button:disabled{opacity:.5;cursor:not-allowed}',
-'.mt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}',
-'.mt-ch{background:var(--bg-0);border:1px solid var(--bd-1);color:var(--tx-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap}',
-'.mt-ch span{color:var(--tx-3);margin-left:6px;font-size:.72rem}.mt-ch.is-on{background:var(--color-blue-bg);border-color:var(--acc-1);color:var(--tx-1)}',
-'.mt-ch--x{box-shadow:inset 3px 0 0 var(--mt-x)}',
-'.mt-sw{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--tx-2);font:inherit;font-size:.82rem;cursor:pointer;padding:4px}',
-'.mt-sw i{width:34px;height:20px;border-radius:999px;background:var(--bd-2);position:relative;display:inline-block}',
-'.mt-sw i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}',
-'.mt-sw.is-on i{background:var(--acc-1)}.mt-sw.is-on i::after{left:17px}',
-'.mt-count{font-size:.78rem;color:var(--tx-3);margin:4px 0}',
-'.mt-grp{margin-top:14px}.mt-grph{display:flex;align-items:center;gap:10px;margin-bottom:8px}',
-'.mt-grph img{border-radius:6px;box-shadow:0 0 0 1px var(--mt-x)}.mt-grph h4{margin:0;font-size:.95rem}',
-'.mt-cnt{font-size:.75rem;color:var(--tx-3)}.mt-line{flex:1;height:1px;background:var(--bd-1)}',
-'.mt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-'.mt button:focus-visible,.mt a:focus-visible,.mt input:focus-visible,.mt [data-preview]:focus-visible,.mt-card:focus-visible{outline:2px solid var(--acc-1);outline-offset:2px}',
-'@media (max-width:720px){.mt-now,.mt-grid,.mt-agenda{grid-template-columns:1fr}.mt-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.mt-act,.mt-pin,.mt-agn,.mt-ch,.mt-seg button{min-height:40px}.mt-flags .mt-act{margin-left:0}}',
-'@media (prefers-reduced-motion:reduce){.mt-card,.mt-sw i::after{transition:none}}'
-  ].join('\n');
-
-  function injectCSS() {
-    if (document.getElementById('mt-style')) return;
-    var s = document.createElement('style'); s.id = 'mt-style'; s.textContent = CSS;
-    (document.head || document.documentElement).appendChild(s);
-  }
+  function injectCSS() { var ME = window.MetaExtra; if (ME && typeof ME.injectCSS === 'function') ME.injectCSS(); }
 
   function legacyCopyText(text) {
     var ME = window.MetaExtra;
