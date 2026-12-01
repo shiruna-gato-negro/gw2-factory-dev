@@ -2,12 +2,24 @@
 
 Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite como máximo 10 tareas. Cada tarea nueva lleva una línea «Qué ve el jugador:»; si no se puede escribir, la tarea no entra en READY. Al menos 7 de cada 10 tareas cambian algo que el jugador vea en La Bóveda.
 
-## IN_PROGRESS
+## READY
 
 - [BL-105] [MEDIO] Raids → Encuentros: vista multicuenta (ver el progreso de todas las cuentas en una sola pantalla) — una vista que carga las marcas de todas las cuentas con Key y muestra, por ala y por cuenta, qué encuentros tiene hechos y cuáles le faltan esta semana, con totales por cuenta y por ala, para no tener que cambiar de cuenta una por una — 2026-12-01
     Qué ve el jugador: en Raids → Encuentros, una vista que muestra el progreso semanal de todas sus cuentas a la vez, para ver de un vistazo qué le falta a cada una sin cambiar de cuenta.
     Antes: el jugador cambiaba de cuenta una por una en Raids → Encuentros para ver qué le faltaba a cada una.
     Ahora: una sola pantalla muestra el progreso semanal de todas sus cuentas a la vez, con totales por cuenta y por ala.
+- [BL-108] [MEDIO] meta.js otra vez dentro del presupuesto — mover lo agregado (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y los contadores) a un módulo aparte `js/meta-extra.js`, cargado por `js/modules.json` con versión; meta.js vuelve a techo de 65.046 B o menos; mismo comportamiento y tests en verde. — 2026-12-01
+    Qué ve el jugador: sin cambio visible; la Bóveda sigue igual, pero meta.js deja de pesar 81 KB.
+    Antes: meta.js pesa 81.861 B (techo subido), por encima del presupuesto original de 65.046 B.
+    Ahora: meta.js ≤ 65.046 B y el código movido vive en meta-extra.js cargado con versión, sin cambiar comportamiento.
+- [BL-109] [MEDIO] Alias fuera — quitar los alias que nadie llama (buscar en `js/` y `tests/`), de a un módulo por paso. — 2026-12-01
+    Qué ve el jugador: sin cambio visible; menos deuda y menos confusión de nombres.
+    Antes: alias duplicados (onlyPending/onlyUndone/onlyIncomplete, missingQueueText/queueMissingMaterialsText) que nadie llama.
+    Ahora: una función, un nombre; los tests que pedían otro nombre se ajustan.
+
+## IN_PROGRESS
+
+(none)
 
 
 ## CANCELLED

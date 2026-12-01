@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: deuda v11 — backlog sin huecos cerrado (BL-097 y BL-008 repuestos, test ai-memory agregado); BL-106 y BL-107 canceladas (molde cerrado). Próximo: meta.js → meta-extra.js (techo ≤ 65.046 B).
-Motivo: orden v11 deuda prioritaria (1) backlog sin huecos: BL-097 y BL-008 repuestos en backlog.md; test `backlog sin huecos` en tests/ai-memory.test.cjs (todo BL-NNN en commit `BL-NNN paso` está en backlog). BL-106 y BL-107 canceladas (molde cerrado, indicador/contador). BL-105 queda en IN_PROGRESS (vista multicuenta, pasa filtro de valor). Suite 1403/1403 (6 skipped, 0 fail).
-Etapa actual: Development (deuda 1/3)
+Estado: EN_ESPERA
+Tarea actual: (ninguna — deuda v11 paso 1 cerrada: backlog sin huecos + cancel moldes + BL-108/109 + OP-007 archivada + línea Validación)
+Motivo: deuda v11: backlog sin huecos cerrado (BL-097 y BL-008 repuestos, test ai-memory agregado); BL-106 y BL-107 canceladas (molde cerrado); BL-105, BL-108, BL-109 en READY; OP-007 archivada (fichas abiertas 2); línea Validación publicada (2 prototipos). Suite 1403/1403 (6 skipped, 0 fail). Carril [B] cerrado; próximo ciclo [N] piloto (prototipos OP-003/OP-006 listos para piloto).
+Etapa actual: Documentation (cierre)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 03:55Z
-Próxima acción: mover lo agregado en meta.js (BL-072, BL-076, BL-085, BL-090, BL-098, BL-103 y contadores) a js/meta-extra.js cargado por js/modules.json con versión; meta.js ≤ 65.046 B; mismo comportamiento y tests en verde. Commit DEC-009 deuda 1/3.
+Última actualización: 2026-12-01 04:00Z
+Próxima acción: [N] piloto — dejar un prototipo listo para piloto (celular 360 px, teclado/foco, contraste AA, textos en castellano llano, ejemplo cargado al abrir, README con «qué resuelve en una frase»). Alternancia: último ciclo [B], ahora [N].
 
 Archivos:
 - ai-memory/backlog.md
@@ -14,11 +14,11 @@ Archivos:
 
 ## Esperando a Pablo
 
-- Acción: graduar o archivar alguna de las 5 fichas abiertas (OP-001, OP-002, OP-003, OP-006, OP-007) para liberar cupo y poder abrir nuevas en el carril N (límite 5 fichas; ahora 5/5 ocupadas). Exploración T4 segunda pasada no pudo abrir ficha por cupo.
+- Validación: probá los 2 prototipos del laboratorio y decime qué cambiar — divisor-gastos: https://shiruna-gato-negro.github.io/laboratorio/divisor-gastos/ · probabilidad-cartas: https://shiruna-gato-negro.github.io/laboratorio/probabilidad-cartas/
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). READY: BL-105, BL-106, BL-107. BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] exploración cerrada (BL-105/106/107 en READY); [N] bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo. Fichas abiertas: 5 (OP-001, OP-002, OP-003, OP-006, OP-007) — prototipos activos: 2 (OP-003, OP-006). OP-004 y OP-005 ARCHIVO. Candidatas nuevas: (ninguna — cupo lleno; T1/T2/T3/T4 exhaustos; 6ª pasada N cerrada sin candidatas: T3 sondeo cubierto). Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: (ninguna). READY: BL-105, BL-108, BL-109. BL-106 y BL-107 canceladas (molde cerrado, v11). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11 en curso (backlog sin huecos cerrado; meta.js y alias pendientes); [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1402 tests, 0 fail (tests/); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
