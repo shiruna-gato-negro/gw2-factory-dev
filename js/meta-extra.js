@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  // BL-110 paso 2/5: vista previa de la infusión (mouse, foco o toque) movida desde meta.js.
+  var pop = null, popFor = null, hideT = null;
+  var badPreviews = new Set();
+
   function C() { return (window.Meta && window.Meta._ctx) ? window.Meta._ctx : {}; }
 
   var pad2 = function (n) { var c = C(); return (c.pad2 ? c.pad2(n) : String(n).padStart(2, '0')); };
@@ -380,6 +384,137 @@
       '</section>';
   }
 
+  // ── BL-110 paso 2/5: helpers puros de render de la vista previa ──
+  function escV(v) { var c = C(); return (c.esc ? c.esc(v) : (v == null ? '' : String(v))); }
+
+  function nameIn(target) { var n = target && target.querySelector && target.querySelector('.mt-dname'); return n ? n.textContent : ''; }
+  function hintHTML(state) {
+    if (state === 'ok') return '<span class="mt-dhint">Vista previa</span>';
+    if (state === 'missing') return '<span class="mt-dhint mt-dhint--none">Sin vista previa</span>';
+    return '';
+  }
+  function previewOf(ext) {
+    var url = ext && ext.preview ? String(ext.preview) : '';
+    if (ext && ext.previewMissing) return { state: 'missing', url: '' };
+    if (!url) return { state: 'none', url: '' };
+    return badPreviews.has(url) ? { state: 'missing', url: '' } : { state: 'ok', url: url };
+  }
+  function noPreviewHTML(name) {
+    return '<div class="mt-pvx"><i class="mt-pvx-ic" aria-hidden="true">◇</i><div>' +
+      '<b>Sin vista previa</b>' + (name ? '<span>' + escV(name) + '</span>' : '') +
+      '<small>Todavía no tengo su animación.</small></div></div>';
+  }
+  function dropHTML(meta) {
+    var c = C();
+    var hasDrop = c.hasDrop || function () { return false; };
+    var isInfusionMeta = c.isInfusionMeta || function () { return false; };
+    var itemCache = c.itemCache || new Map();
+    var ICON = c.ICON || 'assets/icons/';
+    var iconTag = c.iconTag || function () { return ''; };
+    var escFn = c.esc || function (v) { return (v == null ? '' : String(v)); };
+    if (!hasDrop(meta)) return '';
+    var ext = Array.isArray(meta._extItems) ? meta._extItems[0] : null;
+    var item = meta.highlightItemId ? itemCache.get(meta.highlightItemId) : null;
+    var extName = ext && ext.itemName && ext.itemName !== '—' ? ext.itemName : '';
+    var name = (item && item.name) || extName || (meta.highlightItemId ? 'cargando…' : '—');
+    var inf = isInfusionMeta(meta);
+    var pv = previewOf(ext);
+    var tip = (meta._extItems || []).filter(function (x) { return x && x.itemName && x.itemName !== '—'; })
+      .map(function (x) { return x.itemName + (x.wiki ? ' — ' + x.wiki : ''); }).join('\n') || name;
+    var attrs = pv.state === 'none' ? '' : ' data-preview="' + escFn(pv.url) + '" data-pv="' + pv.state + '" tabindex="0" role="button" aria-label="' +
+      (pv.state === 'ok' ? 'Ver vista previa de ' : 'Sin vista previa de ') + escFn(name) + '"';
+    return '<div class="mt-drop' + (pv.state === 'ok' ? ' mt-drop--prev' : pv.state === 'missing' ? ' mt-drop--nopv' : '') + '"' + attrs + ' title="' + escFn(tip) + '">' +
+      '<span class="mt-dtag mt-dtag--' + (inf ? 'inf' : 'drop') + '">' + (inf ? 'Infusión' : 'Drop') + '</span>' +
+      (item && item.icon ? iconTag(item.icon, 24, 'mt-dico') : '') +
+      (pv.state === 'ok' ? '<img class="mt-dthumb" src="' + escFn(pv.url) + '" alt="" loading="lazy">' : '') +
+      '<span class="mt-dname">' + escFn(name) + '</span>' + hintHTML(pv.state) + '</div>';
+  }
+  function markMissing(target, url) {
+    var c = C();
+    var root = c.root;
+    var scope = root || (typeof document !== 'undefined' ? document : null);
+    if (url) badPreviews.add(url);
+    var list = [];
+    try {
+      if (scope && typeof scope.querySelectorAll === 'function') list = Array.prototype.slice.call(scope.querySelectorAll('[data-preview]'));
+    } catch (_) { list = []; }
+    list.forEach(function (b) {
+      if (b !== target && b.getAttribute('data-preview') !== url) return;
+      b.setAttribute('data-pv', 'missing');
+      b.setAttribute('aria-label', 'Sin vista previa de ' + nameIn(b));
+      if (b.classList) { b.classList.remove('mt-drop--prev'); b.classList.add('mt-drop--nopv'); }
+      var h = (typeof b.querySelector === 'function') ? b.querySelector('.mt-dhint') : null;
+      if (h) { h.textContent = 'Sin vista previa'; if (h.classList) h.classList.add('mt-dhint--none'); }
+    });
+  }
+  function showPreview(target, ev) {
+    var c = C();
+    var clearTimeoutFn = (typeof clearTimeout === 'function') ? clearTimeout : function () {};
+    clearTimeoutFn(hideT);
+    var url = (target && typeof target.getAttribute === 'function') ? target.getAttribute('data-preview') : null;
+    if (url == null) return;
+    if (pop && popFor === target) { place(target, ev); return; }
+    hidePreview(true);
+    var name = nameIn(target);
+    var doc = (typeof document !== 'undefined') ? document : null;
+    pop = doc ? doc.createElement('div') : null;
+    if (!pop) return;
+    pop.className = 'inf-prev on mt-pv';
+    pop.setAttribute('role', 'tooltip');
+    if (!url || (target.getAttribute('data-pv') === 'missing') || badPreviews.has(url)) {
+      pop.innerHTML = noPreviewHTML(name);
+    } else {
+      var box = pop, img = doc.createElement('img');
+      box.classList.add('is-loading');
+      box.innerHTML = '<span class="mt-pv-load">Cargando vista previa…</span>';
+      img.alt = '';
+      img.onload = function () {
+        box.classList.remove('is-loading');
+        var l = box.querySelector('.mt-pv-load'); if (l && l.parentNode) l.parentNode.removeChild(l);
+        img.alt = 'Vista previa: ' + name;
+        if (pop === box) place(target, null);
+      };
+      img.onerror = function () {
+        console.warn('[meta] vista previa no disponible:', url);
+        markMissing(target, url);
+        if (pop !== box) return;
+        box.classList.remove('is-loading');
+        box.innerHTML = noPreviewHTML(name);
+        place(target, null);
+      };
+      img.src = url;
+      box.appendChild(img);
+    }
+    var body = doc && doc.body;
+    if (body && typeof body.appendChild === 'function') body.appendChild(pop);
+    popFor = target;
+    place(target, ev);
+  }
+  function place(target, ev) {
+    if (!pop) return;
+    var x, y, h = pop.offsetHeight || 280;
+    var w = (typeof window !== 'undefined') ? window : {};
+    if (ev && ev.pageX != null && ev.type && String(ev.type).indexOf('mouse') === 0) { x = ev.pageX + 14; y = ev.pageY - h - 16; }
+    else if (target && typeof target.getBoundingClientRect === 'function') {
+      var rc = target.getBoundingClientRect();
+      x = rc.left + (w.scrollX || 0); y = rc.top + (w.scrollY || 0) - h - 10;
+    } else { x = 0; y = 0; }
+    if (pop.style) { pop.style.left = Math.max(8, x) + 'px'; pop.style.top = Math.max(8, y) + 'px'; }
+  }
+  function hidePreview(now) {
+    var clearTimeoutFn = (typeof clearTimeout === 'function') ? clearTimeout : function () {};
+    clearTimeoutFn(hideT);
+    var go = function () { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; popFor = null; };
+    if (now) go(); else hideT = setTimeout(go, 90);
+  }
+
+  // Sincronizar badPreviews con window.Meta._view (tests lo leen).
+  try {
+    if (typeof window !== 'undefined' && window.Meta && window.Meta._view) {
+      window.Meta._view.badPreviews = badPreviews;
+    }
+  } catch (_) {}
+
   window.MetaExtra = {
     utcDayKey: utcDayKey, dayKey: utcDayKey,
     manualDoneKey: manualDoneKey,
@@ -399,6 +534,30 @@
     manualTotal: manualTotal,
     legacyCopyText: legacyCopyText,
     copiarTextoPortapapeles: copiarTextoPortapapeles,
-    shellHTML: shellHTML
+    shellHTML: shellHTML,
+    // BL-110 paso 2/5: vista previa
+    nameIn: nameIn,
+    hintHTML: hintHTML,
+    previewOf: previewOf,
+    noPreviewHTML: noPreviewHTML,
+    dropHTML: dropHTML,
+    markMissing: markMissing,
+    showPreview: showPreview,
+    place: place,
+    hidePreview: hidePreview,
+    badPreviews: badPreviews,
+    get pop() { return pop; },
+    set pop(v) { pop = v; },
+    get popFor() { return popFor; },
+    set popFor(v) { popFor = v; },
+    get hideT() { return hideT; },
+    set hideT(v) { hideT = v; }
   };
+
+  // Sincronizar _view.badPreviews (por si meta-extra cargó después).
+  try {
+    if (typeof window !== 'undefined' && window.Meta && window.Meta._view) {
+      window.Meta._view.badPreviews = badPreviews;
+    }
+  } catch (_) {}
 })();

@@ -243,7 +243,7 @@ test('grupos por expansión: en orden de salida, en curso primero, templos apart
 
 test('pantalla: se mantiene la vista previa de drops; se va la vista compacta', () => {
   assert.match(SRC, /data-preview/);
-  assert.match(SRC, /inf-prev/);
+  assert.match(SRC + SRC_EXTRA, /inf-prev/);
   assert.match(SRC, /'Escape'/);
   assert.match(SRC, /'Enter'/);
   assert.match(SRC, /assets\/meta-drops\.json/);
@@ -336,6 +336,7 @@ function loadWithDom(dom) {
   const window = { addEventListener: () => {}, scrollX: 0, scrollY: 0 };
   const warns = [];
   vm.runInNewContext(SRC, { window, document: dom.document, Storage: { STORAGE_KEYS: {} }, console: { info() {}, warn: (...a) => warns.push(a.join(' ')), error() {}, log() {} }, setTimeout, clearTimeout, setInterval, clearInterval });
+  vm.runInNewContext(SRC_EXTRA, { window, document: dom.document, Storage: { STORAGE_KEYS: {} }, console: { info() {}, warn: (...a) => warns.push(a.join(' ')), error() {}, log() {} }, setTimeout, clearTimeout, setInterval, clearInterval });
   return { Meta: window.Meta, warns };
 }
 function target(dom, url, pv, name) {

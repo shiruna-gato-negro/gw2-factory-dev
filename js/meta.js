@@ -488,39 +488,12 @@
     return '';
   }
 
-  // Drop destacado, con la vista previa de la infusión (mouse, teclado o toque).
-  function dropHTML(meta) {
-    if (!hasDrop(meta)) return '';
-    var ext = Array.isArray(meta._extItems) ? meta._extItems[0] : null;
-    var item = meta.highlightItemId ? itemCache.get(meta.highlightItemId) : null;
-    var extName = ext && ext.itemName && ext.itemName !== '—' ? ext.itemName : '';
-    var name = (item && item.name) || extName || (meta.highlightItemId ? 'cargando…' : '—');
-    var inf = isInfusionMeta(meta);
-    var pv = previewOf(ext);
-    var tip = (meta._extItems || []).filter(function (x) { return x && x.itemName && x.itemName !== '—'; })
-      .map(function (x) { return x.itemName + (x.wiki ? ' — ' + x.wiki : ''); }).join('\n') || name;
-    var attrs = pv.state === 'none' ? '' : ' data-preview="' + esc(pv.url) + '" data-pv="' + pv.state + '" tabindex="0" role="button" aria-label="' +
-      (pv.state === 'ok' ? 'Ver vista previa de ' : 'Sin vista previa de ') + esc(name) + '"';
-    return '<div class="mt-drop' + (pv.state === 'ok' ? ' mt-drop--prev' : pv.state === 'missing' ? ' mt-drop--nopv' : '') + '"' + attrs + ' title="' + esc(tip) + '">' +
-      '<span class="mt-dtag mt-dtag--' + (inf ? 'inf' : 'drop') + '">' + (inf ? 'Infusión' : 'Drop') + '</span>' +
-      (item && item.icon ? iconTag(item.icon, 24, 'mt-dico') : '') +
-      (pv.state === 'ok' ? '<img class="mt-dthumb" src="' + esc(pv.url) + '" alt="" loading="lazy">' : '') +
-      '<span class="mt-dname">' + esc(name) + '</span>' + hintHTML(pv.state) + '</div>';
-  }
-  function hintHTML(state) {
-    if (state === 'ok') return '<span class="mt-dhint">Vista previa</span>';
-    if (state === 'missing') return '<span class="mt-dhint mt-dhint--none">Sin vista previa</span>';
-    return '';
-  }
+  // Drop destacado: delegado a js/meta-extra.js (BL-110 paso 2/5).
+  function dropHTML(meta) { var ME = window.MetaExtra; return (ME && typeof ME.dropHTML === 'function') ? ME.dropHTML(meta) : ''; }
+  function hintHTML(state) { var ME = window.MetaExtra; return (ME && typeof ME.hintHTML === 'function') ? ME.hintHTML(state) : ''; }
 
-  // Vista previa: 'ok', 'missing' (falta o no cargó, DEC-031) o 'none'.
-  var badPreviews = new Set();
-  function previewOf(ext) {
-    var url = ext && ext.preview ? String(ext.preview) : '';
-    if (ext && ext.previewMissing) return { state: 'missing', url: '' };
-    if (!url) return { state: 'none', url: '' };
-    return badPreviews.has(url) ? { state: 'missing', url: '' } : { state: 'ok', url: url };
-  }
+  // Vista previa: delegada a js/meta-extra.js (BL-110 paso 2/5).
+  function previewOf(ext) { var ME = window.MetaExtra; return (ME && typeof ME.previewOf === 'function') ? ME.previewOf(ext) : { state: 'none', url: '' }; }
 
   function actionsHTML(meta, labeled) {
     var wp = wpOverride[meta.id] || meta.chat || '';
@@ -721,12 +694,13 @@
       keep = { id: card ? card.getAttribute('data-id') : null, where: card ? card.getAttribute('data-where') : null,
         act: a.getAttribute('data-mt-act') || a.getAttribute('data-mt-go') || (a.hasAttribute('data-preview') ? 'preview' : null) };
     }
-    var pc = popFor && popFor.closest ? popFor.closest('.mt-card') : null;
+    var _me = (typeof window !== 'undefined' && window.MetaExtra) ? window.MetaExtra : {};
+    var pc = _me.popFor && _me.popFor.closest ? _me.popFor.closest('.mt-card') : null;
     var popAt = pc ? '.mt-card[data-id="' + pc.getAttribute('data-id') + '"][data-where="' + pc.getAttribute('data-where') + '"] [data-preview]' : null;
     rows = computeRows(now);
     renderFlags(); renderNow(now); renderAgenda(now); renderPins(); renderFilters(); renderCatalog(); renderMiniNext();
     // La vista previa abierta sigue a su tarjeta nueva (o se cierra).
-    if (pop) { var np = popAt ? $(popAt, root) : null; if (np) popFor = np; else hidePreview(true); }
+    if (_me.pop) { var np = popAt ? $(popAt, root) : null; if (np) _me.popFor = np; else hidePreview(true); }
     if (keep && keep.id && keep.act) {
       var sel = '.mt-card[data-id="' + keep.id + '"][data-where="' + keep.where + '"] ' +
         (keep.act === 'preview' ? '[data-preview]' : '[data-mt-act="' + keep.act + '"]');
@@ -781,85 +755,18 @@
     setTimeout(function () { card.classList.remove('mt-flash'); }, 1600);
   }
 
-  // Vista previa de la infusión: mouse, foco o toque.
-  var pop = null, popFor = null, hideT = null;
-  function nameIn(target) { var n = target.querySelector && target.querySelector('.mt-dname'); return n ? n.textContent : ''; }
-  // Sin imagen: estado limpio, nunca la imagen rota ni el alt suelto (DEC-031).
-  function noPreviewHTML(name) {
-    return '<div class="mt-pvx"><i class="mt-pvx-ic" aria-hidden="true">◇</i><div>' +
-      '<b>Sin vista previa</b>' + (name ? '<span>' + esc(name) + '</span>' : '') +
-      '<small>Todavía no tengo su animación.</small></div></div>';
-  }
-  // La que no cargó pasa a «Sin vista previa» sin redibujar todo.
-  function markMissing(target, url) {
-    if (url) badPreviews.add(url);
-    $$('[data-preview]', root || document).forEach(function (b) {
-      if (b !== target && b.getAttribute('data-preview') !== url) return;
-      b.setAttribute('data-pv', 'missing');
-      b.setAttribute('aria-label', 'Sin vista previa de ' + nameIn(b));
-      b.classList.remove('mt-drop--prev'); b.classList.add('mt-drop--nopv');
-      var h = b.querySelector('.mt-dhint');
-      if (h) { h.textContent = 'Sin vista previa'; h.classList.add('mt-dhint--none'); }
-    });
-  }
-  function showPreview(target, ev) {
-    clearTimeout(hideT);
-    var url = target.getAttribute('data-preview'); if (url == null) return;
-    if (pop && popFor === target) { place(target, ev); return; }
-    hidePreview(true);
-    var name = nameIn(target);
-    pop = document.createElement('div');
-    pop.className = 'inf-prev on mt-pv';
-    pop.setAttribute('role', 'tooltip');
-    if (!url || target.getAttribute('data-pv') === 'missing' || badPreviews.has(url)) {
-      pop.innerHTML = noPreviewHTML(name);
-    } else {
-      var box = pop, img = document.createElement('img');
-      box.classList.add('is-loading');
-      box.innerHTML = '<span class="mt-pv-load">Cargando vista previa…</span>';
-      img.alt = '';
-      img.onload = function () {
-        box.classList.remove('is-loading');
-        var l = box.querySelector('.mt-pv-load'); if (l && l.parentNode) l.parentNode.removeChild(l);
-        img.alt = 'Vista previa: ' + name;
-        if (pop === box) place(target, null);
-      };
-      img.onerror = function () {
-        console.warn('[meta] vista previa no disponible:', url);
-        markMissing(target, url);
-        if (pop !== box) return;
-        box.classList.remove('is-loading');
-        box.innerHTML = noPreviewHTML(name);
-        place(target, null);
-      };
-      img.src = url;
-      box.appendChild(img);
-    }
-    document.body.appendChild(pop);
-    popFor = target;
-    place(target, ev);
-  }
-  function place(target, ev) {
-    if (!pop) return;
-    var x, y, h = pop.offsetHeight || 280;
-    if (ev && ev.pageX != null && ev.type && ev.type.indexOf('mouse') === 0) { x = ev.pageX + 14; y = ev.pageY - h - 16; }
-    else if (target.getBoundingClientRect) {
-      var rc = target.getBoundingClientRect();
-      x = rc.left + (window.scrollX || 0); y = rc.top + (window.scrollY || 0) - h - 10;
-    } else { x = 0; y = 0; }
-    pop.style.left = Math.max(8, x) + 'px';
-    pop.style.top = Math.max(8, y) + 'px';
-  }
-  function hidePreview(now) {
-    clearTimeout(hideT);
-    var go = function () { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; popFor = null; };
-    if (now) go(); else hideT = setTimeout(go, 90);
-  }
+  // Vista previa de la infusión: delegada a js/meta-extra.js (BL-110 paso 2/5).
+  function nameIn(target) { var ME = window.MetaExtra; return (ME && typeof ME.nameIn === 'function') ? ME.nameIn(target) : ''; }
+  function noPreviewHTML(name) { var ME = window.MetaExtra; return (ME && typeof ME.noPreviewHTML === 'function') ? ME.noPreviewHTML(name) : ''; }
+  function markMissing(target, url) { var ME = window.MetaExtra; if (ME && typeof ME.markMissing === 'function') ME.markMissing(target, url); }
+  function showPreview(target, ev) { var ME = window.MetaExtra; if (ME && typeof ME.showPreview === 'function') ME.showPreview(target, ev); }
+  function place(target, ev) { var ME = window.MetaExtra; if (ME && typeof ME.place === 'function') ME.place(target, ev); }
+  function hidePreview(now) { var ME = window.MetaExtra; if (ME && typeof ME.hidePreview === 'function') ME.hidePreview(now); }
 
   function onClick(e) {
     var t = e.target, b;
     if (!t || !t.closest) return;
-    if ((b = t.closest('[data-preview]'))) { if (popFor === b) hidePreview(true); else showPreview(b, null); return; }
+    if ((b = t.closest('[data-preview]'))) { var _me2 = (typeof window !== 'undefined' && window.MetaExtra) ? window.MetaExtra : {}; if (_me2.popFor === b) hidePreview(true); else showPreview(b, null); return; }
     if ((b = t.closest('[data-mt-go]'))) { goTo(b.getAttribute('data-mt-go')); return; }
     if ((b = t.closest('[data-mt-type]'))) { filters.type = b.getAttribute('data-mt-type'); renderFilters(); renderCatalog(); return; }
     if ((b = t.closest('[data-mt-exp]'))) { filters.exp = b.getAttribute('data-mt-exp'); renderFilters(); renderCatalog(); return; }
@@ -898,18 +805,20 @@
   }
   function onKey(e) {
     var t = e.target;
-    if (e.key === 'Escape' && pop) { hidePreview(true); return; }
+    var _me3 = (typeof window !== 'undefined' && window.MetaExtra) ? window.MetaExtra : {};
+    if (e.key === 'Escape' && _me3.pop) { hidePreview(true); return; }
     if ((e.key === 'Enter' || e.key === ' ') && t && t.hasAttribute && t.hasAttribute('data-preview')) {
-      e.preventDefault(); if (popFor === t) hidePreview(true); else showPreview(t, null);
+      e.preventDefault(); if (_me3.popFor === t) hidePreview(true); else showPreview(t, null);
     }
   }
   function onOver(e) { var b = e.target && e.target.closest && e.target.closest('[data-preview]'); if (b) showPreview(b, e); }
-  function onMove(e) { if (pop && popFor && e.target && e.target.closest && e.target.closest('[data-preview]') === popFor) place(popFor, e); }
+  function onMove(e) { var _me = (typeof window !== 'undefined' && window.MetaExtra) ? window.MetaExtra : {}; if (_me.pop && _me.popFor && e.target && e.target.closest && e.target.closest('[data-preview]') === _me.popFor) place(_me.popFor, e); }
   function onOut(e) {
+    var _me = (typeof window !== 'undefined' && window.MetaExtra) ? window.MetaExtra : {};
     var b = e.target && e.target.closest && e.target.closest('[data-preview]');
-    if (b && b === popFor && !(e.relatedTarget && b.contains && b.contains(e.relatedTarget))) hidePreview(false);
+    if (b && b === _me.popFor && !(e.relatedTarget && b.contains && b.contains(e.relatedTarget))) hidePreview(false);
   }
-  function onFocusOut(e) { if (popFor && e.target === popFor) hidePreview(false); }
+  function onFocusOut(e) { var _me = (typeof window !== 'undefined' && window.MetaExtra) ? window.MetaExtra : {}; if (_me.popFor && e.target === _me.popFor) hidePreview(false); }
   function onInput(e) {
     if (!e.target || e.target.id !== 'mtQ') return;
     filters.q = e.target.value || '';
@@ -1180,6 +1089,9 @@
     pad2: pad2,
     hasPreview: hasPreview,
     hasDrop: hasDrop,
+    itemCache: itemCache,
+    iconTag: iconTag,
+    isInfusionMeta: isInfusionMeta,
     isTracked: isTracked,
     doneOf: doneOf,
     matches: matches,
@@ -1212,7 +1124,7 @@
     markAllManualType: markAllManualType, markAllManualByType: markAllManualByType,
     typeMarkAllHTML: typeMarkAllHTML, markAllTypeHTML: markAllTypeHTML, typesMarkAllHTML: typesMarkAllHTML, markAllByTypeHTML: markAllByTypeHTML
   };
-  window.Meta._view = { dropHTML: dropHTML, previewOf: previewOf, showPreview: showPreview, hidePreview: hidePreview, badPreviews: badPreviews, toggleManualDone: toggleManualDone, markAllManual: markAllManual, markAllManualType: markAllManualType, markAllManualByType: markAllManualByType };
+  window.Meta._view = { dropHTML: dropHTML, previewOf: previewOf, showPreview: showPreview, hidePreview: hidePreview, badPreviews: (window.MetaExtra && window.MetaExtra.badPreviews) ? window.MetaExtra.badPreviews : new Set(), toggleManualDone: toggleManualDone, markAllManual: markAllManual, markAllManualType: markAllManualType, markAllManualByType: markAllManualByType };
   window.Meta._debug = function () { return { inited: inited, flags: flags.state, rows: rows.length, open: Array.from(openIds), filters: Object.assign({}, filters) }; };
   window._metaFlags = flags;
 
