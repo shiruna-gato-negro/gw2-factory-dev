@@ -382,13 +382,6 @@ test('BL-093: botón «Copiar los que tengo» y texto agrupado por categoría co
   assert.match(txt, /Materiales de artesanía avanzados: Pegote de ectoplasma x 1\.200/, 'ectoplasma con stock');
   assert.ok(!txt.includes('Ítem 19698'), 'material con count 0 excluido');
 });
-test('BL-093: aliases heldMaterialsText y materialsStockedText disponibles', () => {
-  assert.equal(typeof P.heldMaterialsText, 'function');
-  assert.equal(typeof P.materialsStockedText, 'function');
-  const m = P.buildModel(sample(), CATS, {});
-  assert.equal(P.heldMaterialsText(m), P.stockedMaterialsText(m));
-  assert.equal(P.materialsStockedText(m), P.stockedMaterialsText(m));
-});
 test('BL-075 humo: tocar un resultado de búsqueda del banco lleva a la pestaña Banco y limpia el filtro', async () => {
   const { sb, D, store } = boot({ hash: '#/account/characters', token: 'TOKEN-DE-PRUEBA' });
   await flush();

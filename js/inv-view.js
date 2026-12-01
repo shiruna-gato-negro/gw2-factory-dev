@@ -523,8 +523,6 @@
     });
     return out.join('\n');
   }
-  var heldMaterialsText = stockedMaterialsText;
-  var materialsStockedText = stockedMaterialsText;
   function copiarMaterialesConStock() {
     var m = model();
     var texto = stockedMaterialsText(m);
@@ -532,8 +530,6 @@
       if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de materiales copiada.' : 'No pude copiar: seleccioná los materiales a mano.', { ttl: 1800 });
     });
   }
-  var copiarMaterialesQueTengo = copiarMaterialesConStock;
-
   function wire(host) {
     host.addEventListener('click', function (e) {
       var pl = pluginOf(st.ui.tab);
@@ -620,7 +616,7 @@
     getSnapshot: function () { return { data: st.data, ui: { tab: st.ui.tab, q: st.ui.q, cat: st.ui.cat, onlyStock: st.ui.onlyStock, bankFocus: st.ui.bankFocus } }; },
     _pure: { esc: esc, fmtInt: fmtInt, buildModel: buildModel, pickVoice: pickVoice, errorText: errorText, subtitle: subtitle,
       viewHTML: viewHTML, listHTML: listHTML, RARITY: RARITY, TABS: TABS, tabsAll: tabsAll, CSS: CSS,
-      stockedMaterialsText: stockedMaterialsText, heldMaterialsText: heldMaterialsText, materialsStockedText: materialsStockedText }
+      stockedMaterialsText: stockedMaterialsText }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);
