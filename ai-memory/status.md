@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-108 paso 3/5 (cierre): contadores y shellHTML movidos a meta-extra.js; meta.js 71689 B (trinquete); delegadores delgados en meta.js; _ctx ampliado (sort, favs, openIds, SOON_MIN, AGENDA_H, MAX_PINS). Carril [B].
-Motivo: manualDoneCount, manualTotal, legacyCopyText, copiarTextoPortapapeles y shellHTML ahora viven en js/meta-extra.js; meta.js delega con fallback seguro; tests meta-*.cjs apuntan a meta-extra donde correspondía. Suite 1409/1415 (6 skipped, 0 fail). meta-extra.js ~20 KB (saludable).
-Etapa actual: Development/Review (paso 3/5)
+Tarea actual: [B] BL-108 paso 4/5 (cierre): meta-extra.js registrado en modules.json (v 1.0.0); meta.js cache-bust 4.0.6; VERSION 4.0.6; boot.js MAX 40→45 (v 1.3.1) para alojarlo; tests meta-view/boot/gn-ui actualizados. Suite 1346/1352 (6 skipped, 0 fail) + 2 fail preexistentes en .github/scripts (infra). meta.js 71689 B (trinquete). Carril [B].
+Motivo: meta-extra.js ahora se carga en producción vía boot.js (modules.json); meta.js 4.0.6; index-versions ok (meta.js 4.0.6, meta-extra.js 1.0.0, boot.js 1.3.1). MAX subido a 45 (D5 actualizado) porque el registro superaba el tope de 40. Suite completa verde (0 fail nuevos).
+Etapa actual: Development/Review (paso 4/5)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 09:36Z
-Próxima acción: [B] BL-108 paso 4/5: registrar js/meta-extra.js en js/modules.json con versión 1.0.0; cache-bust meta.js 4.0.5→4.0.6; VERSION; size-budget techo (ya 71689 B); tests meta-header/meta-view a la nueva versión. Alternancia: [B].
+Última actualización: 2026-12-01 10:13Z
+Próxima acción: [B] BL-108 paso 5/5: review + cierre (riesgo BAJO, suite completa verde, techo meta.js ≤ 65.046, commit). Alternancia: [B].
 
 Archivos:
 - ai-memory/backlog.md
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-108 paso 4/5 (implementación): meta-extra.js registrado en modules.json (v 1.0.0); meta.js cache-bust 4.0.6; VERSION 4.0.6; boot.js MAX 40→45 (v 1.3.1) para alojarlo; tests meta-view/boot/gn-ui actualizados. Suite 1346/1352 (6 skipped, 0 fail) + 2 fail preexistentes en .github/scripts (infra). index-versions ok. Carril [B]. Próximo: paso 5/5 review + cierre. — 2026-12-01 10:13Z
 - [B] BL-108 paso 2/5 (implementación): creado js/meta-extra.js (14956 B) con funciones movidas (utcDayKey, manualDoneKey, readManualDone, toggleManualDone, markAllManual, markAllManualType + alias, sortMetas + aliases, missingMetasText, groupHTML, typeMarkAllHTML + aliases, renderTypeMarkAll); meta.js con delegación delgada + window.Meta._ctx; tests meta-*.cjs cargan meta-extra.js; techo meta.js 74835 B (trinquete). Suite 1408/1408 (6 skipped, 0 fail). Commit b4083291, push ok. Carril [B]. Próximo: paso 3/5 (contadores). — 2026-12-01 08:30Z
 - [N] OP-003 piloto preparado: ejemplo cargado al abrir (Ana, Beto, Carla · cena $ 3.000), responsive 360 px, foco/contraste AA, textos en castellano llano, README con frase. Commit laboratorio c364a36. Tests 27/27. Carril [N] cerrado; próximo [B] BL-108 paso 1/N (plan). — 2026-12-01 07:05Z
 - [B] BL-105 paso 3/5 (render matrix): matrixHTML (filas=alas/encuentros, columnas=cuentas, ✓/pendiente/error) + encState/accountState + loadCatalog (fetch con guard) + CSS responsive + test matrix (6 tests). Suite 1409/1409 (6 skipped, 0 fail). Carril [B]. Próximo: paso 4/5 integración. — 2026-12-01 05:36Z

@@ -1,6 +1,6 @@
 /*!
  * js/meta.js — Metas y Eventos · Bóveda del Gato Negro
- * Versión: 4.0.5 (2026-11-30) — BL-103
+ * Versión: 4.0.6 (2026-11-30) — BL-103
  * 4.0.1 (MET-1c, DEC-031): vistas previas desde assets/previews/; si falta o no carga, «Sin vista previa»
  *   limpio (nunca la imagen rota ni el texto alternativo suelto).
  * 4.0.0 (MET-1): Ahora, Próximas 3 horas, Fijadas (6) y Todas las metas por expansión; filtros desde los
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '4.0.5';
+  var VERSION = '4.0.6';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 

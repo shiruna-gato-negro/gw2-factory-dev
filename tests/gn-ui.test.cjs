@@ -90,7 +90,7 @@ test('archivo: presupuesto, versión, manifiesto con los gn-*, fuera de index.ht
   assert.ok(i === man.findIndex((m) => m.src === 'js/gn-shell.js') + 1, 'junto a los gn-*, antes de los módulos');
   assert.doesNotMatch(read('index.html'), /gn-ui\.js/);
   const MAX = Number((read('js/boot.js').match(/var MAX = (\d+);/) || [])[1]);
-  assert.equal(MAX, 40, 'el cargador admite 40 módulos (D5)');
+  assert.equal(MAX, 45, 'el cargador admite 45 módulos (D5 actualizado BL-108)');
   assert.ok(man.length <= MAX);
 });
 
