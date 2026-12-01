@@ -225,43 +225,8 @@
   }
   // BL-103: ordenar las filas visibles por criterio (default = identidad; el catálogo agrupa por expansión).
   function sortMetas(rows, sort) {
-    var list = Array.isArray(rows) ? rows.slice() : [];
-    var s = (sort == null || sort === '') ? 'default' : String(sort);
-    function metaOf(x) { return (x && x.meta) ? x.meta : x; }
-    function nameOf(x) {
-      var m = metaOf(x);
-      return m && m.name != null ? m.name : (x && x.name != null ? x.name : '');
-    }
-    function cmpName(a, b) {
-      return String(nameOf(a)).localeCompare(String(nameOf(b)), 'es');
-    }
-    if (s === 'default') return list;
-    if (s === 'name' || s === 'nombre') {
-      list.sort(cmpName);
-      return list;
-    }
-    if (s === 'exp' || s === 'expansion' || s === 'expansión' || s === 'expansion') {
-      list.sort(function (a, b) {
-        var am = metaOf(a), bm = metaOf(b);
-        var ra = EXP_ORDER.indexOf(am && am.expansion); if (ra < 0) ra = EXP_ORDER.length;
-        var rb = EXP_ORDER.indexOf(bm && bm.expansion); if (rb < 0) rb = EXP_ORDER.length;
-        if (ra !== rb) return ra - rb;
-        return cmpName(a, b);
-      });
-      return list;
-    }
-    if (s === 'type' || s === 'tipo') {
-      list.sort(function (a, b) {
-        var am = metaOf(a), bm = metaOf(b);
-        var la = typeOne(am && am.type);
-        var lb = typeOne(bm && bm.type);
-        var c = String(la).localeCompare(String(lb), 'es');
-        if (c) return c;
-        return cmpName(a, b);
-      });
-      return list;
-    }
-    return list;
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.sortMetas === 'function') ? ME.sortMetas(rows, sort) : (Array.isArray(rows) ? rows.slice() : []);
   }
   var sortRows = sortMetas, sortBy = sortMetas, orderMetas = sortMetas, metaSort = sortMetas,
       sortList = sortMetas, sortAll = sortMetas, sortCatalog = sortMetas, sortMetasList = sortMetas,
@@ -279,59 +244,8 @@
 
   // BL-090: arma el texto a copiar con las metas pendientes (no completadas), agrupadas por expansión.
   function missingMetasText(seed, filters) {
-    seed = Array.isArray(seed) ? seed : [];
-    filters = filters || {};
-    var q = filters.q ? fold(String(filters.q)).trim() : '';
-    function isRow(x) { return !!(x && x.meta); }
-    function metaOf(x) { return isRow(x) ? x.meta : x; }
-    function manualDoneOf(x, m) {
-      if (isRow(x)) {
-        if (x.manualDone === true || x.markedDone === true || x.doneManual === true) return true;
-        if (x.manualDone === false) return false;
-      }
-      try { return !!readManualDone(m.id, new Date()); } catch (_) { return false; }
-    }
-    function apiDoneOf(x) {
-      return isRow(x) ? (x.done === true) : false;
-    }
-    function completed(x, m) {
-      if (manualDoneOf(x, m)) return true;
-      if (apiDoneOf(x)) return true;
-      return false;
-    }
-    var pending = seed.filter(function (x) {
-      var m = metaOf(x);
-      if (!m || !m.name) return false;
-      if (filters.exp && m.expansion !== filters.exp) return false;
-      if (filters.type && m.type !== filters.type) return false;
-      if (q && fold(String(m.name || '') + ' ' + String(m.map || '') + ' ' + typeOne(m.type)).indexOf(q) < 0) return false;
-      if (completed(x, m)) return false;
-      if (filters.when === 'pending' && apiDoneOf(x)) return false;
-      if (filters.hideDone && completed(x, m)) return false;
-      return true;
-    });
-    var groups = {};
-    pending.forEach(function (x) {
-      var m = metaOf(x);
-      var key = (m.expansion == null ? '' : String(m.expansion));
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(m);
-    });
-    var exps = Object.keys(groups).sort(function (a, b) {
-      var ra = EXP_ORDER.indexOf(a); if (ra < 0) ra = EXP_ORDER.length;
-      var rb = EXP_ORDER.indexOf(b); if (rb < 0) rb = EXP_ORDER.length;
-      return ra - rb || String(a).localeCompare(String(b));
-    });
-    var out = [];
-    exps.forEach(function (exp) {
-      var metasG = groups[exp];
-      if (!metasG || !metasG.length) return;
-      out.push(expName(exp));
-      metasG.forEach(function (m) { out.push('- ' + m.name); });
-      out.push('');
-    });
-    while (out.length && out[out.length - 1] === '') out.pop();
-    return out.join('\n');
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.missingMetasText === 'function') ? ME.missingMetasText(seed, filters) : '';
   }
 
   function nextResetUTC(now) {
@@ -342,44 +256,18 @@
   // ── BL-072: marca manual «Hecho» por meta, por día UTC, clave gn:meta:done:<id> ──
   // No toca lo que la API informa: doneOf() sigue siendo solo API.
   function utcDayKey(now) {
-    var d = new Date(now == null ? Date.now() : now);
-    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.utcDayKey === 'function') ? ME.utcDayKey(now) : '';
   }
-  function manualDoneKey(id) { return 'gn:meta:done:' + String(id == null ? '' : id); }
+  function manualDoneKey(id) { var ME = window.MetaExtra; return (ME && typeof ME.manualDoneKey === 'function') ? ME.manualDoneKey(id) : ('gn:meta:done:' + String(id == null ? '' : id)); }
   function readManualDone(id, now) {
-    try {
-      var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
-      var key = manualDoneKey(id);
-      var v = (S && typeof S.get === 'function') ? S.get(key) : null;
-      if (v == null) return false;
-      var today = utcDayKey(now == null ? Date.now() : now);
-      if (typeof v === 'boolean') return v;
-      if (typeof v === 'number') return v === 1;
-      if (typeof v === 'string') {
-        if (v === 'true' || v === '1') return true;
-        return v === today;
-      }
-      if (typeof v === 'object') {
-        if (v.day != null) return String(v.day) === today;
-        if (v.date != null) return String(v.date) === today;
-        if (v.done != null) return !!v.done;
-      }
-      return false;
-    } catch (_) { return false; }
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.readManualDone === 'function') ? ME.readManualDone(id, now) : false;
   }
   function toggleManualDone(id) {
-    var key = manualDoneKey(id);
-    var now = new Date();
-    try {
-      var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
-      if (readManualDone(id, now)) {
-        if (S && typeof S.remove === 'function') S.remove(key);
-        else if (S && typeof S.set === 'function') S.set(key, null);
-      } else {
-        if (S && typeof S.set === 'function') S.set(key, utcDayKey(now));
-      }
-    } catch (_) {}
-    renderAll();
+    var ME = window.MetaExtra;
+    if (ME && typeof ME.toggleManualDone === 'function') ME.toggleManualDone(id);
+    else renderAll();
   }
 
   // BL-085: marcar/desmarcar en bloque las metas de una expansión (marcas manuales).
@@ -388,60 +276,16 @@
     return seed;
   }
   function markAllManual(exp) {
-    var metas = currentSeed().filter(function (m) { return m && m.expansion === exp; });
-    if (!metas.length) return;
-    var now = new Date();
-    var pending = metas.filter(function (m) { return !readManualDone(m.id, now); });
-    var marked = metas.filter(function (m) { return readManualDone(m.id, now); });
-    var add;
-    if (pending.length > 0) add = true;
-    else if (marked.length > 0) add = false;
-    else return;
-    var target = add ? pending : marked;
-    var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
-    if (!S) return;
-    target.forEach(function (m) {
-      var key = manualDoneKey(m.id);
-      try {
-        if (add) {
-          if (typeof S.set === 'function') S.set(key, utcDayKey(now));
-        } else {
-          if (typeof S.remove === 'function') S.remove(key);
-          else if (typeof S.set === 'function') S.set(key, null);
-        }
-      } catch (_) {}
-    });
-    renderAll();
+    var ME = window.MetaExtra;
+    if (ME && typeof ME.markAllManual === 'function') ME.markAllManual(exp);
   }
 
   // BL-098: marcar/desmarcar en bloque las metas de un tipo (marcas manuales).
   function markAllManualType(type) {
-    var metas = currentSeed().filter(function (m) { return m && m.type === type; });
-    if (!metas.length) return;
-    var now = new Date();
-    var pending = metas.filter(function (m) { return !readManualDone(m.id, now); });
-    var marked = metas.filter(function (m) { return readManualDone(m.id, now); });
-    var add;
-    if (pending.length > 0) add = true;
-    else if (marked.length > 0) add = false;
-    else return;
-    var target = add ? pending : marked;
-    var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
-    if (!S) return;
-    target.forEach(function (m) {
-      var key = manualDoneKey(m.id);
-      try {
-        if (add) {
-          if (typeof S.set === 'function') S.set(key, utcDayKey(now));
-        } else {
-          if (typeof S.remove === 'function') S.remove(key);
-          else if (typeof S.set === 'function') S.set(key, null);
-        }
-      } catch (_) {}
-    });
-    renderAll();
+    var ME = window.MetaExtra;
+    if (ME && typeof ME.markAllManualType === 'function') ME.markAllManualType(type);
   }
-  function markAllManualByType(type) { return markAllManualType(type); }
+  function markAllManualByType(type) { var ME = window.MetaExtra; return (ME && typeof ME.markAllManualByType === 'function') ? ME.markAllManualByType(type) : markAllManualType(type); }
 
   // ── ESTADO ──
   var seed = [];
@@ -801,63 +645,21 @@
 
   // BL-085: renderizado puro de un grupo por expansión (extraído de renderCatalog).
   function groupHTML(g) {
-    g = g || {};
-    var rowsG = Array.isArray(g.rows) ? g.rows : [];
-    var head = g.exp
-      ? '<img src="' + ICON + 'expansions/' + esc(EXP_ICON[expKeyOf({ expansion: g.exp })] || 'core.png') + '" alt="" width="22" height="22">'
-      : '';
-    var pending = rowsG.filter(function (r) { return !(r && r.manualDone); });
-    var marked = rowsG.filter(function (r) { return !!(r && r.manualDone); });
-    var showMarkAll = !!g.exp && (pending.length > 0 || marked.length > 0);
-    var markLabel = pending.length > 0 ? 'Marcar todas' : 'Deshacer todas';
-    var btn = showMarkAll ? '<button type="button" class="mt-act mt-act--ic" data-mt-markall="' + esc(g.exp) + '">' + esc(markLabel) + '</button>' : '';
-    return '<section class="mt-grp"><div class="mt-grph" style="--mt-x:' + (g.exp ? tint({ expansion: g.exp }) : 'var(--bd-2)') + '">' + head +
-      '<h4>' + esc(g.label) + '</h4><span class="mt-cnt">' + rowsG.length + '</span><span class="mt-line"></span>' + btn + '</div>' +
-      (g.exp ? '' : '<p class="mt-hint">Los templos de Orr dependen de los jugadores del mapa: no tienen hora.</p>') +
-      '<div class="mt-grid">' + rowsG.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div></section>';
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.groupHTML === 'function') ? ME.groupHTML(g) : '';
   }
 
   // BL-098: fila de botones para marcar/desmarcar en bloque por tipo.
   function typeMarkAllHTML(input) {
-    var items = Array.isArray(input) ? input : (input == null ? currentSeed() : [input]);
-    var seen = {};
-    var types = [];
-    items.forEach(function (it) {
-      var m = (it && it.meta) ? it.meta : it;
-      var t = m && m.type;
-      if (t && !seen[t]) { seen[t] = true; types.push(t); }
-    });
-    if (!types.length) {
-      currentSeed().forEach(function (m) {
-        var t = m && m.type;
-        if (t && !seen[t]) { seen[t] = true; types.push(t); }
-      });
-    }
-    // orden estable: por cantidad descendente, luego label.
-    var counts = {};
-    currentSeed().forEach(function (m) { if (m && m.type) counts[m.type] = (counts[m.type] || 0) + 1; });
-    types.sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || String(typeMany(a)).localeCompare(String(typeMany(b)), 'es'); });
-    return types.map(function (t) {
-      var ms = currentSeed().filter(function (m) { return m && m.type === t; });
-      if (!ms.length) {
-        ms = items.map(function (it) { return (it && it.meta) ? it.meta : it; }).filter(function (m) { return m && m.type === t; });
-      }
-      if (!ms.length) return '';
-      var now = new Date();
-      var pending = ms.filter(function (m) { return !readManualDone(m.id, now); });
-      var marked = ms.filter(function (m) { return readManualDone(m.id, now); });
-      if (pending.length === 0 && marked.length === 0) return '';
-      var markLabel = pending.length > 0 ? 'Marcar todas' : 'Deshacer todas';
-      return '<button type="button" class="mt-act mt-act--ic" data-mt-markall-type="' + esc(t) + '">' + esc(markLabel) + ' ' + esc(typeMany(t)) + '</button>';
-    }).filter(Boolean).join('');
+    var ME = window.MetaExtra;
+    return (ME && typeof ME.typeMarkAllHTML === 'function') ? ME.typeMarkAllHTML(input) : '';
   }
-  function markAllTypeHTML(input) { return typeMarkAllHTML(input); }
-  function typesMarkAllHTML(input) { return typeMarkAllHTML(input); }
-  function markAllByTypeHTML(input) { return typeMarkAllHTML(input); }
+  function markAllTypeHTML(input) { var ME = window.MetaExtra; return (ME && typeof ME.markAllTypeHTML === 'function') ? ME.markAllTypeHTML(input) : typeMarkAllHTML(input); }
+  function typesMarkAllHTML(input) { var ME = window.MetaExtra; return (ME && typeof ME.typesMarkAllHTML === 'function') ? ME.typesMarkAllHTML(input) : typeMarkAllHTML(input); }
+  function markAllByTypeHTML(input) { var ME = window.MetaExtra; return (ME && typeof ME.markAllByTypeHTML === 'function') ? ME.markAllByTypeHTML(input) : typeMarkAllHTML(input); }
   function renderTypeMarkAll() {
-    var box = $('#mtTypeMarkAll', root);
-    if (!box) return;
-    box.innerHTML = typeMarkAllHTML(currentSeed());
+    var ME = window.MetaExtra;
+    if (ME && typeof ME.renderTypeMarkAll === 'function') ME.renderTypeMarkAll();
   }
 
   function renderCatalog() {
@@ -1383,6 +1185,46 @@
           state: r.inst.state, mins: r.inst.mins, start: r.inst.start, end: r.inst.end, tracked: isTracked(r.meta), done: r.done, pinned: r.pin };
       })
     };
+  };
+  window.Meta._ctx = {
+    get seed() { return seed; },
+    get rows() { return rows; },
+    get filters() { return filters; },
+    get root() { return root; },
+    get flags() { return flags; },
+    renderAll: renderAll,
+    currentSeed: currentSeed,
+    EXP_ORDER: EXP_ORDER,
+    EXP_NAME: EXP_NAME,
+    EXP_ICON: EXP_ICON,
+    EXP_TINT: EXP_TINT,
+    TYPE_ONE: TYPE_ONE,
+    TYPE_MANY: TYPE_MANY,
+    expName: expName,
+    typeOne: typeOne,
+    typeMany: typeMany,
+    fold: fold,
+    esc: esc,
+    tint: tint,
+    cardHTML: cardHTML,
+    ICON: ICON,
+    expKeyOf: expKeyOf,
+    pad2: pad2,
+    hasPreview: hasPreview,
+    hasDrop: hasDrop,
+    isTracked: isTracked,
+    doneOf: doneOf,
+    matches: matches,
+    groupByExp: groupByExp,
+    expCounts: expCounts,
+    typeCounts: typeCounts,
+    byTime: byTime,
+    $: $,
+    notify: notify,
+    setStatus: setStatus,
+    el: el,
+    LS_FAVS: LS_FAVS,
+    Storage: (typeof Storage !== 'undefined' ? Storage : null)
   };
   window.Meta._pure = {
     instanceAt: instanceAt, startsWithin: startsWithin, agendaOf: agendaOf, matches: matches, typeCounts: typeCounts,

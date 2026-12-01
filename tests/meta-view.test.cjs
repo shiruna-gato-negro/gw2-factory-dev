@@ -9,6 +9,7 @@ const vm = require('node:vm');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'js/meta.js'), 'utf8');
+const SRC_EXTRA = fs.readFileSync(path.join(ROOT, 'js/meta-extra.js'), 'utf8');
 const metas = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/meta-events.json'), 'utf8').replace(/^\uFEFF/, ''));
 const byId = Object.fromEntries(metas.map((m) => [m.id, m]));
 
@@ -16,7 +17,9 @@ function load() {
   const noop = () => {};
   const document = { querySelector: () => null, querySelectorAll: () => [], addEventListener: noop, createElement: () => ({ style: {} }), body: {} };
   const window = { addEventListener: noop };
-  vm.runInNewContext(SRC, { window, document, Storage: { STORAGE_KEYS: {} }, console, setTimeout, clearTimeout, setInterval, clearInterval });
+  const ctx = { window, document, Storage: { STORAGE_KEYS: {} }, console, setTimeout, clearTimeout, setInterval, clearInterval };
+  vm.runInNewContext(SRC, ctx);
+  vm.runInNewContext(SRC_EXTRA, ctx);
   return window.Meta;
 }
 const Meta = load();

@@ -7,6 +7,7 @@ const vm = require('node:vm');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'js', 'meta.js'), 'utf8');
+const SRC_EXTRA = fs.readFileSync(path.join(ROOT, 'js', 'meta-extra.js'), 'utf8');
 
 function utcDay(d) {
   return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
@@ -16,7 +17,9 @@ function load(Storage) {
   const noop = () => {};
   const document = { querySelector: () => null, querySelectorAll: () => [], addEventListener: noop, createElement: () => ({ style: {} }), body: {} };
   const window = { addEventListener: noop };
-  vm.runInNewContext(SRC, { window, document, Storage, console, setTimeout, clearTimeout, setInterval, clearInterval });
+  const ctx = { window, document, Storage, console, setTimeout, clearTimeout, setInterval, clearInterval };
+  vm.runInNewContext(SRC, ctx);
+  vm.runInNewContext(SRC_EXTRA, ctx);
   const M = window.Meta;
   M._w = window;
   return M;

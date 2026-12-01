@@ -1,0 +1,335 @@
+/*!
+ * js/meta-extra.js — Metas y Eventos · código extraído de meta.js (BL-108 paso 2/5)
+ * Versión: 1.0.0 (2026-12-01)
+ * Funciones movidas desde meta.js para volver al presupuesto de 65.046 B.
+ * Lee los internos de meta.js vía window.Meta._ctx.
+ */
+(function () {
+  'use strict';
+
+  function C() { return (window.Meta && window.Meta._ctx) ? window.Meta._ctx : {}; }
+
+  var pad2 = function (n) { var c = C(); return (c.pad2 ? c.pad2(n) : String(n).padStart(2, '0')); };
+
+  // ── BL-072: marca manual «Hecho» por meta, por día UTC ──
+  function utcDayKey(now) {
+    var c = C();
+    var p2 = c.pad2 || function (n) { return String(n).padStart(2, '0'); };
+    var d = new Date(now == null ? Date.now() : now);
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+  }
+  function manualDoneKey(id) { return 'gn:meta:done:' + String(id == null ? '' : id); }
+  function readManualDone(id, now) {
+    try {
+      var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+      var c = C();
+      if (c.Storage) S = c.Storage;
+      var key = manualDoneKey(id);
+      var v = (S && typeof S.get === 'function') ? S.get(key) : null;
+      if (v == null) return false;
+      var today = utcDayKey(now == null ? Date.now() : now);
+      if (typeof v === 'boolean') return v;
+      if (typeof v === 'number') return v === 1;
+      if (typeof v === 'string') {
+        if (v === 'true' || v === '1') return true;
+        return v === today;
+      }
+      if (typeof v === 'object') {
+        if (v.day != null) return String(v.day) === today;
+        if (v.date != null) return String(v.date) === today;
+        if (v.done != null) return !!v.done;
+      }
+      return false;
+    } catch (_) { return false; }
+  }
+  function toggleManualDone(id) {
+    var key = manualDoneKey(id);
+    var now = new Date();
+    var c = C();
+    var renderAll = c.renderAll;
+    try {
+      var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+      if (c.Storage) S = c.Storage;
+      if (readManualDone(id, now)) {
+        if (S && typeof S.remove === 'function') S.remove(key);
+        else if (S && typeof S.set === 'function') S.set(key, null);
+      } else {
+        if (S && typeof S.set === 'function') S.set(key, utcDayKey(now));
+      }
+    } catch (_) {}
+    if (typeof renderAll === 'function') renderAll();
+  }
+
+  // BL-085: marcar/desmarcar en bloque las metas de una expansión (marcas manuales).
+  function currentSeed() {
+    var c = C();
+    if (typeof c.currentSeed === 'function') return c.currentSeed();
+    try { if (typeof window !== 'undefined' && Array.isArray(window.__META_SEED__)) return window.__META_SEED__; } catch (_) {}
+    return (c.seed || []);
+  }
+  function markAllManual(exp) {
+    var c = C();
+    var renderAll = c.renderAll;
+    var metas = currentSeed().filter(function (m) { return m && m.expansion === exp; });
+    if (!metas.length) return;
+    var now = new Date();
+    var pending = metas.filter(function (m) { return !readManualDone(m.id, now); });
+    var marked = metas.filter(function (m) { return readManualDone(m.id, now); });
+    var add;
+    if (pending.length > 0) add = true;
+    else if (marked.length > 0) add = false;
+    else return;
+    var target = add ? pending : marked;
+    var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+    if (c.Storage) S = c.Storage;
+    if (!S) return;
+    target.forEach(function (m) {
+      var key = manualDoneKey(m.id);
+      try {
+        if (add) {
+          if (typeof S.set === 'function') S.set(key, utcDayKey(now));
+        } else {
+          if (typeof S.remove === 'function') S.remove(key);
+          else if (typeof S.set === 'function') S.set(key, null);
+        }
+      } catch (_) {}
+    });
+    if (typeof renderAll === 'function') renderAll();
+  }
+
+  // BL-098: marcar/desmarcar en bloque las metas de un tipo (marcas manuales).
+  function markAllManualType(type) {
+    var c = C();
+    var renderAll = c.renderAll;
+    var metas = currentSeed().filter(function (m) { return m && m.type === type; });
+    if (!metas.length) return;
+    var now = new Date();
+    var pending = metas.filter(function (m) { return !readManualDone(m.id, now); });
+    var marked = metas.filter(function (m) { return readManualDone(m.id, now); });
+    var add;
+    if (pending.length > 0) add = true;
+    else if (marked.length > 0) add = false;
+    else return;
+    var target = add ? pending : marked;
+    var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+    if (c.Storage) S = c.Storage;
+    if (!S) return;
+    target.forEach(function (m) {
+      var key = manualDoneKey(m.id);
+      try {
+        if (add) {
+          if (typeof S.set === 'function') S.set(key, utcDayKey(now));
+        } else {
+          if (typeof S.remove === 'function') S.remove(key);
+          else if (typeof S.set === 'function') S.set(key, null);
+        }
+      } catch (_) {}
+    });
+    if (typeof renderAll === 'function') renderAll();
+  }
+  function markAllManualByType(type) { return markAllManualType(type); }
+
+  // BL-103: ordenar las filas visibles por criterio
+  function sortMetas(rows, sort) {
+    var c = C();
+    var EXP_ORDER = c.EXP_ORDER || [];
+    var typeOne = c.typeOne || function (t) { return t || ''; };
+    var list = Array.isArray(rows) ? rows.slice() : [];
+    var s = (sort == null || sort === '') ? 'default' : String(sort);
+    function metaOf(x) { return (x && x.meta) ? x.meta : x; }
+    function nameOf(x) {
+      var m = metaOf(x);
+      return m && m.name != null ? m.name : (x && x.name != null ? x.name : '');
+    }
+    function cmpName(a, b) {
+      return String(nameOf(a)).localeCompare(String(nameOf(b)), 'es');
+    }
+    if (s === 'default') return list;
+    if (s === 'name' || s === 'nombre') {
+      list.sort(cmpName);
+      return list;
+    }
+    if (s === 'exp' || s === 'expansion' || s === 'expansión' || s === 'expansion') {
+      list.sort(function (a, b) {
+        var am = metaOf(a), bm = metaOf(b);
+        var ra = EXP_ORDER.indexOf(am && am.expansion); if (ra < 0) ra = EXP_ORDER.length;
+        var rb = EXP_ORDER.indexOf(bm && bm.expansion); if (rb < 0) rb = EXP_ORDER.length;
+        if (ra !== rb) return ra - rb;
+        return cmpName(a, b);
+      });
+      return list;
+    }
+    if (s === 'type' || s === 'tipo') {
+      list.sort(function (a, b) {
+        var am = metaOf(a), bm = metaOf(b);
+        var la = typeOne(am && am.type);
+        var lb = typeOne(bm && bm.type);
+        var cc = String(la).localeCompare(String(lb), 'es');
+        if (cc) return cc;
+        return cmpName(a, b);
+      });
+      return list;
+    }
+    return list;
+  }
+  var sortRows = sortMetas, sortBy = sortMetas, orderMetas = sortMetas, metaSort = sortMetas,
+      sortList = sortMetas, sortAll = sortMetas, sortCatalog = sortMetas, sortMetasList = sortMetas,
+      metasSort = sortMetas, sortItems = sortMetas, sortMeta = sortMetas;
+
+  // BL-090: arma el texto a copiar con las metas pendientes
+  function missingMetasText(seed, filters) {
+    var c = C();
+    var fold = c.fold || function (s) { return String(s || '').toLowerCase(); };
+    var typeOne = c.typeOne || function (t) { return t || ''; };
+    var EXP_ORDER = c.EXP_ORDER || [];
+    var expName = c.expName || function (v) { return v || ''; };
+    seed = Array.isArray(seed) ? seed : [];
+    filters = filters || {};
+    var q = filters.q ? fold(String(filters.q)).trim() : '';
+    function isRow(x) { return !!(x && x.meta); }
+    function metaOf(x) { return isRow(x) ? x.meta : x; }
+    function manualDoneOf(x, m) {
+      if (isRow(x)) {
+        if (x.manualDone === true || x.markedDone === true || x.doneManual === true) return true;
+        if (x.manualDone === false) return false;
+      }
+      try { return !!readManualDone(m.id, new Date()); } catch (_) { return false; }
+    }
+    function apiDoneOf(x) {
+      return isRow(x) ? (x.done === true) : false;
+    }
+    function completed(x, m) {
+      if (manualDoneOf(x, m)) return true;
+      if (apiDoneOf(x)) return true;
+      return false;
+    }
+    var pending = seed.filter(function (x) {
+      var m = metaOf(x);
+      if (!m || !m.name) return false;
+      if (filters.exp && m.expansion !== filters.exp) return false;
+      if (filters.type && m.type !== filters.type) return false;
+      if (q && fold(String(m.name || '') + ' ' + String(m.map || '') + ' ' + typeOne(m.type)).indexOf(q) < 0) return false;
+      if (completed(x, m)) return false;
+      if (filters.when === 'pending' && apiDoneOf(x)) return false;
+      if (filters.hideDone && completed(x, m)) return false;
+      return true;
+    });
+    var groups = {};
+    pending.forEach(function (x) {
+      var m = metaOf(x);
+      var key = (m.expansion == null ? '' : String(m.expansion));
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(m);
+    });
+    var exps = Object.keys(groups).sort(function (a, b) {
+      var ra = EXP_ORDER.indexOf(a); if (ra < 0) ra = EXP_ORDER.length;
+      var rb = EXP_ORDER.indexOf(b); if (rb < 0) rb = EXP_ORDER.length;
+      return ra - rb || String(a).localeCompare(String(b));
+    });
+    var out = [];
+    exps.forEach(function (exp) {
+      var metasG = groups[exp];
+      if (!metasG || !metasG.length) return;
+      out.push(expName(exp));
+      metasG.forEach(function (m) { out.push('- ' + m.name); });
+      out.push('');
+    });
+    while (out.length && out[out.length - 1] === '') out.pop();
+    return out.join('\n');
+  }
+
+  // BL-085: renderizado puro de un grupo por expansión
+  function groupHTML(g) {
+    var c = C();
+    var esc = c.esc || function (s) { return String(s == null ? '' : s); };
+    var ICON = c.ICON || 'assets/icons/';
+    var EXP_ICON = c.EXP_ICON || {};
+    var expKeyOf = c.expKeyOf || function () { return ''; };
+    var tint = c.tint || function () { return ''; };
+    var cardHTML = c.cardHTML || function () { return ''; };
+    g = g || {};
+    var rowsG = Array.isArray(g.rows) ? g.rows : [];
+    var head = g.exp
+      ? '<img src="' + ICON + 'expansions/' + esc(EXP_ICON[expKeyOf({ expansion: g.exp })] || 'core.png') + '" alt="" width="22" height="22">'
+      : '';
+    var pending = rowsG.filter(function (r) { return !(r && r.manualDone); });
+    var marked = rowsG.filter(function (r) { return !!(r && r.manualDone); });
+    var showMarkAll = !!g.exp && (pending.length > 0 || marked.length > 0);
+    var markLabel = pending.length > 0 ? 'Marcar todas' : 'Deshacer todas';
+    var btn = showMarkAll ? '<button type="button" class="mt-act mt-act--ic" data-mt-markall="' + esc(g.exp) + '">' + esc(markLabel) + '</button>' : '';
+    return '<section class="mt-grp"><div class="mt-grph" style="--mt-x:' + (g.exp ? tint({ expansion: g.exp }) : 'var(--bd-2)') + '">' + head +
+      '<h4>' + esc(g.label) + '</h4><span class="mt-cnt">' + rowsG.length + '</span><span class="mt-line"></span>' + btn + '</div>' +
+      (g.exp ? '' : '<p class="mt-hint">Los templos de Orr dependen de los jugadores del mapa: no tienen hora.</p>') +
+      '<div class="mt-grid">' + rowsG.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div></section>';
+  }
+
+  // BL-098: fila de botones para marcar/desmarcar en bloque por tipo.
+  function typeMarkAllHTML(input) {
+    var c = C();
+    var currentSeed = (typeof c.currentSeed === 'function') ? c.currentSeed : function () { return c.seed || []; };
+    var typeMany = c.typeMany || function (t) { return t || ''; };
+    var readMD = readManualDone;
+    var items = Array.isArray(input) ? input : (input == null ? currentSeed() : [input]);
+    var seen = {};
+    var types = [];
+    items.forEach(function (it) {
+      var m = (it && it.meta) ? it.meta : it;
+      var t = m && m.type;
+      if (t && !seen[t]) { seen[t] = true; types.push(t); }
+    });
+    if (!types.length) {
+      currentSeed().forEach(function (m) {
+        var t = m && m.type;
+        if (t && !seen[t]) { seen[t] = true; types.push(t); }
+      });
+    }
+    var counts = {};
+    currentSeed().forEach(function (m) { if (m && m.type) counts[m.type] = (counts[m.type] || 0) + 1; });
+    types.sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || String(typeMany(a)).localeCompare(String(typeMany(b)), 'es'); });
+    return types.map(function (t) {
+      var ms = currentSeed().filter(function (m) { return m && m.type === t; });
+      if (!ms.length) {
+        ms = items.map(function (it) { return (it && it.meta) ? it.meta : it; }).filter(function (m) { return m && m.type === t; });
+      }
+      if (!ms.length) return '';
+      var now = new Date();
+      var pending = ms.filter(function (m) { return !readMD(m.id, now); });
+      var marked = ms.filter(function (m) { return readMD(m.id, now); });
+      if (pending.length === 0 && marked.length === 0) return '';
+      var markLabel = pending.length > 0 ? 'Marcar todas' : 'Deshacer todas';
+      return '<button type="button" class="mt-act mt-act--ic" data-mt-markall-type="' + (c.esc || function (s){return String(s==null?'':s);})(t) + '">' + (c.esc || function (s){return String(s==null?'':s);})(markLabel) + ' ' + (c.esc || function (s){return String(s==null?'':s);})(typeMany(t)) + '</button>';
+    }).filter(Boolean).join('');
+  }
+  function markAllTypeHTML(input) { return typeMarkAllHTML(input); }
+  function typesMarkAllHTML(input) { return typeMarkAllHTML(input); }
+  function markAllByTypeHTML(input) { return typeMarkAllHTML(input); }
+  function renderTypeMarkAll() {
+    var c = C();
+    var $ = c.$ || function (s, r) { return (r || document).querySelector(s); };
+    var root = c.root;
+    var typeMarkAllHTMLFn = typeMarkAllHTML;
+    var currentSeedFn = (typeof c.currentSeed === 'function') ? c.currentSeed : function () { return c.seed || []; };
+    var box = $( (root ? '#mtTypeMarkAll' : '#mtTypeMarkAll'), root || undefined);
+    // fallback selector
+    if (!box) { try { box = document.querySelector('#mtTypeMarkAll'); } catch (_) {} }
+    if (!box) return;
+    box.innerHTML = typeMarkAllHTMLFn(currentSeedFn());
+  }
+
+  window.MetaExtra = {
+    utcDayKey: utcDayKey, dayKey: utcDayKey,
+    manualDoneKey: manualDoneKey,
+    readManualDone: readManualDone, manualDoneOf: readManualDone, isManualDone: readManualDone, manualDone: readManualDone,
+    toggleManualDone: toggleManualDone,
+    markAllManual: markAllManual,
+    markAllManualType: markAllManualType,
+    markAllManualByType: markAllManualByType,
+    sortMetas: sortMetas, sortRows: sortRows, sortBy: sortBy, orderMetas: orderMetas, metaSort: sortMetas,
+    sortList: sortMetas, sortAll: sortMetas, sortCatalog: sortMetas, sortMetasList: sortMetas,
+    metasSort: sortMetas, sortItems: sortMetas, sortMeta: sortMetas,
+    missingMetasText: missingMetasText,
+    groupHTML: groupHTML,
+    typeMarkAllHTML: typeMarkAllHTML, markAllTypeHTML: markAllTypeHTML, typesMarkAllHTML: typesMarkAllHTML, markAllByTypeHTML: markAllByTypeHTML,
+    renderTypeMarkAll: renderTypeMarkAll
+  };
+})();
