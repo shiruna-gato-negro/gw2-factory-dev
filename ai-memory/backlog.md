@@ -14,7 +14,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
     Ahora: una función, un nombre; los tests que pedían otro nombre se ajustan.
     Plan (4 pasos):
     - Paso 1/4 (este ciclo): plan. Identificados 3 módulos con alias muertos (verificados sin uso externo): raids-view.js (onlyUncompleted canónico, quitar onlyPending/onlyUndone/onlyIncomplete/onlyNotDone), home-view.js (onlyUnowned canónico, quitar onlyLocked/onlyMissing), acc-view.js (exp canónico, quitar expansion/exps/expansions/expansionFilter). Alias de funciones usados en tests (missingQueueText etc.) quedan fuera de este BL por ahora (se abordan si hay pasos libres).
-    - Paso 2/4: raids-view.js — quitar los 4 alias, mantener onlyUncompleted en buildModel/getSnapshot/ui/st/go/toggle. Suite completa.
+    - Paso 2/4: raids-view.js — quitar los 4 alias, mantener onlyUncompleted en buildModel/getSnapshot/ui/st/go/toggle. Suite completa. (cerrado 2026-12-01 11:32Z, commit siguiente)
     - Paso 3/4: home-view.js — quitar onlyLocked/onlyMissing, mantener onlyUnowned. Suite completa.
     - Paso 4/4: acc-view.js — quitar expansion/exps/expansions/expansionFilter, mantener exp. Review + cierre + bump si aplica. Suite completa.
     Riesgo: BAJO (código muerto, sin consumidores externos verificados por grep en js/ y tests/).

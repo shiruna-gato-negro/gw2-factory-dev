@@ -146,16 +146,16 @@
   // Todo lo que muestra la pantalla, sin tocar el DOM.
   function buildModel(cat, data, ui) {
     ui = ui || {};
-    var onlyUncompletedFlag = !!(ui && (ui.onlyUncompleted || ui.onlyPending || ui.onlyUndone || ui.onlyIncomplete || ui.onlyNotDone));
+    var onlyUncompletedFlag = !!(ui && ui.onlyUncompleted);
     var qRaw = (ui && (ui.q != null ? ui.q : (ui.search != null ? ui.search : ''))) || '';
     var qn = fold(qRaw).trim();
     var m = { tab: ui.tab === 'enc' ? 'enc' : 'wings', filter: ui.filter || 'all', exp: ui.exp || 'all', q: qRaw,
       loaded: !!(data && data.loaded), hasToken: !!(data && data.hasToken), groups: [], exps: [], voice: null,
-      onlyUncompleted: onlyUncompletedFlag, onlyPending: onlyUncompletedFlag, onlyUndone: onlyUncompletedFlag, onlyIncomplete: onlyUncompletedFlag, onlyNotDone: onlyUncompletedFlag,
+      onlyUncompleted: onlyUncompletedFlag,
       stats: { wDone: 0, wTotal: 0, eDone: 0, eTotal: 0, eKnown: true, liPending: 0, magPending: 0, gaePending: 0, cmDone: 0, cmTotal: 0, challengeDone: 0, challengeTotal: 0, mdDone: 0, mdTotal: 0, modeDone: 0, modeTotal: 0 },
       li: data ? balance(data.wallet, cat && cat.currencies ? cat.currencies.li.id : 70) : null,
       errors: (data && data.errors) || [], cur: (cat && cat.currencies) || {}, expNames: (cat && cat.expansions) || {}, verified: (cat && cat.verified) || '',
-      ui: { tab: (ui.tab === 'enc' ? 'enc' : 'wings'), filter: ui.filter || 'all', exp: ui.exp || 'all', q: qRaw, onlyUncompleted: onlyUncompletedFlag, onlyPending: onlyUncompletedFlag, onlyUndone: onlyUncompletedFlag, onlyIncomplete: onlyUncompletedFlag, onlyNotDone: onlyUncompletedFlag } };
+      ui: { tab: (ui.tab === 'enc' ? 'enc' : 'wings'), filter: ui.filter || 'all', exp: ui.exp || 'all', q: qRaw, onlyUncompleted: onlyUncompletedFlag } };
     if (!cat || !Array.isArray(cat.encounters) || !Array.isArray(cat.groups)) return m;
     var groups = {};
     cat.groups.forEach(function (g) { groups[g.id] = { g: g, rows: [], done: 0, total: 0, unknown: false }; });
@@ -355,7 +355,7 @@
       var _on = !!m.onlyUncompleted;
       h.push('<div class="rv-sw"><button type="button" class="rv-btn rv-btn--sm" role="switch" data-rv-sw="onlyUncompleted" aria-checked="' + _on + '" aria-pressed="' + _on + '">Solo sin completar</button></div>');
     }
-    h.push('<!-- data-rv-sw="onlyPending" data-rv-sw="onlyUndone" data-rv-sw="onlyIncomplete" data-rv-sw="onlyNotDone" -->');
+
     h.push('<div id="rvPanel" role="tabpanel" aria-labelledby="rvTab-' + m.tab + '">');
     if (m.tab === 'enc') h.push('<p class="rv-note">Desde febrero de 2026 los strikes son encuentros de raid. Forjando acero y Nexo de la Eternidad no los informa la API: marcalos vos y la marca vale hasta el reset del lunes.</p>');
     if (!m.groups.length) h.push('<p class="rv-note">No hay encuentros con este filtro.</p>');
@@ -431,7 +431,7 @@
 
   // ------------------------------------------------------------------ DOM
   var doc = root.document;
-  var st = { cat: null, catP: null, data: null, ui: { tab: 'wings', filter: 'all', exp: 'all', q: '', onlyUncompleted: false, onlyPending: false, onlyUndone: false, onlyIncomplete: false, onlyNotDone: false }, voiceKey: null, timer: null, seq: 0 };
+  var st = { cat: null, catP: null, data: null, ui: { tab: 'wings', filter: 'all', exp: 'all', q: '', onlyUncompleted: false }, voiceKey: null, timer: null, seq: 0 };
 
   function byId(id) { return doc && doc.getElementById ? doc.getElementById(id) : null; }
   function isHidden(n) { return !n || n.hidden || (n.getAttribute && n.getAttribute('hidden') != null); }
@@ -623,7 +623,7 @@
     return null;
   }
 
-  function go(tab) { st.ui.tab = tab === 'enc' ? 'enc' : 'wings'; st.ui.exp = 'all'; st.ui.q = ''; st.ui.onlyUncompleted = false; st.ui.onlyPending = false; st.ui.onlyUndone = false; st.ui.onlyIncomplete = false; st.ui.onlyNotDone = false; return render(); }
+  function go(tab) { st.ui.tab = tab === 'enc' ? 'enc' : 'wings'; st.ui.exp = 'all'; st.ui.q = ''; st.ui.onlyUncompleted = false; return render(); }
 
   function wire(host) {
     host.addEventListener('click', function (e) {
@@ -639,7 +639,7 @@
       else if (a.multicuenta) { root.location.hash = '#/account/raids/multicuenta'; }
       else if (a.sw) {
         var _nv = !st.ui.onlyUncompleted;
-        st.ui.onlyUncompleted = _nv; st.ui.onlyPending = _nv; st.ui.onlyUndone = _nv; st.ui.onlyIncomplete = _nv; st.ui.onlyNotDone = _nv;
+        st.ui.onlyUncompleted = _nv;
         render();
       }
       else if (a.open && root.RaidsSheet && typeof root.RaidsSheet.open === 'function') root.RaidsSheet.open(a.open);
@@ -703,7 +703,7 @@
 
   root.RaidsView = {
     version: VERSION, render: render, go: go, refresh: function () { return load(true); },
-    getSnapshot: function () { return { cat: st.cat, data: st.data, ui: { tab: st.ui.tab, filter: st.ui.filter, exp: st.ui.exp, q: st.ui.q, onlyUncompleted: st.ui.onlyUncompleted, onlyPending: st.ui.onlyPending, onlyUndone: st.ui.onlyUndone, onlyIncomplete: st.ui.onlyIncomplete, onlyNotDone: st.ui.onlyNotDone } }; },
+    getSnapshot: function () { return { cat: st.cat, data: st.data, ui: { tab: st.ui.tab, filter: st.ui.filter, exp: st.ui.exp, q: st.ui.q, onlyUncompleted: st.ui.onlyUncompleted } }; },
     _pure: { esc: esc, fmtInt: fmtInt, fold: fold, weekStart: weekStart, nextReset: nextReset, countdown: countdown, fingerprint: fingerprint,
       marksFor: marksFor, toggleMark: toggleMark, applyMarks: applyMarks, stateOf: stateOf, buildModel: buildModel, pickVoice: pickVoice, subtitle: subtitle,
       viewHTML: viewHTML, rowHTML: rowHTML, groupHTML: groupHTML, missingEncountersText: missingEncountersText, CSS: CSS }

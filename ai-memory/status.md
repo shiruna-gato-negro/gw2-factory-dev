@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-109 paso 1/4 (plan): alias fuera — quitar alias muertos (raids-view, home-view, acc-view).
-Motivo: Única tarea en READY era BL-109; movida a IN_PROGRESS con plan de 4 pasos (1 plan + 3 módulos). Sin cambio de código. Carril [B].
-Etapa actual: Plan
+Tarea actual: [B] BL-109 paso 2/4 (implementación): raids-view.js — alias fuera (onlyPending/onlyUndone/onlyIncomplete/onlyNotDone quitados, onlyUncompleted canónico).
+Motivo: Paso 2/4 cerrado: raids-view.js sin alias muertos; suite completa verde (1346/1352, 6 skipped, 0 fail). Carril [B].
+Etapa actual: Implementación
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 11:05Z
-Próxima acción: [B] BL-109 paso 2/4: raids-view.js — quitar alias onlyPending/onlyUndone/onlyIncomplete/onlyNotDone, mantener onlyUncompleted. Suite completa.
+Última actualización: 2026-12-01 11:32Z
+Próxima acción: [B] BL-109 paso 3/4: home-view.js — quitar onlyLocked/onlyMissing, mantener onlyUnowned. Suite completa.
 
 Archivos:
 - ai-memory/backlog.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: BL-109 paso 1/4 (plan) — alias fuera (raids-view, home-view, acc-view). READY: (vacío). BL-108 cerrada (meta.js 71.689 trinquete, meta-extra.js 1.0.0, boot.js 1.3.1). BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11: backlog sin huecos cerrado; meta.js trinquete 71.689 (objetivo 65.046 pendiente, gap ~6.6 KB); alias en curso (BL-109: 3 módulos). [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006; OP-006 listo para piloto commit laboratorio cee82b6; OP-003 listo para piloto commit laboratorio c364a36). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: BL-109 paso 2/4 (implementación) — alias fuera (raids-view cerrado; home-view y acc-view pendientes). READY: (vacío). BL-108 cerrada (meta.js 71.689 trinquete, meta-extra.js 1.0.0, boot.js 1.3.1). BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11: backlog sin huecos cerrado; meta.js trinquete 71.689 (objetivo 65.046 pendiente, gap ~6.6 KB); alias en curso (BL-109: raids-view cerrado, home-view y acc-view pendientes). [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006; OP-006 listo para piloto commit laboratorio cee82b6; OP-003 listo para piloto commit laboratorio c364a36). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1414 tests, 0 fail (1408 pass, 6 skipped); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -26,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-109 paso 2/4 (implementación): raids-view.js — alias onlyPending/onlyUndone/onlyIncomplete/onlyNotDone eliminados (canónico onlyUncompleted); buildModel/getSnapshot/ui/st/go/toggle limpios; sin consumidores externos (grep js/ y tests/ sin matches). Sin bump (paso 4). Suite 1346/1352 (6 skipped, 0 fail). Carril [B]. Próximo: paso 3/4 home-view. — 2026-12-01 11:32Z
 - [B] BL-109 paso 1/4 (plan): identificados 3 módulos con alias muertos (raids-view.js: onlyPending/onlyUndone/onlyIncomplete/onlyNotDone; home-view.js: onlyLocked/onlyMissing; acc-view.js: exp/expansion/exps/expansions/expansionFilter), verificados sin uso externo en js/ y tests/ por grep. Plan de 4 pasos escrito en backlog.md; BL-109 movida a IN_PROGRESS. Sin cambio de código. Suite 1408/1414 (0 fail, 6 skipped). Carril [B]. Próximo: paso 2/4 raids-view. — 2026-12-01 11:05Z
 - [B] BL-108 paso 4/5 (implementación): meta-extra.js registrado en modules.json (v 1.0.0); meta.js cache-bust 4.0.6; VERSION 4.0.6; boot.js MAX 40→45 (v 1.3.1) para alojarlo; tests meta-view/boot/gn-ui actualizados. Suite 1346/1352 (6 skipped, 0 fail) + 2 fail preexistentes en .github/scripts (infra). index-versions ok. Carril [B]. Próximo: paso 5/5 review + cierre. — 2026-12-01 10:13Z
 - [B] BL-108 paso 2/5 (implementación): creado js/meta-extra.js (14956 B) con funciones movidas (utcDayKey, manualDoneKey, readManualDone, toggleManualDone, markAllManual, markAllManualType + alias, sortMetas + aliases, missingMetasText, groupHTML, typeMarkAllHTML + aliases, renderTypeMarkAll); meta.js con delegación delgada + window.Meta._ctx; tests meta-*.cjs cargan meta-extra.js; techo meta.js 74835 B (trinquete). Suite 1408/1408 (6 skipped, 0 fail). Commit b4083291, push ok. Carril [B]. Próximo: paso 3/5 (contadores). — 2026-12-01 08:30Z
