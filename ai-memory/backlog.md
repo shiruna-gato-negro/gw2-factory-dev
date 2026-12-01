@@ -8,7 +8,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-(sin tareas en progreso — BL-109 cerrada)
+- [BL-110] [MEDIO] meta.js otra vez dentro del presupuesto (deuda v11-b) - mover el resto del codigo de js/meta.js a js/meta-extra.js para llegar a <= 65.046 B (hoy 71.689 B, gap ~6.6 KB). Que ve el jugador: La Boveda carga mas rapido (menos JS en el primer paint). Antes: meta.js 71.689 B, trinquete operativo. Ahora: <= 65.046 B, target original de BL-108. Plan de 5 pasos: paso 1 (este) identifica grupos y escribe el plan; paso 2 mueve helpers puros de render (dropHTML, hintHTML, previewOf, noPreviewHTML, markMissing, showPreview, place, hidePreview) delegando via window.Meta._ctx; paso 3 mueve cardHTML + computeRows + renderNow/renderAgenda/renderPins/renderFilters; paso 4 mueve renderCatalog/renderFlags/renderMiniNext + injectCSS + wiring restante; paso 5 review + bump meta.js 4.0.6->4.0.7, meta-extra.js 1.0.0->1.1.0, techo size-budget 71.689->65.046, tests en verde. Exploracion B de este ciclo no encontro tareas nuevas que pasen el filtro v11 (moldes cerrados), por eso se toma la deuda (b) priorizada por v11. - 2026-12-01
 
 
 
