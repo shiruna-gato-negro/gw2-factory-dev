@@ -4,12 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
-- [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — botón por tarjeta que copia todos los campos de esa cuenta (nombre, cuenta GW2, contraseña, twitch, GeForce NOW y notas) con copiarTextoPortapapeles + toast y vaciado del portapapeles a los 30 s — 2026-11-30
-    Qué ve el jugador: en el Llavero, un botón por cuenta que copia de una vez todos sus datos, para pegarlos donde los necesite, sin copiar campo por campo.
-    Plan (3 pasos):
-    - Paso 1/3 (este ciclo): plan. Sin código.
-    - Paso 2/3: implementación. Helper puro `accountBlockText(acc)` (alias `vaultAccountBlockText`/`copyAccountBlockText`/`accountBlockCopyText`) que arma un bloque «Nombre: … / Cuenta GW2: … / Contraseña: … / Twitch: usuario … / GeForce NOW: Vinculada|No vinculada / Notas: …» con todos los campos presentes del FIELDS (usando root.AccVault.value), en el orden de FIELDS, omitiendo los vacíos y las flags no vinculadas; botón `data-vk-copy-all="<i>"` «Copiar todo» por tarjeta en cardHTML (al lado de los campos o en la cabecera de la tarjeta); función `copiarBloqueDeCuenta(i)` (alias `copiarCuentaCompleta`/`copiarTodoDeLaCuenta`/`copyAccountBlock`) que arma el bloque desde st.data.accounts[i], llama a copiarTextoPortapapeles (que ya vacía el portapapeles a los 30 s), muestra toast «Bloque de <nombre> copiado.» / «No pude copiar…»; wiring en onClick (rama `data-vk-copy-all`); export en _pure. Test BL-104 en tests/acc-vault-view.test.cjs (botón presente por tarjeta con datos + helper arma bloque con todos los campos presentes y omite los vacíos + wiring + toast). Sin bump (paso 3).
-    - Paso 3/3: review + cierre. Bump acc-vault-view 1.2.1 → 1.2.2 (header + modules.json si aplica; acc-vault-view no está en modules.json? verificar) + test de versión; suite completa; riesgo BAJO (aditivo, sigue patrón copy de BL-096, sin regresión); vaciado a los 30 s ya cubierto por copiarTextoPortapapeles + st.clip. Carril [B] cerrado; próximo [N] (bloqueado por cupos 5/5 + T1-T4 exhaustos → Acción Pablo) o [B] exploración.
+(none)
 
 
 ## CANCELLED
@@ -19,6 +14,9 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 
 ## DONE
+
+  - [BL-104] [MEDIO] Llavero → copiar el bloque completo de una cuenta al portapapeles — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón copy de BL-096, sin regresión); bump acc-vault-view 1.2.1 → 1.2.2 (header + VERSION + modules.json); test de versión adaptado (Versión: 1.2.2); suite 1402/1402 (1396 pass, 6 skipped, 0 fail). Implementación (paso 2/3): helper puro `accountBlockText` (+ aliases `vaultAccountBlockText`/`copyAccountBlockText`/`accountBlockCopyText`) arma bloque con todos los campos presentes (Nombre, Cuenta GW2 + FIELDS en orden, omite vacíos y flags no vinculadas); botón `data-vk-copy-all` «Copiar todo» por tarjeta en cardHTML; `copiarBloqueDeCuenta` (+ aliases) + `copiarTextoPortapapeles` + wiring onClick + export `_pure`. Vaciado portapapeles a los 30 s cubierto por copiarTextoPortapapeles + st.clip. Versión acc-vault-view 1.2.2. Carril [B] cerrado; próximo [N] exploración (cupos 5/5 + T1-T4 exhaustos → Acción Pablo) o [B] exploración. — 2026-12-01
+    Qué ve el jugador: en el Llavero, un botón por cuenta que copia de una vez todos sus datos, para pegarlos donde los necesite, sin copiar campo por campo.
 
   - [BL-103] [MEDIO] Metas → Todas: ordenar la lista por nombre, expansión o tipo — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (aditivo, sigue patrón BL-074/BL-076, sin regresión); bump meta.js 4.0.4 → 4.0.5 (header + index.html cache-bust + VERSION); tests BL-103 (sortMetas por nombre/expansión/tipo/default + aliases + selector mtSort) en tests/meta-view.test.cjs; techo size-budget meta.js 81861 B sin cambio (regla v6). Suite 1402/1402 (6 skipped, 0 fail). Versión meta.js 4.0.5. Carril [B] cerrado; próximo [B] BL-104 paso 1/3 (plan). — 2026-12-01
     Qué ve el jugador: en Metas → Todas, puede elegir cómo ordenar la lista (por nombre, expansión o tipo) además de los filtros, y la elección se recuerda.

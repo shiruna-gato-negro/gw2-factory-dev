@@ -1,7 +1,9 @@
 /*!
  * js/acc-vault-view.js — La pestaña Llavero de Cuentas (BL-070, paso 4, CTA-3)
  * Proyecto: Bóveda del Gato Negro
- * Versión: 1.2.1 (2026-10-26) · CTA-5, revisión final: «Elegir archivo» e «Importar desde Excel» muestran el foco
+ * Versión: 1.2.2 (2026-12-01) · BL-104: botón «Copiar todo» por tarjeta que copia el bloque completo de la cuenta
+ *          (nombre, cuenta GW2, contraseña, Twitch, GeForce NOW y notas) con vaciado del portapapeles a los 30 s
+ *          1.2.1 (2026-10-26) · CTA-5, revisión final: «Elegir archivo» e «Importar desde Excel» muestran el foco
  *          del teclado (el campo de archivo es invisible, así que el anillo va en su botón) y la contraseña
  *          llega a 44 px en el celular
  *          1.2.0 (2026-10-26) · CTA-4b: «Importar desde Excel» y «Descargar plantilla» (window.AccVaultImport, dentro de js/acc-vault-edit.js); se
@@ -26,7 +28,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
   var ROUTE = '#/account/accounts';
   var LEGACY_KEY = 'accounts:lastFile'; // la copia cifrada del formato viejo; js/gn-idb.js la borra cuando ya está V2_KEY
   var V2_KEY = 'accounts:vault2';       // la copia con el cifrado nuevo (D3), la escribe js/acc-vault-edit.js
