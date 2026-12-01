@@ -32,6 +32,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
     Antes: el módulo exponía 8 alias (5 de texto + 3 de copiar) que solo se usaban en tests o no se usaban.
     Ahora: quedan solo los nombres canónicos (accountsNoKeyText, copiarCuentasSinKey) y los tests usan esos nombres.
 
+  - [BL-115] [MEDIO] Alias fuera en home-extra.js (deuda v11-c) — cerrada. Paso 1/1 (plan + implementación + cierre): quité los 2 alias muertos en js/home-extra.js (missingDecosText, decorationsMissingText), dejando solo el canónico missingDecorationsText. Actualicé la exportación en _pure (quitando los 2 alias) y el test BL-100 en tests/home-extra.test.cjs (eliminé las assertions de alias). Sin bump (alias muertos, sin cambio visible, sin regresión). Suite completa en verde (1345 pass, 6 skipped, 0 fail). Carril [B].
+    Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
+    Antes: el módulo exponía 2 alias (missingDecosText, decorationsMissingText) que solo se usaban en tests.
+    Ahora: queda un solo nombre canónico (missingDecorationsText) y los tests usan ese nombre.
+
   - [BL-112] [MEDIO] Alias fuera en render-catologo.js (deuda v11-c) — cerrada. Paso 1/1 (plan + implementación + cierre): quité los 4 alias muertos en js/render-catologo.js (`queueMissingMaterialsText`, `missingQueueText`, `queueMaterialsMissingText`, `missingQueueMaterials`), dejando solo el canónico `missingQueueMaterialsText` en `_arm`. Actualicé tests/bl-102-armeria-cola-copy.test.cjs para verificar el canónico (v11: una función, un nombre). Sin bump (render-catologo sin versión). Suite completa en verde. Carril [B].
     Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).
     Antes: el módulo `_arm` exponía 4 alias (queueMissingMaterialsText, missingQueueText, queueMaterialsMissingText, missingQueueMaterials) que solo se usaban en tests.

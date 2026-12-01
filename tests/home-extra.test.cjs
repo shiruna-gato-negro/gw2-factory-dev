@@ -134,8 +134,6 @@ test('BL-100: botón «Copiar las que me faltan» y texto agrupado por categorí
   assert.match(txt, /Pared de madera/, 'decoración que falta');
   assert.match(txt, /Columna élfica/, 'decoración que falta');
   assert.ok(!txt.includes('Farol de piedra'), 'decoración que tengo no aparece');
-  assert.equal(P.missingDecosText(DECOS, CATS, OWN), txt, 'alias missingDecosText');
-  assert.equal(P.decorationsMissingText(DECOS, CATS, OWN), txt, 'alias decorationsMissingText');
   assert.equal(P.missingDecorationsText(DECOS, CATS, null), '', 'sin lectura no hay texto');
 });
 test('CSS: solo el texto del theme, sin fondo en las etiquetas, foco del selector y 44 px en el celular', () => {

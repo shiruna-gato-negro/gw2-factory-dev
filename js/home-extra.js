@@ -123,9 +123,6 @@
     while (out.length && out[out.length - 1] === '') out.pop();
     return out.join('\n');
   }
-  function missingDecosText(decos, cats, owned) { return missingDecorationsText(decos, cats, owned); }
-  function decorationsMissingText(decos, cats, owned) { return missingDecorationsText(decos, cats, owned); }
-
   function statusText(s) {
     if (!s || s === 'ok') return '';
     if (s === 'nokey') return 'Cargá tu API Key para ver lo que tenés.';
@@ -343,7 +340,7 @@
     tabs: [['glyphs', 'Glifos'], ['decor', 'Decoraciones']],
     _pure: { esc: esc, fold: fold, clean: clean, fmt: fmt, chunks: chunks, glyphModel: glyphModel, decorModel: decorModel, statusText: statusText,
       glyphsHTML: glyphsHTML, decorHTML: decorHTML, CSS: CSS, SHOW: SHOW, MAXC: MAXC, GLYPHS_URL: GLYPHS_URL,
-      missingDecorationsText: missingDecorationsText, missingDecosText: missingDecosText, decorationsMissingText: decorationsMissingText },
+      missingDecorationsText: missingDecorationsText },
     _state: function () { return st; }
   };
   if (root.console && root.console.info) root.console.info(LOG, 'ready v' + VERSION);
