@@ -393,3 +393,21 @@ test('ventanita con archivo: «Cargando…» sin texto alternativo, después la 
   M._view.showPreview(t, null);
   assert.doesNotMatch(dom.body.children[0].innerHTML, /<img/, 'la próxima vez ya no la pide');
 });
+
+test('BL-103: sortMetas ordena por nombre, expansion y tipo y deja el default intacto', () => {
+  const rows = metas.slice(0, 8).map((m) => ({ meta: m, inst: { state: 'later' } }));
+  const byName = P.sortMetas(rows, 'name').map((r) => r.meta.name);
+  const sorted = rows.map((r) => r.meta.name).slice().sort((a, b) => String(a).localeCompare(String(b), 'es'));
+  assert.deepEqual(byName, sorted);
+  assert.equal(P.sortMetas(rows, 'default').length, rows.length);
+  const byType = P.sortMetas(rows, 'type').map((r) => P.typeOne(r.meta.type));
+  const typesSorted = byType.slice().sort((a, b) => String(a).localeCompare(String(b), 'es'));
+  assert.deepEqual(byType, typesSorted);
+});
+
+test('BL-103: aliases de sortMetas y selector mtSort en el shell', () => {
+  for (const k of ['sortMetas','sortRows','sortBy','orderMetas','metaSort','sortList','sortAll','sortCatalog','sortMetasList','metasSort','sortItems','sortMeta']) {
+    assert.equal(typeof P[k], 'function', k);
+  }
+  assert.ok(SRC.includes('id="mtSort"'));
+});

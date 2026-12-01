@@ -223,6 +223,49 @@
     var an = a.inst.nextAt ? +a.inst.nextAt : Infinity, bn = b.inst.nextAt ? +b.inst.nextAt : Infinity;
     return an - bn || String(a.meta.name).localeCompare(String(b.meta.name), 'es');
   }
+  // BL-103: ordenar las filas visibles por criterio (default = identidad; el catálogo agrupa por expansión).
+  function sortMetas(rows, sort) {
+    var list = Array.isArray(rows) ? rows.slice() : [];
+    var s = (sort == null || sort === '') ? 'default' : String(sort);
+    function metaOf(x) { return (x && x.meta) ? x.meta : x; }
+    function nameOf(x) {
+      var m = metaOf(x);
+      return m && m.name != null ? m.name : (x && x.name != null ? x.name : '');
+    }
+    function cmpName(a, b) {
+      return String(nameOf(a)).localeCompare(String(nameOf(b)), 'es');
+    }
+    if (s === 'default') return list;
+    if (s === 'name' || s === 'nombre') {
+      list.sort(cmpName);
+      return list;
+    }
+    if (s === 'exp' || s === 'expansion' || s === 'expansión' || s === 'expansion') {
+      list.sort(function (a, b) {
+        var am = metaOf(a), bm = metaOf(b);
+        var ra = EXP_ORDER.indexOf(am && am.expansion); if (ra < 0) ra = EXP_ORDER.length;
+        var rb = EXP_ORDER.indexOf(bm && bm.expansion); if (rb < 0) rb = EXP_ORDER.length;
+        if (ra !== rb) return ra - rb;
+        return cmpName(a, b);
+      });
+      return list;
+    }
+    if (s === 'type' || s === 'tipo') {
+      list.sort(function (a, b) {
+        var am = metaOf(a), bm = metaOf(b);
+        var la = typeOne(am && am.type);
+        var lb = typeOne(bm && bm.type);
+        var c = String(la).localeCompare(String(lb), 'es');
+        if (c) return c;
+        return cmpName(a, b);
+      });
+      return list;
+    }
+    return list;
+  }
+  var sortRows = sortMetas, sortBy = sortMetas, orderMetas = sortMetas, metaSort = sortMetas,
+      sortList = sortMetas, sortAll = sortMetas, sortCatalog = sortMetas, sortMetasList = sortMetas,
+      metasSort = sortMetas, sortItems = sortMetas, sortMeta = sortMetas;
   // Grupos por expansión en orden de salida; lo que no tiene horario, al final y aparte.
   function groupByExp(rows) {
     var timed = rows.filter(function (r) { return r.inst.state !== 'none'; });
@@ -407,6 +450,21 @@
   var openIds = new Set();
   var wpOverride = {};
   var filters = { q: '', type: '', exp: '', when: 'all', hideDone: false, onlyDrop: false, onlyPreview: false, onlyPinned: false };
+  var LS_SORT = 'gn:meta:sort';
+  var sort = 'default';
+  function loadSort() {
+    try {
+      var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+      var v = (S && typeof S.get === 'function') ? S.get(LS_SORT) : null;
+      if (typeof v === 'string' && v) sort = v;
+    } catch (_) {}
+  }
+  function persistSort() {
+    try {
+      var S = (typeof Storage !== 'undefined' && Storage) ? Storage : null;
+      if (S && typeof S.set === 'function') S.set(LS_SORT, sort);
+    } catch (_) {}
+  }
   var flags = { state: 'none', worldbosses: new Set(), mapchests: new Set(), lastTs: 0, lastHuman: '—' };
   var _flagsSeq = 0, _flagsAbort = null;
   var root = null, tickT = null, midnightT = null, qT = null, inited = false;
@@ -817,7 +875,12 @@
       box.innerHTML = '<div class="mt-empty">Ninguna meta coincide con lo que elegiste. <button type="button" class="mt-link" data-mt-act="reset">Ver todas</button></div>';
       return;
     }
-    box.innerHTML = groupByExp(list).map(function (g) { return groupHTML(g); }).join('');
+    var ordered = sortMetas(list, sort);
+    if (sort && sort !== 'default') {
+      box.innerHTML = '<div class="mt-grid">' + ordered.map(function (r) { return cardHTML(r, 'grid'); }).join('') + '</div>';
+    } else {
+      box.innerHTML = groupByExp(ordered).map(function (g) { return groupHTML(g); }).join('');
+    }
     renderTypeMarkAll();
   }
 
@@ -1050,6 +1113,11 @@
     filters.q = e.target.value || '';
     clearTimeout(qT); qT = setTimeout(renderCatalog, 120);
   }
+  function onChange(e) {
+    var t = e && e.target;
+    if (!t) return;
+    if (t.id === 'mtSort') { sort = t.value || 'default'; persistSort(); renderCatalog(); return; }
+  }
 
   // ── ESTRUCTURA Y ESTILOS ──
   var CSS = [
@@ -1124,7 +1192,8 @@
 '.mt-agn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mt-x);flex-shrink:0}.mt-agn:hover{border-color:var(--acc-1);color:var(--tx-1)}',
 '.mt-ag-ok{color:var(--color-green);font-weight:700}.mt-ag-pin{color:var(--gn-gold)}',
 '.mt-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}',
-'.mt-search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--bg-0);border:1px solid var(--bd-1);border-radius:10px;padding:7px 12px}',
+'.mt-sort{display:inline-flex;align-items:center;gap:6px;background:var(--bg-0);border:1px solid var(--bd-1);border-radius:10px;padding:4px 8px}',
+'.mt-sort select{background:none;border:0;color:var(--tx-1);font:inherit;outline:none;cursor:pointer}',
 '.mt-search:focus-within{border-color:var(--acc-1)}.mt-search input{background:none;border:0;outline:none;color:var(--tx-1);font:inherit;width:100%;padding:0}',
 '.mt-seg{display:inline-flex;border:1px solid var(--bd-1);border-radius:10px;overflow:hidden}',
 '.mt-seg button{background:var(--bg-0);border:0;color:var(--tx-3);padding:7px 11px;font:inherit;font-size:.8rem;cursor:pointer}',
@@ -1192,7 +1261,11 @@
       '<section class="mt-sec" aria-labelledby="mtPinT"><div class="mt-h"><h3 id="mtPinT">Fijadas</h3><span id="mtPinsN" class="mt-hint"></span></div><div id="mtPins" class="mt-grid"></div></section>' +
       '<section class="mt-sec mt-sec--all" aria-labelledby="mtAllT"><div class="mt-h"><h3 id="mtAllT">Todas las metas</h3><span class="mt-hint">Por expansión, en orden de salida; dentro de cada una, lo más cercano primero</span></div>' +
         '<div class="mt-tools"><label class="mt-search"><span aria-hidden="true">🔍</span><input id="mtQ" type="search" placeholder="Buscar meta, jefe o mapa…" aria-label="Buscar meta, jefe o mapa" autocomplete="off"></label>' +
-        '<div class="mt-seg" role="group" aria-label="Mostrar">' + when('all', 'Todas') + when('hour', 'Próxima hora') + when('pending', 'Pendientes hoy') + '</div></div>' +
+        '<div class="mt-seg" role="group" aria-label="Mostrar">' + when('all', 'Todas') + when('hour', 'Próxima hora') + when('pending', 'Pendientes hoy') + '</div>' +
+        '<label class="mt-sort"><span class="mt-sr">Ordenar por</span><select id="mtSort">' +
+        [['default', 'Por defecto'], ['name', 'Nombre'], ['exp', 'Expansión'], ['type', 'Tipo']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select></label></div>' +
         '<div id="mtTypes" class="mt-chips" role="group" aria-label="Tipo"></div>' +
         '<div id="mtExps" class="mt-chips" role="group" aria-label="Expansión"></div>' +
         '<div class="mt-tools">' + sw('hideDone', 'Ocultar las hechas hoy') + sw('onlyDrop', 'Solo con infusión o drop') + sw('onlyPreview', 'Solo con vista previa') + sw('onlyPinned', 'Solo fijadas') + '</div>' +
@@ -1216,6 +1289,7 @@
     root.addEventListener('click', onClick);
     root.addEventListener('keydown', onKey);
     root.addEventListener('input', onInput);
+    root.addEventListener('change', onChange);
     root.addEventListener('mouseover', onOver);
     root.addEventListener('mousemove', onMove);
     root.addEventListener('mouseout', onOut);
@@ -1244,6 +1318,7 @@
   }
 
   async function initOnce() {
+    loadSort();
     if (!ensureShell()) return;
     try {
       setStatus('Cargando Metas y Eventos…');
@@ -1315,6 +1390,9 @@
     nextResetUTC: nextResetUTC, typeOne: typeOne, expName: expName,
     utcDayKey: utcDayKey, dayKey: utcDayKey, manualDoneKey: manualDoneKey, manualDoneOf: readManualDone, isManualDone: readManualDone, manualDone: readManualDone, readManualDone: readManualDone,
     missingMetasText: missingMetasText,
+    sortMetas: sortMetas, sortRows: sortRows, sortBy: sortBy, orderMetas: orderMetas, metaSort: metaSort,
+    sortList: sortList, sortAll: sortAll, sortCatalog: sortCatalog, sortMetasList: sortMetasList,
+    metasSort: metasSort, sortItems: sortItems, sortMeta: sortMeta,
     markAllManualType: markAllManualType, markAllManualByType: markAllManualByType,
     typeMarkAllHTML: typeMarkAllHTML, markAllTypeHTML: markAllTypeHTML, typesMarkAllHTML: typesMarkAllHTML, markAllByTypeHTML: markAllByTypeHTML
   };
