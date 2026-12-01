@@ -521,100 +521,14 @@
       '</div>';
   }
 
-  // where: 'now' (tarjeta grande de «Ahora»), 'pin' o 'grid'.
-  function cardHTML(r, where) {
-    var m = r.meta, i = r.inst, big = where === 'now', open = !big && openIds.has(m.id);
-    var bar = '';
-    if (big && i.state === 'active') {
-      var dur = (m.durationMin || 15), pct = Math.max(0, Math.min(100, Math.round(100 * (dur - i.mins) / dur)));
-      bar = '<div class="mt-bar" role="progressbar" aria-label="Avance de la meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>';
-    }
-    var head = big
-      ? '<div class="mt-big"><b>' + i.mins + '</b><small>min</small><span>' + (i.state === 'active' ? 'para que termine' : 'empieza a las ' + hhmm(i.start)) + '</span></div>'
-      : '';
-    return '<article class="mt-card mt-card--' + i.state + (r.done === true || r.manualDone ? ' mt-card--done' : '') + (big ? ' mt-card--big' : '') + (open ? ' mt-card--open' : '') + '"' +
-      (where === 'grid' ? ' id="mt-card-' + esc(m.id) + '"' : '') + ' data-id="' + esc(m.id) + '" data-where="' + where + '" style="--mt-x:' + tint(m) + '">' +
-      '<div class="mt-top">' + expIcon(m, big ? 48 : 40) +
-        '<div class="mt-id"><h4>' + esc(m.name) + '</h4><div class="mt-sub">' + esc(m.map || '') + ' · ' + esc(typeOne(m.type)) + (big ? ' · ' + esc(expName(m.expansion)) : '') + '</div></div>' +
-        head +
-        '<button type="button" class="mt-pin' + (r.pin ? ' is-on' : '') + '" data-mt-act="pin" aria-pressed="' + r.pin + '" title="' + (r.pin ? 'Quitar de Fijadas' : 'Fijar') + '" aria-label="' + (r.pin ? 'Quitar de Fijadas: ' : 'Fijar: ') + esc(m.name) + '">★</button>' +
-      '</div>' + bar +
-      '<div class="mt-sts">' + stateChip(i) + doneChip(r.done, r.manualDone) +
-        ((!isTracked(m) || r.manualDone) ? ' <button type="button" class="mt-act mt-act--ic" data-mt-act="done" aria-pressed="' + (r.manualDone ? 'true' : 'false') + '" title="Marcar como hecha hoy (vos)">' + (r.manualDone ? 'Deshacer' : 'Marcar hecha') + '</button>' : '') +
-      '</div>' +
-      dropHTML(m) +
-      (!big && i.upcoming.length ? '<div class="mt-next"><span>Próximas:</span> ' + i.upcoming.map(hhmm).join(' · ') + '</div>' : '') +
-      (open ? detailsHTML(r) : '') +
-      '<div class="mt-foot">' + actionsHTML(m, big) +
-        (big ? '' : '<button type="button" class="mt-tog" data-mt-act="more" aria-expanded="' + open + '">' + (open ? 'Menos ▴' : 'Horarios y detalle ▾') + '</button>') +
-      '</div></article>';
-  }
-
-  function computeRows(now) {
-    return seed.map(function (m) {
-      return { meta: m, inst: instanceAt(m, now), pin: favs.indexOf(m.id) >= 0, done: doneOf(m, flags), manualDone: readManualDone(m.id, now) };
-    });
-  }
-
-  function renderNow(now) {
-    var box = $('#mtNow', root); if (!box) return;
-    var list = rows.filter(function (r) { return r.inst.state === 'active' || r.inst.state === 'soon'; }).sort(byTime);
-    if (list.length) { box.innerHTML = list.map(function (r) { return cardHTML(r, 'now'); }).join(''); return; }
-    var next = rows.filter(function (r) { return r.inst.state === 'later'; }).sort(byTime)[0];
-    box.innerHTML = '<p class="mt-empty">Nada en curso ahora.' + (next ? ' Lo próximo: <button type="button" class="mt-link" data-mt-go="' + esc(next.meta.id) + '">' +
-      esc(next.meta.name) + '</button> a las ' + hhmm(next.inst.start) + ' (en ' + inText(next.inst.mins) + ').' : '') + '</p>';
-  }
-
-  function renderAgenda(now) {
-    var box = $('#mtAgenda', root); if (!box) return;
-    var byId = {}; rows.forEach(function (r) { byId[r.meta.id] = r; });
-    var groups = agendaOf(seed, now, AGENDA_H);
-    if (!groups.length) { box.innerHTML = '<p class="mt-empty">No hay metas con horario en las próximas ' + AGENDA_H + ' horas.</p>'; return; }
-    box.innerHTML = groups.map(function (g) {
-      return '<div class="mt-ag"><h4>' + g.label + '<span>' + g.count + (g.count === 1 ? ' meta' : ' metas') + '</span></h4><ol>' +
-        g.slots.map(function (s) {
-          return '<li><time>' + hhmm(s.at) + ' · en ' + inText(s.mins) + '</time><span class="mt-agns">' + s.ids.map(function (id) {
-            var r = byId[id];
-            return '<button type="button" class="mt-agn" data-mt-go="' + esc(id) + '" style="--mt-x:' + tint(r.meta) + '" title="Ir a ' + esc(r.meta.name) + '">' + esc(r.meta.name) +
-              (r.done === true ? '<b class="mt-ag-ok" aria-label="hecho hoy"> ✓</b>' : '') + (r.pin ? '<b class="mt-ag-pin" aria-label="fijada"> ★</b>' : '') + '</button>';
-          }).join('') + '</span></li>';
-        }).join('') + '</ol></div>';
-    }).join('');
-  }
-
-  function renderPins() {
-    var box = $('#mtPins', root); if (!box) return;
-    var byId = {}; rows.forEach(function (r) { byId[r.meta.id] = r; });
-    var list = favs.map(function (id) { return byId[id]; }).filter(Boolean).slice(0, MAX_PINS);
-    var cnt = $('#mtPinsN', root); if (cnt) cnt.textContent = list.length + ' de ' + MAX_PINS;
-    box.innerHTML = list.length ? list.map(function (r) { return cardHTML(r, 'pin'); }).join('')
-      : '<p class="mt-empty">Tocá ★ en una meta para tenerla siempre a mano.</p>';
-  }
-
-  function renderFilters() {
-    var t = $('#mtTypes', root), x = $('#mtExps', root);
-    function chip(attr, v, label, n, on, color) {
-      return '<button type="button" class="mt-ch' + (on ? ' is-on' : '') + (color ? ' mt-ch--x' : '') + '" ' + attr + '="' + esc(v) + '" aria-pressed="' + on + '"' +
-        (color ? ' style="--mt-x:' + color + '"' : '') + '>' + esc(label) + '<span>' + n + '</span></button>';
-    }
-    if (t) t.innerHTML = chip('data-mt-type', '', 'Todos los tipos', seed.length, !filters.type) +
-      typeCounts(seed).map(function (o) { return chip('data-mt-type', o.value, o.label, o.n, filters.type === o.value); }).join('');
-    if (x) x.innerHTML = chip('data-mt-exp', '', 'Todas las expansiones', seed.length, !filters.exp) +
-      expCounts(seed).map(function (o) { return chip('data-mt-exp', o.value, o.label, o.n, filters.exp === o.value, EXP_TINT[expKeyOf({ expansion: o.value })]); }).join('');
-    $$('[data-mt-when]', root).forEach(function (b) {
-      var on = b.getAttribute('data-mt-when') === filters.when;
-      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on));
-      if (b.getAttribute('data-mt-when') === 'pending') {
-        var ok = flags.state === 'ok';
-        b.disabled = !ok;
-        b.title = ok ? 'Las que la API sigue y todavía no hiciste hoy' : 'Necesita una cuenta con permiso progression';
-      }
-    });
-    $$('[data-mt-sw]', root).forEach(function (b) {
-      var on = !!filters[b.getAttribute('data-mt-sw')];
-      b.classList.toggle('is-on', on); b.setAttribute('aria-checked', String(on));
-    });
-  }
+  // BL-110 paso 3/5: cardHTML + computeRows + renderNow/renderAgenda/renderPins/renderFilters
+  // movidos a js/meta-extra.js; delegacion delgada (patron paso 2/5).
+  function cardHTML(r, where) { var ME = window.MetaExtra; return (ME && typeof ME.cardHTML === 'function') ? ME.cardHTML(r, where) : ''; }
+  function computeRows(now) { var ME = window.MetaExtra; return (ME && typeof ME.computeRows === 'function') ? ME.computeRows(now) : []; }
+  function renderNow(now) { var ME = window.MetaExtra; if (ME && typeof ME.renderNow === 'function') ME.renderNow(now); }
+  function renderAgenda(now) { var ME = window.MetaExtra; if (ME && typeof ME.renderAgenda === 'function') ME.renderAgenda(now); }
+  function renderPins() { var ME = window.MetaExtra; if (ME && typeof ME.renderPins === 'function') ME.renderPins(); }
+  function renderFilters() { var ME = window.MetaExtra; if (ME && typeof ME.renderFilters === 'function') ME.renderFilters(); }
 
   // BL-085: renderizado puro de un grupo por expansión (extraído de renderCatalog).
   function groupHTML(g) {
@@ -1083,6 +997,13 @@
     fold: fold,
     esc: esc,
     tint: tint,
+    stateChip: stateChip,
+    doneChip: doneChip,
+    expIcon: expIcon,
+    actionsHTML: actionsHTML,
+    detailsHTML: detailsHTML,
+    hhmm: hhmm,
+    inText: inText,
     cardHTML: cardHTML,
     ICON: ICON,
     expKeyOf: expKeyOf,
@@ -1093,6 +1014,8 @@
     iconTag: iconTag,
     isInfusionMeta: isInfusionMeta,
     isTracked: isTracked,
+    instanceAt: instanceAt,
+    agendaOf: agendaOf,
     doneOf: doneOf,
     matches: matches,
     groupByExp: groupByExp,
@@ -1100,6 +1023,7 @@
     typeCounts: typeCounts,
     byTime: byTime,
     $: $,
+    $$: $$,
     notify: notify,
     setStatus: setStatus,
     el: el,

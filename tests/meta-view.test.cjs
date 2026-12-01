@@ -96,7 +96,7 @@ test('BL-076: agendaOf expone mins en cada slot y renderAgenda pinta «en X min�
     assert.ok(s.mins >= 1, 'mins ≥ 1');
     assert.equal(s.mins, Math.max(1, Math.ceil((+s.at - +now) / 60000)), 'mins = tiempo restante');
   }
-  assert.match(SRC, /· en ' \+ inText\(s\.mins\)/);
+  assert.match(SRC_EXTRA, /· en ' \+ inText\(s\.mins\)/);
 });
 
 test('«hecho hoy» honesto: solo lo que la API informa y solo con datos válidos', () => {
@@ -415,3 +415,4 @@ test('BL-103: aliases de sortMetas y selector mtSort en el shell', () => {
   }
   assert.ok(SRC_EXTRA.includes('id="mtSort"'));
 });
+

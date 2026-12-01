@@ -27,7 +27,7 @@ function load(Storage) {
 
 test('BL-072: la persistencia y el toggle están en el código', () => {
   assert.match(SRC, /gn:meta:done:/);
-  assert.match(SRC, /data-mt-act="done"/);
+  assert.match(SRC_EXTRA, /data-mt-act="done"/);
   assert.match(SRC, /function readManualDone/);
   assert.match(SRC, /function toggleManualDone/);
   assert.match(SRC, /utcDayKey/);
