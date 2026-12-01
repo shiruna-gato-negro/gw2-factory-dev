@@ -150,11 +150,6 @@
     });
     return out.join('\n');
   }
-  var buildsVisibleText = visibleBuildsText;
-  var visibleBuildsCopyText = visibleBuildsText;
-  var copyVisibleBuildsText = visibleBuildsText;
-  var buildsVisiblesText = visibleBuildsText;
-  var libVisibleBuildsText = visibleBuildsText;
 
   // ---------------------------------------------------------------- vista
   function chips(label, key, map, cur) {
@@ -448,10 +443,6 @@ var cd = (function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); 
       if (t) t(ok ? 'success' : 'warn', ok ? 'Lista de builds copiada.' : 'No pude copiar: seleccioná las builds a mano.', { ttl: 1800 });
     });
   }
-  var copiarBuildsVisiblesLista = copiarBuildsVisibles;
-  var copiarListaBuildsVisibles = copiarBuildsVisibles;
-  var copiarBuildsFiltrados = copiarBuildsVisibles;
-  var copiarBuildsQueVeo = copiarBuildsVisibles;
 
   // Un clic: devuelve qué hizo (para los tests). La tarjeta se abre tocándola, salvo en botones, enlaces y el menú.
   function onClick(ctx, e) {
@@ -530,8 +521,8 @@ var cd = (function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); 
   var api = { version: VERSION, render: render, preload: preload, list: list, byId: byId, remember: remember, _pure: { focusBack: focusBack, filter: filter, stateOf: stateOf, latestPatch: latestPatch, coverage: coverage, issueUrl: issueUrl, cardHTML: cardHTML, viewHTML: viewHTML,
     filtersHTML: filtersHTML, moreCount: moreCount, onClick: onClick, clearFilters: clearFilters, MODES: MODES, ROLES: ROLES, SUB: SUB, DAMAGE: DAMAGE, SORT: SORT, listHTML: listHTML, CSS: CSS,
     benchKey: benchKey, benchIndex: benchIndex, benchOf: benchOf, benchHTML: benchHTML, sortBuilds: sortBuilds, fmtN: fmtN,
-    visibleBuildsText: visibleBuildsText, buildsVisibleText: buildsVisibleText, visibleBuildsCopyText: visibleBuildsCopyText, copyVisibleBuildsText: copyVisibleBuildsText, buildsVisiblesText: buildsVisiblesText, libVisibleBuildsText: libVisibleBuildsText,
-    copiarTextoPortapapeles: copiarTextoPortapapeles, copiarBuildsVisibles: copiarBuildsVisibles, copiarBuildsVisiblesLista: copiarBuildsVisiblesLista, copiarListaBuildsVisibles: copiarListaBuildsVisibles, copiarBuildsFiltrados: copiarBuildsFiltrados, copiarBuildsQueVeo: copiarBuildsQueVeo }, _state: st };
+    visibleBuildsText: visibleBuildsText,
+    copiarTextoPortapapeles: copiarTextoPortapapeles, copiarBuildsVisibles: copiarBuildsVisibles }, _state: st };
   root.GNBldLib = api;
   if (root.GNBld && typeof root.GNBld.register === 'function') root.GNBld.register('lib', api);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -32,18 +32,6 @@ test('BL-097: visibleBuildsText esta en _pure y arma texto con "- Nombre · Prof
   assert.match(txt, /dificultad \d\/5/);
 });
 
-test('BL-097: aliases del helper', () => {
-  for (const a of ['buildsVisibleText', 'visibleBuildsCopyText', 'copyVisibleBuildsText', 'buildsVisiblesText', 'libVisibleBuildsText']) {
-    assert.equal(typeof P[a], 'function', a);
-  }
-});
-
-test('BL-097: aliases de copiar', () => {
-  for (const a of ['copiarBuildsVisibles', 'copiarBuildsVisiblesLista', 'copiarListaBuildsVisibles', 'copiarBuildsFiltrados', 'copiarBuildsQueVeo']) {
-    assert.equal(typeof P[a], 'function', a);
-  }
-});
-
 test('BL-097: lista vacia da texto vacio', () => {
   assert.equal(P.visibleBuildsText([]), '');
   assert.equal(P.visibleBuildsText(null), '');
