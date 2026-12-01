@@ -180,11 +180,6 @@
     });
     return out.join('\n');
   }
-  var missingKeysText = accountsNoKeyText;
-  var noKeyAccountsText = accountsNoKeyText;
-  var accountsWithoutKeyText = accountsNoKeyText;
-  var noKeyCardsText = accountsNoKeyText;
-  var cuentasSinKeyText = accountsNoKeyText;
   var PERM_TXT = { progression: 'progreso', pvp: 'JcJ', inventories: 'inventarios', unlocks: 'desbloqueos', account: 'cuenta' };
   function permList(list) { return list.map(function (p) { return '«' + (PERM_TXT[p] || p) + '»'; }).join(', ').replace(/, ([^,]*)$/, ' y $1'); }
   function who(c) { return c.name || c.label || 'una cuenta'; }
@@ -608,9 +603,6 @@
       if (root.toast) root.toast(ok ? 'success' : 'warn', ok ? 'Lista de cuentas sin Key copiada.' : 'No pude copiar: seleccioná las cuentas a mano.', { ttl: 1800 });
     });
   }
-  var copiarCuentasSinApiKey = copiarCuentasSinKey;
-  var copiarMissingKeys = copiarCuentasSinKey;
-  var copiarNoKeyAccounts = copiarCuentasSinKey;
 
   function wire(host) {
     host.addEventListener('click', function (e) {
@@ -686,7 +678,7 @@
     _pure: { esc: esc, fold: fold, fmt: fmt, date: date, ago: ago, fingerprint: fingerprint, compactMeta: compactMeta, expandMeta: expandMeta, allPerms: allPerms,
       deriveCard: deriveCard, placeholder: placeholder, sortCards: sortCards, filterCards: filterCards, permList: permList, pickVoice: pickVoice,
       statsHTML: statsHTML, cardHTML: cardHTML, tabsHTML: tabsHTML, viewHTML: viewHTML, CSS: CSS, ROUTE: ROUTE, PANEL: PANEL, CARDS_KEY: CARDS_KEY, META_KEY: META_KEY, SORT_KEY: SORT_KEY, CARD_TTL: CARD_TTL,
-      accountsNoKeyText: accountsNoKeyText, missingKeysText: missingKeysText, noKeyAccountsText: noKeyAccountsText, accountsWithoutKeyText: accountsWithoutKeyText, noKeyCardsText: noKeyCardsText, cuentasSinKeyText: cuentasSinKeyText }
+      accountsNoKeyText: accountsNoKeyText }
   };
 
   if (doc && doc.readyState === 'loading' && doc.addEventListener) doc.addEventListener('DOMContentLoaded', init);
