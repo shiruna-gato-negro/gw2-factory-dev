@@ -17,6 +17,7 @@
     { "src": "js/ach-categories.js", "v": "1.0.0" },
     { "src": "js/raids-view.js", "v": "1.7.2" },
     { "src": "js/raids-sheet.js", "v": "1.4.0" },
+    { "src": "js/raids-multicuenta.js", "v": "1.0.0" },
     { "src": "js/inv-model.js", "v": "1.0.0" },
     { "src": "js/inv-view.js", "v": "1.7.5" },
     { "src": "js/inv-multi.js", "v": "1.1.2" },

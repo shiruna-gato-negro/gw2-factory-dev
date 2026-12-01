@@ -152,7 +152,7 @@
   }
 
   function showPanel(idToShow) {
-    ['walletPanel','metaPanel','achievementsPanel','wvPanel','activitiesPanel','homesteadPanel','inventoryPanel','accountsPanel','welcomePanel','walletDashboardPanel','buildsPanel','wvObjectivesDashboardPanel','raidTrackerPanel','legendaryArmoryPanel'].forEach(function(id){
+    ['walletPanel','metaPanel','achievementsPanel','wvPanel','activitiesPanel','homesteadPanel','inventoryPanel','accountsPanel','welcomePanel','walletDashboardPanel','buildsPanel','wvObjectivesDashboardPanel','raidTrackerPanel','raidsMulticuentaPanel','legendaryArmoryPanel'].forEach(function(id){
       var node=el(id); if (!node) return;
       if (id===idToShow) node.removeAttribute('hidden'); else node.setAttribute('hidden','hidden');
     });
@@ -1084,6 +1084,22 @@
           return;
         }
 
+        if (h === '#/account/raids/multicuenta') {
+          try {
+            showPanel('raidsMulticuentaPanel');
+            if (typeof Analytics !== 'undefined') Analytics.viewModule('raids_multicuenta');
+            if (window.RaidsMulticuenta && typeof window.RaidsMulticuenta.activate === 'function') {
+              window.RaidsMulticuenta.activate();
+            }
+          } catch (e) {
+            console.warn('[router] show raids multicuenta error', e);
+          } finally {
+            updateSidebarFor('raids');
+            setActiveNav(h);
+          }
+          return;
+        }
+
         // BL-070 RAI-5b: desde el 2026-02-03 los strikes son encuentros de raid. La ruta vieja muestra
         // Raids y raids-view.js la lleva a la pestaña Encuentros. strike-tracker.js ya no se carga.
         if (h === '#/account/strikes') {
@@ -1324,6 +1340,12 @@
           window.RaidTracker.refresh(true);
         } else if (window.RaidTracker && typeof window.RaidTracker.activate === 'function') {
           window.RaidTracker.activate();
+        }
+      } else if (h === '#/account/raids/multicuenta') {
+        if (window.RaidsMulticuenta && typeof window.RaidsMulticuenta.refresh === 'function') {
+          window.RaidsMulticuenta.refresh(true);
+        } else if (window.RaidsMulticuenta && typeof window.RaidsMulticuenta.activate === 'function') {
+          window.RaidsMulticuenta.activate();
         }
       } else if (h === '#/account/legendary-armory') {
         if (window.LegendaryTracker && typeof window.LegendaryTracker.refresh === 'function') {

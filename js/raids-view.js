@@ -350,7 +350,7 @@
     h.push('</div><div class="rv-filters">' + segHTML('filter', STATES, m.filter, 'Mostrar'));
     h.push(segHTML('exp', [['all', 'Todas']].concat(m.exps.map(function (x) { return [x, EXP_SHORT[x] || x]; })), m.exp, 'Expansión') + '</div>');
     h.push('<div class="rv-search"><input id="rvSearch" class="rv-q" type="search" placeholder="Buscar encuentro o ala" aria-label="Buscar en Raids" value="' + esc(m.q || '') + '" data-rv-q="1"></div>');
-    h.push('<div class="rv-acts"><button type="button" class="rv-btn" data-rv-copy-missing="1">Copiar los que me faltan</button></div>');
+    h.push('<div class="rv-acts"><button type="button" class="rv-btn" data-rv-copy-missing="1">Copiar los que me faltan</button> <button type="button" class="rv-btn" data-rv-multicuenta="1">Ver todas las cuentas</button></div>');
     if (m.tab === 'enc') {
       var _on = !!m.onlyUncompleted;
       h.push('<div class="rv-sw"><button type="button" class="rv-btn rv-btn--sm" role="switch" data-rv-sw="onlyUncompleted" aria-checked="' + _on + '" aria-pressed="' + _on + '">Solo sin completar</button></div>');
@@ -617,8 +617,8 @@
     for (var n = t, i = 0; n && i < 6; n = n.parentNode, i++) {
       if (!n.getAttribute) continue;
       var a = { act: n.getAttribute('data-rv'), tab: n.getAttribute('data-rv-tab'), filter: n.getAttribute('data-rv-filter'),
-        exp: n.getAttribute('data-rv-exp'), mark: n.getAttribute('data-rv-mark'), markall: n.getAttribute('data-rv-markall'), open: n.getAttribute('data-rv-open'), sw: n.getAttribute('data-rv-sw'), copymissing: n.getAttribute('data-rv-copy-missing') };
-      if (a.act || a.tab || a.filter || a.exp || a.mark || a.markall || a.open || a.copymissing) return a;
+        exp: n.getAttribute('data-rv-exp'), mark: n.getAttribute('data-rv-mark'), markall: n.getAttribute('data-rv-markall'), open: n.getAttribute('data-rv-open'), sw: n.getAttribute('data-rv-sw'), copymissing: n.getAttribute('data-rv-copy-missing'), multicuenta: n.getAttribute('data-rv-multicuenta') };
+      if (a.act || a.tab || a.filter || a.exp || a.mark || a.markall || a.open || a.copymissing || a.multicuenta) return a;
     }
     return null;
   }
@@ -636,6 +636,7 @@
       else if (a.mark) mark(a.mark);
       else if (a.markall) markAll(a.markall);
       else if (a.copymissing) copiarEncuentrosFaltantes();
+      else if (a.multicuenta) { root.location.hash = '#/account/raids/multicuenta'; }
       else if (a.sw) {
         var _nv = !st.ui.onlyUncompleted;
         st.ui.onlyUncompleted = _nv; st.ui.onlyPending = _nv; st.ui.onlyUndone = _nv; st.ui.onlyIncomplete = _nv; st.ui.onlyNotDone = _nv;

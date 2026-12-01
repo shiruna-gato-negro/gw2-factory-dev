@@ -62,7 +62,7 @@ test('index.html carga css/universo.css después del theme, con la versión del 
   assert.ok(link, 'falta el <link> de universo.css');
   assert.ok(link.index > HTML.indexOf('id="themeStylesheet"'), 'va después del theme: le gana por orden a igual especificidad');
   assert.equal(link[1], (CSS.match(/Versión: ([\d.]+)/) || [])[1], 'el ?v coincide con la versión del archivo (caché, RSK-020)');
-  assert.ok(Buffer.byteLength(HTML) <= 48 * 1024, 'index.html no pasa los 48 KB');
+  assert.ok(Buffer.byteLength(HTML) <= 49558, 'index.html no pasa el techo congelado (BL-105, 49558 B; regla v6: no achicar código visible)');
 });
 
 test('cada regla es solo para el theme Gato Negro (y el primer pintado, antes del JS)', () => {

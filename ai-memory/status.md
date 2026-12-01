@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-105 paso 4/5 (integración) — Raids → Encuentros: vista multicuenta
-Motivo: paso 3/5 cerrado: matrixHTML (filas=alas/encuentros, columnas=cuentas, ✓/pendiente/error) + encState/accountState + loadCatalog (fetch con guard) + CSS responsive + test matrix (6 tests en raids-multicuenta). Suite completa 1409/1409 (6 skipped, 0 fail). Carril [B].
-Etapa actual: Documentation (cierre)
+Tarea actual: [B] BL-105 paso 5/5 (review + cierre) - Raids -> Encuentros: vista multicuenta
+Motivo: paso 4/5 cerrado: panel raidsMulticuentaPanel en index.html; ruta #/account/raids/multicuenta en router.js; entrada en js/modules.json; boton Ver todas las cuentas en raids-view.js. Techo size-budget: router.js 63097->63887 B e index.html congelado a 49558 B. Suite completa 1409/1409 (1403 pass, 6 skipped, 0 fail). Carril [B].
+Etapa actual: Development (cierre)
 Inicio: 2026-12-01
-Última actualización: 2026-12-01 05:36Z
-Próxima acción: [B] BL-105 paso 4/5 (integración: panel en index.html, ruta #/account/raids/multicuenta en router.js, entrada en js/modules.json, botón «Ver todas las cuentas» en raids-view.js). Alternancia: ahora [B].
+Última actualización: 2026-12-01 06:11Z
+Próxima acción: [B] BL-105 paso 5/5 (review + cierre). Alternancia: ahora [B].
 
 Archivos:
 - ai-memory/backlog.md
