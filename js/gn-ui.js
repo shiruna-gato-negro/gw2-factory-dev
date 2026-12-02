@@ -72,7 +72,7 @@
     '.gn-dlg__btn:hover{filter:brightness(1.12)}',
     '.gn-toast__x:focus-visible,.gn-dlg :is(button,input):focus-visible{outline:2px solid var(--acc-1,#A896FF);outline-offset:2px}',
     '@keyframes gnDlgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
-    '@media (max-width:640px){#toasts.gn-ui{left:12px;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}',
+    '@media (max-width:640px){#toasts.gn-ui{left:12px;right:12px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom,0px))}',
     '.gn-toast__x{flex-basis:44px;width:44px;height:44px}',
     '.gn-dlg{align-items:flex-end;padding:0}.gn-dlg__box{width:100%;max-height:92vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}',
     '.gn-dlg__a{flex-direction:column-reverse}.gn-dlg__btn{width:100%}}',
