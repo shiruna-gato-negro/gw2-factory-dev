@@ -227,6 +227,10 @@ test('CSS: un solo contenedor, la cabecera vieja escondida, solo el texto del th
 test('BL-069: cabeceras de 5 indicadores colapsan a 2 cols en el celular', () => {
   assert.match(P.CSS, /@media \(max-width:720px\)\{\.cv-stats\{grid-template-columns:1fr 1fr/);
 });
+
+test('BL-122: cabeceras de 5 indicadores apilan a 1 columna en ≤480px', () => {
+  assert.match(P.CSS, /@media \(max-width:480px\)\{\.cv-stats\{grid-template-columns:1fr/);
+});
   assert.match(read('js/welcome-panel.js'), /id: 'accounts'[^}]*color: '#8E96A3'/, 'el color de su botón de la barra lateral');
 });
 

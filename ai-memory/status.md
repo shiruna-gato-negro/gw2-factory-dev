@@ -1,15 +1,16 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-122 paso 1/3 (plan) — cabeceras 5 indicadores a 1 columna en ≤480px
+Tarea actual: [B] BL-122 paso 2/3 (implementación) — cabeceras 5 indicadores a 1 columna en ≤480px
 Motivo: Carril [B] toca por alternancia estricta v9; BL-122 en READY tras exploración.
-Etapa actual: Product → Architecture (plan)
+Etapa actual: Development
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-02 17:01Z
-Próxima acción: Commit plan BL-122 paso 1/3; siguiente ciclo [B] BL-122 paso 2/3 (implementación).
+Última actualización: 2026-12-02 19:25Z
+Próxima acción: Commit BL-122 paso 2/3; siguiente ciclo [B] BL-122 paso 3/3 (review + cierre).
 
 Archivos:
-- ai-memory/backlog.md
+- js/acc-view.js, js/ach-view.js, js/act-view.js, js/bld-view.js, js/home-view.js, js/inv-view.js, js/raids-view.js, js/wv-view.js, js/wv-objectives-dashboard.js, js/wv-purchases-view.js
+- tests/acc-view.test.cjs, tests/ach-view.test.cjs, tests/act-view.test.cjs, tests/bld-view.test.cjs, tests/home-view.test.cjs, tests/inv-view.test.cjs, tests/raids-view.test.cjs, tests/wv-view.test.cjs, tests/wv-objectives-dashboard.test.cjs, tests/wv-purchases-view.test.cjs
 - ai-memory/status.md
 
 ## Esperando a Pablo

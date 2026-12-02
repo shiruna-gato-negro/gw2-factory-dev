@@ -257,4 +257,8 @@ test('reglas: escapa nombres; sin endpoints nuevos; la única lectura cruda es l
 test('BL-069: cabeceras de 5 indicadores colapsan a 2 cols en el celular', () => {
   assert.match(P.CSS, /@media \(max-width:720px\)\{\.wvd-stats\{grid-template-columns:1fr 1fr/);
 });
+
+test('BL-122: cabeceras de 5 indicadores apilan a 1 columna en ≤480px', () => {
+  assert.match(P.CSS, /@media \(max-width:480px\)\{\.wvd-stats\{grid-template-columns:1fr/);
+});
 });

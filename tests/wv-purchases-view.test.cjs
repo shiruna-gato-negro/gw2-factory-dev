@@ -201,6 +201,10 @@ test('reglas: solo pinta (sin almacenamiento, red ni globales viejos), tokens de
 test('BL-069: cabeceras de 5 indicadores colapsan a 2 cols en el celular', () => {
   assert.match(V.CSS, /@media \(max-width:720px\)\{\.wvp-stats\{grid-template-columns:1fr 1fr/);
 });
+
+test('BL-122: cabeceras de 5 indicadores apilan a 1 columna en ≤480px', () => {
+  assert.match(V.CSS, /@media \(max-width:480px\)\{\.wvp-stats\{grid-template-columns:1fr/);
+});
   assert.match(V.CSS, /\.wvp-acc\{position:sticky;left:0/);
   assert.match(V.CSS, /\.wvp-step button\{width:36px;height:36px\}/, 'botones de 36 px en el celular');
 });

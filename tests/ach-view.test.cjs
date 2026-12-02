@@ -461,3 +461,7 @@ test('juntos: sin API Key la cabecera y la grilla lo dicen, sin números', async
 test('BL-069: cabeceras de 5 indicadores colapsan a 2 cols en el celular', () => {
   assert.match(SRC, /@media \(max-width:720px\)\{\.achx-stats\{grid-template-columns:1fr 1fr/);
 });
+
+test('BL-122: cabeceras de 5 indicadores apilan a 1 columna en ≤480px', () => {
+  assert.match(SRC, /@media \(max-width:480px\)\{\.achx-stats\{grid-template-columns:1fr/);
+});

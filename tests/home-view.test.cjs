@@ -224,6 +224,10 @@ test('BL-069: cabeceras de 5 indicadores colapsan a 2 cols en el celular', () =>
   assert.match(P.CSS, /@media \(max-width:720px\)\{\.hs-stats\{grid-template-columns:1fr 1fr/);
 });
 
+test('BL-122: cabeceras de 5 indicadores apilan a 1 columna en ≤480px', () => {
+  assert.match(P.CSS, /@media \(max-width:480px\)\{\.hs-stats\{grid-template-columns:1fr/);
+});
+
 test('en los 19 themes cada texto de la Heredad llega a 4.5:1 sobre las superficies donde se pinta', () => {
   const TD = path.join(ROOT, 'css', 'themes');
   const themes = fs.readdirSync(TD).filter((f) => f.endsWith('.css'));
