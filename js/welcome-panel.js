@@ -478,8 +478,9 @@
   }
 
   function vaultHTML(m) {
-    function row(ok, text, act, label) {
-      return '<li class="' + (ok ? 'is-ok' : 'is-warn') + '"><i class="wl-ic" aria-hidden="true">' + (ok ? '✓' : '!') + '</i>' +
+    function row(ok, text, act, label, title) {
+      var titleAttr = title ? ' title="' + esc(title) + '"' : '';
+      return '<li class="' + (ok ? 'is-ok' : 'is-warn') + '"' + titleAttr + '><i class="wl-ic" aria-hidden="true">' + (ok ? '✓' : '!') + '</i>' +
         '<span>' + text + '</span>' + (act ? '<button type="button" class="wl-btn wl-btn--sm" data-act="' + act + '">' + label + '</button>' : '');
     }
     var bad = m.keys.filter(function (k) { return k.status === 'missing'; });
@@ -500,13 +501,22 @@
         '</ul>' + (bad.length ? 'Creá una Key nueva con los 7 permisos en <a href="' + LINKS.anet + '" target="_blank" rel="noopener">account.arena.net ↗</a> y reemplazala en «Revisar Keys». ' : '') +
         (unk.length ? 'Para anotar los permisos, volvé a guardar la Key en «Revisar Keys»: la reviso al guardarla.' : '') + '</details>';
     }
+    // Textos explicativos (tooltip) para cada fila de "Tu Bóveda" — BL-120
+    var keysTitle = (bad.length || unk.length
+      ? okKeys + (okKeys === 1 ? ' de ' + m.keyCount + ' Key con los 7 permisos' : ' de ' + m.keyCount + ' Keys con los 7 permisos')
+      : m.keyCount + (m.keyCount === 1 ? ' Key con los 7 permisos' : ' Keys con los 7 permisos'));
+    var backupTitle = m.backup.status === 'ok'
+      ? 'Copia registrada ' + (m.backup.when === 'hoy' ? 'hoy' : esc(m.backup.when))
+      : 'Sin copia de seguridad registrada';
+    var themeTitle = 'Theme: ' + esc(m.theme.name) + (m.theme.count ? ' (' + m.theme.count + ' disponibles)' : '');
+
     var items = [
-      row(!bad.length && !unk.length, keysText, 'manage-keys', 'Revisar Keys') + detail + '</li>',
-      row(true, 'Cuenta activa: <b>' + esc(m.activeLabel) + '</b> · <small>la elegís arriba, en el selector de cuenta</small>', '', '') + '</li>',
+      row(!bad.length && !unk.length, keysText, 'manage-keys', 'Revisar Keys', keysTitle) + detail + '</li>',
+      row(true, 'Cuenta activa: <b>' + esc(m.activeLabel) + '</b> · <small>la elegís arriba, en el selector de cuenta</small>', '', '', 'Cuenta activa seleccionada en el topbar') + '</li>',
       row(m.backup.status === 'ok', 'Copia de seguridad · <small>' + (m.backup.status === 'never'
         ? 'todavía no registré ninguna en este navegador'
-        : 'la última fue ' + esc(m.backup.when)) + '</small>', 'backup', 'Guardar copia') + '</li>',
-      row(true, 'Theme <b>' + esc(m.theme.name) + '</b>' + (m.theme.count ? ' · <small>' + m.theme.count + ' disponibles</small>' : ''), 'theme', 'Cambiar') + '</li>'
+        : 'la última fue ' + esc(m.backup.when)) + '</small>', 'backup', 'Guardar copia', backupTitle) + '</li>',
+      row(true, 'Theme <b>' + esc(m.theme.name) + '</b>' + (m.theme.count ? ' · <small>' + m.theme.count + ' disponibles</small>' : ''), 'theme', 'Cambiar', themeTitle) + '</li>'
     ];
     var done = (bad.length || unk.length ? 0 : 1) + 1 + (m.backup.status === 'ok' ? 1 : 0) + 1;
     return '<section class="wl-card" aria-label="Tu Bóveda">' +

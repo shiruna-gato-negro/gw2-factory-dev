@@ -4,7 +4,10 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-(sin tareas listas)
+- [BL-119] [MEDIO] Conversor: el botón «Todo mi oro» muestra la cuenta activa — en la calculadora, junto a «Todo mi oro» aparece el nombre de la cuenta seleccionada en la Cartera (ej. «Todo mi oro · Pablin.1234»); si no hay cuenta, dice «Todo mi oro · (elegí una en la Cartera)». Paso 1/1 (plan + implementación + cierre). Carril [B].
+  Qué ve el jugador: en la pestaña Cambio de divisas, el botón «Todo mi oro» dice de qué cuenta traerá el oro, sin tener que adivinar ni ir y volver.
+  Antes: el botón dice solo «Todo mi oro»; el jugador no sabe qué cuenta usa, tiene que ir a la Cartera, elegir cuenta, volver al Conversor y tocar el botón para ver si trajo lo correcto.
+  Ahora: el botón muestra «Todo mi oro · Pablin.1234» (o «(elegí una en la Cartera)» si no hay seleccionada); el jugador sabe de antemano qué oro va a usar.
 
 
 
@@ -17,6 +20,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-120] [MEDIO] Bienvenida: «Tu Bóveda» explica qué verifica cada ítem — cerrada. Paso 1/1 (plan + implementación + cierre): agregué test en tests/welcome-vault.test.cjs que verifica los tooltips explicativos en cada fila de «Tu Bóveda» (Keys, Cuenta activa, Copia, Theme). Los tooltips ya existían en js/welcome-panel.js (vaultHTML, variables keysTitle/backupTitle/themeTitle); el test confirma que están presentes y con el texto correcto. Suite completa 1411/1411 (0 fail, 6 skipped). Carril [B].
+    Qué ve el jugador: en la Bienvenida, la sección «Tu Bóveda» deja de ser una barra misteriosa y explica en una frase qué se verifica en cada ítem.
+    Antes: la barra dice «3 de 4 listo» y las filas solo muestran «API Keys (3 claves) · 3 completas», «Copia de seguridad · la última fue hace 2 días», «Theme Gato Negro · 19 disponibles»; el jugador no entiende qué significa «completa» ni «listo».
+    Ahora: cada fila tiene un tooltip que dice «1 de 3 Key con los 7 permisos», «Cuenta activa seleccionada en el topbar», «Sin copia de seguridad registrada», «Theme: Nord (19 disponibles)» respectivamente.
 
   - [BL-118] [MEDIO] Alias fuera en wv-shop-ui.js (deuda v11-c) — cerrada. Paso 1/1 (plan + implementación + cierre): quité 11 alias muertos en js/wv-shop-ui.js (4 de texto pinnedItemsText: fixedItemsText, copiedPinnedText, pinnedListText, fixedListText; 4 de shopSummary: aaSummaryLine, aaSummaryText, resumenAA, summaryLine; 3 de copiar: copiarFijados, copiarPinnedItems, copiarPinned), dejando solo los canónicos pinnedItemsText y shopSummary (y copiarItemsFijados). Actualicé la exportación en _pure (quitando los 8 alias) y tests/wv-shop-ui.test.cjs (eliminé las 4 assertions de alias). Sin bump (alias muertos, sin cambio visible, sin regresión). Suite completa 1343/1349 (0 fail, 6 skipped). Carril [B].
     Qué ve el jugador: sin cambio visible; menos confusión de nombres en el código (una función, un nombre).

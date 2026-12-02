@@ -171,3 +171,76 @@ test('la vista usa las variables del theme y respeta el foco y el movimiento red
   assert.match(css, /prefers-reduced-motion/);
   assert.doesNotMatch(css, /!important/);
 });
+
+// BL-119: el botón «Todo mi oro» muestra la cuenta activa
+function loadCM(doc) {
+  const win = {};
+  new Function('window', 'document', SRC.replace(/typeof window !== 'undefined' \? window : this/, 'window'))(win, doc);
+  return win.ConverterModal;
+}
+
+function mkDoc(selValue, selText) {
+  const sel = {
+    value: selValue || '',
+    selectedIndex: 0,
+    options: [{ textContent: selText || '(elegí una en la Cartera)', value: selValue || '' }],
+    dispatchEvent() {}
+  };
+  if (selValue) sel.options[0].value = selValue;
+  return {
+    readyState: 'loading',
+    addEventListener() {},
+    getElementById: (id) => id === 'keySelectGlobal' ? sel : null,
+    querySelector: () => null,
+    createElement: () => ({ setAttribute() {}, appendChild() {}, style: {} }),
+    head: { appendChild() {} },
+    documentElement: { appendChild() {} },
+    body: { appendChild() {} }
+  };
+}
+
+test('BL-119: getSelectedAccountLabel devuelve la etiqueta de la cuenta o el texto por defecto', () => {
+  // sin selector -> texto por defecto
+  const CM1 = loadCM({ readyState: 'loading', addEventListener() {}, getElementById: () => null, querySelector: () => null, createElement: () => ({ setAttribute() {}, appendChild() {}, style: {} }), head: { appendChild() {} }, documentElement: { appendChild() {} }, body: { appendChild() {} } });
+  assert.equal(CM1._pure.getSelectedAccountLabel(), '(elegí una en la Cartera)');
+  // selector sin valor -> texto por defecto
+  const CM2 = loadCM(mkDoc('', 'Pablin.1234'));
+  assert.equal(CM2._pure.getSelectedAccountLabel(), '(elegí una en la Cartera)');
+  // selector con valor -> usa el textContent de la opción
+  const CM3 = loadCM(mkDoc('KEY-ABC', 'Pablin.1234'));
+  assert.equal(CM3._pure.getSelectedAccountLabel(), 'Pablin.1234');
+  // selector con valor pero sin textContent -> texto por defecto
+  const CM4 = loadCM(mkDoc('KEY-ABC', ''));
+  assert.equal(CM4._pure.getSelectedAccountLabel(), '(elegí una en la Cartera)');
+});
+
+test('BL-119: updateAllGoldButton actualiza el texto del botón data-gold="all"', () => {
+  let btnText = '';
+  const btn = { set textContent(v) { btnText = v; }, get textContent() { return btnText; } };
+  const doc = mkDoc('KEY-1', 'Pablin.1234');
+  doc.querySelector = (s) => s === '[data-gold="all"]' ? btn : null;
+  const CM = loadCM(doc);
+  CM._pure.updateAllGoldButton();
+  assert.equal(btnText, 'Todo mi oro · Pablin.1234');
+});
+
+test('BL-119: el botón «Todo mi oro» en viewHTML usa q con data-gold y "all"', () => {
+  const viewStart = SRC.indexOf('function viewHTML(');
+  const viewEnd = SRC.indexOf('// Un temporizador por campo');
+  const view = SRC.slice(viewStart, viewEnd);
+  assert.match(view, /q\('data-gold'/);
+  assert.match(view, /\['all',\s*'Todo mi oro'\]/);
+});
+
+test('BL-119: mount llama a updateAllGoldButton (código presente)', () => {
+  const mountFn = SRC.slice(SRC.indexOf('function mount('), SRC.indexOf('function ensureModal('));
+  assert.match(mountFn, /updateAllGoldButton\(\)/);
+});
+
+test('BL-119: initOnce escucha gn:tokenchange y change en keySelectGlobal y actualiza el botón', () => {
+  const initFn = SRC.slice(SRC.indexOf('function initOnce('), SRC.indexOf('root.ConverterModal'));
+  assert.match(initFn, /gn:tokenchange/);
+  assert.match(initFn, /updateAllGoldButton\(\)/);
+  assert.match(initFn, /keySelectGlobal/);
+  assert.match(initFn, /addEventListener\('change'/);
+});

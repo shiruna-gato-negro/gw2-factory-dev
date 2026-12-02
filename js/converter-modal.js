@@ -323,12 +323,27 @@
     }
   }
 
+  /** Obtiene la etiqueta visible de la cuenta seleccionada en keySelectGlobal. */
+  function getSelectedAccountLabel() {
+    var sel = byId('keySelectGlobal');
+    if (!sel || !sel.value) return '(elegí una en la Cartera)';
+    var opt = sel.options[sel.selectedIndex];
+    return opt && opt.textContent ? opt.textContent.trim() : '(elegí una en la Cartera)';
+  }
+
+  /** Actualiza el texto del botón «Todo mi oro» con la cuenta activa. */
+  function updateAllGoldButton() {
+    var btn = document.querySelector('[data-gold="all"]');
+    if (btn) btn.textContent = 'Todo mi oro · ' + getSelectedAccountLabel();
+  }
+
   /** «Todo mi oro»: el oro de la cuenta elegida. */
   async function fillAllGold() {
     var input = byId('cvGold');
     var token = getSelectedTokenForCommerce();
     if (!input || !token || !root.GW2Api || typeof root.GW2Api.getAccountWallet !== 'function') {
       setConvState('Elegí una cuenta para usar tu oro.', 'error');
+      updateAllGoldButton();
       return;
     }
     try {
@@ -340,6 +355,7 @@
       console.warn(LOG, 'oro de la cuenta', e);
       setConvState('No se pudo leer el oro de la cuenta.', 'error');
     }
+    updateAllGoldButton();
   }
 
   // =======================================================================
@@ -840,6 +856,7 @@
     }
     updateRef400(false);
     refreshTradingPost(false);
+    updateAllGoldButton();
     return view;
   }
 
@@ -967,7 +984,16 @@
       var st = state.transacciones;
       st.buys = []; st.sells = []; st.delivery = []; st.lastUpdate = 0;
       st.buysStatus = 'unknown'; st.sellsStatus = 'unknown'; st.deliveryStatus = 'unknown';
-      if (byId('cxRoot')) refreshTradingPost(false);
+      if (byId('cxRoot')) {
+        refreshTradingPost(false);
+        updateAllGoldButton();
+      }
+    });
+    // También actualizar cuando cambie el selector directamente
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'keySelectGlobal' && byId('cxRoot')) {
+        updateAllGoldButton();
+      }
     });
     console.info(LOG, 'ready v' + VERSION);
   }
@@ -983,7 +1009,8 @@
     _pure: {
       splitCopper: splitCopper, coinHTML: coinHTML, relTime: relTime, scoreFromPrice400: scoreFromPrice400,
       labelForScore: labelForScore, classForScore: classForScore, adviceFor: adviceFor,
-      getFilteredOfertas: getFilteredOfertas, getFilteredTransacciones: getFilteredTransacciones, countOrders: countOrders
+      getFilteredOfertas: getFilteredOfertas, getFilteredTransacciones: getFilteredTransacciones, countOrders: countOrders,
+      getSelectedAccountLabel: getSelectedAccountLabel, updateAllGoldButton: updateAllGoldButton
     }
   };
 

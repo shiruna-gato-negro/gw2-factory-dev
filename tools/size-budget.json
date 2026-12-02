@@ -51,20 +51,22 @@
       "techo": 52505
     },
     "js/welcome-panel.js": {
-      "base": 52497,
-      "techo": 52497,
-      "nota": "BL-050: contador de builds con notas en castellano en la tarjeta de Builds (X de Y con notas en castellano) leyendo notes.json. Techo actualizado al nuevo tamaño (regla v6: no achicar código visible)."
+      "base": 53317,
+      "techo": 53317,
+      "nota": "BL-120: tooltips explicativos en cada fila de Tu Bóveda (Keys, Cuenta activa, Copia, Theme). Techo actualizado al nuevo tamaño (regla v6: no achicar código visible)."
     },
     "index.html": {
       "base": 49558,
       "techo": 49558,
       "nota": "BL-105 paso 4/5: panel raidsMulticuentaPanel en index.html para la ruta #/account/raids/multicuenta. Pasa los 48 KB; congelado (regla v6: no achicar código visible)."
+    },
+    "js/converter-modal.js": {
+      "base": 49693,
+      "techo": 49693,
+      "nota": "BL-119: botón «Todo mi oro» muestra la cuenta activa (getSelectedAccountLabel, updateAllGoldButton, wiring gn:tokenchange/change). Techo actualizado al nuevo tamaño (regla v6: no achicar código visible)."
     }
   },
   "advertencia": {
-    "js/converter-modal.js": {
-      "nota": "Cartera (BL-056); se achicó de 68 KB a 48 KB en CAR-2A."
-    },
     "css/theme-polish.css": {
       "nota": "Capa visual común; se achica en el marco común (BL-064, paso 8)."
     },

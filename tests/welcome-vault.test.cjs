@@ -126,6 +126,26 @@ test('Tu Bóveda: N de 4 listo, cada pendiente con su acción y el detalle de la
   assert.doesNotMatch(ok, /Falta permiso|wl-keys/);
 });
 
+test('Tu Bóveda (BL-120): cada fila tiene tooltip explicativo que dice qué significa "listo"', () => {
+  const keys = [key('Main', 'A', ALL), key('<Alt>', 'B', ALL.filter((x) => x !== 'inventories' && x !== 'characters')), key('Mula', 'C')];
+  const m = P.buildModel({ keys, selected: 'B', vault: vault({ backupAt: NOW - 19 * D }), theme: { id: 'nord', name: 'Nord', count: 19 }, now: NOW });
+  const html = P.headHTML(m) + P.bodyHTML(m, []);
+  // Fila 1: Keys — tooltip con "1 de 3 Key con los 7 permisos" (singular Key según implementación)
+  assert.match(html, /<li class="is-warn"[^>]*title="[^"]*Key con los 7 permisos[^"]*"/);
+  // Fila 2: Cuenta activa — tooltip
+  assert.match(html, /<li class="is-ok"[^>]*title="Cuenta activa seleccionada en el topbar"/);
+  // Fila 3: Copia de seguridad — tooltip con "Sin copia de seguridad registrada"
+  assert.match(html, /<li class="is-warn"[^>]*title="Sin copia de seguridad registrada"/);
+  // Fila 4: Theme — tooltip con "Theme: Nord (19 disponibles)"
+  assert.match(html, /<li class="is-ok"[^>]*title="Theme: Nord \(19 disponibles\)"/);
+  // Caso todo ok: 4 de 4 listo (theme por defecto Gato Negro sin count, backup "hace 1 h")
+  const todo = P.buildModel({ keys: [key('Main', 'A', ALL)], vault: vault({ backupAt: NOW - H }), now: NOW });
+  const okHtml = P.headHTML(todo) + P.bodyHTML(todo, []);
+  assert.match(okHtml, /<li class="is-ok"[^>]*title="1 Key con los 7 permisos"/);
+  assert.match(okHtml, /<li class="is-ok"[^>]*title="Copia registrada hace 1 h"/);
+  assert.match(okHtml, /<li class="is-ok"[^>]*title="Theme: Gato Negro"/);
+});
+
 test('flujo de orientación: primero lo que se rompe, después lo que protege, después por dónde seguir', () => {
   const keys = [key('Main', 'A', ALL), key('Alt', 'B', ['account']), key('Mula', 'C')];
   const o = P.orientation(P.buildModel({ keys, vault: vault({ last: { id: 'cards', at: NOW - H } }), now: NOW }));
