@@ -1,16 +1,14 @@
 # Estado de Shiruna
 
-Estado: EN_CURSO
-Tarea actual: [B] BL-122 paso 3/3 (review + cierre) — cabeceras 5 indicadores a 1 columna en ≤480px
-Motivo: Carril [B] toca por alternancia estricta v9; BL-122 paso 2/3 completado (commit 95c577a9).
-Etapa actual: Review
+Estado: EN ESPERA
+Tarea actual: (ninguna — BL-122 cerrada)
+Motivo: Carril [B] completado (BL-122 paso 3/3 review + cierre). Ciclo [N] verificación: suite verde, prototipos listos para piloto, sin exploración por v11 (2 prototipos activos).
+Etapa actual: Cerrado
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-02 21:30Z
-Próxima acción: Commit BL-122 paso 3/3 review + cierre; siguiente ciclo [N] exploración (alternancia v9).
+Última actualización: 2026-12-02 22:31Z
+Próxima acción: [B] BL-123 paso 1/3 (plan) — carril [B], READY tiene 3 tareas MEDIO nuevas de exploración.
 
 Archivos:
-- js/acc-view.js, js/ach-view.js, js/act-view.js, js/bld-view.js, js/home-view.js, js/inv-view.js, js/raids-view.js, js/wv-view.js, js/wv-objectives-dashboard.js, js/wv-purchases-view.js
-- tests/acc-view.test.cjs, tests/ach-view.test.cjs, tests/act-view.test.cjs, tests/bld-view.test.cjs, tests/home-view.test.cjs, tests/inv-view.test.cjs, tests/raids-view.test.cjs, tests/wv-view.test.cjs, tests/wv-objectives-dashboard.test.cjs, tests/wv-purchases-view.test.cjs
 - ai-memory/status.md
 
 ## Esperando a Pablo
@@ -24,9 +22,11 @@ Archivos:
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
+- [B] Exploración B cerrada (este ciclo): 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-123 Bienvenida → Keys: guiar corrección de permisos; BL-124 Conversor: conversión inversa como referencia; BL-125 Metas → Agenda: vista compacta en ≤480px). Sin cambios de código. Suite 1421/1421 (0 fail, 6 skipped). Carril [B] cerrado; próximo ciclo [B] BL-123 paso 1/3 (plan). — 2026-12-02 22:31Z
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] Exploración B (este ciclo): 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-123 Bienvenida → Keys: guiar corrección de permisos; BL-124 Conversor: conversión inversa como referencia; BL-125 Metas → Agenda: vista compacta en ≤480px). Sin cambios de código. Suite 1421/1421 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-123 paso 1/3 (plan). - 2026-12-02 22:31Z
 - [B] BL-122 paso 3/3 (review + cierre): review riesgo BAJO (solo CSS en 10 módulos, grid 5→1 col en ≤480px, sin lógica). Verificación 360px/480px: cabeceras con 5 indicadores se leen apiladas en una columna, sin wrap ni fila impar. Suite completa 1421/1421 (0 fail, 6 skipped). Commit `BL-122 paso 3/3 — review + cierre — tests 1421/1421`. Carril [B]. Próximo: [N] exploración (alternancia v9). - 2026-12-02 21:30Z
 - [B] BL-122 paso 2/3 (implementación): breakpoint @media (max-width:480px) en .*-stats de 10 módulos (acc-view, ach-view, act-view, bld-view, home-view, inv-view, raids-view, wv-view, wv-objectives-dashboard, wv-purchases-view) para apilar 5 indicadores a 1 columna; tests BL-122 en 10 test files. Suite 1421/1421 (0 fail, 6 skipped). Commit `95c577a9 [B] BL-122 paso 2/3 — implementación breakpoint 480px en 10 módulos — tests 1421/1421`. Carril [B]. Próximo: [B] BL-122 paso 3/3 review + cierre. - 2026-12-02 19:45Z
 - [B] Exploración B cerrada: 1 hallazgo → 1 tarea MEDIO nueva en READY (BL-122 Cabeceras 5 indicadores: apilar a 1 columna en ≤480px). Sin cambios de código. Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-122 paso 1/N (plan). - 2026-12-02 19:15Z
