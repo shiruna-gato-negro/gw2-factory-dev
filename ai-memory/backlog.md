@@ -4,7 +4,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-
+- [BL-121] [MEDIO] Móvil: toasts no se superponen a la barra de navegación inferior — ajustar posición de `#toasts.gn-ui` (bottom y z-index) para que quede encima de la barra del sidebar, considerando `safe-area-inset-bottom`. Afecta a todos los módulos.
+  Qué ve el jugador: en el celular, los avisos (toasts) se leen completos y no tapan ni son tapados por la barra de navegación (Inicio, Cartera, Metas, Armería, Más).
+  Antes: el toast aparece a 12px del fondo del viewport; la barra fija del sidebar ocupa ~68px desde el fondo. El toast (z-index 10003) se dibuja sobre la barra (z-index 900), tapando botones de navegación y siendo tapado visualmente. El jugador no lee el aviso completo ni puede tocar la navegación sin cerrar el toast.
+  Ahora: el toast se posiciona arriba de la barra (bottom = altura de la barra + safe-area + 12px), con z-index que garantiza visibilidad sin conflicto. El aviso se lee entero y la navegación queda usable.
+  Plan (3 pasos):
+  1. Diagnóstico: medir altura real de `#sbrTabs` en móvil (padding + min-height + safe-area) y verificar z-index stacking context; escribir valores exactos en backlog.
+  2. Fix: en `js/gn-ui.js`, cambiar `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(68px + 12px + env(safe-area-inset-bottom,0px))` (o variable CSS compartida) y asegurar z-index > sidebar sheet (1001).
+  3. Test móvil + suite: verificar en 360px y 480px que toasts no solapan barra ni sheet; correr suite completa (1411 pass, 6 skipped).
+  — 2026-12-02
 
 ## CANCELLED
 

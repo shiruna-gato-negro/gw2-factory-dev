@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna)
-Motivo: BL-119 cerrada (Conversor: el botón «Todo mi oro» muestra la cuenta activa). Suite gw2-factory-dev 1411/1411 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Carril [B]. READY vacía. Próximo [B] exploración.
-Etapa actual: Cerrada
+Estado: EN_CURSO
+Tarea actual: [B] BL-121 paso 1/3 (plan) — Móvil: toasts no se superponen a la barra de navegación inferior
+Motivo: Exploración [B] cerró con 1 hallazgo MEDIO (toasts vs barra sidebar en móvil). READY tenía 0 tareas; v11 exige al menos 1 MEDIO por exploración.
+Etapa actual: Product → Architecture (plan)
 Inicio: 2026-12-02
-Última actualización: 2026-12-02 18:45Z
-Próxima acción: READY vacía. Carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación a Pablo ya publicada, no repetir). Próximo ciclo: [B] exploración B.
+Última actualización: 2026-12-02 17:35Z
+Próxima acción: Planificar en backlog.md los 3 pasos (diagnóstico CSS → fix position bottom/z-index → test móvil + suite). Commit `BL-121 paso 1/3 — plan — tests N/N`.
 
 Archivos:
 - ai-memory/backlog.md
