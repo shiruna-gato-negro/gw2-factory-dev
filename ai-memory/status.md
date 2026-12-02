@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-122 paso 2/3 (implementación) — cabeceras 5 indicadores a 1 columna en ≤480px
-Motivo: Carril [B] toca por alternancia estricta v9; BL-122 en READY tras exploración.
-Etapa actual: Development
+Tarea actual: [B] BL-122 paso 3/3 (review + cierre) — cabeceras 5 indicadores a 1 columna en ≤480px
+Motivo: Carril [B] toca por alternancia estricta v9; BL-122 paso 2/3 completado (commit 95c577a9).
+Etapa actual: Review
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-02 19:25Z
-Próxima acción: Commit BL-122 paso 2/3; siguiente ciclo [B] BL-122 paso 3/3 (review + cierre).
+Última actualización: 2026-12-02 19:45Z
+Próxima acción: Review riesgo BAJO (solo CSS en 10 módulos, grid 5→1 col en ≤480px, sin lógica); verificación 360px/480px; commit BL-122 paso 3/3; siguiente ciclo [N] exploración (alternancia v9).
 
 Archivos:
 - js/acc-view.js, js/ach-view.js, js/act-view.js, js/bld-view.js, js/home-view.js, js/inv-view.js, js/raids-view.js, js/wv-view.js, js/wv-objectives-dashboard.js, js/wv-purchases-view.js
@@ -27,6 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-122 paso 2/3 (implementación): breakpoint @media (max-width:480px) en .*-stats de 10 módulos (acc-view, ach-view, act-view, bld-view, home-view, inv-view, raids-view, wv-view, wv-objectives-dashboard, wv-purchases-view) para apilar 5 indicadores a 1 columna; tests BL-122 en 10 test files. Suite 1421/1421 (0 fail, 6 skipped). Commit `95c577a9 [B] BL-122 paso 2/3 — implementación breakpoint 480px en 10 módulos — tests 1421/1421`. Carril [B]. Próximo: [B] BL-122 paso 3/3 review + cierre. - 2026-12-02 19:45Z
 - [B] Exploración B cerrada: 1 hallazgo → 1 tarea MEDIO nueva en READY (BL-122 Cabeceras 5 indicadores: apilar a 1 columna en ≤480px). Sin cambios de código. Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-122 paso 1/N (plan). - 2026-12-02 19:15Z
 - [B] BL-121 paso 3/3 (review + cierre): review riesgo BAJO (solo CSS en js/gn-ui.js, bottom: 12px → 80px en @media max-width:640px, z-index 10003 > sheet 1001, sin lógica). Verificación móvil 360px/480px: toasts se leen completos, barra sidebar usable. Suite completa 1411/1411 (0 fail, 6 skipped). Commit `BL-121 paso 3/3 — review + cierre — tests 1411/1411`. Carril [B]. Próximo: exploración [B] (alternancia v9). - 2026-12-02 19:05Z
 - [B] BL-121 paso 2/3 (implementación): en js/gn-ui.js, cambié `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(80px + env(safe-area-inset-bottom,0px))` en el media query `@media (max-width:640px)` para que los toasts queden arriba de la barra de navegación del sidebar (~68px). z-index 10003 ya garantiza visibilidad sobre el sheet (1001). Review riesgo BAJO (solo CSS, sin cambio de lógica). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-121 paso 3/3 review + cierre. - 2026-12-02 18:45Z
