@@ -4,6 +4,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
+- [BL-122] [MEDIO] Cabeceras con 5 indicadores: apilar a 1 columna en móviles ≤480px para que se lean sin-wrap y sin fila impar — 2026-12-02
+  Qué ve el jugador: en el celular (360px), las cabeceras de Raids, Heredad, Inventario, Actividades, Builds, Cámara, Cuentas y Logros muestran sus 5 indicadores apilados en una sola columna, todos con ancho completo y sin fila final con un solo item.
+  Antes: en móviles ≤480px, la cuadrícula de 2 columnas fuerza 3 filas (2+2+1); el último indicador queda solo en su fila, los textos pueden hacer wrap y el espacio horizontal (~160px por columna) aprieta los valores.
+  Ahora: en ≤480px, la cuadrícula pasa a 1 columna (grid-template-columns: 1fr); los 5 indicadores se apilan verticalmente con ancho completo, sin fila impar ni wrap, y el jugador los lee de corrido sin zoom.
+
 ## CANCELLED
 
 - [BL-011] [MEDIO] Restaurar .github/workflows/github-metrics-to-ga4.yml — cancelada por orden v6: GA4 solo corre en producción; test ga-loader marcado «no aplica en este repo». — 2026-11-24

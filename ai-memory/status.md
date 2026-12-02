@@ -1,17 +1,16 @@
 # Estado de Shiruna
 
-Estado: EN_ESPERA
-Tarea actual: (ninguna)
-Motivo: BL-121 cerrada. READY vacío. Próximo ciclo: exploración [B] (carril B toca por alternancia estricta v9).
-Etapa actual: —
-Inicio: —
-Última actualización: 2026-12-02 19:05Z
-Próxima acción: Exploración [B] para encontrar al menos 1 tarea MEDIO que cambie un flujo real (v11). Si READY queda vacío, ciclo para deuda (backlog sin huecos, meta.js ≤ 65.046 B, alias fuera).
+Estado: EN_CURSO
+Tarea actual: Exploración [B] — hallada BL-122 (cabeceras 5 indicadores → 1 columna en ≤480px)
+Motivo: READY vacío tras BL-121; carril [B] toca por alternancia estricta v9.
+Etapa actual: Exploration
+Inicio: 2026-12-02 19:15Z
+Última actualización: 2026-12-02 19:15Z
+Próxima acción: Commit exploración [B] + BL-122 a READY; siguiente ciclo [B] BL-122 paso 1/N (plan).
 
 Archivos:
 - ai-memory/backlog.md
 - ai-memory/status.md
-- js/gn-ui.js
 
 ## Esperando a Pablo
 
@@ -27,6 +26,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] Exploración B cerrada: 1 hallazgo → 1 tarea MEDIO nueva en READY (BL-122 Cabeceras 5 indicadores: apilar a 1 columna en ≤480px). Sin cambios de código. Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-122 paso 1/N (plan). - 2026-12-02 19:15Z
 - [B] BL-121 paso 3/3 (review + cierre): review riesgo BAJO (solo CSS en js/gn-ui.js, bottom: 12px → 80px en @media max-width:640px, z-index 10003 > sheet 1001, sin lógica). Verificación móvil 360px/480px: toasts se leen completos, barra sidebar usable. Suite completa 1411/1411 (0 fail, 6 skipped). Commit `BL-121 paso 3/3 — review + cierre — tests 1411/1411`. Carril [B]. Próximo: exploración [B] (alternancia v9). - 2026-12-02 19:05Z
 - [B] BL-121 paso 2/3 (implementación): en js/gn-ui.js, cambié `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(80px + env(safe-area-inset-bottom,0px))` en el media query `@media (max-width:640px)` para que los toasts queden arriba de la barra de navegación del sidebar (~68px). z-index 10003 ya garantiza visibilidad sobre el sheet (1001). Review riesgo BAJO (solo CSS, sin cambio de lógica). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-121 paso 3/3 review + cierre. - 2026-12-02 18:45Z
 - [B] BL-119 paso 1/1 (plan + implementación + cierre): en js/converter-modal.js, getSelectedAccountLabel() lee la cuenta seleccionada en el selector global, updateAllGoldButton() actualiza el texto del botón data-gold="all" a «Todo mi oro · Pablin.1234» (o «Todo mi oro · (elegí una en la Cartera)» si no hay cuenta), y initOnce() escucha gn:tokenchange y change en keySelectGlobal para mantenerlo al día. Test BL-119 en tests/converter-view.test.cjs (5 tests). Review riesgo BAJO (aditivo, sin regresión). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] exploración. - 2026-12-02 18:45Z
