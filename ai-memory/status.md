@@ -1,18 +1,17 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-121 paso 1/3 (plan) — Móvil: toasts no se superponen a la barra de navegación inferior
+Tarea actual: [B] BL-121 paso 2/3 (implementación) — Móvil: toasts no se superponen a la barra de navegación inferior
 Motivo: Exploración [B] cerró con 1 hallazgo MEDIO (toasts vs barra sidebar en móvil). READY tenía 0 tareas; v11 exige al menos 1 MEDIO por exploración.
-Etapa actual: Product → Architecture (plan)
+Etapa actual: Development
 Inicio: 2026-12-02
-Última actualización: 2026-12-02 17:35Z
-Próxima acción: Planificar en backlog.md los 3 pasos (diagnóstico CSS → fix position bottom/z-index → test móvil + suite). Commit `BL-121 paso 1/3 — plan — tests N/N`.
+Última actualización: 2026-12-02 18:00Z
+Próxima acción: Paso 2/3 — en `js/gn-ui.js`, cambiar `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(68px + 12px + env(safe-area-inset-bottom,0px))` (o variable CSS compartida) y asegurar z-index > sidebar sheet (1001). Commit `BL-121 paso 2/3 — fix CSS position/z-index — tests 1411/1411`.
 
 Archivos:
 - ai-memory/backlog.md
 - ai-memory/status.md
-- js/converter-modal.js
-- tests/converter-view.test.cjs
+- js/gn-ui.js
 
 ## Esperando a Pablo
 
