@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: [B] BL-121 paso 2/3 (implementación) — Móvil: toasts no se superponen a la barra de navegación inferior
+Tarea actual: [B] BL-121 paso 3/3 (review + cierre) — Móvil: toasts no se superponen a la barra de navegación inferior
 Motivo: Exploración [B] cerró con 1 hallazgo MEDIO (toasts vs barra sidebar en móvil). READY tenía 0 tareas; v11 exige al menos 1 MEDIO por exploración.
-Etapa actual: Development
+Etapa actual: Review
 Inicio: 2026-12-02
-Última actualización: 2026-12-02 18:00Z
-Próxima acción: Paso 2/3 — en `js/gn-ui.js`, cambiar `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(68px + 12px + env(safe-area-inset-bottom,0px))` (o variable CSS compartida) y asegurar z-index > sidebar sheet (1001). Commit `BL-121 paso 2/3 — fix CSS position/z-index — tests 1411/1411`.
+Última actualización: 2026-12-02 18:45Z
+Próxima acción: Paso 3/3 — review de riesgos (clasificación CRÍTICO/ALTO/MEDIO/BAJO), verificar que no hay regresión visual en móvil (360px/480px), y cerrar BL-121. Commit `BL-121 paso 3/3 — review + cierre — tests 1411/1411`.
 
 Archivos:
 - ai-memory/backlog.md
@@ -27,6 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-121 paso 2/3 (implementación): en js/gn-ui.js, cambié `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(80px + env(safe-area-inset-bottom,0px))` en el media query `@media (max-width:640px)` para que los toasts queden arriba de la barra de navegación del sidebar (~68px). z-index 10003 ya garantiza visibilidad sobre el sheet (1001). Review riesgo BAJO (solo CSS, sin cambio de lógica). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-121 paso 3/3 review + cierre. - 2026-12-02 18:45Z
 - [B] BL-119 paso 1/1 (plan + implementación + cierre): en js/converter-modal.js, getSelectedAccountLabel() lee la cuenta seleccionada en el selector global, updateAllGoldButton() actualiza el texto del botón data-gold="all" a «Todo mi oro · Pablin.1234» (o «Todo mi oro · (elegí una en la Cartera)» si no hay cuenta), y initOnce() escucha gn:tokenchange y change en keySelectGlobal para mantenerlo al día. Test BL-119 en tests/converter-view.test.cjs (5 tests). Review riesgo BAJO (aditivo, sin regresión). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] exploración. - 2026-12-02 18:45Z
 - [B] BL-120 paso 1/1 (plan + implementación + cierre): test BL-120 en tests/welcome-vault.test.cjs verifica tooltips explicativos en cada fila de «Tu Bóveda» (Keys, Cuenta activa, Copia, Theme). Los tooltips ya existían en js/welcome-panel.js; el test confirma presencia y texto correcto. Review riesgo BAJO (solo test, sin cambio de código visible). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-119 paso 1/1. - 2026-12-02 16:30Z
 - [B] Exploración B cerrada (2026-12-01 23:03Z): 0 candidatas que pasen el filtro v11 (moldes cerrados; deuda v11-a/b/c completada: backlog sin huecos, meta.js 49.477 B ≤ 65.046, alias fuera en todos los módulos). Verificación: suite gw2-factory-dev 1343/1349 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Prototipos OP-003/OP-006 sanos y listos para piloto. Carril [B]. Próximo: exploración B nueva pasada o [N] si Pablo valida un prototipo. - 2026-12-01 23:03Z
