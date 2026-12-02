@@ -4,10 +4,13 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
+## IN_PROGRESS
+
 - [BL-122] [MEDIO] Cabeceras con 5 indicadores: apilar a 1 columna en móviles ≤480px para que se lean sin-wrap y sin fila impar — 2026-12-02
   Qué ve el jugador: en el celular (360px), las cabeceras de Raids, Heredad, Inventario, Actividades, Builds, Cámara, Cuentas y Logros muestran sus 5 indicadores apilados en una sola columna, todos con ancho completo y sin fila final con un solo item.
   Antes: en móviles ≤480px, la cuadrícula de 2 columnas fuerza 3 filas (2+2+1); el último indicador queda solo en su fila, los textos pueden hacer wrap y el espacio horizontal (~160px por columna) aprieta los valores.
   Ahora: en ≤480px, la cuadrícula pasa a 1 columna (grid-template-columns: 1fr); los 5 indicadores se apilan verticalmente con ancho completo, sin fila impar ni wrap, y el jugador los lee de corrido sin zoom.
+  Paso 1/3 (plan): agregar breakpoint @media (max-width:480px) en los 10 módulos (acc-view, ach-view, act-view, bld-view, home-view, inv-view, raids-view, wv-view, wv-objectives-dashboard, wv-purchases-view) para que .*-stats pase a grid-template-columns:1fr; agregar test BL-122 en cada test file verificando el breakpoint 480px; sin bump de versión (solo CSS). Paso 2/3 (implementación): tocar CSS inline de cada view.js. Paso 3/3 (review + cierre): verificar 360px/480px, suite completa 1411/1411.
 
 ## CANCELLED
 

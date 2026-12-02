@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN_CURSO
-Tarea actual: Exploración [B] — hallada BL-122 (cabeceras 5 indicadores → 1 columna en ≤480px)
-Motivo: READY vacío tras BL-121; carril [B] toca por alternancia estricta v9.
-Etapa actual: Exploration
-Inicio: 2026-12-02 19:15Z
-Última actualización: 2026-12-02 19:15Z
-Próxima acción: Commit exploración [B] + BL-122 a READY; siguiente ciclo [B] BL-122 paso 1/N (plan).
+Tarea actual: [B] BL-122 paso 1/3 (plan) — cabeceras 5 indicadores a 1 columna en ≤480px
+Motivo: Carril [B] toca por alternancia estricta v9; BL-122 en READY tras exploración.
+Etapa actual: Product → Architecture (plan)
+Inicio: 2026-12-02 17:01Z
+Última actualización: 2026-12-02 17:01Z
+Próxima acción: Commit plan BL-122 paso 1/3; siguiente ciclo [B] BL-122 paso 2/3 (implementación).
 
 Archivos:
 - ai-memory/backlog.md
