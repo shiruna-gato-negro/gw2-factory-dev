@@ -2,16 +2,17 @@
 
 Estado: EN_ESPERA
 Tarea actual: (ninguna)
-Motivo: BL-120 cerrada (Bienvenida: «Tu Bóveda» explica qué verifica cada ítem). Suite gw2-factory-dev 1411/1411 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Carril [B]. READY queda BL-119. Próximo [B] BL-119 paso 1/1.
+Motivo: BL-119 cerrada (Conversor: el botón «Todo mi oro» muestra la cuenta activa). Suite gw2-factory-dev 1411/1411 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Carril [B]. READY vacía. Próximo [B] exploración.
 Etapa actual: Cerrada
 Inicio: 2026-12-02
-Última actualización: 2026-12-02 16:30Z
-Próxima acción: READY tiene BL-119 (Conversor: el botón «Todo mi oro» muestra la cuenta activa). Carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación a Pablo ya publicada, no repetir). Próximo ciclo: [B] BL-119 paso 1/1 (plan + implementación + cierre).
+Última actualización: 2026-12-02 18:45Z
+Próxima acción: READY vacía. Carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación a Pablo ya publicada, no repetir). Próximo ciclo: [B] exploración B.
 
 Archivos:
 - ai-memory/backlog.md
 - ai-memory/status.md
-- tests/welcome-vault.test.cjs
+- js/converter-modal.js
+- tests/converter-view.test.cjs
 
 ## Esperando a Pablo
 
@@ -27,6 +28,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-119 paso 1/1 (plan + implementación + cierre): en js/converter-modal.js, getSelectedAccountLabel() lee la cuenta seleccionada en el selector global, updateAllGoldButton() actualiza el texto del botón data-gold="all" a «Todo mi oro · Pablin.1234» (o «Todo mi oro · (elegí una en la Cartera)» si no hay cuenta), y initOnce() escucha gn:tokenchange y change en keySelectGlobal para mantenerlo al día. Test BL-119 en tests/converter-view.test.cjs (5 tests). Review riesgo BAJO (aditivo, sin regresión). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] exploración. - 2026-12-02 18:45Z
 - [B] BL-120 paso 1/1 (plan + implementación + cierre): test BL-120 en tests/welcome-vault.test.cjs verifica tooltips explicativos en cada fila de «Tu Bóveda» (Keys, Cuenta activa, Copia, Theme). Los tooltips ya existían en js/welcome-panel.js; el test confirma presencia y texto correcto. Review riesgo BAJO (solo test, sin cambio de código visible). Suite 1411/1411 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-119 paso 1/1. - 2026-12-02 16:30Z
 - [B] Exploración B cerrada (2026-12-01 23:03Z): 0 candidatas que pasen el filtro v11 (moldes cerrados; deuda v11-a/b/c completada: backlog sin huecos, meta.js 49.477 B ≤ 65.046, alias fuera en todos los módulos). Verificación: suite gw2-factory-dev 1343/1349 (0 fail, 6 skipped); laboratorio 27/27 (0 fail). Prototipos OP-003/OP-006 sanos y listos para piloto. Carril [B]. Próximo: exploración B nueva pasada o [N] si Pablo valida un prototipo. - 2026-12-01 23:03Z
 - [B] BL-118 paso 1/1 (plan + implementación + cierre): alias fuera en wv-shop-ui.js (11 alias muertos eliminados: 4 de texto pinnedItemsText + 4 de shopSummary + 3 de copiar). Review riesgo BAJO (código muerto, sin cambio visible, sin regresión). Sin bump (alias muertos). Suite 1343/1349 (0 fail, 6 skipped). Deuda v11-c completada. Carril [B]. Próximo: exploración B (READY vacío) o [N] si se libera slot. - 2026-12-01 22:35Z
