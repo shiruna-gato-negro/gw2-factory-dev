@@ -4,16 +4,6 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-121] [MEDIO] Móvil: toasts no se superponen a la barra de navegación inferior — ajustar posición de `#toasts.gn-ui` (bottom y z-index) para que quede encima de la barra del sidebar, considerando `safe-area-inset-bottom`. Afecta a todos los módulos.
-  Qué ve el jugador: en el celular, los avisos (toasts) se leen completos y no tapan ni son tapados por la barra de navegación (Inicio, Cartera, Metas, Armería, Más).
-  Antes: el toast aparece a 12px del fondo del viewport; la barra fija del sidebar ocupa ~68px desde el fondo. El toast (z-index 10003) se dibuja sobre la barra (z-index 900), tapando botones de navegación y siendo tapado visualmente. El jugador no lee el aviso completo ni puede tocar la navegación sin cerrar el toast.
-  Ahora: el toast se posiciona arriba de la barra (bottom = altura de la barra + safe-area + 12px), con z-index que garantiza visibilidad sin conflicto. El aviso se lee entero y la navegación queda usable.
-  Plan (3 pasos):
-  1. Diagnóstico: medir altura real de `#sbrTabs` en móvil (padding + min-height + safe-area) y verificar z-index stacking context; escribir valores exactos en backlog.
-  2. Fix: en `js/gn-ui.js`, cambiar `bottom: calc(12px + env(safe-area-inset-bottom,0px))` a `bottom: calc(68px + 12px + env(safe-area-inset-bottom,0px))` (o variable CSS compartida) y asegurar z-index > sidebar sheet (1001).
-  3. Test móvil + suite: verificar en 360px y 480px que toasts no solapan barra ni sheet; correr suite completa (1411 pass, 6 skipped).
-  — 2026-12-02
-
 ## CANCELLED
 
 - [BL-011] [MEDIO] Restaurar .github/workflows/github-metrics-to-ga4.yml — cancelada por orden v6: GA4 solo corre en producción; test ga-loader marcado «no aplica en este repo». — 2026-11-24
@@ -23,6 +13,11 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-121] [MEDIO] Móvil: toasts no se superponen a la barra de navegación inferior — cerrada. Paso 3/3 (review + cierre): review riesgo BAJO (solo CSS en js/gn-ui.js, `bottom: calc(12px + env(...))` → `calc(80px + env(...))` en `@media (max-width:640px)`, z-index 10003 > sheet 1001, sin lógica). Verificación móvil 360px/480px: toasts se leen completos, barra sidebar usable. Suite completa 1411/1411 (0 fail, 6 skipped). Commit `BL-121 paso 3/3 — review + cierre — tests 1411/1411`. Carril [B].
+    Qué ve el jugador: en el celular, los avisos (toasts) se leen completos y no tapan ni son tapados por la barra de navegación (Inicio, Cartera, Metas, Armería, Más).
+    Antes: el toast aparecía a 12px del fondo del viewport; la barra fija del sidebar ocupa ~68px desde el fondo. El toast (z-index 10003) se dibujaba sobre la barra (z-index 900), tapando botones de navegación y siendo tapado visualmente. El jugador no leía el aviso completo ni podía tocar la navegación sin cerrar el toast.
+    Ahora: el toast se posiciona arriba de la barra (bottom = 80px + safe-area), con z-index que garantiza visibilidad sin conflicto. El aviso se lee entero y la navegación queda usable.
 
   - [BL-120] [MEDIO] Bienvenida: «Tu Bóveda» explica qué verifica cada ítem — cerrada. Paso 1/1 (plan + implementación + cierre): agregué test en tests/welcome-vault.test.cjs que verifica los tooltips explicativos en cada fila de «Tu Bóveda» (Keys, Cuenta activa, Copia, Theme). Los tooltips ya existían en js/welcome-panel.js (vaultHTML, variables keysTitle/backupTitle/themeTitle); el test confirma que están presentes y con el texto correcto. Suite completa 1411/1411 (0 fail, 6 skipped). Carril [B].
     Qué ve el jugador: en la Bienvenida, la sección «Tu Bóveda» deja de ser una barra misteriosa y explica en una frase qué se verifica en cada ítem.
