@@ -4,12 +4,15 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-123] [MEDIO] Bienvenida → Keys: guiar la corrección de permisos faltantes — en el modal de Keys, cada Key muestra sus permisos (✓/✗) y módulos afectados; botón «Crear Key con todos los permisos» abre account.arena.net con los 7 permisos marcados; al guardar la Key nueva, se ofrece reemplazar la vieja — 2026-12-02
-  Qué ve el jugador: cuando una Key tiene permisos incompletos, la Bienvenida muestra «Revisar Keys»; al abrir el modal, ve qué permisos le faltan a cada Key, qué módulos quedan sin datos, y tiene un botón que lo lleva a crear una Key nueva con los 7 permisos ya marcados; al volver y guardar, se le ofrece reemplazar la vieja.
-  Antes: el jugador ve la pastilla de aviso, abre «Revisar Keys», ve una lista de Keys con botones «Usar/Copiar/Renombrar/Eliminar», no sabe cuál tiene el problema ni qué permisos faltan ni qué módulos se ven afectados.
-  Ahora: en el modal de Keys, cada Key muestra sus 7 permisos con ✓/✗ y la lista de módulos que quedan sin datos por cada permiso faltante; botón «Crear Key con todos los permisos» abre account.arena.net con los 7 permisos pre-marcados; tras guardar la Key nueva, un toast pregunta «¿Reemplazar la Key anterior?» y lo hace en un clic.
-
 - [BL-124] [MEDIO] Conversor: mostrar la conversión inversa como referencia — bajo cada resultado (oro→gemas o gemas→oro) aparece una línea «Venta inversa: X → Y (spread Z%)» calculada al vuelo con la cotización actual — 2026-12-02
+  Qué ve el jugador: al calcular cuántas gemas le dan por su oro (o cuánto oro cuestan sus gemas), ve de inmediato cuánto recuperaría si hiciera la operación inversa, y el spread porcentual, para decidir si le conviene convertir ahora.
+  Antes: el jugador ingresa oro, ve gemas; para saber la vuelta, tiene que copiar el resultado, cambiar de campo, pegar y volver a calcular; no ve el spread ni tiene referencia rápida.
+  Ahora: bajo «Me dan X gemas» aparece «Venta inversa: X gemas → Y oro (spread Z%)»; bajo «Me cuestan Y oro» aparece «Compra inversa: Y oro → X gemas (spread Z%)»; calculado con la misma cotización cacheada, sin peticiones extra.
+
+- [BL-125] [MEDIO] Metas → Agenda: vista compacta en celular (≤480px) — la agenda de próximas 3 horas usa tarjetas apiladas por hora (una tarjeta por hora con sus metas adentro) en lugar de filas sueltas, reduciendo espacio vertical y evitando filas con un solo item — 2026-12-02
+  Qué ve el jugador: en el celular (≤480px), la pestaña «Próximas 3 horas» muestra una tarjeta por hora (ej. «14:00») con todas sus metas adentro, en vez de una fila por meta; scrollea menos y ve el horario completo de un vistazo.
+  Antes: en ≤480px, cada meta de la agenda ocupa una fila completa; si hay 3 horas con 2-3 metas cada una, el jugador tiene que scrollear mucho y ve filas con una sola meta.
+  Ahora: en ≤480px, la agenda agrupa por hora en tarjetas (.meta-agenda__hour) con grid-template-columns:1fr; cada tarjeta muestra la hora y sus metas apiladas; mismo orden cronológico, menos espacio vertical.
   Qué ve el jugador: al calcular cuántas gemas le dan por su oro (o cuánto oro cuestan sus gemas), ve de inmediato cuánto recuperaría si hiciera la operación inversa, y el spread porcentual, para decidir si le conviene convertir ahora.
   Antes: el jugador ingresa oro, ve gemas; para saber la vuelta, tiene que copiar el resultado, cambiar de campo, pegar y volver a calcular; no ve el spread ni tiene referencia rápida.
   Ahora: bajo «Me dan X gemas» aparece «Venta inversa: X gemas → Y oro (spread Z%)»; bajo «Me cuestan Y oro» aparece «Compra inversa: Y oro → X gemas (spread Z%)»; calculado con la misma cotización cacheada, sin peticiones extra.
@@ -20,6 +23,12 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
   Ahora: en ≤480px, la agenda agrupa por hora en tarjetas (.meta-agenda__hour) con grid-template-columns:1fr; cada tarjeta muestra la hora y sus metas apiladas; mismo orden cronológico, menos espacio vertical.
 
 ## IN_PROGRESS
+
+- [BL-123] [MEDIO] Bienvenida → Keys: guiar la corrección de permisos faltantes — 2026-12-02
+  Qué ve el jugador: cuando una Key tiene permisos incompletos, la Bienvenida muestra «Revisar Keys»; al abrir el modal, ve qué permisos le faltan a cada Key, qué módulos quedan sin datos, y tiene un botón que lo lleva a crear una Key nueva con los 7 permisos ya marcados; al volver y guardar, se le ofrece reemplazar la vieja.
+  Antes: el jugador ve la pastilla de aviso, abre «Revisar Keys», ve una lista de Keys con botones «Usar/Copiar/Renombrar/Eliminar», no sabe cuál tiene el problema ni qué permisos faltan ni qué módulos se ven afectados.
+  Ahora: en el modal de Keys, cada Key muestra sus 7 permisos con ✓/✗ y la lista de módulos que quedan sin datos por cada permiso faltante; botón «Crear Key con todos los permisos» abre account.arena.net con los 7 permisos pre-marcados; tras guardar la Key nueva, un toast pregunta «¿Reemplazar la Key anterior?» y lo hace en un clic.
+  Paso 1/3 (plan): en app.js, renderKeysList() agrega por Key su estado de permisos (keyStatus de welcome-panel.js o lógica equivalente): 7 filas scope/label con ✓/✗; módulos afectados por cada permiso faltante (SCOPES); botón «Crear Key con todos los permisos» (data-act="create-full-key") abre LINKS.anet con los 7 scopes como parámetros URL (si la web los soporta) o ancla + guía; tras guardar Key nueva (keysForm submit), si había una Key con missing → toast con botón «Reemplazar» que llama KeyManager.replace(oldVal, newVal) (nuevo método) y cierra modal. Sin bump de versión (solo UI en modal). Tests: BL-123 en tests/welcome-vault.test.cjs (renderKeysList muestra ✓/✗ + mods; botón create-full-key; replace en toast). Paso 2/3 (implementación): tocar app.js (renderKeysList, openKeysModal, keysForm submit, nuevo KeyManager.replace) + index.html (modal keysList). Paso 3/3 (review + cierre): verificar modal en 360px/480px, suite completa 1421/1421.
 
 - [BL-122] [MEDIO] Cabeceras con 5 indicadores: apilar a 1 columna en móviles ≤480px para que se lean sin-wrap y sin fila impar — 2026-12-02
   Qué ve el jugador: en el celular (360px), las cabeceras de Raids, Heredad, Inventario, Actividades, Builds, Cámara, Cuentas y Logros muestran sus 5 indicadores apilados en una sola columna, todos con ancho completo y sin fila final con un solo item.
