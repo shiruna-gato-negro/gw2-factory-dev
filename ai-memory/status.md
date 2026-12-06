@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN CURSO
-Tarea actual: [B] BL-125 paso 2/3 (implementacion) — Metas → Agenda: vista compacta en celular (≤480px)
-Motivo: Candado tomado (2026-12-06T17:00:35Z) y pull --ff-only al día. BL-124 y BL-123 cerradas (paso 3/3 commiteado y pusheado). Primera READY real = BL-125 (carril [N] bloqueado: 2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación publicada, esperando a Pablo → Acción Pablo). Suite completa 1374/1374 (0 fail, 6 skipped) verde.
-Etapa actual: Product / Architecture (paso 2/3 implementacion código)
+Estado: EN ESPERA
+Tarea actual: [B] BL-125 cerrado — Metas → Agenda: vista compacta en celular (≤480px). Paso 2/3 commiteado y pusheado (115c5467, suite 1431/1437 verde); paso 3/3 (review + cierre) cerrado en este ciclo sin cambios de código. READY vacío.
+Motivo: BL-125 paso 2/3 ya estaba en main (commit 115c5467, hash local == remoto). Este ciclo: suite completa 1431 pass / 0 fail / 6 skipped (tests 1431/1437), verificación 360px/480px con tests BL-122 y BL-125 verdes, paso 3/3 de cierre. Solo status.md cambia. [N] bloqueado: 2 prototipos activos OP-003/OP-006 listos para piloto, esperando validación de Pablo → Acción Pablo.
+Etapa actual: Review + Documentation (paso 3/3 de BL-125 — cierre)
 Inicio: 2026-12-06 16:31Z
-Última actualización: 2026-12-06 17:37Z
-Próxima acción: paso 2/3 (implementación: tarjetas por hora en ≤480px + tests BL-125 en tests/meta-view.test.cjs)
+Última actualización: 2026-12-06 18:00Z
+Próxima acción: READY vacío → exploración y propuesta en el siguiente ciclo (carril por alternancia v9).
 
 Archivos:
 - ai-memory/status.md
@@ -212,3 +212,5 @@ Archivos:
 
 - [B] BL-125 paso 2/3 (implementacion): higiene de backlog (BL-123 y BL-124 cerradas pasadas a DONE; BL-125 de READY a IN_PROGRESS) y plan de tarjetas por hora de la Agenda en ≤480px escrito en backlog.md (pasos 2/3 implementación, 3/3 review + cierre). Sin cambio de código; suite completa 1368/1374 (0 fail, 6 skipped) verde. Carril [B]; [N] bloqueado (2 prototipos activos, esperando validación de Pablo). Próximo: paso 2/3. — 2026-12-06 16:31Z
 - [B] BL-124 paso 2/3 (implementación): conversión inversa como referencia en el Conversor — helper puro spreadInversa/tasaCobrePorGema con cotización cacheada (sin peticiones de red), renderInvLine con id cvInvLine bajo cvGoldOut y cvGemsOut, export en _pure y CSS .cx-inv; 4 tests BL-124 en tests/converter-view.test.cjs (inversa, spread, caché, casos nulo, render/mover/remover, inyección). Techo de converter-modal.js a 52.130 B en tools/size-budget.json (regla v6: no achicar código visible). Suite completa 1368/1374 (0 fail, 6 skipped preexistentes). Commit y push a origin (hash local == remoto). Carril [B]. Próximo: paso 3/3 (review + cierre). — 2026-12-06 15:38Z
+
+- [B] BL-125 paso 3/3 (review + cierre): suite completa 1431/1437 (0 fail, 6 skipped) verde; BL-125 paso 2/3 ya en main (115c5467, hash local == remoto). Sin cambios de código en este paso (solo status.md). Commit `[B] BL-125 paso 3/3 — review + cierre — tests 1431/1437` y push a origin (hash local == remoto). READY vacío → próximo ciclo: exploración y propuesta (carril por alternancia v9; [N] bloqueado con 2 prototipos activos OP-003/OP-006 esperando validación de Pablo). — 2026-12-06 18:00Z
