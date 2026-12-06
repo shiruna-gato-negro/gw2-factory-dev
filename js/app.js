@@ -980,7 +980,30 @@
       console.info('[KeyManager] Tag actualizado:', etiqueta || 'Key', '→', tag);
     },
 
-    copy(value) { return navigator.clipboard.writeText(value); }
+    copy(value) { return navigator.clipboard.writeText(value); },
+
+    // BL-123: reemplaza una Key vieja por una nueva (misma cuenta, permisos completos).
+    // Se usa tras crear una Key con los 7 permisos: conserva label y tag de la vieja,
+    // los permisos se toman de la nueva (ya validados contra la puerta de permisos).
+    replace(oldVal, newVal) {
+      if (!oldVal || !newVal || oldVal === newVal) return false;
+      const i = this.list.findIndex(k => k.value === oldVal);
+      if (i < 0) return false;
+      const old = this.list[i];
+      const nue = this.list.find(k => k.value === newVal);
+      this.save(fresh => {
+        const j = fresh.findIndex(k => k.value === oldVal);
+        if (j < 0) return fresh;
+        fresh[j] = { ...old, value: newVal, perms: (nue && nue.perms) ? nue.perms : [] };
+        return fresh;
+      });
+      this.refreshSelects();
+      if (this.selected === oldVal) this.setSelected(newVal);
+      if (newVal) loadAllForToken(newVal);
+      setStatus('Key reemplazada.', 'ok');
+      window.toast?.('success', 'Key reemplazada', { ttl: 1400 });
+      return true;
+    },
   };
 
   /* ================= Modal Gestión de Keys ================== */
@@ -1050,7 +1073,23 @@
   function onModalClickClose(e) { if (e.target?.dataset?.close === '1') closeKeysModal(); }
   function onEscCloseModal(e) { if (e.key === 'Escape') closeKeysModal(); }
 
-  function renderKeysList() {
+  // BL-123: una fila ✓/✗ por cada uno de los 7 permisos que exige la app (KeyManager.REQUIRED_PERMISSIONS);
+// al faltar uno, se nombran los módulos que quedan sin datos (del `para` de cada permiso).
+function permHTML(k) {
+  const have = new Set(k.perms || []);
+  const filas = KeyManager.REQUIRED_PERMISSIONS.map(function(p) {
+    const ok = have.has(p.scope);
+    return '<span style="display:inline-block;margin:0 7px 0 0;">' +
+      '<b style="color:' + (ok ? 'var(--color-green)' : 'var(--color-red)') + ';">' + (ok ? '✓' : '✗') + '</b> ' +
+      esc(p.scope) + (ok ? '' : ' <small style="color:var(--tx-3);">sin ' + esc(p.para) + '</small>');
+  }).join('');
+  const falta = KeyManager.REQUIRED_PERMISSIONS.filter(function(p) { return !have.has(p.scope); });
+  return '<div style="font-size:.72rem;margin-top:5px;display:flex;flex-direction:column;gap:3px;">' +
+    filas +
+    (falta.length ? '<div style="font-size:.7rem;color:var(--tx-3);">Módulos sin datos: ' + falta.map(function(p){ return esc(p.para); }).join(' + ') + '</div>' : '<div style="font-size:.7rem;color:var(--color-green);">Todos los módulos con datos</div>') +
+    '</div>';
+}
+function renderKeysList() {
     if (!el.keysList) return;
     if (!KeyManager.list.length) {
       el.keysList.innerHTML = `
@@ -1094,7 +1133,13 @@
           <button class="btn k-del"    title="Eliminar" style="display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;padding:4px 8px;background:rgba(255,157,157,0.1);border-color:rgba(255,157,157,0.3);color:var(--color-red);"><img src="assets/icons/Welcome/156107.png" width="14" height="14" alt="" style="filter:brightness(0.9);"> Eliminar</button>
         </div>
       </div>`;
-    }).join('');
+    }).join('') +
+    '<button type="button" class="btn btn--accent" data-act="create-full-key" style="margin-top:12px;padding:8px 14px;">Crear Key con todos los permisos</button>';
+
+    el.keysList.querySelector('[data-act="create-full-key"]')?.addEventListener('click', function () {
+      const scopes = KeyManager.REQUIRED_PERMISSIONS.map(function(p) { return p.scope; }).join(',');
+      location.href = 'https://account.arena.net/applications?permissions=' + encodeURIComponent(scopes);
+    });
 
     el.keysList.querySelectorAll('.k-use').forEach(b => b.addEventListener('click', async ev => {
       const row = ev.target.closest('.keys-row'); const val = row?.dataset?.val; if (!val) return;
@@ -1212,6 +1257,28 @@
         if (el.kfLabel) el.kfLabel.value = '';
         if (el.kfValue) el.kfValue.value = '';
         renderKeysList();
+
+        // BL-123: si ya existía una Key con permisos faltantes, ofrecer reemplazarla por la nueva (tiene los 7).
+        const prevMissing = KeyManager.list.find(function(k) {
+          const have = new Set(k.perms || []);
+          return KeyManager.REQUIRED_PERMISSIONS.some(function(p) { return !have.has(p.scope); });
+        });
+        if (prevMissing) {
+          const have = new Set(prevMissing.perms || []);
+          const faltan = KeyManager.REQUIRED_PERMISSIONS.filter(function(p) { return !have.has(p.scope); }).map(function(p) { return p.para; });
+          const ok = window.GNUI ? await GNUI.confirm({
+            title: '¿Reemplazar la Key anterior?',
+            text: '«' + esc(prevMissing.label || obfuscate(prevMissing.value)) + '» tiene permisos faltantes (' + faltan.join(', ') + '). ¿La reemplazo por esta nueva?',
+            okLabel: 'Reemplazar',
+            danger: false
+          }) : false;
+          if (ok) {
+            KeyManager.replace(prevMissing.value, value);
+            closeKeysModal();
+            renderKeysList();
+            setStatus('Key reemplazada.', 'ok');
+          }
+        }
 
         // Propuesta 2: focus automático en el campo de key para la próxima entrada
         if (el.kfValue) {

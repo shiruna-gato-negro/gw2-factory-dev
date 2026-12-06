@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [B] BL-123 paso 1/3 (plan)
-Motivo: Plan escrito en backlog.md para guiar corrección de permisos en Keys de la Bienvenida (renderKeysList con ✓/✗ por permiso, módulos afectados, botón crear Key completa, replace en toast).
+Tarea actual: [B] BL-123 paso 2/3 (implementación)
+Motivo: Permisos de Keys en el modal (renderKeysList con ✓/✗ por permiso y módulos sin datos, botón «Crear Key con todos los permisos», KeyManager.replace y toast «¿Reemplazar la Key anterior?» al guardar); app.js 66.869 → 70.551 B, techo de size-budget actualizado con motivo (regla v6); tests BL-123 en tests/bl-123-keys-perms.test.cjs.
 Etapa actual: Product
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-03 00:00Z
-Próxima acción: [B] BL-123 paso 2/3 (implementación) — tocar app.js (renderKeysList, openKeysModal, keysForm submit, KeyManager.replace) + index.html (modal keysList).
+Última actualización: 2026-12-06 13:43Z
+Próxima acción: [B] BL-123 paso 3/3 (review + cierre) — suite completa verde, commit `[B] BL-123 paso 2/3 — ... — tests 1403/1409`, push a origin, soltar ciclo.lock.
 
 Archivos:
 - ai-memory/status.md
@@ -27,6 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-123 paso 2/3 (implementación): renderKeysList muestra ✓/✗ de los 7 permisos por Key con los módulos que quedan sin datos, botón «Crear Key con todos los permisos» (abre account.arena.net con los 7 scopes) y KeyManager.replace con toast «¿Reemplazar la Key anterior?» al guardar una Key nueva; size-budget de app.js actualizado a 70.551 B con motivo (regla v6); 5 tests BL-123 en tests/bl-123-keys-perms.test.cjs. Suite completa 1403/1409 (0 fail). Carril [B]. - 2026-12-06 13:43Z
 - [B] BL-123 paso 1/3 (plan): plan escrito en backlog.md para guiar corrección de permisos en Keys de la Bienvenida (renderKeysList con ✓/✗ por permiso, módulos afectados, botón crear Key completa, replace en toast). Sin cambios de código. Suite 1421/1421 (0 fail, 6 skipped). Carril [B]. Commit `BL-123 paso 1/3 — plan — tests 1421/1421`. Próximo: [B] BL-123 paso 2/3 (implementación). - 2026-12-03 00:00Z
 - [B] Exploración B (este ciclo): 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-123 Bienvenida → Keys: guiar corrección de permisos; BL-124 Conversor: conversión inversa como referencia; BL-125 Metas → Agenda: vista compacta en ≤480px). Sin cambios de código. Suite 1421/1421 (0 fail, 6 skipped). Carril [B]. Próximo: [B] BL-123 paso 1/3 (plan). - 2026-12-02 22:31Z
 - [B] BL-122 paso 3/3 (review + cierre): review riesgo BAJO (solo CSS en 10 módulos, grid 5→1 col en ≤480px, sin lógica). Verificación 360px/480px: cabeceras con 5 indicadores se leen apiladas en una columna, sin wrap ni fila impar. Suite completa 1421/1421 (0 fail, 6 skipped). Commit `BL-122 paso 3/3 — review + cierre — tests 1421/1421`. Carril [B]. Próximo: [N] exploración (alternancia v9). - 2026-12-02 21:30Z

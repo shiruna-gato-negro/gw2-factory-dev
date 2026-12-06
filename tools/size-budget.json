@@ -19,8 +19,9 @@
       "nota": "BL-105 paso 4/5: ruta #/account/raids/multicuenta + panel raidsMulticuentaPanel en showPanel + token change handler. Techo actualizado (regla v6: no achicar código visible)."
     },
     "js/app.js": {
-      "base": 66869,
-      "techo": 66869
+      "base": 70551,
+      "techo": 70551,
+      "nota": "BL-123 paso 2/3: permisos de Keys en el modal (✓/✗ por permiso y módulos sin datos), botón «Crear Key con todos los permisos» y KeyManager.replace. Techo actualizado al nuevo tamaño (regla v6: no achicar código visible)."
     },
     "css/main.css": {
       "base": 64637,
