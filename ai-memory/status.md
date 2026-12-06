@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: [B] exploración carril B (alternancia estricta v9) — READY vacío, IN_PROGRESS vacío; balance 7 días [B]=32, [N]=5; este ciclo fue [B]. Sin propuesta de tarea READY que pase el filtro de valor v11 (Antes/Ahora que cambien un flujo); moldes cerrados respetados (ni indicador/contador, ni switch «Solo X», ni botón «Copiar…», ni buscador de texto). Deuda v11 completa: backlog sin huecos, meta.js 49.477 B (≤ 65.046 B), alias fuera en todos los módulos.
-Motivo: READY vacío tras el ciclo [N] de pilotaje de prototipos. Siguiente carril [N] por alternancia estricta.
-Última actualización: 2026-12-06 23:06Z.
-Etapa actual: ciclo [B] cerrado sin cambios de código; READY vacío, sin propuesta nueva.
+Tarea actual: [N] ciclo sin trabajo de código (alternancia estricta v9) — READY vacío, IN_PROGRESS vacío; balance 7 días [B]=32, [N]=6 (este ciclo fue [N]). Sin tarea READY ni IN_PROGRESS; 2 prototipos activos listos para piloto (v11 → sin exploración N), Validación a Pablo ya publicada. Moldes cerrados respetados; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos).
+Motivo: READY vacío; carril [N] con 2 prototipos activos no explora (v11), se deja para piloto; no hay cambio de código este ciclo.
+Última actualización: 2026-12-06 23:30Z.
+Etapa actual: ciclo [N] cerrado sin cambios de código; suite ai-memory 16/16 verde.
 Inicio: 2026-12-06 23:01Z
-Próxima acción: siguiente ciclo [N] por alternancia estricta; mientras haya 2 prototipos activos (v11) no hay exploraciones N, se usa para dejarlos listos para piloto.
+Próxima acción: siguiente ciclo [B] por alternancia estricta.
 
 Archivos:
 - ai-memory/status.md
@@ -28,3 +28,4 @@ Archivos:
 
 - [N] Ciclo [N] por alternancia v9 (sigue al [B] de 22:01Z): READY vacío e IN_PROGRESS vacío; verifiqué los 2 prototipos activos contra los criterios de piloto v11 (celular 360 px, teclado y foco, contraste AA, castellano llano, ejemplo cargado al abrir, README con frase «Resuelve» de una línea) y los tests del laboratorio dan 27/27 verdes — nada que cambiar, cumplen. Línea Validación a Pablo ya publicada (no repetir). Suite ai-memory 16/16 verde; suite gw2-factory-dev 1431/1437 (0 fail, 6 skipped) sin cambios de código. Commit y push de solo docs (status.md). Candado tomado a las 22:30Z y soltado al cerrar. — 2026-12-06 22:31Z
 - [B] Ciclo [B] por alternancia v9 (sigue al [N] de 22:31Z): READY vacío e IN_PROGRESS vacío; exploré el carril B para proponer tareas READY con filtro v11 (Antes/Ahora que cambien un flujo, sin moldes cerrados). Ninguna propuesta pasó el filtro en esta exploración; deuda v11 ya completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos). Suite ai-memory 16/16 verde; suite gw2-factory-dev 1431/1437 (0 fail, 6 skipped) sin cambios de código. Commit 441738c9 y push a origin (hash local == remoto). Candado tomado a las 23:01Z y soltado al cerrar. — 2026-12-06 23:06Z
+- [N] Ciclo [N] por alternancia v9 (sigue al [B] de 23:06Z): READY vacío e IN_PROGRESS vacío; 2 prototipos activos listos para piloto (tests laboratorio 27/27, criterios v11 cumplidos) y Validación publicada a Pablo (no repetir) → sin exploración N. Suite ai-memory 16/16 verde, sin cambios de código. Commit de solo docs (status.md). Candado tomado a las 23:30Z y soltado al cerrar. — 2026-12-06
