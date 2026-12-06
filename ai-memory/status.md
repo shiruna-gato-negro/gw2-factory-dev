@@ -2,11 +2,11 @@
 
 Estado: EN CURSO
 Tarea actual: [B] BL-125 paso 1/3 (plan) — Metas → Agenda: vista compacta en celular (≤480px)
-Motivo: Candado tomado (2026-12-06T16:31:10Z) y pull --ff-only al día. BL-124 y BL-123 cerradas (paso 3/3 commiteado y pusheado). IN_PROGRESS vacío; primera READY real = BL-125. Carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación publicada, esperando a Pablo → Acción Pablo), por eso se toma [B] BL-125 de READY.
+Motivo: Candado tomado (2026-12-06T17:00:35Z) y pull --ff-only al día. BL-124 y BL-123 cerradas (paso 3/3 commiteado y pusheado). Primera READY real = BL-125 (carril [N] bloqueado: 2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación publicada, esperando a Pablo → Acción Pablo). Suite completa 1374/1374 (0 fail, 6 skipped) verde.
 Etapa actual: Product / Architecture (paso 1/3 plan, sin código)
 Inicio: 2026-12-06 16:31Z
-Última actualización: 2026-12-06 16:31Z
-Próxima acción: paso 2/3 (implementación: tarjetas por hora en ≤480px + tests BL-125)
+Última actualización: 2026-12-06 17:02Z
+Próxima acción: paso 2/3 (implementación: tarjetas por hora en ≤480px + tests BL-125 en tests/meta-view.test.cjs)
 
 Archivos:
 - ai-memory/status.md
