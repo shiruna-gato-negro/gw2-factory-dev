@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: (ninguna). BL-123 cerrada (Keys: permisos en modal ✓/✗ por permiso y módulos sin datos, botón «Crear Key con todos los permisos», KeyManager.replace, toast «¿Reemplazar la Key anterior?» al guardar).
-Motivo: Paso 3/3 de BL-123 completado: review riesgo BAJO (solo tests y status.md, sin cambios de código). Suite completa 1426/1432 (0 fail, 6 skipped). Commit `[B] BL-123 paso 3/3 — review + cierre — tests 1426/1432`, push a origin. Carril [B] cerrado tras BL-123; próximo ciclo [N] exploración (alternancia v9).
-Etapa actual: Review
+Estado: EN CURSO
+Tarea actual: [B] BL-124 paso 1/3 (plan) — Conversor: conversión inversa como referencia (ciclo [N] por alternancia v9: sin READY de [N] y sin exploración N — 2 prototipos activos OP-003/OP-006 listos para piloto, línea Validación ya publicada; primera de READY: BL-124).
+Motivo: Candado tomado (libre) y pull --ff-only al día. BL-123 cerrada en ciclo anterior; este ciclo arranca en READY con BL-124. Plan escrito en backlog.md, sin cambios de código.
+Etapa actual: Product/Architecture (plan)
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-06 14:10Z
-Próxima acción: [N] exploración (alternancia v9, carril B cerrado tras BL-123).
+Última actualización: 2026-12-06 14:30Z
+Próxima acción: BL-124 paso 2/3 (implementación: helper + render de la línea inversa + tests en tests/converter-view.test.cjs).
 
 Archivos:
 - ai-memory/status.md
@@ -27,6 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [B] BL-124 paso 1/3 (plan): plan escrito en backlog.md para la conversión inversa en el Conversor (helper puro con la cotización cacheada, línea «Venta/Compra inversa … (spread Z%)» bajo cada output, id cvInvLine, sin peticiones extra ni bump de versión); BL-124 movida de READY a IN_PROGRESS; duplicados de READY limpiados (una sola BL-124 y una sola BL-125). Sin cambios de código. Ciclo [N] por alternancia v9 sin tarea de [N] (2 prototipos activos, exploración N cerrada). - 2026-12-06 14:30Z
 - [B] BL-123 paso 2/3 (implementación): renderKeysList muestra ✓/✗ de los 7 permisos por Key con los módulos que quedan sin datos, botón «Crear Key con todos los permisos» (abre account.arena.net con los 7 scopes) y KeyManager.replace con toast «¿Reemplazar la Key anterior?» al guardar una Key nueva; size-budget de app.js actualizado a 70.551 B con motivo (regla v6); 5 tests BL-123 en tests/bl-123-keys-perms.test.cjs. Suite completa 1403/1409 (0 fail). Carril [B]. - 2026-12-06 13:43Z
 - [B] BL-123 paso 3/3 (review + cierre): review riesgo BAJO (sin cambios de código, solo tests y status.md). Suite completa 1426/1432 (0 fail, 6 skipped). Commit `[B] BL-123 paso 3/3 — review + cierre — tests 1426/1432`, push a origin. Carril [B] cerrado tras BL-123; próximo ciclo [N] exploración (alternancia v9). - 2026-12-06 14:10Z
 - [B] BL-123 paso 1/3 (plan): plan escrito en backlog.md para guiar corrección de permisos en Keys de la Bienvenida (renderKeysList con ✓/✗ por permiso, módulos afectados, botón crear Key completa, replace en toast). Sin cambios de código. Suite 1421/1421 (0 fail, 6 skipped). Carril [B]. Commit `BL-123 paso 1/3 — plan — tests 1421/1421`. Próximo: [B] BL-123 paso 2/3 (implementación). - 2026-12-03 00:00Z
