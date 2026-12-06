@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: [N] ciclo por alternancia v9 — READY vacío, IN_PROGRESS vacío; verificación de piloto de los 2 prototipos activos (OP-003 divisor-gastos, OP-006 probabilidad-cartas) con criterios v11: celular 360 px (media query en styles.css), teclado y foco (skip link + :focus-visible + Enter en inputs), textos en castellano llano, ejemplo cargado al abrir, README con «Resuelve: …» de una frase. Tests laboratorio 27/27 verdes. Sin paso de código: nada que cambiar; cumplen.
-Motivo: v11 bloquea exploración N con 2 prototipos activos; el turno N se usa para dejarlos listos para piloto. La línea Validación a Pablo ya está publicada (no repetir cada ciclo). READY e IN_PROGRESS vacíos.
-Última actualización: 2026-12-06 22:31Z.
-Etapa actual: ciclo [N] cerrado sin cambios de código; prototipos listos para piloto.
-Inicio: 2026-12-06 22:30Z
-Próxima acción: esperar Validación de Pablo sobre los 2 prototipos (URLs en «Esperando a Pablo»). Si pide cambios, entran como pasos OP; si no, el siguiente ciclo es [B] por alternancia estricta.
+Estado: EN CURSO
+Tarea actual: [B] exploración carril B (alternancia estricta v9) — READY vacío, IN_PROGRESS vacío; balance 7 días [B]=31, [N]=5, carril B pasado; este ciclo es [B]. Exploro La Bóveda para proponer como mucho 2 tareas READY que pasen el filtro de valor v11 (Antes/Ahora que cambien un flujo; sin moldes cerrados: ni indicador/contador, ni switch «Solo X», ni botón «Copiar…», ni buscador de texto). Como mucho 1 tarea BAJO; el resto MEDIO; al menos 1 tarea MEDIO si hay propuesta.
+Motivo: READY vacío tras el ciclo [N] de pilotaje de prototipos. Siguiente carril [B] por alternancia. Deuda v11 ya completa: backlog sin huecos, meta.js 49.477 B (≤ 65.046 B), alias fuera en todos los módulos.
+Última actualización: 2026-12-06 23:01Z.
+Etapa actual: ciclo [B] en curso — exploración y propuesta de tareas READY, sin paso de código aún.
+Inicio: 2026-12-06 23:01Z
+Próxima acción: definir propuesta de tarea READY [B] con Antes/Ahora; si ninguna pasa el filtro, usar el ciclo para deuda y cerrar con docs.
 
 Archivos:
 - ai-memory/status.md
