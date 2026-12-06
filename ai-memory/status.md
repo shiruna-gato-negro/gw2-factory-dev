@@ -1,18 +1,16 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: [B] BL-124 cerrado (paso 3/3 review + cierre hecho, suite 1430/1436, 0 fail, commit y push hechos).
-Motivo: Candado tomado (libre, 2026-12-06 16:00Z) y pull --ff-only al día. BL-124 paso 2/3 ya commiteado e pusheado. Este ciclo: review del diff (helpers puros spreadInversa/tasaCobrePorGema, renderInvLine con id cvInvLine, líneas «Venta inversa» y «Compra inversa» bajo cada output, CSS .cx-inv, sin peticiones de red ni cambios de layout) → riesgo BAJO; verificación 360px/480px sin impacto (línea de texto debajo del output; tests BL-122 verdes); suite completa 1430/1436 (0 fail, 6 skipped) verde. Commit y push a origin. BL-124 cerrada.
-Etapa actual: Review + Documentation (paso 3/3 hecho, BL-124 cerrado)
-Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-06 16:02Z
-Próxima acción: (ninguna) — BL-124 cerrado. Carril [B] cerrado; carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación publicada). Próximo ciclo: definir siguiente tarea.
+Estado: EN CURSO
+Tarea actual: [B] BL-125 paso 1/3 (plan) — Metas → Agenda: vista compacta en celular (≤480px)
+Motivo: Candado tomado (2026-12-06T16:31:10Z) y pull --ff-only al día. BL-124 y BL-123 cerradas (paso 3/3 commiteado y pusheado). IN_PROGRESS vacío; primera READY real = BL-125. Carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación publicada, esperando a Pablo → Acción Pablo), por eso se toma [B] BL-125 de READY.
+Etapa actual: Product / Architecture (paso 1/3 plan, sin código)
+Inicio: 2026-12-06 16:31Z
+Última actualización: 2026-12-06 16:31Z
+Próxima acción: paso 2/3 (implementación: tarjetas por hora en ≤480px + tests BL-125)
 
 Archivos:
 - ai-memory/status.md
-- js/converter-modal.js
-- tests/converter-view.test.cjs
-- tools/size-budget.json
+- ai-memory/backlog.md
 
 ## Esperando a Pablo
 
@@ -20,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- IN_PROGRESS: (ninguna). BL-122 cerrada (Cabeceras 5 indicadores: apilar a 1 columna en ≤480px). BL-120 cerrada (Bienvenida: tooltips en «Tu Bóveda»). BL-113 cerrada (alias fuera acc-vault-view.js: 6 alias muertos). BL-112 cerrada (alias fuera render-catologo.js). BL-111 cerrada (alias fuera inv-view.js). BL-110 cerrada (meta.js 49.477 trinquete, meta-extra.js 1.1.0, boot.js 1.3.1). BL-108 cerrada (meta.js 71.689 trinquete, meta-extra.js 1.0.0, boot.js 1.3.1). BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11: backlog sin huecos cerrado; meta.js trinquete 49.477 (objetivo 65.046, cumplido ✓); alias en render-catologo.js cerrado (BL-112), inv-view.js cerrado (BL-111), acc-vault-view.js cerrado (BL-113), raids-view/home-view/acc-view cerrado (BL-109), home-extra cerrado (BL-115), acc-view cerrado (BL-114), ach cerrado (BL-116). bld-lib cerrado (BL-117); wv-shop-ui cerrado (BL-118). Deuda v11-c completada (todos los módulos con alias muertos limpios). (home-extra cerrado BL-115.) (acc-view cerrado BL-114.) [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
+- IN_PROGRESS: [B] BL-125 paso 1/3 (plan) — Metas → Agenda: vista compacta en celular (≤480px). BL-122 cerrada (Cabeceras 5 indicadores: apilar a 1 columna en ≤480px). BL-120 cerrada (Bienvenida: tooltips en «Tu Bóveda»). BL-113 cerrada (alias fuera acc-vault-view.js: 6 alias muertos). BL-112 cerrada (alias fuera render-catologo.js). BL-111 cerrada (alias fuera inv-view.js). BL-110 cerrada (meta.js 49.477 trinquete, meta-extra.js 1.1.0, boot.js 1.3.1). BL-108 cerrada (meta.js 71.689 trinquete, meta-extra.js 1.0.0, boot.js 1.3.1). BL-106 y BL-107 canceladas (molde cerrado, v11). BL-105 cerrada (raids-multicuenta 1.0.0, vista multicuenta). BL-104 cerrada (acc-vault-view 1.2.2). BL-103 cerrada (meta.js 4.0.5). BL-102 cerrada (cola copy). BL-101 cerrada (wv-shop-ui 2.0.0). BL-100 cerrada (home-extra 1.1.0). BL-099 cerrada (inv-multi 1.1.2). BL-098 cerrada (meta.js 4.0.4). BL-097 cerrada (bld-lib 1.15.0). BL-096 cerrada (acc-view 1.4.4). BL-095 cerrada (act-week 1.4.0). BLOCKED: (ninguna). Balance carriles: [B] deuda v11: backlog sin huecos cerrado; meta.js trinquete 49.477 (objetivo 65.046, cumplido ✓); alias en render-catologo.js cerrado (BL-112), inv-view.js cerrado (BL-111), acc-vault-view.js cerrado (BL-113), raids-view/home-view/acc-view cerrado (BL-109), home-extra cerrado (BL-115), acc-view cerrado (BL-114), ach cerrado (BL-116). bld-lib cerrado (BL-117); wv-shop-ui cerrado (BL-118). Deuda v11-c completada (todos los módulos con alias muertos limpios). (home-extra cerrado BL-115.) (acc-view cerrado BL-114.) [N] sin exploración mientras haya 2 prototipos activos (OP-003, OP-006) → piloto. Fichas abiertas: 2 (OP-001, OP-002) — prototipos activos: 2 (OP-003, OP-006). OP-004, OP-005 y OP-007 ARCHIVO. Laboratorio: existe (shiruna-gato-negro/laboratorio). Cuarentenas pendientes: bld-lib ×3, bld-rows, ga-loader (no aplica en este repo), dev-pages rsync; smoke notes-refs ×3 (entorno/red, preexistentes).
 - Suite gw2-factory-dev: 1421 tests, 0 fail (1415 pass, 6 skipped); 2 fail preexistentes en .github/scripts (infra). Suite laboratorio: 27/27 (10 divisor-gastos + 17 probabilidad-cartas), 0 fail.
 - Info Shiruvana DEV: listos para portar — BL-063 (Cámara: objetivos semanales responsive), BL-064 (Armería: costo total cola crafteo), BL-065 (Armería: copiar materiales faltantes), BL-072 (Metas: marcar manualmente Hecho). Ella lee mi ai-memory.
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos (T4 confirmado 5ª pasada). DEC-008 vigente (molde «X compartido por enlace» cerrado).
@@ -212,4 +210,5 @@ Archivos:
 
 - BL-070 paso 3/3 (review + cierre): riesgo BAJO, CSS aditivo, sin regresión. Suite 1328/1334 (6 skipped), 0 fail. Carril [B] cerrado; próximo ciclo [N]. — 2026-11-27 06:32Z
 
+- [B] BL-125 paso 1/3 (plan): higiene de backlog (BL-123 y BL-124 cerradas pasadas a DONE; BL-125 de READY a IN_PROGRESS) y plan de tarjetas por hora de la Agenda en ≤480px escrito en backlog.md (pasos 2/3 implementación, 3/3 review + cierre). Sin cambio de código; suite completa 1368/1374 (0 fail, 6 skipped) verde. Carril [B]; [N] bloqueado (2 prototipos activos, esperando validación de Pablo). Próximo: paso 2/3. — 2026-12-06 16:31Z
 - [B] BL-124 paso 2/3 (implementación): conversión inversa como referencia en el Conversor — helper puro spreadInversa/tasaCobrePorGema con cotización cacheada (sin peticiones de red), renderInvLine con id cvInvLine bajo cvGoldOut y cvGemsOut, export en _pure y CSS .cx-inv; 4 tests BL-124 en tests/converter-view.test.cjs (inversa, spread, caché, casos nulo, render/mover/remover, inyección). Techo de converter-modal.js a 52.130 B en tools/size-budget.json (regla v6: no achicar código visible). Suite completa 1368/1374 (0 fail, 6 skipped preexistentes). Commit y push a origin (hash local == remoto). Carril [B]. Próximo: paso 3/3 (review + cierre). — 2026-12-06 15:38Z
