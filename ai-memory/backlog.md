@@ -4,25 +4,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## READY
 
-- [BL-125] [MEDIO] Metas → Agenda: vista compacta en celular (≤480px) — la agenda de próximas 3 horas usa tarjetas apiladas por hora (una tarjeta por hora con sus metas adentro) en lugar de filas sueltas, reduciendo espacio vertical y evitando filas con un solo item — 2026-12-02
-  Qué ve el jugador: en el celular (≤480px), la pestaña «Próximas 3 horas» muestra una tarjeta por hora (ej. «14:00») con todas sus metas adentro, en vez de una fila por meta; scrollea menos y ve el horario completo de un vistazo.
-  Antes: en ≤480px, cada meta de la agenda ocupa una fila completa; si hay 3 horas con 2-3 metas cada una, el jugador tiene que scrollear mucho y ve filas con una sola meta.
-  Ahora: en ≤480px, la agenda agrupa por hora en tarjetas (.meta-agenda__hour) con grid-template-columns:1fr; cada tarjeta muestra la hora y sus metas apiladas; mismo orden cronológico, menos espacio vertical.
-
 ## IN_PROGRESS
-
-- [BL-125] [MEDIO] Metas → Agenda: vista compacta en celular (≤480px) — 2026-12-02
-  Qué ve el jugador: en el celular (≤480px), la pestaña «Próximas 3 horas» muestra una tarjeta por hora (ej. «14:00») con todas sus metas adentro, en vez de una fila por meta; scrollea menos y ve el horario completo de un vistazo.
-  Antes: en ≤480px, cada meta de la agenda ocupa una fila completa; si hay 3 horas con 2-3 metas cada una, el jugador tiene que scrollear mucho y ve filas con una sola meta.
-  Ahora: en ≤480px, la agenda agrupa por hora en tarjetas (.meta-agenda__hour) con grid-template-columns:1fr; cada tarjeta muestra la hora y sus metas apiladas; mismo orden cronológico, menos espacio vertical.
-  Paso 1/3 (plan, este ciclo, sin código): leído js/meta-extra.js (renderAgenda, «Próximas 3 horas»; delegado desde js/meta.js) y tests/meta-view.test.cjs (agendaOf + renderAgenda pinta «en X min»). DOM actual: #mtAgenda con .mt-agenda grid repeat(auto-fit,minmax(230px,1fr)); cada hora es .mt-ag con <h4> (label + count) y un <ol> de <li> (<time> HHMM · en X min + .mt-agns con botones .mt-agn por meta). Ya hay @media (max-width:720px) que apila .mt-agenda a 1 columna; este plan añade el breakpoint a 480px con tarjetas por hora (.meta-agenda__hour, grid-template-columns:1fr), mismo orden cronológico, sin quitar ni tapar nada visible (regla v6). Pasos 2/3 y 3/3 definidos abajo. Higiene de backlog: BL-123 y BL-124 ya cerradas (paso 3/3 commiteado y pusheado) → en DONE. Sin cambio de código; suite sin cambios. Paso 2/3 (implementación): CSS/JS de tarjetas por hora en ≤480px en js/meta-extra.js (renderAgenda) + tests BL-125 en tests/meta-view.test.cjs. Paso 3/3 (review + cierre): verificar 360px/480px, suite completa verde, commit y push.
-- [BL-122] [MEDIO] Cabeceras con 5 indicadores: apilar a 1 columna en móviles ≤480px para que se lean sin-wrap y sin fila impar — 2026-12-02
-
-- [BL-122] [MEDIO] Cabeceras con 5 indicadores: apilar a 1 columna en móviles ≤480px para que se lean sin-wrap y sin fila impar — 2026-12-02
-  Qué ve el jugador: en el celular (360px), las cabeceras de Raids, Heredad, Inventario, Actividades, Builds, Cámara, Cuentas y Logros muestran sus 5 indicadores apilados en una sola columna, todos con ancho completo y sin fila final con un solo item.
-  Antes: en móviles ≤480px, la cuadrícula de 2 columnas fuerza 3 filas (2+2+1); el último indicador queda solo en su fila, los textos pueden hacer wrap y el espacio horizontal (~160px por columna) aprieta los valores.
-  Ahora: en ≤480px, la cuadrícula pasa a 1 columna (grid-template-columns: 1fr); los 5 indicadores se apilan verticalmente con ancho completo, sin fila impar ni wrap, y el jugador los lee de corrido sin zoom.
-  Paso 1/3 (plan): agregar breakpoint @media (max-width:480px) en los 10 módulos (acc-view, ach-view, act-view, bld-view, home-view, inv-view, raids-view, wv-view, wv-objectives-dashboard, wv-purchases-view) para que .*-stats pase a grid-template-columns:1fr; agregar test BL-122 en cada test file verificando el breakpoint 480px; sin bump de versión (solo CSS). Paso 2/3 (implementación): tocar CSS inline de cada view.js. Paso 3/3 (review + cierre): verificar 360px/480px, suite completa 1411/1411.
 
 ## CANCELLED
 
@@ -33,6 +15,16 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 
 ## DONE
+
+  - [BL-125] [MEDIO] Metas → Agenda: vista compacta en celular (≤480px) — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (tarjetas por hora en ≤480px en renderAgenda/js/meta-extra.js, mismo orden cronológico, sin quitar ni tapar nada visible). Verificación 360px/480px. Suite completa 1431/1437 (0 fail, 6 skipped) verde. Commit y push a origin (hash local == remoto). Carril [B]. — 2026-12-06
+    Qué ve el jugador: en el celular (≤480px), la pestaña «Próximas 3 horas» muestra una tarjeta por hora (ej. «14:00») con todas sus metas adentro, en vez de una fila por meta; scrollea menos y ve el horario completo de un vistazo.
+    Antes: en ≤480px, cada meta de la agenda ocupa una fila completa; si hay 3 horas con 2-3 metas cada una, el jugador tiene que scrollear mucho y ve filas con una sola meta.
+    Ahora: en ≤480px, la agenda agrupa por hora en tarjetas (.meta-agenda__hour, grid-template-columns:1fr); cada tarjeta muestra la hora y sus metas apiladas; mismo orden cronológico, menos espacio vertical.
+
+  - [BL-122] [MEDIO] Cabeceras con 5 indicadores: apilar a 1 columna en móviles ≤480px — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (solo CSS en 10 módulos, grid 5→1 col en ≤480px, sin lógica). Verificación 360px/480px: cabeceras con 5 indicadores se leen apiladas en una columna, sin wrap ni fila impar. Suite completa 1421/1421 (0 fail, 6 skipped). Commit `BL-122 paso 3/3 — review + cierre — tests 1421/1421`, push a origin. Carril [B]. — 2026-12-06
+    Qué ve el jugador: en el celular (360px), las cabeceras de Raids, Heredad, Inventario, Actividades, Builds, Cámara, Cuentas y Logros muestran sus 5 indicadores apilados en una sola columna, todos con ancho completo y sin fila final con un solo item.
+    Antes: en móviles ≤480px, la cuadrícula de 2 columnas fuerza 3 filas (2+2+1); el último indicador queda solo en su fila, los textos pueden hacer wrap y el espacio horizontal (~160px por columna) aprieta los valores.
+    Ahora: en ≤480px, la cuadrícula pasa a 1 columna (grid-template-columns: 1fr); los 5 indicadores se apilan verticalmente con ancho completo, sin fila impar ni wrap, y el jugador los lee de corrido sin zoom.
 
   - [BL-124] [MEDIO] Conversor: mostrar la conversión inversa como referencia — cerrada. Paso 3/3 (review + cierre): riesgo BAJO (helpers puros spreadInversa/tasaCobrePorGema con cotización cacheada, renderInvLine con id cvInvLine, líneas «Venta inversa» y «Compra inversa» bajo cada output, CSS .cx-inv, sin peticiones de red ni cambios de layout). Verificación 360px/480px sin impacto. Suite completa 1368/1374 (0 fail, 6 skipped) verde. Commit y push a origin (hash local == remoto). — 2026-12-06
 
