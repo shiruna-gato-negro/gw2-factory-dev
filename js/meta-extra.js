@@ -611,7 +611,7 @@
     var groups = agendaOf(seed, now, AGENDA_H);
     if (!groups.length) { box.innerHTML = '<p class="mt-empty">No hay metas con horario en las próximas ' + AGENDA_H + ' horas.</p>'; return; }
     box.innerHTML = groups.map(function (g) {
-      return '<div class="mt-ag"><h4>' + g.label + '<span>' + g.count + (g.count === 1 ? ' meta' : ' metas') + '</span></h4><ol>' +
+      return '<div class="mt-ag meta-agenda__hour"><h4>' + g.label + '<span>' + g.count + (g.count === 1 ? ' meta' : ' metas') + '</span></h4><ol>' +
         g.slots.map(function (s) {
           return '<li><time>' + hhmm(s.at) + ' · en ' + inText(s.mins) + '</time><span class="mt-agns">' + s.ids.map(function (id) {
             var r = byId[id];
@@ -773,7 +773,7 @@
     var groups = agendaOf(seed, now, AGENDA_H);
     if (!groups.length) { box.innerHTML = '<p class="mt-empty">No hay metas con horario en las próximas ' + AGENDA_H + ' horas.</p>'; return; }
     box.innerHTML = groups.map(function (g) {
-      return '<div class="mt-ag"><h4>' + g.label + '<span>' + g.count + (g.count === 1 ? ' meta' : ' metas') + '</span></h4><ol>' +
+      return '<div class="mt-ag meta-agenda__hour"><h4>' + g.label + '<span>' + g.count + (g.count === 1 ? ' meta' : ' metas') + '</span></h4><ol>' +
         g.slots.map(function (s) {
           return '<li><time>' + hhmm(s.at) + ' · en ' + inText(s.mins) + '</time><span class="mt-agns">' + s.ids.map(function (id) {
             var r = byId[id];
@@ -934,7 +934,8 @@
 '.mt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
 '.mt button:focus-visible,.mt a:focus-visible,.mt input:focus-visible,.mt [data-preview]:focus-visible,.mt-card:focus-visible{outline:2px solid var(--acc-1);outline-offset:2px}',
 '@media (max-width:720px){.mt-now,.mt-grid,.mt-agenda{grid-template-columns:1fr}.mt-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.mt-act,.mt-pin,.mt-agn,.mt-ch,.mt-seg button{min-height:40px}.mt-flags .mt-act{margin-left:0}}',
-'@media (prefers-reduced-motion:reduce){.mt-card,.mt-sw i::after{transition:none}}'
+'@media (prefers-reduced-motion:reduce){.mt-card,.mt-sw i::after{transition:none}}',
+  '@media (max-width:480px){.mt-agenda{grid-template-columns:1fr}.meta-agenda__hour{border:1px solid var(--bd-2);border-radius:12px;padding:8px 10px;box-shadow:0 1px 2px var(--bg-2)}}'
   ].join('\n');
 
   function injectCSS() {

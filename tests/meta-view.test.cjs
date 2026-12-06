@@ -99,6 +99,14 @@ test('BL-076: agendaOf expone mins en cada slot y renderAgenda pinta «en X min�
   assert.match(SRC_EXTRA, /· en ' \+ inText\(s\.mins\)/);
 });
 
+test('BL-125: renderAgenda pinta cada hora como tarjeta (.meta-agenda__hour) y la agenda apila a 1 columna en ≤480px', () => {
+  assert.match(SRC_EXTRA, /class="mt-ag meta-agenda__hour"/, 'cada hora lleva la clase de tarjeta');
+  assert.ok(SRC_EXTRA.includes('@media (max-width:480px)'), 'existe media query de 480px');
+  const seg480 = SRC_EXTRA.slice(SRC_EXTRA.indexOf('@media (max-width:480px)'));
+  assert.match(seg480, /\.mt-agenda[^{]*\{[^}]*grid-template-columns:1fr/, 'agenda en 1 columna a 480px');
+  assert.match(seg480, /\.meta-agenda__hour/, 'estilo de tarjeta por hora a 480px');
+});
+
 test('«hecho hoy» honesto: solo lo que la API informa y solo con datos válidos', () => {
   const tracked = metas.filter((m) => m.api && (m.api.worldBossId || m.api.mapChestId));
   assert.equal(tracked.length, 19, '13 jefes del mundo + 6 cofres de mapa');

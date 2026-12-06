@@ -38,9 +38,9 @@
       "nota": "BL-110 paso 5/5: bump versión 4.0.6->4.0.7 (+9 B). Techo actualizado (trinquete)."
     },
     "js/meta-extra.js": {
-      "base": 68739,
-      "techo": 68739,
-      "nota": "BL-110 paso 4/5: renderCatalog/renderFlags/renderMiniNext + injectCSS + CSS movidos desde meta.js. Techo actualizado (regla v6: no achicar codigo visible)."
+      "base": 68962,
+      "techo": 68962,
+      "nota": "BL-110 paso 4/5: renderCatalog/renderFlags/renderMiniNext + injectCSS + CSS movidos desde meta.js. Techo actualizado (regla v6: no achicar codigo visible). BL-125 paso 2/3: tarjetas por hora en la agenda de <=480px (clase .meta-agenda__hour + media query 480px). Techo actualizado al nuevo tamaño (regla v6: no achicar codigo visible)."
     },
     "js/render-catologo.js": {
       "base": 67415,
