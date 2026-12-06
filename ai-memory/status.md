@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN CURSO
-Tarea actual: [B] BL-124 paso 2/3 (implementación) — Conversor: conversión inversa como referencia — hecho en este ciclo (suite 1368/1374, 0 fail, commit y push hechos). Paso 3/3 (review + cierre) queda para el próximo ciclo.
-Motivo: Candado tomado (libre, 2026-12-06 15:31Z) y pull --ff-only al día. BL-123 cerrada en ciclo anterior; BL-124 arrancó en READY (paso 1/3 plan commiteado e24e076b). Paso 2/3 implementado: helper puro spreadInversa/tasaCobrePorGema con cotización cacheada sin red, renderInvLine con id cvInvLine bajo cvGoldOut y cvGemsOut, export en _pure, CSS cx-inv; 4 tests BL-124 en tests/converter-view.test.cjs; techo de converter-modal.js actualizado a 52.130 B en tools/size-budget.json (regla v6, sin achicar código visible).
-Etapa actual: Development (paso 2/3 hecho)
+Estado: EN ESPERA
+Tarea actual: [B] BL-124 cerrado (paso 3/3 review + cierre hecho, suite 1430/1436, 0 fail, commit y push hechos).
+Motivo: Candado tomado (libre, 2026-12-06 16:00Z) y pull --ff-only al día. BL-124 paso 2/3 ya commiteado e pusheado. Este ciclo: review del diff (helpers puros spreadInversa/tasaCobrePorGema, renderInvLine con id cvInvLine, líneas «Venta inversa» y «Compra inversa» bajo cada output, CSS .cx-inv, sin peticiones de red ni cambios de layout) → riesgo BAJO; verificación 360px/480px sin impacto (línea de texto debajo del output; tests BL-122 verdes); suite completa 1430/1436 (0 fail, 6 skipped) verde. Commit y push a origin. BL-124 cerrada.
+Etapa actual: Review + Documentation (paso 3/3 hecho, BL-124 cerrado)
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-06 15:38Z
-Próxima acción: BL-124 paso 3/3 (review + cierre): verificar diff y riesgo, 360px/480px, suite completa verde, commit y push.
+Última actualización: 2026-12-06 16:02Z
+Próxima acción: (ninguna) — BL-124 cerrado. Carril [B] cerrado; carril [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación publicada). Próximo ciclo: definir siguiente tarea.
 
 Archivos:
 - ai-memory/status.md
