@@ -62,9 +62,9 @@
       "nota": "BL-105 paso 4/5: panel raidsMulticuentaPanel en index.html para la ruta #/account/raids/multicuenta. Pasa los 48 KB; congelado (regla v6: no achicar código visible)."
     },
     "js/converter-modal.js": {
-      "base": 49693,
-      "techo": 49693,
-      "nota": "BL-119: botón «Todo mi oro» muestra la cuenta activa (getSelectedAccountLabel, updateAllGoldButton, wiring gn:tokenchange/change). Techo actualizado al nuevo tamaño (regla v6: no achicar código visible)."
+      "base": 52130,
+      "techo": 52130,
+      "nota": "BL-119: botón «Todo mi oro» muestra la cuenta activa (getSelectedAccountLabel, updateAllGoldButton, wiring gn:tokenchange/change). Techo actualizado al nuevo tamaño (regla v6: no achicar código visible). BL-124 paso 2/3: conversión inversa como referencia (spreadInversa, tasaCobrePorGema, renderInvLine; líneas «Venta inversa» y «Compra inversa» con id cvInvLine bajo cada output, sin peticiones de red). Techo actualizado al nuevo tamaño (regla v6: no achicar código visible)."
     }
   },
   "advertencia": {

@@ -244,3 +244,95 @@ test('BL-119: initOnce escucha gn:tokenchange y change en keySelectGlobal y actu
   assert.match(initFn, /keySelectGlobal/);
   assert.match(initFn, /addEventListener\('change'/);
 });
+
+// BL-124: conversión inversa como referencia (caché de precios, sin red extra)
+function convBoxBL124() {
+  var a = SRC.indexOf('  function convIdb()'), b = SRC.indexOf('  function apiExchange(');
+  var m = new Map(), ls = { getItem: function (k) { return m.has(k) ? m.get(k) : null; }, setItem: function (k, v) { m.set(k, String(v)); } };
+  var f = new Function('root', 'localStorage', "var LS_CONV = 'gw2_conv_cache_v3', CONV_TTL = 1800000;\n" + SRC.slice(a, b) + '\nreturn { convGet: convGet, convPut: convPut, convVal: convVal, tasaCobrePorGema: tasaCobrePorGema, spreadInversa: spreadInversa };');
+  return { c: f({}, ls), m: m };
+}
+function loadCMDoc(doc) {
+  var win = {};
+  new Function('window', 'document', SRC.replace(/typeof window !== 'undefined' \? window : this/, 'window'))(win, doc);
+  return win.ConverterModal;
+}
+function nodo() {
+  var hijos = [];
+  return {
+    id: '', className: '', innerHTML: '', parentNode: null, style: {},
+    setAttribute: function () {},
+    appendChild: function (h) { hijos.push(h); h.parentNode = this; },
+    insertBefore: function (h, ref) { var i = ref ? hijos.indexOf(ref) : hijos.length; if (i < 0) i = hijos.length; hijos.splice(i, 0, h); h.parentNode = this; },
+    removeChild: function (h) { var i = hijos.indexOf(h); if (i >= 0) { hijos.splice(i, 1); h.parentNode = null; } },
+    querySelector: function () { return null; }
+  };
+}
+
+test('BL-124: spreadInversa devuelve el oro recuperado y el spread con la cotización cacheada (sin red)', () => {
+  var conv = convBoxBL124().c;
+  conv.convPut('ref_400_v3', 52000); // 520 g por 400 gemas → 130 cobre/gema
+  assert.deepEqual(conv.spreadInversa(1000000, 5000), { recuperado: 650000, spread: 35 });
+  assert.equal(conv.spreadInversa(1000000, 7692).recuperado, 999960);
+  assert.equal(Number(conv.spreadInversa(1000000, 7692).spread.toFixed(3)), 0.004);
+  assert.equal(conv.tasaCobrePorGema(), 130);
+});
+
+test('BL-124: sin cotización cacheada, o sin oro/gemas, spreadInversa devuelve null', () => {
+  var conv = convBoxBL124().c;
+  assert.equal(CM._pure.spreadInversa(1000000, 5000), null);
+  conv.convPut('ref_400_v3', 52000);
+  assert.equal(CM._pure.spreadInversa(0, 5000), null);
+  assert.equal(CM._pure.spreadInversa(1000000, 0), null);
+  conv.convPut('ref_400_v3', 0);
+  assert.equal(CM._pure.tasaCobrePorGema(), null);
+});
+
+test('BL-124: renderInvLine crea el nodo id cvInvLine tras el output, lo mueve si ya existe y lo remueve sin html', () => {
+  var doc = {
+    getElementById: function (id) { return id === 'cvInvLine' ? doc.prev : null; },
+    addEventListener: function () {},
+    createElement: function () { var n = nodo(); doc.creado = n; return n; },
+    head: { appendChild: function () {} }
+  };
+  doc.prev = null;
+  doc.creado = null;
+  var CM2 = loadCMDoc(doc);
+  var insertados = [], removidos = [];
+  function outCon(siguiente) {
+    return {
+      parentNode: {
+        insertBefore: function (el, ref) {
+          el.parentNode = this;
+          insertados.push({ id: el.id, ref: ref && ref.id });
+        },
+        removeChild: function (el) { removidos.push(el.id); }
+      },
+      nextSibling: siguiente
+    };
+  }
+  var out = outCon({ id: 'siguiente' });
+  CM2._pure.renderInvLine(out, '<span>Venta inversa: 5000 gemas → 650 g (spread 35.0%)</span>');
+  assert.equal(insertados.length, 1);
+  assert.equal(insertados[0].id, 'cvInvLine');
+  assert.equal(insertados[0].ref, 'siguiente');
+  doc.prev = doc.creado;
+  var out2 = outCon(null);
+  CM2._pure.renderInvLine(out2, '<span>Compra inversa: 650 g → 5000 gemas (spread 0.0%)</span>');
+  assert.equal(removidos.length, 1);
+  assert.equal(removidos[0], 'cvInvLine');
+  assert.equal(insertados[1].id, 'cvInvLine');
+  CM2._pure.renderInvLine(out2, null);
+  assert.equal(removidos.length, 2);
+  assert.equal(insertados.length, 2);
+});
+
+test('BL-124: el código inyecta «Venta inversa» bajo cvGoldOut, «Compra inversa» bajo cvGemsOut, con id cvInvLine', () => {
+  assert.match(SRC, /Venta inversa/);
+  assert.match(SRC, /Compra inversa/);
+  assert.match(SRC, /cvInvLine/);
+  assert.match(SRC, /renderInvLine\(out/);
+  assert.match(SRC, /function spreadInversa/);
+  assert.match(SRC, /tasaCobrePorGema: tasaCobrePorGema,/);
+  assert.match(SRC, /spreadInversa: spreadInversa,/);
+});

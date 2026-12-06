@@ -1,16 +1,18 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [B] BL-124 paso 1/3 (plan) — Conversor: conversión inversa como referencia (ciclo [N] por alternancia v9: sin READY de [N] y sin exploración N — 2 prototipos activos OP-003/OP-006 listos para piloto, línea Validación ya publicada; primera de READY: BL-124).
-Motivo: Candado tomado (libre) y pull --ff-only al día. BL-123 cerrada en ciclo anterior; este ciclo arranca en READY con BL-124. Plan escrito en backlog.md, sin cambios de código.
-Etapa actual: Product/Architecture (plan)
+Tarea actual: [B] BL-124 paso 2/3 (implementación) — Conversor: conversión inversa como referencia — hecho en este ciclo (suite 1368/1374, 0 fail, commit y push hechos). Paso 3/3 (review + cierre) queda para el próximo ciclo.
+Motivo: Candado tomado (libre, 2026-12-06 15:31Z) y pull --ff-only al día. BL-123 cerrada en ciclo anterior; BL-124 arrancó en READY (paso 1/3 plan commiteado e24e076b). Paso 2/3 implementado: helper puro spreadInversa/tasaCobrePorGema con cotización cacheada sin red, renderInvLine con id cvInvLine bajo cvGoldOut y cvGemsOut, export en _pure, CSS cx-inv; 4 tests BL-124 en tests/converter-view.test.cjs; techo de converter-modal.js actualizado a 52.130 B en tools/size-budget.json (regla v6, sin achicar código visible).
+Etapa actual: Development (paso 2/3 hecho)
 Inicio: 2026-12-02 17:01Z
-Última actualización: 2026-12-06 14:30Z
-Próxima acción: BL-124 paso 2/3 (implementación: helper + render de la línea inversa + tests en tests/converter-view.test.cjs).
+Última actualización: 2026-12-06 15:38Z
+Próxima acción: BL-124 paso 3/3 (review + cierre): verificar diff y riesgo, 360px/480px, suite completa verde, commit y push.
 
 Archivos:
 - ai-memory/status.md
-- ai-memory/backlog.md
+- js/converter-modal.js
+- tests/converter-view.test.cjs
+- tools/size-budget.json
 
 ## Esperando a Pablo
 
@@ -209,3 +211,5 @@ Archivos:
 - Exploración [N] T1 tercera pasada cerrada: 14 señales evaluadas, ninguna pasa filtro/puntaje (IA paga, cuenta/servidor, nicho bajo o cubierta). Límite 5 fichas vigente → Acción Pablo. Suite sin cambios (1328/1334, 6 skipped). Próximo ciclo [B] (BL-071). — 2026-11-27 07:04Z
 
 - BL-070 paso 3/3 (review + cierre): riesgo BAJO, CSS aditivo, sin regresión. Suite 1328/1334 (6 skipped), 0 fail. Carril [B] cerrado; próximo ciclo [N]. — 2026-11-27 06:32Z
+
+- [B] BL-124 paso 2/3 (implementación): conversión inversa como referencia en el Conversor — helper puro spreadInversa/tasaCobrePorGema con cotización cacheada (sin peticiones de red), renderInvLine con id cvInvLine bajo cvGoldOut y cvGemsOut, export en _pure y CSS .cx-inv; 4 tests BL-124 en tests/converter-view.test.cjs (inversa, spread, caché, casos nulo, render/mover/remover, inyección). Techo de converter-modal.js a 52.130 B en tools/size-budget.json (regla v6: no achicar código visible). Suite completa 1368/1374 (0 fail, 6 skipped preexistentes). Commit y push a origin (hash local == remoto). Carril [B]. Próximo: paso 3/3 (review + cierre). — 2026-12-06 15:38Z

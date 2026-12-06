@@ -161,6 +161,28 @@
     return m[k].v;
   }
 
+  // =======================================================================
+  // CONVERSIÓN INVERSA COMO REFERENCIA (BL-124)
+  // =======================================================================
+  /** Cobre por gema según la cotización cacheada (ref_400_v3). Null si no hay cotización. */
+  function tasaCobrePorGema() {
+    var ref = convVal('ref_400_v3');
+    return ref ? ref / 400 : null;
+  }
+
+  /** Oro recuperado vendiendo `gemasDevueltas` gemas, y el spread % frente al oro `oroCobre` entregado.
+   *  Usa solo la cotización cacheada: sin peticiones de red extra. */
+  function spreadInversa(oroCobre, gemasDevueltas) {
+    var cobre = Math.max(0, Math.floor(Number(oroCobre) || 0));
+    var gemas = Math.max(0, Math.floor(Number(gemasDevueltas) || 0));
+    if (!cobre || !gemas) return null;
+    var tpg = tasaCobrePorGema();
+    if (!tpg) return null;
+    var recuperado = Math.floor(gemas * tpg);
+    var spread = ((cobre - recuperado) / cobre) * 100;
+    return { recuperado: recuperado, spread: spread };
+  }
+
   function apiExchange(kind, quantity) {
     var url = 'https://api.guildwars2.com/v2/commerce/exchange/' + kind + '?quantity=' + quantity;
     return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (r) {
@@ -282,9 +304,16 @@
       var copper = await costToBuyGems_coinsMarket(gems);
       out.innerHTML = coinHTML(copper);
       setConvState('Cotización al día.');
+      var tpg = tasaCobrePorGema();
+      if (tpg) {
+        var recuperadas = Math.floor(copper / tpg);
+        var spread = gemas > 0 ? ((gemas - recuperadas) / gemas) * 100 : 0;
+        renderInvLine(out, '<span class="cx-inv">Compra inversa: ' + coinHTML(copper) + ' → ' + recuperadas.toLocaleString('es-AR') + ' gemas (spread ' + spread.toFixed(1) + '%)</span>');
+      } else renderInvLine(out, null);
     } catch (e) {
       console.error(LOG, 'gemas → oro', e);
       out.innerHTML = '—';
+      renderInvLine(out, null);
       setConvState('No se pudo calcular. Probá «Actualizar cotización».', 'error');
     }
   }
@@ -300,9 +329,13 @@
       var gems = await gemsToBuyGold_gemsMarket(gold * 10000);
       out.textContent = Math.floor(gems).toLocaleString('es-AR');
       setConvState('Cotización al día.');
+      var inv = spreadInversa(gold * 10000, gems);
+      if (inv) renderInvLine(out, '<span class="cx-inv">Venta inversa: ' + gems.toLocaleString('es-AR') + ' gemas → ' + coinHTML(inv.recuperado) + ' (spread ' + inv.spread.toFixed(1) + '%)</span>');
+      else renderInvLine(out, null);
     } catch (e) {
       console.error(LOG, 'oro → gemas', e);
       out.textContent = '—';
+      renderInvLine(out, null);
       setConvState('No se pudo calcular. Probá «Actualizar cotización».', 'error');
     }
   }
@@ -335,6 +368,18 @@
   function updateAllGoldButton() {
     var btn = document.querySelector('[data-gold="all"]');
     if (btn) btn.textContent = 'Todo mi oro · ' + getSelectedAccountLabel();
+  }
+
+  /** Pinta (o mueve) la línea inversa con id cvInvLine justo después de `out`. Sin html, la remueve. */
+  function renderInvLine(out, html) {
+    var prev = document.getElementById('cvInvLine');
+    if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+    if (!html) return;
+    var el = document.createElement('div');
+    el.id = 'cvInvLine';
+    el.className = 'cx-inv';
+    el.innerHTML = html;
+    out.parentNode.insertBefore(el, out.nextSibling);
   }
 
   /** «Todo mi oro»: el oro de la cuenta elegida. */
@@ -931,6 +976,7 @@
     '.cx-scale{display:flex;justify-content:space-between;gap:6px;font-size:.7rem;color:var(--tx-3);margin-top:4px}',
     '.cx-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}',
     '.cx-state{font-size:.78rem;color:var(--tx-3)}.cx-state.is-error{color:var(--color-red,#ef4444)}',
+    '.cx-inv{font-size:.72rem;color:var(--tx-3);margin-top:4px}',
     '.cx-voice{margin-top:14px}.cx-voice .shv-voice{margin:0}',
     '.cx-coin{font-variant-numeric:tabular-nums;white-space:nowrap}.cx-coin small{color:var(--tx-3);font-weight:500;margin:0 3px 0 1px;font-size:.75em}',
     '.cx-g{color:var(--gn-gold,#F2B94B)}.cx-s{color:var(--tx-1)}.cx-c{color:#c98a5a}',
@@ -1010,7 +1056,8 @@
       splitCopper: splitCopper, coinHTML: coinHTML, relTime: relTime, scoreFromPrice400: scoreFromPrice400,
       labelForScore: labelForScore, classForScore: classForScore, adviceFor: adviceFor,
       getFilteredOfertas: getFilteredOfertas, getFilteredTransacciones: getFilteredTransacciones, countOrders: countOrders,
-      getSelectedAccountLabel: getSelectedAccountLabel, updateAllGoldButton: updateAllGoldButton
+      getSelectedAccountLabel: getSelectedAccountLabel, updateAllGoldButton: updateAllGoldButton,
+      spreadInversa: spreadInversa, tasaCobrePorGema: tasaCobrePorGema, renderInvLine: renderInvLine
     }
   };
 
