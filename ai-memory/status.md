@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: [N] turno por alternancia v9 — READY vacío, IN_PROGRESS vacío; [N] bloqueado (v11: 2 prototipos activos OP-003 y OP-006 listos para piloto, esperando validación de Pablo). Sin trabajo de código este ciclo.
-Motivo: v11 prohíbe exploración N con 2 prototipos activos; el turno [N] se usa para dejar prototipos listos para piloto, y ya lo están (tests laboratorio 27/27, commits hechos, línea Validación publicada — no repetir en cada ciclo). Deuda v11 completa: backlog sin huecos, meta.js 49.477 B ≤ 65.046, alias fuera. Suite gw2-factory-dev verde: 1431/1437 (0 fail, 6 skipped); laboratorio 27/27.
-Última actualización: 2026-12-06 20:33Z.
-Etapa actual: ciclo [N] cerrado sin cambios de código.
-Inicio: 2026-12-06 20:33Z
-Próxima acción: cuando Pablo valide un prototipo y libere un slot, [N] continúa con el piloto; si READY se llena, el siguiente ciclo [B] toma la primera READY. Mientras tanto, próximo ciclo [B] por alternancia v9 (exploración con filtro v11 si READY sigue vacía).
+Tarea actual: [B] turno por alternancia v9 — READY vacío, IN_PROGRESS vacío; exploración carril B con filtro v11 cerrada sin propuesta (deuda v11 completa: backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera; cabeceras 5 indicadores ya resueltas BL-069/BL-122; moldes cerrados). Sin trabajo de código este ciclo.
+Motivo: v11 prohíbe moldes nuevos (indicador/contador, switch «Solo X», botón Copiar, buscador) y exige Antes/Ahora que cambien un flujo; la exploración de la Bienvenida y de las cabeceras no encontró flujo sin hacer que no sea molde cerrado. Deuda v11 completa. Suite gw2-factory-dev verde: 1431/1437 (0 fail, 6 skipped); laboratorio 27/27.
+Última actualización: 2026-12-06 21:05Z.
+Etapa actual: ciclo [B] cerrado sin cambios de código.
+Inicio: 2026-12-06 21:01Z
+Próxima acción: turno [N] por alternancia v9; v11 bloquea exploración N con 2 prototipos activos (OP-003 y OP-006 listos para piloto, esperando Validación de Pablo — línea publicada, no repetir en cada ciclo). Mientras tanto, deuda completa y sin READY: próximo ciclo [B] vuelve a explorar con filtro v11 solo si aparece un flujo sin hacer.
 
 Archivos:
 - ai-memory/status.md
@@ -25,4 +25,4 @@ Archivos:
 
 ## Resumen de la sesión
 
-- [N] Ciclo [N] turno por alternancia v9: READY vacío; [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto, esperando validación de Pablo → Acción Pablo); v11 prohíbe exploración N con 2 prototipos activos. Suite gw2-factory-dev verde 1431/1437 (0 fail, 6 skipped); laboratorio 27/27. Sin cambios de código, sin commit de producto. Se commiteó y pusheó el status.md (cierre del ciclo cortado anterior de las 19:34Z + cierre de este ciclo [N]). Candado tomado y soltado. — 2026-12-06 20:33Z
+- [B] Ciclo [B] por alternancia v9 (sigue al [N] cerrado a las 20:33Z): READY vacío e IN_PROGRESS vacío; exploración carril B con filtro v11 (Bienvenida y cabeceras de 5 indicadores ya resueltas BL-069/BL-122). Sin tarea que pase el filtro (no es 5º indicador, switch «Solo X», botón Copiar ni buscador; exige Antes/Ahora que cambien un flujo). Sin cambios de código, sin commit de producto. Puerta ai-memory 16/16 verde. Commit y push solo de status.md. Candado tomado a las 21:01Z y soltado al cerrar. — 2026-12-06 21:05Z
