@@ -3,10 +3,10 @@
 Estado: EN ESPERA
 Tarea actual: [B] BL-125 cerrado — Metas → Agenda: vista compacta en celular (≤480px). Paso 2/3 commiteado y pusheado (115c5467, suite 1431/1437 verde); paso 3/3 (review + cierre) cerrado en este ciclo sin cambios de código. READY vacío.
 Motivo: BL-125 paso 2/3 ya estaba en main (commit 115c5467, hash local == remoto). Este ciclo: suite completa 1431 pass / 0 fail / 6 skipped (tests 1431/1437), verificación 360px/480px con tests BL-122 y BL-125 verdes, paso 3/3 de cierre. Solo status.md cambia. [N] bloqueado: 2 prototipos activos OP-003/OP-006 listos para piloto, esperando validación de Pablo → Acción Pablo.
-Etapa actual: Review + Documentation (paso 3/3 de BL-125 — cierre)
+Etapa actual: — (ciclo sin tarea de código; [N] bloqueado por 2 prototipos activos esperando validación de Pablo)
 Inicio: 2026-12-06 16:31Z
-Última actualización: 2026-12-06 18:30Z
-Próxima acción: ciclo [B] cerrado — exploración sin propuesta que pase el filtro v11; deuda de backlog sin huecos (BL-122 y BL-125 movidas de READY/IN_PROGRESS a DONE en backlog.md). READY sigue vacío. Próximo ciclo [N] por alternancia v9, pero [N] bloqueado (2 prototipos OP-003/OP-006 esperan validación de Pablo) → deuda.
+Última actualización: 2026-12-06 19:00Z
+Próxima acción: ciclo [N] turno por alternancia v9; READY vacío y [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto, esperando validación de Pablo → Acción Pablo). v11 prohíbe exploración N con 2 prototipos activos; deuda v11 ya completa. Sin cambios de código este ciclo, sin commit ni push. Cuando Pablo valide un prototipo y se libere un slot, retomar exploración [N] por territorio con filtro v9; de lo contrario, siguiente ciclo [B] si READY se llena.
 
 Archivos:
 - ai-memory/status.md
@@ -27,6 +27,7 @@ Archivos:
 - [B] Exploración B cerrada: 3 hallazgos → 3 tareas MEDIO nuevas en READY (BL-090 Metas → Todas: copiar pendientes; BL-091 Cámara → Objetivos: copiar no reclamados; BL-092 Heredad → Nodos: marcar en bloque por grupo). Sin cambios de código. Suite 1359/1365 (6 skipped, 0 fail). [N] bloqueado (cupos 5/5 + T1-T4 exhaustos). Carril [B] cerrado; próximo ciclo [B] BL-090 paso 1/N (plan). — 2026-11-29 17:05Z
 
 ## Resumen de la sesión
+- [N] Ciclo [N] turno por alternancia v9: READY vacío; [N] bloqueado (2 prototipos activos OP-003/OP-006 listos para piloto, esperando validación de Pablo → Acción Pablo); v11 prohíbe exploración N con 2 prototipos activos. Deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046, alias fuera). Suite gw2-factory-dev verde 1431/1437 (0 fail, 6 skipped); laboratorio 27/27. Sin cambios de código, sin commit ni push. Candado tomado y soltado. — 2026-12-06 19:00Z
 - [B] Ciclo [B] exploración (READY vacío; BL-122 y BL-125 ya commiteadas/pusheadas, confirmado en git). Inspección de home-view, inv-view y wv-view sin flujo que pase el filtro v11. Deuda backlog sin huecos: BL-122 y BL-125 movidas de READY/IN_PROGRESS a DONE en backlog.md. Suite ai-memory 16/16 verde. - 2026-12-06 18:30Z
 - [B] BL-124 paso 2/3 (implementacion): commit e24e076b push a origin (hash local == remoto). Suite completa 1364/1370 (0 fail, 6 skipped). Plan de conversión inversa en el Conversor escrito en backlog.md (helper puro con la cotización cacheada, línea «Venta/Compra inversa … (spread Z%)» bajo cada output, id cvInvLine, sin peticiones extra ni bump); BL-124 movida de READY a IN_PROGRESS; duplicados de READY limpiados (una sola BL-124 y una sola BL-125). Sin cambios de código. Ciclo [N] por alternancia v9 sin tarea de [N] (2 prototipos activos OP-003/OP-006 listos para piloto; línea Validación ya publicada). Próximo: paso 2/3 (implementación). - 2026-12-06 14:30Z
 - [B] BL-123 paso 2/3 (implementación): renderKeysList muestra ✓/✗ de los 7 permisos por Key con los módulos que quedan sin datos, botón «Crear Key con todos los permisos» (abre account.arena.net con los 7 scopes) y KeyManager.replace con toast «¿Reemplazar la Key anterior?» al guardar una Key nueva; size-budget de app.js actualizado a 70.551 B con motivo (regla v6); 5 tests BL-123 en tests/bl-123-keys-perms.test.cjs. Suite completa 1403/1409 (0 fail). Carril [B]. - 2026-12-06 13:43Z
