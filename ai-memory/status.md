@@ -3,7 +3,7 @@
 Estado: BLOCKED
 Tarea actual: [B] BL-126 paso 2/3 — wiring al modal de Keys: validar los 7 permisos al pegar la API Key («7 de 7» o lista de faltantes) y bloquear Guardar hasta completar. Bloqueado: js/app.js está congelado (base == techo == 70.551 B en tools/size-budget.json; no crece) y la regla v6 prohíbe achicar código visible para hacer cupo, así que el wiring no cabe sin una decisión de Pablo (sacar app.js de congelados o reestructurar). El helper puro ya existe (js/keys-permisos.js v1.0.0 + tests/bl-126-keys-permisos.test.cjs, verde).
 Motivo: límite de tamaño de app.js, no un bug de código; BL-126 queda como deuda documentada, no bloquea el cierre como tarea.
-Última actualización: 2026-12-07 13:30Z.
+Última actualización: 2026-12-07 14:02Z.
 Etapa actual: bloqueado por presupuesto de app.js.
 Próxima acción: decisión de Pablo sobre app.js (¿sacar de congelados o achicar código visible?). Sin respuesta, BL-126 sigue BLOCKED y se pasa a la siguiente READY (vacía).
 Archivos:
@@ -25,6 +25,8 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos. DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 ## Resumen de la sesión
+
+- [B] Ciclo [B] por alternancia v9 (sigue al [N] de 13:30Z): READY e IN_PROGRESS vacíos; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json, regla v6 sin achicar código visible); exploro el carril [B] con filtro v11 y ninguna propuesta pasa el filtro (moldes cerrados: no indicador/contador, no switch «Solo X», no botón «Copiar…», no buscador de texto); deuda v11 completa (backlog sin huecos con test, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos) → nada que reponer, no propongo tarea. Sin cambio de código. Suite ai-memory 16/16 verde, gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y laboratorio 27/27 sin cambio. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 14:01Z y soltado al cerrar. — 2026-12-07 14:02Z
 
 - [B] Ciclo [B] por alternancia v9 (sigue al [N] de 06:00Z): READY e IN_PROGRESS vacíos; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos); carril [B] sin propuestas que pasen el filtro v11; carril [N] bloqueado por v11 (2 prototipos activos OP-003/OP-006 esperando Validación de Pablo). Sin código. Suites sin cambio: gw2-factory-dev 1436/1442 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Candado tomado a las 06:30Z y soltado al cerrar. — 2026-12-07 06:30Z
 
