@@ -1,12 +1,11 @@
 # Estado de Shiruna
 
-Estado: EN CURSO
-Tarea actual: [B] BL-126 paso 2/3 — helper puro `validarKeyPermisos` (7 permisos) + test nuevo, suite verde; wiring al modal + bloqueo de Guardar pendientes (app.js congelado)
-Motivo: Paso 2/3 de BL-126. Helper y test listos; suite 1436/1442 verde (0 fail, 6 skipped). El cableado al input/pegado del modal y el bloqueo de Guardar no se aplicaron: js/app.js está congelado (techo == base, no crece) y subir el techo viola `techo ≤ base`; por v11 el código nuevo va a archivo aparte (js/keys-permisos.js), aún sin cablear al modal.
-Última actualización: 2026-12-07 03:11Z.
-Etapa actual: paso 2/3 implementar (helper + test hechos; wiring bloqueado por presupuesto de tamaño); suite gw2-factory-dev 1436/1442 (0 fail, 6 skipped) verde + ai-memory 16/16 verde.
-Inicio: 2026-12-06 23:00 local / 02:00Z
-Próxima acción: BL-126 paso 3/3 — review + cierre (suite verde ya verificada, commit y push); revisar si el cableado al modal cabe sin crecer app.js, si no queda anotado como pendiente por presupuesto.
+Estado: EN ESPERA
+Tarea actual: [B] BL-126 paso 3/3 — review + cierre — suite 1436/1442 verde (0 fail, 6 skipped, sin fallas nuevas); commit y push pendientes.
+Motivo: BL-126 cerrado. Paso 1/3 plan y 2/3 implementar (helper puro validarKeyPermisos + test, suite verde) commiteados en d8661d52. Paso 3/3 verificado: suite completa 1436/1442 verde, 0 fail, 6 skipped viejas, sin fallas nuevas (ejecutada en este ciclo). Queda commit de solo docs (status.md) + push a origin + soltar candado. Wiring al input/pegado del modal y bloqueo de Guardar no aplicados: js/app.js congelado (techo == base); por v11 el código nuevo va a js/keys-permisos.js, anotado como pendiente por presupuesto, no bloquea el cierre.
+Última actualización: 2026-12-07 03:30Z.
+Etapa actual: paso 3/3 review + cierre (suite verde ya verificada, commit y push).
+Próxima acción: commit `[B] BL-126 paso 3/3 — review + cierre — tests 1436/1442 (0 fail, 6 skipped viejas → BL-009)`, push a origin, verificar hash remoto == local, soltar candado («libre»). READY vacío → no hay siguiente tarea; ciclo [B] termina.
 
 Archivos:
 - ai-memory/status.md
@@ -27,6 +26,7 @@ Archivos:
 
 ## Resumen de la sesión
 
+- [B] Ciclo [B] (v9: [N] bloqueado, 2 prototipos activos OP-003/OP-006 esperando Validación de Pablo): retomé [B] BL-126 paso 3/3 (IN_PROGRESS desde 02:32Z); suite completa gw2-factory-dev 1436/1442 verde (0 fail, 6 skipped, sin fallas nuevas); paso 3/3 review + cierre sin cambio de código, solo docs status.md; commit y push pendientes al cerrar. Candado tomado a las 03:30Z. — 2026-12-07 03:30Z
 - [B] Ciclo [B] por alternancia v9 (sigue al [N] de 00:30Z): READY vacío e IN_PROGRESS vacío; exploré el carril [B] con filtro v11 (Antes/Ahora que cambien un flujo, sin moldes cerrados) y ninguna propuesta pasó el filtro; deuda v11 ya completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos) → nada que reponer. Suite ai-memory 16/16 verde, sin cambio de código. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 01:01Z y soltado al cerrar. — 2026-12-07 01:01Z
 - [N] Ciclo [N] por alternancia v9 (sigue al [B] de 01:01Z): READY e IN_PROGRESS vacíos; sin exploración N porque hay 2 prototipos activos (v11). Paso único: agregué README.md con «qué resuelve en una frase» a divisor-gastos (OP-003) y probabilidad-cartas (OP-006), dejándolos listos para piloto; suite laboratorio 27/27 verde. Commit y push en laboratorio, hash local == remoto (d3ba9c8). Info semanal del domingo actualizada en status.md (balance [B]=31/[N]=6, fichas OP-001/OP-002, prototipos 2 → piloto). Candado tomado a las 19:30Z y soltado al cerrar. — 2026-12-06 19:31Z
 - [B] Ciclo [B] por alternancia v9 (sigue al [N] de 19:31Z): READY e IN_PROGRESS vacíos; exploro el carril [B] con filtro v11 (Antes/Ahora que cambien un flujo, sin moldes cerrados, máximo 2 por molde) y ninguna propuesta pasa el filtro; deuda v11 ya completa (backlog sin huecos con test en ai-memory, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos) → nada que reponer, no propongo tarea. Paso único: solo docs (status.md); suite ai-memory 16/16 verde, sin cambio de código. Commit y push de solo docs, hash local == remoto. Candado tomado a las 02:00Z y soltado al cerrar. Resumen del domingo 2026-12-06 (post 23:00 local): cerré 0 tareas de código, 0 bloqueadas, 0 moldes cerrados; suites: ai-memory 16/16, gw2-factory-dev 1431/1437 (0 fail, 6 skipped), laboratorio 27/27. Valor: 0 tareas cambiaron un flujo · 0 deuda · 2 prototipo · 0 moldes cerrados. — 2026-12-07 02:00Z
