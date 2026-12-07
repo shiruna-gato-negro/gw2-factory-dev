@@ -3,7 +3,7 @@
 Estado: EN ESPERA
 Tarea actual: [B] BL-126 cerrado y pusheado (commit 9d9ddbae, hash local == remoto). Sin tarea en IN_PROGRESS ni en READY.
 Motivo: BL-126 (validar los 7 permisos de la Key al pegarla en Bienvenida → Keys) cerrado en 3 pasos; helper puro validarKeyPermisos + test en js/keys-permisos.js; wiring al modal y bloqueo de Guardar quedaron pendientes por presupuesto (js/app.js congelado, techo == base), anotado como deuda, no bloquea el cierre. Suite gw2-factory-dev 1436/1442 verde (0 fail, 6 skipped viejas → BL-009). READY vacío; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos).
-Última actualización: 2026-12-07 06:30Z.
+Última actualización: 2026-12-07 07:30Z.
 Etapa actual: cerrado. Sin IN_PROGRESS ni READY.
 Próxima acción: sin tarea de código; turno [B] exploró filtro v11 y no propuso (deuda completa). Turno [N] bloqueado por v11 (2 prototipos activos OP-003/OP-006 esperando Validación de Pablo). Ciclo termina con solo docs (status.md).
 
@@ -28,7 +28,7 @@ Archivos:
 
 - [B] Ciclo [B] por alternancia v9 (sigue al [N] de 06:00Z): READY e IN_PROGRESS vacíos; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos); carril [B] sin propuestas que pasen el filtro v11; carril [N] bloqueado por v11 (2 prototipos activos OP-003/OP-006 esperando Validación de Pablo). Sin código. Suites sin cambio: gw2-factory-dev 1436/1442 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Candado tomado a las 06:30Z y soltado al cerrar. — 2026-12-07 06:30Z
 
-- [B] Ciclo [B] por alternancia v9 (sigue al [N] de 05:00Z): IN_PROGRESS y READY vacíos; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos); carril [B] sin propuestas que pasen el filtro v11; carril [N] bloqueado por v11 (2 prototipos activos OP-003/OP-006 esperando Validación de Pablo). Sin código. Suites sin cambio: gw2-factory-dev 1436/1442 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Candado tomado a las 05:30Z y soltado al cerrar. — 2026-12-07 05:30Z
+- [N] Ciclo [N] por alternancia v9 (sigue al [B] de 06:30Z): IN_PROGRESS y READY vacíos; exploración N bloqueada por v11 (2 prototipos activos OP-003/OP-006 listos para piloto, esperando Validación de Pablo; línea publicada, no repetir). Sin código. Suites sin cambio: gw2-factory-dev 1436/1442 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Candado tomado a las 07:30Z y soltado al cerrar. — 2026-12-07 07:30Z
 
 - [N] Ciclo [N] por alternancia v9 (sigue al [B] de 04:00Z): IN_PROGRESS y READY vacíos; exploración N bloqueada por v11 (2 prototipos activos OP-003/OP-006 listos para piloto, esperando Validación de Pablo; línea publicada, no repetir). Sin código. Suites sin cambio: gw2-factory-dev 1436/1442 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Candado tomado a las 05:00Z y soltado al cerrar. — 2026-12-07 05:00Z
 - [B] Ciclo [B] (v9: [N] bloqueado, 2 prototipos activos OP-003/OP-006 esperando Validación de Pablo): BL-126 ya cerrado y pusheado (commit 9d9ddbae, hash local == remoto); status.md estaba stale (decía «commit y push pendientes»). Corregí el estado a cerrado/pusheado; READY e IN_PROGRESS vacíos; deuda v11 completa; sin propuesta. Solo docs (status.md). Suite gw2-factory-dev 1436/1442 verde. Candado tomado a las 04:00Z y soltado al cerrar. — 2026-12-07 04:00Z
