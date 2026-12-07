@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: [N] ciclo sin trabajo de código (alternancia estricta v9) — READY vacío, IN_PROGRESS vacío; balance 7 días [B]=32, [N]=6 (este ciclo fue [N]). Sin tarea READY ni IN_PROGRESS; 2 prototipos activos listos para piloto (v11 → sin exploración N), Validación a Pablo ya publicada. Moldes cerrados respetados; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos).
-Motivo: READY vacío; carril [N] con 2 prototipos activos no explora (v11), se deja para piloto; no hay cambio de código este ciclo.
-Última actualización: 2026-12-06 23:30Z.
-Etapa actual: ciclo [N] cerrado sin cambios de código; suite ai-memory 16/16 verde.
-Inicio: 2026-12-06 23:01Z
-Próxima acción: siguiente ciclo [B] por alternancia estricta.
+Estado: EN CURSO
+Tarea actual: [B] ciclo continuo por alternancia estricta v9 (orden de Pablo) — READY vacío, IN_PROGRESS vacío; explorar carril [B] con filtro v11 (Antes/Ahora que cambien un flujo, sin moldes cerrados); deuda v11 completa, nada que reponer.
+Motivo: orden de ejecutar Ciclo continuo; carril [B] le toca por alternancia tras el [N] de 23:30Z.
+Última actualización: 2026-12-07 00:00Z.
+Etapa actual: ciclo [B] iniciado; pendiente definir paso o cierre con solo docs.
+Inicio: 2026-12-07 00:00Z
+Próxima acción: explorar [B], proponer tarea READY si pasa el filtro v11, o cerrar ciclo con solo docs si no hay propuesta.
 
 Archivos:
 - ai-memory/status.md
