@@ -6,6 +6,14 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 
 ## IN_PROGRESS
 
+- [BL-126] [MEDIO] Bienvenida → Keys: validar los 7 permisos de la API Key al pegarla — antes de guardar, la Bóveda revisa los 7 permisos y avisa cuáles faltan, para no descubrirlo después — 2026-12-07
+  Pasos (v9): 1/3 plan (este ciclo, sin cambio de código): leer keyStatus/SCOPES de welcome-panel.js y el modal de Keys (data-act add-key/manage-keys); definir helper puro `validarKeyPermisos(perms)` contra los 7 permisos de SCOPES; definir aviso en el campo de Key («7 de 7» o lista de faltantes) y bloqueo de Guardar hasta completar; escribir pasos 2/3 en este detalle.
+  2/3 implementar: helper puro, wiring en el input/pegado del modal, test nuevo que falle sin el cambio y pase con él, suite completa verde.
+  3/3 review + cierre: suite completa verde, commit y push.
+  Qué ve el jugador: en Bienvenida → Keys, al pegar la API Key aparece al instante si tiene los 7 permisos o cuáles le faltan, antes de tocar Guardar.
+  Antes: pega la Key, guarda y solo entonces descubre permisos faltantes en otros módulos; va y viene entre la Bóveda y account.arena.net.
+  Ahora: al pegar la Key se valida al instante contra los 7 permisos y se muestra «7 de 7» o los que faltan; no se guarda hasta que esté completa.
+
 ## CANCELLED
 
 - [BL-011] [MEDIO] Restaurar .github/workflows/github-metrics-to-ga4.yml — cancelada por orden v6: GA4 solo corre en producción; test ga-loader marcado «no aplica en este repo». — 2026-11-24
