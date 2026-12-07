@@ -3,7 +3,7 @@
 Estado: BLOCKED
 Tarea actual: [B] BL-126 paso 2/3 — wiring al modal de Keys: validar los 7 permisos al pegar la API Key («7 de 7» o lista de faltantes) y bloquear Guardar hasta completar. Bloqueado: js/app.js está congelado (base == techo == 70.551 B en tools/size-budget.json; no crece) y la regla v6 prohíbe achicar código visible para hacer cupo, así que el wiring no cabe sin una decisión de Pablo (sacar app.js de congelados o reestructurar). El helper puro ya existe (js/keys-permisos.js v1.0.0 + tests/bl-126-keys-permisos.test.cjs, verde).
 Motivo: límite de tamaño de app.js, no un bug de código; BL-126 queda como deuda documentada, no bloquea el cierre como tarea.
-Última actualización: 2026-12-07 13:05Z.
+Última actualización: 2026-12-07 13:30Z.
 Etapa actual: bloqueado por presupuesto de app.js.
 Próxima acción: decisión de Pablo sobre app.js (¿sacar de congelados o achicar código visible?). Sin respuesta, BL-126 sigue BLOCKED y se pasa a la siguiente READY (vacía).
 Archivos:
@@ -39,3 +39,5 @@ Archivos:
 - [B] Ciclo [B] por alternancia v9 (turno [N] bloqueado por v11: 2 prototipos activos, OP-003 y OP-006 listos para piloto, esperando Validación de Pablo; READY vacío). Exploré [B] con filtro v11 y propuse BL-126 (MEDIO): Bienvenida → Keys valida los 7 permisos de la API Key al pegarla, con Antes/Ahora que cambian el flujo. Paso 1/3 plan (sin cambio de código). Suite gw2-factory-dev 1431/1437 (0 fail, 6 skipped) verde + ai-memory 16/16 verde. Commit y push de docs, hash local == remoto. Candado tomado a las 02:31Z y soltado al cerrar. — 2026-12-07 02:32Z
 
 - [B] Ciclo [B] por alternancia v9 (retomé BL-126 IN_PROGRESS paso 2/3): el wiring al modal de Keys toca js/app.js, que está congelado (base == techo == 70.551 B; tools/size-budget.test.cjs lo vigila) y no puede crecer; la regla v6 no permite achicar código visible, así que el paso queda bloqueado sin decisión de Pablo. Helper puro y test de BL-126 ya están verdes (js/keys-permisos.js v1.0.0, tests/bl-126-keys-permisos.test.cjs: 5/5). Suite gw2-factory-dev 1436/1442 verde (0 fail, 6 skipped), sin cambios de código. Commit y push de solo docs (status.md + backlog.md: BL-126 pasa a BLOCKED con dueño y motivo), hash local == remoto. Candado tomado a las 13:00Z y soltado al cerrar. — 2026-12-07 13:05Z
+
+- [N] Ciclo [N] por alternancia v9 (sigue al [B] de 13:05Z): turno [N] bloqueado por v11 — 2 prototipos activos (OP-003 divisor-gastos, OP-006 probabilidad-cartas) listos para piloto, esperando Validación de Pablo; línea publicada en «Esperando a Pablo», no repetir. READY e IN_PROGRESS vacíos; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado (base == techo == 70.551 B, regla v6 sin achicar código visible). Sin código. Suite ai-memory 16/16 verde; gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y laboratorio 27/27 sin cambio. Candado tomado a las 13:30Z y soltado al cerrar. — 2026-12-07 13:30Z
