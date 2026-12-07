@@ -1,12 +1,12 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [B] BL-126 paso 1/3 — plan de validación de los 7 permisos de la Key en Bienvenida → Keys
-Motivo: READY vacío e IN_PROGRESS vacío; alternancia marca [N] pero v11 prohíbe exploración N con 2 prototipos activos (OP-003, OP-006 listos para piloto, esperando Validación de Pablo). Exploré [B] con filtro v11 y propuse BL-126 (MEDIO): cambia el flujo de Keys, Antes/Ahora definidos, sin moldes cerrados.
-Última actualización: 2026-12-07 02:32Z.
-Etapa actual: paso 1/3 plan (sin cambio de código); suite gw2-factory-dev 1431/1437 (0 fail, 6 skipped) verde + ai-memory 16/16 verde.
+Tarea actual: [B] BL-126 paso 2/3 — helper puro `validarKeyPermisos` (7 permisos) + test nuevo, suite verde; wiring al modal + bloqueo de Guardar pendientes (app.js congelado)
+Motivo: Paso 2/3 de BL-126. Helper y test listos; suite 1436/1442 verde (0 fail, 6 skipped). El cableado al input/pegado del modal y el bloqueo de Guardar no se aplicaron: js/app.js está congelado (techo == base, no crece) y subir el techo viola `techo ≤ base`; por v11 el código nuevo va a archivo aparte (js/keys-permisos.js), aún sin cablear al modal.
+Última actualización: 2026-12-07 03:11Z.
+Etapa actual: paso 2/3 implementar (helper + test hechos; wiring bloqueado por presupuesto de tamaño); suite gw2-factory-dev 1436/1442 (0 fail, 6 skipped) verde + ai-memory 16/16 verde.
 Inicio: 2026-12-06 23:00 local / 02:00Z
-Próxima acción: BL-126 paso 2/3 — implementar helper puro `validarKeyPermisos`, wiring del aviso en el campo de Key, test nuevo que falle sin el cambio y pase con él, suite completa verde.
+Próxima acción: BL-126 paso 3/3 — review + cierre (suite verde ya verificada, commit y push); revisar si el cableado al modal cabe sin crecer app.js, si no queda anotado como pendiente por presupuesto.
 
 Archivos:
 - ai-memory/status.md
@@ -18,7 +18,7 @@ Archivos:
 
 ## Para tu información
 
-- Suite gw2-factory-dev: 1431/1437 (0 fail, 6 skipped) — verde, sin fallas nuevas. Suite laboratorio: 27/27 (0 fail). Suite ai-memory: 16/16 (0 fail).
+- Suite gw2-factory-dev: 1436/1442 (0 fail, 6 skipped) — verde, sin fallas nuevas. Suite laboratorio: 27/27 (0 fail). Suite ai-memory: 16/16 (0 fail).
 - Info (domingo 2026-12-06): balance 7 días — commits con prefijo de carril: [B]=32, [N]=6 (este ciclo [B]). Fichas abiertas: OP-001, OP-002 (2/3). Prototipos activos: 2 (OP-003 divisor-gastos, OP-006 probabilidad-cartas) → piloto, READMEs agregadas y listas, esperando Validación de Pablo (línea publicada, no repetir).
 - Valor: 0 tareas cambiaron un flujo · 0 deuda · 2 prototipo · 0 moldes cerrados.
 - Deuda v11 completa: backlog sin huecos; meta.js 49.477 B (trinquete, objetivo 65.046 B cumplido); alias fuera en todos los módulos (render-catologo.js BL-112, inv-view.js BL-111, acc-vault-view.js BL-113, acc-view.js BL-114, home-extra.js BL-115, ach-view.js/ach-cards.js BL-116, bld-lib.js BL-117, wv-shop-ui.js BL-118, raids/home/acc-view BL-109).
