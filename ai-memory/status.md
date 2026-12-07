@@ -3,7 +3,7 @@
 Estado: EN ESPERA
 Tarea actual: [B] BL-126 cerrado y pusheado (commit 9d9ddbae, hash local == remoto). Sin tarea en IN_PROGRESS ni en READY.
 Motivo: BL-126 (validar los 7 permisos de la Key al pegarla en Bienvenida → Keys) cerrado en 3 pasos; helper puro validarKeyPermisos + test en js/keys-permisos.js; wiring al modal y bloqueo de Guardar quedaron pendientes por presupuesto (js/app.js congelado, techo == base), anotado como deuda, no bloquea el cierre. Suite gw2-factory-dev 1436/1442 verde (0 fail, 6 skipped viejas → BL-009). READY vacío; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos).
-Última actualización: 2026-12-07 07:30Z.
+Última actualización: 2026-12-07 08:00Z.
 Etapa actual: cerrado. Sin IN_PROGRESS ni READY.
 Próxima acción: sin tarea de código; turno [B] exploró filtro v11 y no propuso (deuda completa). Turno [N] bloqueado por v11 (2 prototipos activos OP-003/OP-006 esperando Validación de Pablo). Ciclo termina con solo docs (status.md).
 
