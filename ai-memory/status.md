@@ -3,7 +3,7 @@
 Estado: EN ESPERA
 Tarea actual: ninguna. Orden v12 de Shiruvana vía Pablo (2026-12-08) — Circe cerrado (suite 128/128 verde, commit 382b1eb y push verificados). Alternancia [B]/[N] suspendida por orden v12: en La Bóveda solo bugs reales, y no hay ninguno reportado.
 Motivo: orden v12 suspende la alternancia [B]/[N]; en La Bóveda solo bugs reales; laboratorio archivado; BL-126 en pausa documentada hasta que Pablo decida.
-Última actualización: 2026-12-08 18:35Z
+Última actualización: 2026-12-08 19:05Z
 Etapa actual: Ciclo continuo cerrado en espera. Exploración [B] realizada: cabeceras con 5 indicadores en móvil (360px/480px) ya resueltas por BL-122 (grid 5→1 col en ≤480px, suite verde 1421/1421); no se detectó bug real de lectura. READY vacío; IN_PROGRESS vacío. Alternancia [B]/[N] suspendida por orden v12: en La Bóveda solo bugs reales. BL-126 BLOCKED por decisión de Pablo (techo de js/app.js).
 Próxima acción: ninguna (READY vacío; IN_PROGRESS vacío). Ciclo en espera hasta orden de Pablo (alternancia [B]/[N] suspendida por orden v12). No hay paso de código, ni commit, ni push en este ciclo.
 Archivos:
@@ -23,4 +23,4 @@ Archivos:
 
 ## Resumen de la sesión
 
-- Ciclo continuo ejecutado: git pull (repositorio al día), ciclo.lock tomado (2026-12-08 18:35Z), suite completa 16/16 verde. READY vacío e IN_PROGRESS vacío; orden v12 vigente (en La Bóveda solo bugs reales, laboratorio archivado, BL-126 en pausa). Exploración [B]: ningún bug real de lectura (cabeceras con 5 indicadores en móvil resueltas por BL-122); READY sin tareas que proponer. Ciclo cerrado en espera hasta orden de Pablo. Commit y push a origin verificados. Candado soltado (libre).
+- Ciclo continuo ejecutado: git pull (repositorio al día), ciclo.lock tomado (2026-12-08 19:02Z), suite completa 16/16 verde. READY vacío e IN_PROGRESS vacío; orden v12 vigente (en La Bóveda solo bugs reales, ninguno reportado; laboratorio archivado; BL-126 BLOCKED por decisión de Pablo — techo de js/app.js). Exploración [B]: ningún bug real de lectura; READY sin tareas que proponer. Ciclo cerrado en espera hasta orden de Pablo. Commit y push a origin verificados. Candado soltado (libre).
