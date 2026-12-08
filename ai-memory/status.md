@@ -1,10 +1,10 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: ciclo [B] por alternancia v9 (sigue al [N] del 08/12): exploración [B]; READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana pendientes en este repo; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos); cabeceras con 5 indicadores ya apiladas en ≤480px (BL-122); nada que proponer que pase el filtro de valor (v11.2).
+Tarea actual: ciclo [N] por alternancia v9 (sigue al [B] del 08/12 08:32Z): exploración [N]; READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana pendientes en este repo; v11 bloquea exploración N (2 prototipos activos OP-003 y OP-006 listos para piloto; línea Validación ya publicada, no repetir). Nada que proponer que pase el filtro de valor (v11.2). Sin cambio de código en este ciclo.
 Motivo: ciclo [B] de exploración sin tarea de código: READY vacía e IN_PROGRESS vacío; la deuda v11 (a) backlog sin huecos, (b) meta.js dentro del presupuesto y (c) alias fuera está completa, y las cabeceras de 5 indicadores ya se apilan en celular (BL-122), así que no hay tarea MEDIO que proponer. BL-126 sigue BLOCKED por decisión de Pablo (js/app.js congelado, base == techo == 70.551 B en tools/size-budget.json; no crece; regla v6: no achicar código visible). Sin cambio de código en este ciclo.
-Última actualización: 2026-12-08 08:32Z
-Etapa actual: ciclo [B] cerrado sin cambio de código; puerta de calidad: ai-memory 16/16 (0 fail, 0 skipped) verde. Árbol limpio, pull up to date.
+Última actualización: 2026-12-08 09:04Z
+Etapa actual: ciclo [N] cerrado sin cambio de código; puerta de calidad: suite completa gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y ai-memory 16/16 — verde. Árbol limpio, pull up to date.
 Próxima acción: esperar Validación de Pablo de los 2 prototipos y decisión sobre js/app.js para BL-126 paso 2/3 (validar permisos al pegar la Key en el modal); el siguiente ciclo es [N] por alternancia v9.
 Archivos:
 - ai-memory/status.md
@@ -25,6 +25,8 @@ Archivos:
 
 ## Resumen de la sesión
 
+- [N] Ciclo por alternancia v9 (sigue al [B] del 08/12 08:32Z): exploración [N]; READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; v11 bloquea exploración N (2 prototipos activos OP-003 y OP-006 listos para piloto; línea Validación publicada, no repetir). Sin cambio de código. Puerta de calidad: suite completa gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y ai-memory 16/16 — verde, árbol limpio, pull up to date. Commit y push de solo docs (status.md). Candado tomado a las 09:01Z, libre al cerrar. — 2026-12-08 09:04Z
+  Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 - [B] Ciclo por alternancia v9 (sigue al [N] del 08/12): exploración [B]; READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos); cabeceras con 5 indicadores ya apiladas en ≤480px (BL-122); nada que proponer que pase el filtro de valor. Sin cambio de código. Puerta de calidad: ai-memory 16/16 verde. Commit y push de solo docs (status.md). Candado tomado a las 08:31Z, libre al cerrar. — 2026-12-08 08:32Z
   Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 - [N] Ciclo por alternancia v9 (sigue al [B] del 08/12): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; v11 bloquea exploración N (2 prototipos activos OP-003 y OP-006 ya listos para piloto; línea Validación ya publicada, no repetir). Sin cambio de código. Puerta de calidad: ai-memory 16/16 verde. Commit y push de solo docs (status.md). Candado tomado a las 08:01Z, libre al cerrar. — 2026-12-08 08:01Z
