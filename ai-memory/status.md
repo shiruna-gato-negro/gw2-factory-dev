@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: ciclo [B] por alternancia v9 (sigue al [N] del 08/12 12:32Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; exploración [B] sin propuesta que pase el filtro de valor v11 (moldes cerrados, Antes/Ahora sin cambio de flujo); deuda v11 completa; BL-126 BLOCKED por js/app.js congelado. Sin cambio de código en este ciclo.
-Motivo: turno [B] sin trabajo de código (READY vacío, BL-126 bloqueado por decisión de Pablo: app.js congelado); deuda v11 completa (backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos). El siguiente ciclo es [N] por alternancia v9.
-Última actualización: 2026-12-08 13:02Z
-Etapa actual: ciclo [B] cerrado sin cambio de código; puerta de calidad: suite completa gw2-factory-dev 1436/1442 (0 fail, 6 skipped) — verde, ai-memory incluido — verde. Árbol limpio, pull up to date.
-Próxima acción: siguiente ciclo es [N] por alternancia v9; esperar Validación de Pablo de los 2 prototipos (divisor-gastos y probabilidad-cartas) y decisión sobre js/app.js para BL-126 paso 2/3 (validar permisos al pegar la Key en el modal).
+Tarea actual: turno [N] por alternancia v9 (sigue al [B] del 08/12 13:02Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; v11 bloquea exploración N (2 prototipos activos OP-003 y OP-006 listos para piloto; línea Validación publicada, no repetir); BL-126 BLOCKED por js/app.js congelado (espera decisión de Pablo). Sin cambio de código en este ciclo.
+Motivo: turno [N] sin trabajo de código (READY vacío; exploración bloqueada por v11 con 2 prototipos activos); deuda v11 completa; BL-126 bloqueado por js/app.js congelado. El siguiente ciclo es [B] por alternancia v9.
+Última actualización: 2026-12-08 13:32Z
+Etapa actual: ciclo [N] cerrado sin cambio de código; puerta de calidad: ai-memory 16/16 verde (node --test tests/ai-memory.test.cjs); suites gw2-factory-dev 1436/1442 y laboratorio 27/27 sin cambios de código que las afecten, registradas verdes. Árbol limpio, pull up to date.
+Próxima acción: esperar Validación de Pablo de los 2 prototipos (divisor-gastos y probabilidad-cartas) y decisión sobre js/app.js para BL-126 paso 2/3 (validar permisos al pegar la Key en el modal); siguiente ciclo es [B] por alternancia v9.
 Archivos:
 - ai-memory/status.md
 
@@ -24,6 +24,9 @@ Archivos:
 - Roadmap: F2b cerrada; F2c «Bóveda con criterio» y F2n «Laboratorio» abiertas. Carriles v9 activos ([B]/[N], alternancia estricta). BL-062 cancelada (orden v9). T1/T2/T3/T4 exhaustos. DEC-008 vigente (molde «X compartido por enlace» cerrado).
 
 ## Resumen de la sesión
+
+- [N] Ciclo por alternancia v9 (sigue al [B] del 08/12 13:02Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; v11 bloquea exploración N (2 prototipos activos OP-003 y OP-006 listos para piloto; línea Validación publicada, no repetir); BL-126 BLOCKED por js/app.js congelado. Sin cambio de código. Puerta de calidad: ai-memory 16/16 verde (node --test tests/ai-memory.test.cjs); árbol limpio, pull up to date. Commit y push de solo docs (status.md). Candado tomado a las 13:31Z, libre al cerrar. — 2026-12-08 13:32Z
+  Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - [B] Ciclo por alternancia v9 (sigue al [N] del 08/12 12:32Z): exploración [B]; READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; sin propuesta que pase el filtro de valor v11 (moldes cerrados, Antes/Ahora sin cambio de flujo); deuda v11 completa; BL-126 BLOCKED por js/app.js congelado (decisión de Pablo). Sin cambio de código. Puerta de calidad: suite completa gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y ai-memory incluido — verde, árbol limpio, pull up to date. Commit y push de solo docs (status.md). Candado tomado a las 13:02Z, libre al cerrar. — 2026-12-08 13:05Z
   Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
