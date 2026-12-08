@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: [N] ciclo por alternancia v9 (sigue al [B] del 08/12): verificación piloto de los 2 prototipos activos del laboratorio — divisor-gastos (OP-003, T3) y probabilidad-cartas (OP-006, T2). Tests verdes: divisor-gastos 10/10, probabilidad-cartas 17/17 (laboratorio 27/27). Checklist piloto completo: celular 360 px (@media 360px en styles.css), navegación por teclado y foco visible (:focus-visible + enlace Saltar al cálculo), contraste AA (tema oscuro, ratios de texto sobre fondo > 7:1), textos en castellano llano, ejemplo cargado al abrir y README con "qué resuelve en una frase". Ambos listos para piloto; los READMEs ya publican sus URLs de Pages. READY vacía: no hay tarea de código; BL-126 sigue BLOCKED por decisión de Pablo (js/app.js congelado, base == techo == 70.551 B en tools/size-budget.json).
-Motivo: ciclo [N] usado en verificación de prototipos para piloto; READY vacía e IN_PROGRESS vacía; BL-126 BLOCKED por decisión de Pablo; no hay orden de Pablo ni de Shiruvana pendiente de ejecución en este repo.
-Última actualización: 2026-12-08 04:30Z
-Etapa actual: verificación piloto [N] cerrada, sin cambio de código, suites verdes: laboratorio 27/27 (0 fail), ai-memory 16/16 (0 fail).
-Próxima acción: esperar Validación de Pablo de los 2 prototipos (línea publicada, no repetir) y decisión sobre js/app.js para BL-126 paso 2/3; el siguiente ciclo es [B] por alternancia v9.
+Tarea actual: [B] exploración de La Bóveda por alternancia v9 (sigue al [N] del 08/12): READY vacía, sin tarea de código ni propuesta que pase el filtro de valor v11 (Antes/Ahora que cambien un flujo); BL-126 sigue BLOCKED por decisión de Pablo (js/app.js congelado, base == techo == 70.551 B en tools/size-budget.json). Deuda v11 ya completa: backlog sin huecos, meta.js 49.477 B (≤ 65.046 B), alias fuera en todos los módulos; cabeceras con 5 indicadores ya apiladas a 1 columna en ≤480px (BL-122). Sin cambio de código en este ciclo.
+Motivo: ciclo [B] de exploración — READY vacía e IN_PROGRESS vacío; ninguna tarea nueva pasa el filtro v11, no propongo nada; el ciclo se usó en deuda/docs y en verificar que las suites siguen verdes. No hay orden de Pablo ni de Shiruvana pendiente de ejecución en este repo.
+Última actualización: 2026-12-08 04:33Z
+Etapa actual: exploración [B] cerrada sin propuesta, sin cambio de código, suites verdes sin fallas nuevas: gw2-factory-dev tests/ 1374/1380 (0 fail, 6 skipped), laboratorio 27/27 (0 fail), ai-memory 16/16 (0 fail). Los 2 fails de .github/scripts (factory-diagnose/factory-patch, ENOENT de workflows) son preexistentes por decisión de Pablo (workflows apagados, v6), no los toco.
+Próxima acción: esperar Validación de Pablo de los 2 prototipos (línea publicada, no repetir) y decisión sobre js/app.js para BL-126 paso 2/3; el siguiente ciclo es [N] por alternancia v9.
 Archivos:
 - ai-memory/status.md
 
@@ -25,4 +25,4 @@ Archivos:
 
 ## Resumen de la sesión
 
-- [N] Ciclo [N] por alternancia v9 (sigue al [B] del 08/12): verificación piloto de los 2 prototipos activos del laboratorio — divisor-gastos (OP-003) y probabilidad-cartas (OP-006). Tests verdes: divisor-gastos 10/10, probabilidad-cartas 17/17 (laboratorio 27/27). Ambos cumplen el checklist de piloto: celular 360 px, teclado y foco visible, contraste AA, textos en castellano llano, ejemplo cargado al abrir y README con "qué resuelve en una frase". Sin cambio de código en gw2-factory-dev; READY vacía, BL-126 BLOCKED por decisión de Pablo (js/app.js congelado). Suites verdes: laboratorio 27/27, ai-memory 16/16. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 04:05Z y soltado al cerrar. — 2026-12-08 04:30Z
+- [B] Ciclo [B] por alternancia v9 (sigue al [N] del 08/12): exploración de La Bóveda. READY vacía, ninguna tarea nueva pasa el filtro v11 (Antes/Ahora que cambien un flujo; deuda v11 ya completa: backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos; cabeceras con 5 indicadores ya revisadas en BL-122). Sin cambio de código. Suites verdes sin fallas nuevas: gw2-factory-dev tests/ 1374/1380 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Los 2 fails de .github/scripts son preexistentes (workflows ausentes por decisión de Pablo, v6) y no los toco. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 04:33Z y soltado al cerrar. — 2026-12-08 04:33Z
