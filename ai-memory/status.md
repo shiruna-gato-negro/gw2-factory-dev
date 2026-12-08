@@ -3,14 +3,13 @@
 Estado: EN CURSO
 Tarea actual: [C] Circe paso 1/3 — emblema de rango real en perfil y buscador como portada (orden v12c de Shiruvana vía Pablo, 2026-12-08).
 Motivo: orden v12c: la Bóqueda está congelada; todo el trabajo va a Circe. Tarea 2 de 3: emblema de rango real (imágenes de Data Dragon en vez de inicial) y buscador como portada (lo primero que ve el jugador).
-Última actualización: 2026-12-08 23:15Z
-Etapa actual: Development — planificando cambios en lol-profile.js (rankEmblem con imágenes reales) e index.html (buscador hero arriba del hero del perfil).
-Próxima acción: implementar rankEmblem con iconos de rango de Data Dragon y mover el buscador a sección hero portada; tests deben seguir en 128/128 verde.
+Última actualización: 2026-12-08 23:38Z
+Etapa actual: IN_PROGRESS — paso 1/3 = plan (sin tocar código de Circe; documentado aquí). Paso 2/3 implementará rankEmblem con emblema de rango de Data Dragon y buscar como hero portada. Paso 3/3 review + cierre (tests de Circe 60/60).
+Próxima acción: este ciclo solo planifica (no toca código). Paso 2/3 implementa: (a) rankEmblem renderiza el emblema de rango con imagen de Data Dragon en vez de la inicial del tier, manteniendo color, división y LP; (b) mover el buscador (form lol-search) dentro de hero, arriba del avatar, como portada del perfil. Paso 3/3: revisar regresiones, tests de Circe 60/60 verdes, commit [C] Circe paso 3/3 y push.
 Archivos:
-- (circe) js/lol-profile.js — rankEmblem, hero, shell
-- (circe) index.html — estructura de portada
-- (circe) css/lol.css — estilos para emblema real y portada
-- (gw2-factory-dev) ai-memory/status.md
+- (circe) js/lol-profile.js — rankEmblem con emblema de Data Dragon y hero con buscador
+- (circe) index.html — buscador como portada (hero)
+- (gw2-factory-dev) ai-memory/status.md — plan y registro del ciclo
 
 ## Esperando a Pablo
 
