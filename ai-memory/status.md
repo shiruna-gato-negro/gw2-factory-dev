@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: [B] exploración de La Bóveda por alternancia v9 (sigue al [N] del 08/12): READY vacía, sin tarea de código ni propuesta que pase el filtro de valor v11 (Antes/Ahora que cambien un flujo); BL-126 sigue BLOCKED por decisión de Pablo (js/app.js congelado, base == techo == 70.551 B en tools/size-budget.json). Deuda v11 ya completa: backlog sin huecos, meta.js 49.477 B (≤ 65.046 B), alias fuera en todos los módulos; cabeceras con 5 indicadores ya apiladas a 1 columna en ≤480px (BL-122). Sin cambio de código en este ciclo.
-Motivo: ciclo [B] de exploración — READY vacía e IN_PROGRESS vacío; ninguna tarea nueva pasa el filtro v11, no propongo nada; el ciclo se usó en deuda/docs y en verificar que las suites siguen verdes. No hay orden de Pablo ni de Shiruvana pendiente de ejecución en este repo.
-Última actualización: 2026-12-08 04:33Z
-Etapa actual: exploración [B] cerrada sin propuesta, sin cambio de código, suites verdes sin fallas nuevas: gw2-factory-dev tests/ 1374/1380 (0 fail, 6 skipped), laboratorio 27/27 (0 fail), ai-memory 16/16 (0 fail). Los 2 fails de .github/scripts (factory-diagnose/factory-patch, ENOENT de workflows) son preexistentes por decisión de Pablo (workflows apagados, v6), no los toco.
-Próxima acción: esperar Validación de Pablo de los 2 prototipos (línea publicada, no repetir) y decisión sobre js/app.js para BL-126 paso 2/3; el siguiente ciclo es [N] por alternancia v9.
+Tarea actual: ciclo [N] por alternancia v9 (sigue al [B] del 08/12): READY vacía, sin tarea de código ni paso posible; mientras hay 2 prototipos activos (OP-003, OP-006) no hay exploración N, y el turno N solo sirve para dejarlos listos para piloto, pero están esperando Validación de Pablo (línea publicada, no repetir). BL-126 sigue BLOCKED por decisión de Pablo (js/app.js congelado, base == techo == 70.551 B en tools/size-budget.json). Sin cambio de código en este ciclo.
+Motivo: ciclo [N] sin tarea de código: READY vacía e IN_PROGRESS vacío; v11 prohíbe exploración N con 2 prototipos activos; la Validación de Pablo es el único paso pendiente y no es mía. No hay orden de Pablo ni de Shiruvana pendiente de ejecución en este repo.
+Última actualización: 2026-12-08 05:01Z
+Etapa actual: ciclo [N] cerrado sin cambio de código, suites verdes sin fallas nuevas: gw2-factory-dev tests/ 1374/1380 (0 fail, 6 skipped), laboratorio 27/27 (0 fail), ai-memory 16/16 (0 fail). Los 2 fails de .github/scripts (factory-diagnose/factory-patch, ENOENT de workflows) son preexistentes por decisión de Pablo (workflows apagados, v6), no los toco.
+Próxima acción: esperar Validación de Pablo de los 2 prototipos y decisión sobre js/app.js para BL-126 paso 2/3 (validar permisos al pegar la Key en el modal); el siguiente ciclo es [B] por alternancia v9.
 Archivos:
 - ai-memory/status.md
 
@@ -25,4 +25,4 @@ Archivos:
 
 ## Resumen de la sesión
 
-- [B] Ciclo [B] por alternancia v9 (sigue al [N] del 08/12): exploración de La Bóveda. READY vacía, ninguna tarea nueva pasa el filtro v11 (Antes/Ahora que cambien un flujo; deuda v11 ya completa: backlog sin huecos, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos; cabeceras con 5 indicadores ya revisadas en BL-122). Sin cambio de código. Suites verdes sin fallas nuevas: gw2-factory-dev tests/ 1374/1380 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Los 2 fails de .github/scripts son preexistentes (workflows ausentes por decisión de Pablo, v6) y no los toco. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 04:33Z y soltado al cerrar. — 2026-12-08 04:33Z
+- [N] Ciclo [N] por alternancia v9 (sigue al [B] del 08/12): READY vacía, sin tarea de código; con 2 prototipos activos (OP-003, OP-006) v11 prohíbe exploración N y el turno N solo sirve para dejarlos listos para piloto, pero la Validación de Pablo no llegó (línea publicada, no repetir). BL-126 sigue BLOCKED por js/app.js congelado (decisión de Pablo). Sin cambio de código. Suites verdes sin fallas nuevas: gw2-factory-dev tests/ 1374/1380 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16. Commit y push de solo docs (status.md). Candado tomado a las 05:01Z y soltado al cerrar. — 2026-12-08 05:01Z
