@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
-Estado: BLOCKED
-Tarea actual: [B] exploración [B] por alternancia v9 (sigue al [N] de 00:35Z) — solo docs, sin tareas de código (READY vacío, IN_PROGRESS vacío; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado; deuda v11 completa: backlog sin huecos con test, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos; filtro v11: ninguna propuesta pasa el filtro → no propongo tarea).
-Motivo: READY vacío e IN_PROGRESS vacío; BL-126 bloqueado por decisión de Pablo (app.js congelado, base == techo == 70.551 B); sin propuestas [B] que cambien un flujo bajo filtro v11.
-Última actualización: 2026-12-08 01:31Z.
-Etapa actual: turno [B] cerrado, sin cambio de código, suites verdes: ai-memory 16/16 (verificado este ciclo), gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y laboratorio 27/27 sin cambio desde verificación previa — tests 1479/1485.
-Próxima acción: esperar decisión de Pablo sobre js/app.js (BL-126 paso 2/3: sacar de congelados o achicar código visible); el siguiente ciclo será [N] por alternancia v9.
+Estado: EN ESPERA
+Tarea actual: [N] turno por alternancia v9 (sigue al [B] previo) — READY vacío, IN_PROGRESS vacío; 2 prototipos activos (OP-003 divisor-gastos, OP-006 probabilidad-cartas) → v11 prohíbe exploración N, turno usado solo para documentación. BL-126 sigue BLOCKED por decisión de Pablo (js/app.js congelado). Deuda v11 completa: backlog sin huecos con test, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos.
+Motivo: turno [N] sin exploración (v11: 2 prototipos activos = no explorar N); READY vacío e IN_PROGRESS vacío; BL-126 BLOCKED por decisión de Pablo (app.js congelado, base == techo == 70.551 B en tools/size-budget.json).
+Última actualización: 2026-12-08 02:02Z.
+Etapa actual: turno [N] cerrado, sin cambio de código, suites verdes: ai-memory 16/16 (verificado este ciclo), gw2-factory-dev 1436/1442 (0 fail, 6 skipped) — tests 1452/1458.
+Próxima acción: esperar Validación de Pablo de los 2 prototipos (línea publicada, no repetir) y decisión sobre js/app.js (BL-126 paso 2/3: sacar de congelados o achicar código visible); el siguiente ciclo será [B] por alternancia v9.
 Archivos:
 - ai-memory/status.md
 - ai-memory/backlog.md
@@ -26,4 +26,4 @@ Archivos:
 
 ## Resumen de la sesión
 
-- [B] Ciclo [B] por alternancia v9 (sigue al [N] de 00:35Z): READY vacío e IN_PROGRESS vacío; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json, regla v6 sin achicar código visible) → «Acción: aprobar», sin reintentar. Exploré el carril [B] con filtro v11 (Antes/Ahora que cambien un flujo, sin moldes cerrados, deuda v11 completa: backlog sin huecos con test, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos) → ninguna propuesta pasa el filtro, no propongo tarea. Sin cambio de código. Suites verdes: ai-memory 16/16 (verificado este ciclo), gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y laboratorio 27/27 — tests 1479/1485. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 01:31Z y soltado al cerrar. — 2026-12-08 01:31Z
+- [N] Ciclo [N] por alternancia v9 (sigue al [B] previo): READY vacío e IN_PROGRESS vacío; 2 prototipos activos → v11 prohíbe exploración N, turno usado solo para documentación. BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado (base == techo == 70.551 B) → «Acción: aprobar», sin reintentar. Sin cambio de código. Suites verdes: ai-memory 16/16 (verificado este ciclo), gw2-factory-dev 1436/1442 (0 fail, 6 skipped) — tests 1452/1458. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 02:02Z y soltado al cerrar. — 2026-12-08 02:02Z
