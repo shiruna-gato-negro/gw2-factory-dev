@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: turno [N] por alternancia v9 (sigue al [B] del 08/12 13:02Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; v11 bloquea exploración N (2 prototipos activos OP-003 y OP-006 listos para piloto; línea Validación publicada, no repetir); BL-126 BLOCKED por js/app.js congelado (espera decisión de Pablo). Sin cambio de código en este ciclo.
-Motivo: turno [N] sin trabajo de código (READY vacío; exploración bloqueada por v11 con 2 prototipos activos); deuda v11 completa; BL-126 bloqueado por js/app.js congelado. El siguiente ciclo es [B] por alternancia v9.
-Última actualización: 2026-12-08 13:32Z
-Etapa actual: ciclo [N] cerrado sin cambio de código; puerta de calidad: ai-memory 16/16 verde (node --test tests/ai-memory.test.cjs); suites gw2-factory-dev 1436/1442 y laboratorio 27/27 sin cambios de código que las afecten, registradas verdes. Árbol limpio, pull up to date.
-Próxima acción: esperar Validación de Pablo de los 2 prototipos (divisor-gastos y probabilidad-cartas) y decisión sobre js/app.js para BL-126 paso 2/3 (validar permisos al pegar la Key en el modal); siguiente ciclo es [B] por alternancia v9.
+Tarea actual: turno [B] por alternancia v9 (sigue al [N] del 08/12 13:32Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; exploración [B] sin propuesta que pase el filtro de valor v11 (moldes cerrados, deuda v11 completa, Antes/Ahora sin cambio de flujo); BL-126 BLOCKED por js/app.js congelado (espera decisión de Pablo). Sin cambio de código en este ciclo.
+Motivo: turno [B] sin trabajo de código (READY vacío; exploración sin propuesta que pase el filtro v11; deuda v11 completa; BL-126 bloqueado por js/app.js congelado). El siguiente ciclo es [N] por alternancia v9.
+Última actualización: 2026-12-08 14:02Z
+Etapa actual: ciclo [B] cerrado sin cambio de código; puerta de calidad: ai-memory 16/16 verde (node --test tests/ai-memory.test.cjs); suites gw2-factory-dev 1436/1442 y laboratorio 27/27 sin cambios de código que las afecten, registradas verdes. Árbol limpio, pull up to date.
+Próxima acción: esperar Validación de Pablo de los 2 prototipos (divisor-gastos y probabilidad-cartas) y decisión sobre js/app.js para BL-126 paso 2/3 (validar permisos al pegar la Key en el modal); siguiente ciclo es [N] por alternancia v9.
 Archivos:
 - ai-memory/status.md
 
@@ -51,4 +51,7 @@ Archivos:
 
 - [B] Ciclo por alternancia v9 (sigue al [N] del 08/12): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana pendientes; exploración [B] sin propuesta (v11: deuda v11 completa, ningún filtro pasa; no se propone nada). Sin cambio de código. Puerta de calidad: suite completa gw2-factory-dev 1436/1442 (0 fail, 6 skipped), ai-memory 16/16 — verde, árbol limpio, pull up to date. Commit y push de solo docs (status.md). Candado tomado a las 07:32Z, libre al cerrar. — 2026-12-08 07:38Z
 - [N] Ciclo por alternancia v9 (sigue al [B] del 08/12 11:31Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; turno [N] bloqueado por v11 (2 prototipos activos OP-003 y OP-006 listos para piloto; línea Validación publicada, no repetir). Sin cambio de código. Puerta de calidad: suites verdes (gw2-factory-dev 1436/1442, laboratorio 27/27, ai-memory 16/16), árbol limpio, pull up to date. Commit y push de solo docs (status.md). Candado tomado a las 12:32Z, libre al cerrar. — 2026-12-08 12:32Z
+  Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
+
+- [B] Ciclo por alternancia v9 (sigue al [N] del 08/12 13:32Z): READY vacía, sin IN_PROGRESS, sin órdenes de Pablo ni de Shiruvana; exploración [B] sin propuesta que pase el filtro de valor v11 (moldes cerrados, Antes/Ahora sin cambio de flujo); deuda v11 completa; BL-126 BLOCKED por js/app.js congelado (decisión de Pablo). Sin cambio de código. Puerta de calidad: ai-memory 16/16 verde, árbol limpio, pull up to date. Commit y push de solo docs (status.md). Candado tomado a las 14:02Z, libre al cerrar. — 2026-12-08 14:02Z
   Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
