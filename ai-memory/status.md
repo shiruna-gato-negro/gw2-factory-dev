@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
 Estado: BLOCKED
-Tarea actual: [B] ciclo [B] por alternancia v9 — sin tareas de código (READY vacío, IN_PROGRESS vacío; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado; deuda v11 completa, ninguna propuesta [B] pasa el filtro v11). Turno [B] cerrado, solo docs.
-Motivo: límite de tamaño de app.js, no un bug de código; BL-126 queda como deuda documentada, no bloquea el cierre como tarea.
-Última actualización: 2026-12-08 00:02Z.
-Etapa actual: turno [B] cerrado, sin cambio de código, suites completas en verde (ai-memory 16/16).
-Próxima acción: esperar decisión de Pablo sobre js/app.js (BL-126 paso 2/3: sacar de congelados o achicar código visible); el siguiente ciclo será [N] por alternancia v9 (exploración N bloqueada por v11 — 2 prototipos activos OP-003/OP-006 listos para piloto, línea Validación publicada, no repetir).
+Tarea actual: [N] ciclo [N] por alternancia v9 (sigue al [B] de 00:02Z) — solo docs, sin tareas de código (READY vacío, IN_PROGRESS vacío; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado; deuda v11 completa, ninguna propuesta [B] ni [N] pasa el filtro; exploración N bloqueada por v11 con 2 prototipos activos).
+Motivo: límite de tamaño de app.js (BL-126) y filtro v11 (sin moldes cerrados, Antes/Ahora que cambien un flujo); no hay tarea de código este ciclo.
+Última actualización: 2026-12-08 00:35Z.
+Etapa actual: turno [N] cerrado, sin cambio de código, suites completas en verde (tests 1479/1485).
+Próxima acción: esperar decisión de Pablo sobre js/app.js (BL-126 paso 2/3: sacar de congelados o achicar código visible); el siguiente ciclo será [B] por alternancia v9.
 Archivos:
 - ai-memory/status.md
 - ai-memory/backlog.md
@@ -70,3 +70,4 @@ Archivos:
 - [N] Ciclo [N] por alternancia v9 (sigue al [B] de 20:36Z): turno [N] sin exploración por v11 — 2 prototipos activos OP-003 divisor-gastos y OP-006 probabilidad-cartas listos para piloto, línea Validación publicada en «Esperando a Pablo», no repetir. READY vacío e IN_PROGRESS vacío; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json, regla v6 sin achicar código visible) → «Acción: aprobar», sin reintentar. Sin cambio de código. Puerta de calidad: ai-memory 16/16 (0 fail) verde; gw2-factory-dev 1436/1442 (0 fail, 6 skipped) y laboratorio 27/27 sin cambio desde verificación previa. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 21:31Z y soltado al cerrar. — 2026-12-07 21:31Z
 
 - [B] Ciclo [B] por alternancia v9 (sigue al [N] de 22:35Z): READY vacio e IN_PROGRESS vacio; BL-126 sigue BLOCKED por decision de Pablo sobre js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json, regla v6 sin achicar codigo visible) - "Accion: aprobar", sin reintentar. Explore el carril [B] con filtro v11 (moldes cerrados: no indicador/contador, no switch "Solo X", no boton "Copiar...", no buscador de texto; Antes/Ahora que cambien un flujo; deuda v11 completa: backlog sin huecos con test, meta.js 49.477 B <= 65.046 B, alias fuera en todos los modulos) - ninguna propuesta pasa el filtro, no propongo tarea. Sin cambio de codigo. Suite completa gw2-factory-dev 1436/1442 (0 fail, 6 skipped) verde; ai-memory 16/16 (0 fail) verde. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 23:01Z y soltado al cerrar. - 2026-12-07 23:09Z
+- [N] Ciclo [N] por alternancia v9 (sigue al [B] de 23:09Z): READY vacío e IN_PROGRESS vacío; BL-126 sigue BLOCKED por decisión de Pablo sobre js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json, regla v6 sin achicar código visible) → «Acción: aprobar», sin reintentar; no hay siguiente READY. v11: exploración N bloqueada (2 prototipos activos OP-003 divisor-gastos y OP-006 probabilidad-cartas listos para piloto, línea «Validación:» publicada en «Esperando a Pablo», no repetir); deuda v11 completa (backlog sin huecos con test, meta.js 49.477 B ≤ 65.046 B, alias fuera en todos los módulos). Sin cambio de código. Suites verdes: gw2-factory-dev 1436/1442 (0 fail, 6 skipped), laboratorio 27/27, ai-memory 16/16 — tests 1479/1485. Commit y push de solo docs (status.md), hash local == remoto. Candado tomado a las 00:35Z y soltado al cerrar. — 2026-12-08 00:35Z
