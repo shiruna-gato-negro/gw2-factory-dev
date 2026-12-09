@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
-Estado: EN CURSO
-Tarea actual: [C] Circe paso 1/3 — emblema de rango real en perfil y buscador como portada (orden v12c de Shiruvana vía Pablo, 2026-12-08).
-Motivo: orden v12c: la Bóqueda está congelada; todo el trabajo va a Circe. Tarea 2 de 3: emblema de rango real (imágenes de Data Dragon en vez de inicial) y buscador como portada (lo primero que ve el jugador).
-Última actualización: 2026-12-09 02:34Z
-Etapa actual: PASO 1/1 CERRADO — tarea 3 de 3 en Circe (orden v12c): borrar código muerto pestaña Datos. Se eliminó renderDatos() y su binding [data-datos="load"] de js/lol-ui.js; suite de Circe verde 149/149 (lcu-bridge 25/25, lol-core 43/43, lol-profile 81/81), cero fallas nuevas. Commit LOCAL en Circe: 0ec5af1 (js/lol-ui.js, -52 líneas), working tree limpio. PENDIENTE: push a origin (PabloSnchz/circe-webapp.dev) — bloqueado por regla AGENTS.md: no hago push a PabloSnchz/*; requiere que Pablo gestione el push de su repo.
-Próxima acción: que Pablo gestione el push del commit 0ec5af1 en PabloSnchz/circe-webapp.dev (mi AGENTS.md me prohíbe push a PabloSnchz/*). Al pushearse, la tarea 3 de 3 queda cerrada y paso a mejora continua en Circe (orden v12c).
+Estado: EN ESPERA
+Tarea actual: Ninguna — READY vacío; ciclo de exploración (v11) sin paso de código. BL-126 sigue BLOCKED (js/app.js congelado, espera decisión de Pablo/Factory). Circe tarea 3/3 (borrar código muerto pestaña Datos) bloqueada: pendiente push de Pablo a PabloSnchz/circe-webapp.dev (commit 0ec5af1) — no puedo pushear a PabloSnchz/*.
+Motivo: READY vacío; la única tarea (BL-126) está bloqueada por decisión externa (código congelado) y no hay paso de código ejecutable sin violar las reglas de empuje a PabloSnchz/* ni el congelado de app.js.
+Última actualización: 2026-12-09 03:01Z
+Etapa actual: CICLO DE EXPLORACIÓN CERRADO (READY vacío) — suite ai-memory 16/16 verde. Sin BL-NNN en curso; sin paso de código este ciclo. Circe commit 0ec5af1 sigue local, esperando push de Pablo a PabloSnchz/circe-webapp.dev.
+Próxima acción: en el próximo ciclo, leer backlog.md; si READY tiene tarea, tomar la primera; si no, explorar deuda v11-c (alias fuera, un módulo por paso). BL-126 y Circe siguen esperando a Pablo.
 Archivos:
 - (circe) js/lol-profile.js — rankEmblem con emblema de Data Dragon y hero con buscador (commit 054dcc2)
 - (circe) css/lol.css — .lol-rank__emblem y .lol-hero__body .lol-search (commit 054dcc2)
