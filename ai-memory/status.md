@@ -2,9 +2,9 @@
 
 Estado: EN ESPERA
 Tarea actual: Ninguna — ciclo vacío (v12): READY vacío, IN_PROGRESS vacío, alternancia [B]/[N] suspendida, laboratorio archivado; en La Bóveda solo se toca un bug real que aparezca; BL-126 BLOCKED (js/app.js congelado, espera decisión de Pablo/Factory). Sin paso de código este ciclo. Circe commit 0ec5af1 sigue local, pendiente push de Pablo a PabloSnchz/circe-webapp.dev (no puedo pushear a PabloSnchz/*).
-Motivo: exploración [B] en La Bóveda (grep TODO/FIXME/BUG/XXX/HACK sobre js/) sin hallar bug real sin confirmar (solo comentarios, T13-a documentado, "TODOS" de raid y flags DEBUG); READY vacío → no hay paso de código este ciclo; propuesta: nada a READY hasta que aparezca un bug real confirmado o Factory descongele app.js. js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json; regla v6 prohíbe achicar código visible).
-Última actualización: 2026-12-09 22:02Z
-Etapa actual: CICLO VACÍO (v12) — READY e IN_PROGRESS vacíos, laboratorio archivado, BL-126 BLOCKED por js/app.js congelado (decisión de Pablo/Factory); exploración [B] en La Bóveda ya hecha hoy, sin bug real sin confirmar, no se repite. Sin paso de código, sin commit de código, sin push de código.
+Motivo: exploración [B] en La Bóveda (Select-String TODO/FIXME/BUG/XXX/HACK sobre js/) sin hallar bug real sin confirmar (solo coincidencias en comentarios y código normal, palabras "todo"/"Todos"; T13-a documentado; flags DEBUG); READY vacío → nada que proponer a READY bajo v12/v11 (no hay bug real confirmado; meta.js dentro del presupuesto, techo 49.477 B, BL-110; alias revisados). js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json; regla v6 prohíbe achicar código visible).
+Última actualización: 2026-12-09 22:30:27Z
+Etapa actual: CICLO VACÍO (v12) — READY e IN_PROGRESS vacíos, laboratorio archivado, BL-126 BLOCKED por js/app.js congelado (decisión de Pablo/Factory); exploración [B] ya hecha hoy, sin bug real confirmado, no se repite. Sin paso de código, sin commit de código, sin push de código.
 Próxima acción: esperar la decisión de Pablo/Factory sobre js/app.js (descongelar o aceptar achicar código visible) para desbloquear BL-126 paso 2/3; si aparece un bug real en La Bóveda, crear tarea en READY.
 Archivos:
 - (circe) js/lol-profile.js — rankEmblem con emblema de Data Dragon y hero con buscador (commit 054dcc2)
@@ -25,6 +25,8 @@ Archivos:
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-09 22:30Z: ciclo vacío bajo orden v12. git pull al día (main == origin/main), ciclo.lock tomado (2026-12-09 22:30:27Z). Exploración [B]: Select-String TODO/FIXME/BUG/XXX/HACK sobre js/ — solo coincidencias en comentarios y código normal (palabras "todo"/"Todos"), sin bug real sin confirmar; no se repite. READY vacío → nada que proponer a READY bajo v12/v11 (no hay bug real confirmado; meta.js dentro del presupuesto, techo 49.477 B; alias revisados). Suite ai-memory 16/16 verde (0 fail, 0 skipped) verificada. Sin paso de código, sin commit de código, sin push de código; ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio (salvo tmp/ preexistentes sin seguir). Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-09 22:02Z: ciclo vacío bajo orden v12. git pull al día (main == origin/main), ciclo.lock tomado (2026-12-09 22:02Z) y soltado (libre) sin paso de código. READY e IN_PROGRESS vacíos bajo v12 (alternancia [B]/[N] suspendida, laboratorio archivado, en La Bóveda solo bug real); BL-126 BLOCKED por js/app.js congelado (espera decisión de Pablo/Factory). Exploración [B] ya hecha hoy, sin bug real confirmado, no se repite. READY vacío → nada que proponer a READY bajo v12/v11. Suite ai-memory 16/16 verde (0 fail, 0 skipped) verificada. Sin paso de código, sin commit de código, sin push de código; ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio (salvo tmp/ preexistentes sin seguir). Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
