@@ -3,13 +3,13 @@
 Estado: EN CURSO
 Tarea actual: [C] Circe paso 1/3 — emblema de rango real en perfil y buscador como portada (orden v12c de Shiruvana vía Pablo, 2026-12-08).
 Motivo: orden v12c: la Bóqueda está congelada; todo el trabajo va a Circe. Tarea 2 de 3: emblema de rango real (imágenes de Data Dragon en vez de inicial) y buscador como portada (lo primero que ve el jugador).
-Última actualización: 2026-12-08 23:38Z
-Etapa actual: IN_PROGRESS — paso 1/3 = plan (sin tocar código de Circe; documentado aquí). Paso 2/3 implementará rankEmblem con emblema de rango de Data Dragon y buscar como hero portada. Paso 3/3 review + cierre (tests de Circe 60/60).
-Próxima acción: este ciclo solo planifica (no toca código). Paso 2/3 implementa: (a) rankEmblem renderiza el emblema de rango con imagen de Data Dragon en vez de la inicial del tier, manteniendo color, división y LP; (b) mover el buscador (form lol-search) dentro de hero, arriba del avatar, como portada del perfil. Paso 3/3: revisar regresiones, tests de Circe 60/60 verdes, commit [C] Circe paso 3/3 y push.
+Última actualización: 2026-12-09 00:35Z
+Etapa actual: PASO 3/3 CERRADO — review de regresiones en js/lol-profile.js, css/lol.css y tests/lol-profile.test.js; lol-profile.test.js verde (81/81, grupos [10] emblema Data Dragon y [11] buscador como portada); tarea 2 de 3 en Circe cerrada (commit 054dcc2, push a origin verificado). lol-core.test.js (3 fallas) y lcu-bridge.test.js (entorno: ruta de módulo) son preexistentes/ambientales; no los toqué y no son regresiones de esta tarea. Queda la tarea 3 de 3: borrar código muerto pestaña Datos.
+Próxima acción: paso 1/1 — plan de la tarea 3 de 3 en Circe (borrar código muerto pestaña Datos).
 Archivos:
-- (circe) js/lol-profile.js — rankEmblem con emblema de Data Dragon y hero con buscador
-- (circe) index.html — buscador como portada (hero)
-- (gw2-factory-dev) ai-memory/status.md — plan y registro del ciclo
+- (circe) js/lol-profile.js — rankEmblem con emblema de Data Dragon y hero con buscador (commit 054dcc2)
+- (circe) css/lol.css — .lol-rank__emblem y .lol-hero__body .lol-search (commit 054dcc2)
+- (circe) tests/lol-profile.test.js — grupos [10] y [11] (commit 054dcc2)
 
 ## Esperando a Pablo
 
