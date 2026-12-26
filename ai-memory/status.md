@@ -3,7 +3,7 @@
 Estado: EN ESPERA
 Tarea actual: Ninguna — ciclo vacío (v12): READY vacío, IN_PROGRESS vacío, alternancia [B]/[N] suspendida, laboratorio archivado; en La Bóveda solo se toca un bug real que aparezca; BL-126 BLOCKED (js/app.js congelado, espera decisión de Pablo/Factory). Sin paso de código este ciclo. Circe commit 0ec5af1 sigue local, pendiente push de Pablo a PabloSnchz/circe-webapp.dev (no puedo pushear a PabloSnchz/*).
 Motivo: READY vacío; exploración [B] en La Bóveda ya hecha hoy (grep TODO/FIXME/BUG/XXX/HACK sobre js/ — solo comentarios, "TODOS" de raid, T13-a documentado, flags DEBUG; sin bug real sin confirmar, no se repite); nada que proponer a READY bajo v12/v11 (no hay bug real confirmado; meta.js dentro del presupuesto, techo 49.477 B, BL-110; alias revisados); BL-126 sigue BLOCKED por js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json; regla v6 prohíbe achicar código visible).
-Última actualización: 2026-12-26 00:00Z
+Última actualización: 2026-12-26 00:31Z
 Etapa actual: CICLO VACÍO (v12) — READY e IN_PROGRESS vacíos, laboratorio archivado, BL-126 BLOCKED por js/app.js congelado (decisión de Pablo/Factory); exploración [B] ya hecha hoy, sin bug real confirmado, no se repite. Sin paso de código, sin commit de código, sin push de código.
 Próxima acción: esperar la decisión de Pablo/Factory sobre js/app.js (descongelar o aceptar achicar código visible) para desbloquear BL-126 paso 2/3; si aparece un bug real en La Bóveda, crear tarea en READY.
 Archivos:
