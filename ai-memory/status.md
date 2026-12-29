@@ -1,32 +1,33 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [C] paso 1/1 — draft vacío avisa que faltan campeones (tests 154/154, suite verde). Commit y push a origin pendientes. Siguiente paso visible: pulido Perfil/Draft/Progreso o celular en Circe, un paso por ciclo.
-Motivo: Orden v12d (2026-12-29): push de 0ec5af1 hecho (149/149) y autorización para pushear a PabloSnchz/circe-webapp-dev; BL-126 y La Bóveda fuera de foco; mejora continua en Circe con prefijo [C] y tests, prioridad lo que ve un jugador (Perfil, Draft, Progreso; estados vacíos y errores; celular). Este ciclo cerró el arreglo: faltaba el botón en Progreso aunque el handler ya existía.
-Última actualización: 2026-12-29 14:36Z
-Etapa actual: CICLO CON PASO VISIBLE (v12d) — Circe: draft vacío (analyzeDraft devuelve empty: true y findings vacíos; renderDraft avisa «Seleccioná campeones para analizar el draft»), tests 154/154 verde, commit y push a origin pendientes. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: elegir y ejecutar el siguiente paso visible de Circe (pulido Perfil, Draft o Progreso, estado vacío/error o celular), con test nuevo y prefijo [C]; si no hay paso visible, cerrar sin commit de status.
+Tarea actual: [A] AV-1 — aviso semanal de Guild Wars 2 (repo gw2-avisos): «se cierra la semana» domingo 00:00 UTC y «semana nueva» lunes 07:35 UTC. Orden registrada; implementación pendiente de primer commit [A] y push. Luego, mientras Pablo valida el canal de prueba, mejora continua en Circe.
+Motivo: Orden v13 (2026-12-29): producto nuevo shiruna-gato-negro/gw2-avisos; avisos útiles de GW2 para el Discord de Gato Negro. AV-1 semanal primero; AV-2 diaria y AV-3 metas/temporada después. Cron a minutos no redondos, script con tolerancia y sin duplicar, --seco y tests con node --test, commits [A]. BL-126 y La Bóveda fuera de foco.
+Última actualización: 2026-12-29 14:45Z
+Etapa actual: ORDEN V13 REGISTRADA — repo clonado en C:\shiruna\gw2-avisos (remoto vacío). Pendiente: motor puro de horarios/mensajes, tests, --seco, workflow de Actions con state.json y README, primer commit [A] y push. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
+Próxima acción: escribir src/aviso.js (schedules UTC, decidePublish, buildMessage, nextScheduleTimes) y test/aviso.test.js; correr node --test; commit [A] y push. Después, CLI con --seco, workflow y README; si el ciclo tiene paso visible en Circe, un paso de mejora continua.
 Archivos:
-- (circe) index.html — pestaña Progreso con «Cargar ejemplo» y hint (commit 2b248fc)
-- (circe) tests/lol-core.test.js — assertions [6] del ejemplo de Progreso (commit 2b248fc); +3 assertions del draft vacío (este ciclo)
-- (circe) js/lol-core.js — analyzeDraft devuelve empty: true y findings vacíos en draft sin campeones (este ciclo)
-- (circe) js/lol-ui.js — renderDraft muestra «Seleccioná campeones para analizar el draft» cuando está vacío (este ciclo)
-- (gw2) ai-memory/status.md — orden v12d y cierre del ciclo (este commit)
+- (avisos) src/aviso.js — schedules UTC, decidePublish, buildMessage, nextScheduleTimes (este ciclo)
+- (avisos) test/aviso.test.js — qué mensaje toca a qué hora y próximos horarios (este ciclo)
+- (gw2) ai-memory/status.md — orden v13 y arranque de AV-1 (este commit)
 
 ## Esperando a Pablo
 
-- Info: Orden v12d (2026-12-29) dio permiso de push a PabloSnchz/circe-webapp-dev. Se hicieron y verificaron dos pushes: 0ec5af1 (tarea 3 de v12c, 149/149) y 2b248fc (arreglo Progreso «Cargar ejemplo», 151/151). GitHub Pages republica solo. Sin acciones pendientes de Pablo.
+- Info: Orden v13 (2026-12-29): producto gw2-avisos; AV-1 semanal primero. Repo clonado en C:\shiruna\gw2-avisos (remoto vacío). El ciclo de avisos arranca con el motor puro y tests; el CLI y el workflow vienen después.
+- Validación: Pablo, probá el aviso semanal en el canal de prueba con `node src/cli.js --seco` y un dispatch manual; cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
 
 ## Para tu información
 
 - Orden v12 vigente (2026-12-08): alternancia [B]/[N] suspendida; se terminan los ciclos vacíos. En la Bóveda solo se toca un bug real que aparezca. Laboratorio archivado: divisor-gastos y probabilidad-cartas quedan como están, sin nuevas fichas. BL-126 en pausa como deuda documentada.
-- Orden v12d (2026-12-29): mejora continua en Circe, un paso visible por ciclo con prefijo [C] y tests; prioridad lo que ve un jugador (Perfil, Draft, Progreso; estados vacíos y errores; celular). BL-126 y La Bóveda fuera de foco. Si un ciclo no tiene paso visible, no se commitea status.
+- Orden v13 (2026-12-29): producto gw2-avisos para avisos de GW2 en Discord. AV-1 semanal primero (domingo 00:00 UTC «se cierra la semana»; lunes 07:35 UTC «semana nueva» con resets de WvW EU 18:00 y NA 02:00). Después AV-2 diaria y AV-3 metas/temporada. Cron no redondo, tolerancia y sin duplicar, --seco, tests node --test, commits [A]. Mientras Pablo valida el canal de prueba, mejora continua en Circe. BL-126 y La Bóveda fuera de foco. Si un ciclo no tiene paso visible, no se commitea status.
 - No se tocan gw2-wallet-ligero, shiruvana ni gw2-factory-dashboard. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana; mi memoria vive en mi clon gw2-factory-dev y en el laboratorio.
 - Sitio Circe: https://pablosnchz.github.io/circe-webapp-dev/
 - Repositorio Circe: https://github.com/PabloSnchz/circe-webapp-dev (clonado en C:\shiruna\circe-webapp-dev, rama main, remoto origin)
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 14:45Z: orden v13 (avisos GW2). Registro en status.md antes de empezar; repo gw2-avisos clonado (remoto vacío). Pendiente implementar AV-1: src/aviso.js, test/aviso.test.js, CLI --seco, workflow Actions con cron no redondo y state.json, README. BL-126 y La Bóveda fuera de foco. Valor: 0 tareas cambiaron un flujo (solo orden registrada) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 14:36Z: orden v12d (Circe). git pull al día (Already up to date); baseline 151/151 verde. Cambio: draft vacío — analyzeDraft (js/lol-core.js) devuelve empty: true y findings vacíos; renderDraft (js/lol-ui.js) muestra «Seleccioná campeones para analizar el draft» en vez de «Sin alertas: la composición está balanceada»; tests/lol-core.test.js +3 assertions. Suite 154/154 verde. Commit y push a origin (PabloSnchz/circe-webapp-dev) pendientes de este ciclo. Valor: 1 tarea cambió un flujo (Draft: el jugador ya no lee una composición "balanceada" sin haber elegido campeones) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
