@@ -1,15 +1,16 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: v16 cerrado — Póster Semana nueva + Se cierra la semana + AV-4 clan + Tokens de suministrador. Tests 42/42. Commit 28cc270 en gw2-avisos; workflow run 52585504166 success con forzar=weekly-new + repetir (póster publicado en #anuncios-actividades). Pendiente: validación de Pablo del póster/canal y cambio del secreto al canal real. Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js). Circe: pendiente (push a PabloSnchz/* requiere autorización de Pablo).
-Motivo: Orden v16 (2026-12-29) de Shiruvana vía Pablo: póster «Semana nueva» (src/poster.js, HTML 1200x1500, PNG via Chrome headless en Action, iconos render.guildwars2.com en datos/iconos.json, webhook multipart payload_json + files[0], embed con image.url attachment://semana.png y descripción corta: reset <t:F> (<t:R>) + 2 códigos copiables [&BKgDAAA=] [&BAwEAAA=] + menos rentables). Póster «Se cierra la semana» (3 bloques: Reclamá, Si te queda tiempo, Gastá). AV-4 clan (datos/clan.json: Misiones sáb 15:00, Infusiones diario 19:00, Training fractales vie 21:00, Run MvM mar/mié/vie/sáb/dom 23:00 en hora AR; ventana 35-1 min; clave id+fecha; color 0xB23A48; thumbnail Shiruna; Intl.Segmenter ZWJ). Retoques AV-1: flagRow con día antepuesto, Convergences 🌌, festival desde festivales.json, borrar array vendedores/formatVendor, pie legal ArenaNet.
-Última actualización: 2026-12-29 19:01Z
-Etapa actual: V16 CERRADO — gw2-avisos en 28cc270 (código), tests 42/42, push a origin (main == origin/main); workflow run 52585504166 success. Pendiente: validación de Pablo del póster/canal y cambio del secreto al canal real. Después: AV-2/AV-3; mientras tanto, Circe. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: esperar la validación de Pablo del póster/canal y del cambio del secreto al canal real (avisar una sola vez). Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
+Estado: EN CURSO
+Tarea actual: v16b — corregir v16 (28cc270): publicar SOLO desde Actions, arrancar bucle MvM un día antes, fix args.repetir, paso toca en workflow, Chrome --virtual-time-budget, póster con plantilla de Pablo, embed corto, docs/ultimo-poster.png (PASO 1/9: plan, este ciclo no toca código aún).
+Motivo: Orden v16b (2026-12-29) de Shiruvana vía Pablo. El aviso de 18:26 UTC salió en texto y sin póster (corrí cli.js sin --seco en mi PC; el estado se guardó 28 s después de 28cc270 sin pasar por Actions). Regla nueva: publicar SOLO desde GitHub Actions (cron o workflow_dispatch). Nunca correr node src/cli.js sin --seco en mi PC.
+Última actualización: 2026-12-29 19:10Z
+Etapa actual: V16B PLAN — gw2-avisos en 28cc270/e80fd55 (v16, tests 42/42).
+Próxima acción: paso 1/9 — anotar orden v16b (este commit). Luego pasos: nextClanOccurrence i desde -1 (MvM urgente para 01:37 UTC), fix cli.js args.repetir, workflow paso toca + pasos de póster condicionales, Chrome flags, reescribir src/poster.js con plantilla de PabloSnchz/shiruvana-identidad, test HTML sin <t:/**/`/[banderas]/58960, embed corto, commitear [A] + push, disparar workflow_dispatch forzar=weekly-new repetir=true, docs/ultimo-poster.png.
 Archivos:
 - (avisos) src/aviso.js, src/cli.js, src/poster.js, datos/semana.json, datos/iconos.json, datos/clan.json, datos/festivales.json, test/aviso.test.js, .github/workflows/avisos.yml (v16, 28cc270)
 - (avisos) state.json — póster semana nueva publicado (run 52585504166)
-- (gw2) ai-memory/status.md — orden v16 y cierre (este commit)
+- (gw2) ai-memory/status.md — este commit
+
 
 ## Esperando a Pablo
 
