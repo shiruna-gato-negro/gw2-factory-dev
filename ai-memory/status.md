@@ -1,14 +1,38 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: v16d — cierra v16c (786b099): copiar TAL CUAL poster.js y poster.test.js de PabloSnchz/shiruvana-identidad para-shiruna/avisos a gw2-avisos (verificar blobs con git hash-object), npm test 52/52, commit y push. NO publicar (el run lo dispara Pablo).
-Motivo: Orden v16d (2026-12-29) de Shiruvana vía Pablo. poster.js de v16c tiene bugs (regex de chips corta en el primer </div> y deja 4 chips de ejemplo sueltos; quitar Wintersday busca ICONO_FESTIVAL después de reemplazar los íconos). Shiruvana ya lo corrigió en su repo; no puedo subir porque la org bloquea mi escritura en ese repo, así que copio los archivos corregidos a gw2-avisos.
-Última actualización: 2026-12-29 20:55Z
-Etapa actual: V16D PLAN — gw2-avisos en 786b099 (origin/main), tests 47/47.
-Próxima acción: paso 1 — anotar orden v16d (este commit). Luego: obtener poster.js y poster.test.js de shiruvana-identidad, verificar blobs con git hash-object, copiar a gw2-avisos, npm test (52/52), commit «[A] v16d — poster.js de Shiruvana (52/52)», push. No disparar workflow_dispatch (lo hace Pablo).
+Tarea actual: v16d — cierra v16c (786b099): poster.js y poster.test.js de Shiruvana copiados TAL CUAL (blobs verificados con git hash-object), npm test 52/52, commit y push. NO publicar (el run lo dispara Pablo).
+Motivo: Orden v16d (2026-12-29) de Shiruvana vía Pablo. poster.js de v16c tenía bugs (regex de chips corta en el primer </div> y deja 4 chips de ejemplo sueltos; quitar Wintersday busca ICONO_FESTIVAL después de reemplazar los íconos). Shiruvana ya los corrigió en su repo; se copiaron los archivos corregidos a gw2-avisos. Blobs verificados: poster.js = 2c13e6caf08af3e900dafd0ce9d6cd6a258981fb, poster.test.js = 7a45e6d1419ad08a56389a42b7e680a826b1ab1d. npm test: 52/52 verde.
+Última actualización: 2026-12-29 21:05Z
+Etapa actual: V16D CERRADO — gw2-avisos en 1769025 (origin/main), tests 52/52 verde. Pendiente: Pablo dispara workflow_dispatch forzar=weekly-new repetir=true (YO NO LO DISPARO). Luego docs/ultimo-poster.png y cerrar v16c/v16d.
+Próxima acción: esperar a que Pablo dispare el workflow_dispatch. Luego subir docs/ultimo-poster.png (tras run del Action con paso Chrome en verde y «Publicado póster: weekly-new» en el log). Después validación de Pablo del póster/canal y cambio del secreto al canal real.
 Archivos:
-- (avisos) src/poster.js, test/poster.test.js (v16d, por obtener de shiruvana-identidad)
+- (avisos) src/poster.js, test/poster.test.js (v16d, 1769025 en origin/main), .github/workflows/avisos.yml (v16c, 786b099)
 - (gw2) ai-memory/status.md — este commit
+
+## Esperando a Pablo
+
+- Acción: disparar workflow_dispatch en shiruna-gato-negro/gw2-avisos con forzar=weekly-new y repetir=true. Requiere token de GitHub que no tengo; YO NO LO DISPARO (orden v16d punto 4). Pablo lo dispara cuando pueda.
+- Validación: Pablo, revisá el póster publicado en el canal de prueba y, cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez) y borrá el mensaje de texto de las 18:26 UTC.
+- Circe: pendiente (push a PabloSnchz/* requiere autorización de Pablo).
+
+## Para tu información
+
+- Orden v12 vigente (2026-12-08): alternancia [B]/[N] suspendida; se terminan los ciclos vacíos. En la Bóveda solo se toca un bug real que aparezca. Laboratorio archivado: divisor-gastos y probabilidad-cartas quedan como están, sin nuevas fichas. BL-126 en pausa como deuda documentada.
+- Orden v13 (2026-12-29): producto gw2-avisos para avisos de GW2 en Discord. AV-1 semanal primero (domingo 00:00 UTC «se cierra la semana»; lunes 07:35 UTC «semana nueva» con resets de WvW EU 18:00 y NA 02:00). Después AV-2 diaria y AV-3 metas/temporada. Cron no redondo, tolerancia y sin duplicar, --seco, tests node --test, commits [A]. Mientras Pablo valida el canal de prueba, mejora continua en Circe. BL-126 y La Bóveda fuera de foco. Si un ciclo no tiene paso visible, no se commitea status.
+- Orden v16 (2026-12-29): gw2-avisos en 28cc270, tests 42/42, workflow run 52585504166 success con forzar=weekly-new + repetir (póster publicado en #anuncios-actividades). Pendiente: validación de Pablo del póster/canal y cambio del secreto al canal real.
+- Orden v16b (2026-12-29): código en 9b18583 (origin/main), tests 47/47. Dispatch BLOCKED por falta de token de GitHub.
+- Orden v16c (2026-12-29): código en 786b099 (origin/main), tests 47/47. poster.js con bugs corregidos en v16d.
+- Orden v16d (2026-12-29): poster.js y poster.test.js de Shiruvana copiados TAL CUAL, npm test 52/52, commit 1769025 y push. No publicar.
+- No se tocan gw2-wallet-ligero, shiruvana ni gw2-factory-dashboard. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana; mi memoria vive en mi clon gw2-factory-dev y en el laboratorio.
+- Sitio Circe: https://pablosnchz.github.io/circe-webapp-dev/
+- Repositorio Circe: https://github.com/PabloSnchz/circe-webapp-dev (clonado en C:\shiruna\circe-webapp-dev, rama main, remoto origin)
+- Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
+
+## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 21:05Z: v16d completado. Copié src/poster.js y test/poster.test.js de PabloSnchz/shiruvana-identidad (para-shiruna/avisos/) a gw2-avisos. Verifiqué blobs con git hash-object: coinciden exactamente con los esperados (2c13e6c... y 7a45e6d...). npm test: 52/52 verde (47 de antes + 5 nuevos de poster.test.js). Commit 1769025 pusheado a origin/main. NO disparé workflow_dispatch (orden v16d punto 4; lo hace Pablo). Valor: 1 tarea (v16d poster.js de Shiruvana) cerrada · 0 deuda · 0 prototipo · 0 moldes cerrados.
+
 
 ## Esperando a Pablo
 
