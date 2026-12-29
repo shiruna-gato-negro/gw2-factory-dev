@@ -1,11 +1,11 @@
 # Estado de Shiruna
 
-Estado: EN CURSO
-Tarea actual: [A] 5fc468d — arreglos AV-1 v13d cerrados (7f53a05 + corrección 5fc468d): cierre lunes 00:00 UTC, reset mismo lunes 07:30, input forzar, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config user.name Shiruna. Tests 20/20, push hecho. Pendiente validación de Pablo; después AV-2/AV-3 y, en paralelo, Circe.
+Estado: EN ESPERA
+Tarea actual: [A] 5fc468d — arreglos AV-1 v13d cerrados (7f53a05 + corrección 5fc468d): cierre lunes 00:00 UTC, reset mismo lunes 07:30, input forzar, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config user.name Shiruna. Tests 20/20, push hecho. Pendiente: validación de Pablo del canal de prueba y cambio del secreto al canal real (avisar una sola vez). Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js). Circe: pendiente (push a PabloSnchz/* requiere autorización de Pablo).
 Motivo: Orden v13d (2026-12-29): seis arreglos en un solo commit [A] (7f53a05) y una corrección de condición del workflow (5fc468d, sin force). ALTO lunes 00:00; MEDIO reset 07:30 y forzar; BAJO lista/texto, borrar formatUtcLabel, git config. Nota: el timestamp del enunciado 1767511800 es 2026-01-04T07:30Z; para 2027-01-04T07:30Z el correcto es 1799047800, y ese es el que testea. Plazo antes del 2027-01-02 cumplido. BL-126 y La Bóveda fuera de foco.
-Última actualización: 2026-12-29 15:16Z
+Última actualización: 2026-12-29 15:31Z
 Etapa actual: V13D CERRADO — repo gw2-avisos en 7f53a05 (arreglos) y 5fc468d (corrección del workflow), tests 20/20, push a origin (main == origin/main); autor del commit Shiruna. Pendiente: validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2/AV-3; mientras tanto, Circe. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: esperar la validación de Pablo (avisar una sola vez); mientras tanto, un paso visible de mejora continua en Circe. Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
+Próxima acción: esperar la validación de Pablo del canal de prueba y del cambio del secreto al canal real (avisar una sola vez). Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
 Archivos:
 - (avisos) src/aviso.js — lunes 00:00, reset 07:30, lista, forcedDue, sin formatUtcLabel (v13d, 7f53a05)
 - (avisos) test/aviso.test.js — 20 tests de lunes 00:00, 07:30, forzar y workflow (v13d, 7f53a05/5fc468d)
@@ -29,6 +29,8 @@ Archivos:
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 15:31Z: ciclo vacío bajo orden v12 (espera validación de Pablo del canal de prueba AV-1). git pull al día (main == origin/main), ciclo.lock tomado (2026-12-29 15:31Z), árbol limpio, READY e IN_PROGRESS vacíos, BL-126 BLOCKED por js/app.js congelado. Sin paso de código; suite ai-memory 16/16 verde (verificada). Ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio. Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 15:16Z: orden v13d (arreglos AV-1). Tests nuevos: 12 fallos con ee5fcfd → 20/20 con 7f53a05; corrección 5fc468d del condicion del workflow (forzar solo en workflow_dispatch). Cambios: lunes 00:00, reset 07:30, forzar, lista Convergences/Rift Hunting, borrado formatUtcLabel, git config. Push a origin (main == origin/main). Nota de timestamp: 1767511800 es 2026-01-04T07:30Z; testeo 1799047800 para 2027-01-04T07:30Z. Pendiente validación de Pablo; luego AV-2/AV-3 y Circe. Valor: 1 fase (arreglos AV-1) cerrada · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
