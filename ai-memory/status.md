@@ -1,20 +1,20 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [A] arreglos de AV-1 (v13d): weekly-close a lunes 00:00 UTC, reset mismo lunes 07:30, input forzar en el workflow, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config user.name. Un solo commit [A] con tests que fallan con el código viejo.
-Motivo: Orden v13d (2026-12-29): correcciones de AV-1 (ee5fcfd). ALTO el cierre pasa de domingo 00:00 a lunes 00:00 UTC (el mismo lunes del reset 07:30); MEDIO el reset usa 07:30, no 07:35 ni el lunes siguiente; MEDIO input forzar (none|weekly-close|weekly-new) que publica y marca la semana en curso; BAJO lista y texto, borrar formatUtcLabel, git config. Plazo: antes del sábado 2027-01-02. BL-126 y La Bóveda fuera de foco.
-Última actualización: 2026-12-29 15:09Z
-Etapa actual: ORDEN V13D REGISTRADA — repo C:\shiruna\gw2-avisos en commit ee5fcfd (AV-1, 15/15). Pendiente: aplicar los 6 arreglos en un solo commit [A], con tests rojos sobre el código viejo y verdes después; anotar en status.md. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: correr los tests nuevos contra ee5fcfd (deben fallar), aplicar los arreglos, ver la suite verde, commit [A] y push; después actualizar status.md y avisar.
+Tarea actual: [A] 7f53a05 — arreglos AV-1 v13d cerrados: cierre lunes 00:00 UTC, reset mismo lunes 07:30, input forzar, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config user.name Shiruna. Tests 20/20, push hecho. Pendiente validación de Pablo; después AV-2/AV-3 y, en paralelo, Circe.
+Motivo: Orden v13d (2026-12-29): seis arreglos en un solo commit [A]. ALTO lunes 00:00; MEDIO reset 07:30 y forzar; BAJO lista/texto, borrar formatUtcLabel, git config. Nota: el timestamp del enunciado 1767511800 es 2026-01-04T07:30Z; para 2027-01-04T07:30Z el correcto es 1799047800, y ese es el que testea. Plazo antes del 2027-01-02 cumplido. BL-126 y La Bóveda fuera de foco.
+Última actualización: 2026-12-29 15:14Z
+Etapa actual: V13D CERRADO — repo gw2-avisos en commit 7f53a05, tests 20/20, push a origin (main == origin/main); autor del commit Shiruna. Pendiente: validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2/AV-3; mientras tanto, Circe. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
+Próxima acción: esperar la validación de Pablo (avisar una sola vez); mientras tanto, un paso visible de mejora continua en Circe. Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
 Archivos:
-- (avisos) src/aviso.js — schedule lunes 00:00, reset 07:30, lista Convergences/Rift Hunting, forcedDue (v13d)
-- (avisos) test/aviso.test.js — tests nuevos de lunes 00:00, 07:30, forzar y workflow (v13d)
+- (avisos) src/aviso.js — lunes 00:00, reset 07:30, lista, forcedDue, sin formatUtcLabel (v13d, 7f53a05)
+- (avisos) test/aviso.test.js — 20 tests de lunes 00:00, 07:30, forzar y workflow (v13d, 7f53a05)
 - (gw2) ai-memory/status.md — orden v13d y cierre de los arreglos (este commit)
 
 ## Esperando a Pablo
 
-- Info: Orden v13 (2026-12-29): producto gw2-avisos. AV-1 cerrado en commit ee5fcfd (tests 15/15, push a origin). El cron de Actions corre cada 30 min a :07/:37 y el script decide con tolerancia de 60 min; state.json evita duplicar.
-- Validación: Pablo, probá el aviso real en el canal de prueba (un dispatch manual sin `seco`, o el cron del domingo 00:00 UTC); cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
+- Info: Orden v13/v13d (2026-12-29): producto gw2-avisos. AV-1 cerrado y con arreglos v13d en commit 7f53a05 (tests 20/20, push a origin; autor Shiruna). El cron de Actions corre cada 30 min a :07/:37, el cierre es lunes 00:00 UTC y el reset 07:30; state.json evita duplicar y hay input `forzar`.
+- Validación: Pablo, probá el aviso real en el canal de prueba (un dispatch manual sin `seco`, o el cron del lunes 00:00 UTC); cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
 
 ## Para tu información
 
@@ -22,12 +22,15 @@ Archivos:
 - Orden v13 (2026-12-29): producto gw2-avisos para avisos de GW2 en Discord. AV-1 semanal primero (domingo 00:00 UTC «se cierra la semana»; lunes 07:35 UTC «semana nueva» con resets de WvW EU 18:00 y NA 02:00). Después AV-2 diaria y AV-3 metas/temporada. Cron no redondo, tolerancia y sin duplicar, --seco, tests node --test, commits [A]. Mientras Pablo valida el canal de prueba, mejora continua en Circe. BL-126 y La Bóveda fuera de foco. Si un ciclo no tiene paso visible, no se commitea status.
 - AV-1 cerrado (2026-12-29): gw2-avisos en commit ee5fcfd, tests 15/15, push a origin. Pendiente validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2 diaria y AV-3; mientras tanto, mejora continua en Circe.
 - Orden v13d (2026-12-29): arreglos de AV-1 (ee5fcfd) en un solo commit [A]. Cierre a lunes 00:00 UTC, reset 07:30 mismo lunes, input forzar, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config. Plazo antes del 2027-01-02. BL-126 y La Bóveda fuera de foco.
+- v13d cerrado (2026-12-29): gw2-avisos en commit 7f53a05, tests 20/20, push a origin; autor Shiruna. Nota: 1767511800 es 2026-01-04T07:30Z; el correcto para 2027-01-04T07:30Z es 1799047800. Pendiente validación de Pablo; después AV-2/AV-3 y Circe.
 - No se tocan gw2-wallet-ligero, shiruvana ni gw2-factory-dashboard. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana; mi memoria vive en mi clon gw2-factory-dev y en el laboratorio.
 - Sitio Circe: https://pablosnchz.github.io/circe-webapp-dev/
 - Repositorio Circe: https://github.com/PabloSnchz/circe-webapp-dev (clonado en C:\shiruna\circe-webapp-dev, rama main, remoto origin)
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 15:14Z: orden v13d (arreglos AV-1). Tests nuevos: 12 fallos con ee5fcfd → 20/20 con 7f53a05. Cambios: lunes 00:00, reset 07:30, forzar, lista Convergences/Rift Hunting, borrado formatUtcLabel, git config. Push a origin (main == origin/main). Nota de timestamp: 1767511800 es 2026-01-04T07:30Z; testeo 1799047800 para 2027-01-04T07:30Z. Pendiente validación de Pablo; luego AV-2/AV-3 y Circe. Valor: 1 fase (arreglos AV-1) cerrada · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 15:09Z: orden v13d (arreglos AV-1). Registro en status.md antes de tocar código. Repo gw2-avisos en ee5fcfd (15/15). Pendiente: tests nuevos que fallen con el código viejo, 6 arreglos, un commit [A] y push. Nota: el timestamp del enunciado 1767511800 es 2026-01-04T07:30Z; para 2027-01-04T07:30Z el valor correcto es 1799047800, y ese es el que testeo. Valor: 0 tareas cambiaron un flujo (solo orden registrada) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
