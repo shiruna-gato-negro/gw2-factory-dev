@@ -1,13 +1,15 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: v15 + v15b — AV-4 recordatorios del clan + retoques AV-1 + Tokens de suministrador (PASO 2/5 de v15 CERRADO en gw2-avisos 6ec5b27, tests 34/34; paso 2/6 de v15b BLOQUEADO: faltan los 9 literales de Pablo para el field Tokens de suministrador).
-Motivo: Orden v15b (2026-12-29) de Shiruvana vía Pablo: complemento de v15. Field «🪙 Tokens de suministrador (por semana)» después de «🛒 Otros vendedores» en Semana nueva (9 literales exactos entre comillas invertidas, fuente: Pablo), sección «🛒 Gastá antes de que se renueve» con texto nuevo en Se cierra la semana, 🪙 a la lista de emojis permitidos.
-Última actualización: 2026-12-29 17:31Z
-Etapa actual: V15 PASO 2/5 CERRADO — gw2-avisos 6ec5b27 (datos/clan.json, SECTION_EMOJIS 🌵🦗✨, emojisOf con Intl.Segmenter, tests 34/34, push a origin OK). V15B paso 2/6 BLOQUEADO: faltan los 9 literales de Pablo (field Tokens de suministrador).
-Próxima acción: esperar los 9 literales de Pablo para v15b paso 2/6 (field, 🪙, sección Gastá en cierre). Mientras tanto, continuar con v15 paso 3/5 (lógica de publicación del clan + embed del clan en gw2-avisos). Acción: aprobar/entregar los 9 literales de Pablo.
+Tarea actual: v16 — Póster Semana nueva + Se cierra la semana + AV-4 agenda del clan + Tokens (reemplaza v15/v15b/v15c) (PASO 1/7: plan, este ciclo no toca código aún).
+Motivo: Orden v16 (2026-12-29) de Shiruvana vía Pablo. Póster «Semana nueva» (src/poster.js, HTML 1200x1500, PNG via Chrome headless en Action, iconos render.guildwars2.com en datos/iconos.json, webhook multipart payload_json + files[0], embed con image.url attachment://semana.png y descripción corta: reset <t:F> (<t:R>) + 2 códigos copiables [&BKgDAAA=] [&BAwEAAA=] + menos rentables). Póster «Se cierra la semana» (3 bloques: Reclamá, Si te queda tiempo, Gastá). AV-4 clan ya en datos/clan.json (v15 paso 2/5, commit 6ec5b27): reusar y verificar (thumbnail Shiruna, color 0xB23A48, ventana 35-1 min, Intl.Segmenter ZWJ). Retoques AV-1: flagRow con día antepuesto, Convergences 🌌, festival desde festivales.json, borrar array vendedores/formatVendor, pie legal ArenaNet. Fuente plantilla: PabloSnchz/shiruvana-identidad → para-shiruna/avisos/semana-nueva.html (commit 38d9a1d).
+Última actualización: 2026-12-29 17:45Z
+Etapa actual: V16 PLAN — gw2-avisos en 6ec5b27/e80fd55 (v15 paso 2/5, tests 34/34). v15/v15b sustituidas por v16.
+Próxima acción: paso 2/7 — obtener plantilla HTML (commit 38d9a1d) y crear/ajustar datos/clan.json; paso 3/7 — src/poster.js (Semana nueva y Se cierra la semana); paso 4/7 — datos/iconos.json con URLs de render.guildwars2.com via tools/actualizar-datos.js; paso 5/7 — src/aviso.js (retoques AV-1, field tokens, emoji 🪙, lógica poster); paso 6/7 — tests nuevos + suite verde; paso 7/7 — commit [A] + push + workflow dispatch forzar=weekly-new + repetir; reportar SHA, tests, run.
 Archivos:
-- (avisos) datos/clan.json, src/aviso.js, test/aviso.test.js (v15 paso 2/5, commit 6ec5b27, push a origin OK)
+- (avisos) src/aviso.js (v14c + v15 paso 2/5, commit 6ec5b27) — pendiente cambios v16
+- (avisos) datos/clan.json (v15, 6ec5b27), datos/semana.json, datos/iconos.json, tools/actualizar-datos.js, test/aviso.test.js
+- (avisos) state.json — weekly-new publicada (e80fd55)
 - (gw2) ai-memory/status.md — este commit
 
 ## Esperando a Pablo
