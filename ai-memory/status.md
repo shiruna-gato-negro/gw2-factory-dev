@@ -1,31 +1,34 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [A] AV-1 — aviso semanal de Guild Wars 2 (repo gw2-avisos): «se cierra la semana» domingo 00:00 UTC y «semana nueva» lunes 07:35 UTC. Orden registrada; implementación pendiente de primer commit [A] y push. Luego, mientras Pablo valida el canal de prueba, mejora continua en Circe.
-Motivo: Orden v13 (2026-12-29): producto nuevo shiruna-gato-negro/gw2-avisos; avisos útiles de GW2 para el Discord de Gato Negro. AV-1 semanal primero; AV-2 diaria y AV-3 metas/temporada después. Cron a minutos no redondos, script con tolerancia y sin duplicar, --seco y tests con node --test, commits [A]. BL-126 y La Bóveda fuera de foco.
-Última actualización: 2026-12-29 14:45Z
-Etapa actual: ORDEN V13 REGISTRADA — repo clonado en C:\shiruna\gw2-avisos (remoto vacío). Pendiente: motor puro de horarios/mensajes, tests, --seco, workflow de Actions con state.json y README, primer commit [A] y push. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: escribir src/aviso.js (schedules UTC, decidePublish, buildMessage, nextScheduleTimes) y test/aviso.test.js; correr node --test; commit [A] y push. Después, CLI con --seco, workflow y README; si el ciclo tiene paso visible en Circe, un paso de mejora continua.
+Tarea actual: [A] ee5fcfd — AV-1 cerrado: aviso semanal de GW2 (semana cerrada domingo 00:00 UTC y semana nueva lunes 07:35 UTC), tests 15/15, push hecho. Pendiente validación de Pablo del canal de prueba; después AV-2 diaria y AV-3, y en paralelo mejora continua en Circe.
+Motivo: Orden v13 (2026-12-29): producto shiruna-gato-negro/gw2-avisos; AV-1 semanal primero, AV-2 y AV-3 después. Cron a :07/:37, tolerancia 60 min, state.json anti-duplicación, --seco y tests 15/15, commits [A]. BL-126 y La Bóveda fuera de foco.
+Última actualización: 2026-12-29 15:04Z
+Etapa actual: AV-1 CERRADO — repo gw2-avisos con commit ee5fcfd, tests 15/15 y push a origin (main == origin/main). Pendiente: validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2/AV-3; mientras tanto, Circe. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
+Próxima acción: esperar la validación de Pablo (avisar una sola vez); mientras tanto, un paso visible de mejora continua en Circe. Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
 Archivos:
-- (avisos) src/aviso.js — schedules UTC, decidePublish, buildMessage, nextScheduleTimes (este ciclo)
-- (avisos) test/aviso.test.js — qué mensaje toca a qué hora y próximos horarios (este ciclo)
-- (gw2) ai-memory/status.md — orden v13 y arranque de AV-1 (este commit)
+- (avisos) src/aviso.js — schedules UTC, decidePublish, buildMessage, nextScheduleTimes (AV-1, ee5fcfd)
+- (avisos) test/aviso.test.js — 15 tests de horarios, mensajes, tolerancia y anti-duplicación (AV-1, ee5fcfd)
+- (gw2) ai-memory/status.md — orden v13 y cierre de AV-1 (este commit)
 
 ## Esperando a Pablo
 
-- Info: Orden v13 (2026-12-29): producto gw2-avisos; AV-1 semanal primero. Repo clonado en C:\shiruna\gw2-avisos (remoto vacío). El ciclo de avisos arranca con el motor puro y tests; el CLI y el workflow vienen después.
-- Validación: Pablo, probá el aviso semanal en el canal de prueba con `node src/cli.js --seco` y un dispatch manual; cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
+- Info: Orden v13 (2026-12-29): producto gw2-avisos. AV-1 cerrado en commit ee5fcfd (tests 15/15, push a origin). El cron de Actions corre cada 30 min a :07/:37 y el script decide con tolerancia de 60 min; state.json evita duplicar.
+- Validación: Pablo, probá el aviso real en el canal de prueba (un dispatch manual sin `seco`, o el cron del domingo 00:00 UTC); cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
 
 ## Para tu información
 
 - Orden v12 vigente (2026-12-08): alternancia [B]/[N] suspendida; se terminan los ciclos vacíos. En la Bóveda solo se toca un bug real que aparezca. Laboratorio archivado: divisor-gastos y probabilidad-cartas quedan como están, sin nuevas fichas. BL-126 en pausa como deuda documentada.
 - Orden v13 (2026-12-29): producto gw2-avisos para avisos de GW2 en Discord. AV-1 semanal primero (domingo 00:00 UTC «se cierra la semana»; lunes 07:35 UTC «semana nueva» con resets de WvW EU 18:00 y NA 02:00). Después AV-2 diaria y AV-3 metas/temporada. Cron no redondo, tolerancia y sin duplicar, --seco, tests node --test, commits [A]. Mientras Pablo valida el canal de prueba, mejora continua en Circe. BL-126 y La Bóveda fuera de foco. Si un ciclo no tiene paso visible, no se commitea status.
+- AV-1 cerrado (2026-12-29): gw2-avisos en commit ee5fcfd, tests 15/15, push a origin. Pendiente validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2 diaria y AV-3; mientras tanto, mejora continua en Circe.
 - No se tocan gw2-wallet-ligero, shiruvana ni gw2-factory-dashboard. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana; mi memoria vive en mi clon gw2-factory-dev y en el laboratorio.
 - Sitio Circe: https://pablosnchz.github.io/circe-webapp-dev/
 - Repositorio Circe: https://github.com/PabloSnchz/circe-webapp-dev (clonado en C:\shiruna\circe-webapp-dev, rama main, remoto origin)
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 15:04Z: orden v13. AV-1 cerrado: src/aviso.js (schedules UTC, decidePublish, buildMessage, nextScheduleTimes), src/cli.js (--seco/--now/state.json), src/discord.js, workflow Actions cron :07/:37 con commit de state.json, README, package.json. Tests 15/15. Commit ee5fcfd y push a origin (shiruna-gato-negro/gw2-avisos, main == origin/main). Pendiente validación de Pablo del canal de prueba; luego AV-2/AV-3 y, mientras tanto, Circe. Sin push en rojo, sin force. Valor: 1 fase AV-1 cerrada (aviso semanal) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 14:45Z: orden v13 (avisos GW2). Registro en status.md antes de empezar; repo gw2-avisos clonado (remoto vacío). Pendiente implementar AV-1: src/aviso.js, test/aviso.test.js, CLI --seco, workflow Actions con cron no redondo y state.json, README. BL-126 y La Bóveda fuera de foco. Valor: 0 tareas cambiaron un flujo (solo orden registrada) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
