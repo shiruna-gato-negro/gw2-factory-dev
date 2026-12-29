@@ -1,15 +1,16 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: AV-1b v14c cerrado — textos exactos por orden de Shiruvana (sin datos inventados), fila de banderas con Intl.DateTimeFormat (separa 🇦🇷/🇨🇱 si difieren), sin @everyone/@here ni «=====». Tests 30/30. Commits 73c03f5; dispatch run 52568170388 success con forzar=weekly-new + repetir; estado e80fd55. Pendiente: validación de Pablo del embed/canal y cambio del secreto al canal real (avisar una sola vez). Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js). Circe: pendiente (push a PabloSnchz/* requiere autorización de Pablo).
-Motivo: Orden v14c (2026-12-29): Pablo revisó v14/v14b y pidió textos exactos. Reemplacé los datos de datos/semana.json por los literales de la wiki (Server_reset y la página de Mystic Clover), con la fuente en un comentario. Correcciones: Convergences 🌀 (no 🧭), Rift Hunting 🧭, textos sin datos inventados, fila de banderas en cada horario (incluye MvM EU/NA con banderas y <t:>), un solo Dugan, sin «Jefes Mundiales». Notas: v14 ya estaba en remoto, así que v14c es commit nuevo (73c03f5) sin amend/force. BL-126 y La Bóveda fuera de foco.
-Última actualización: 2026-12-29 17:02Z
-Etapa actual: V14C CERRADO — gw2-avisos en 73c03f5 (código) y e80fd55 (estado publicado), tests 30/30, push a origin (main == origin/main); dispatch run 52568170388 success. Pendiente: validación de Pablo del embed/canal y cambio del secreto al canal real. Después: AV-2/AV-3; mientras tanto, Circe. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: esperar la validación de Pablo del embed/canal y del cambio del secreto al canal real (avisar una sola vez). READY vacío bajo v12 (alternancia suspendida, laboratorio archivado, solo bug real en La Bóveda; BL-126 BLOCKED). Sin paso de código este ciclo. Cuando Pablo valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
+Estado: EN CURSO
+Tarea actual: v15 — AV-4 recordatorios del clan + retoques AV-1 (PASO 1/5: plan, este ciclo no toca código).
+Motivo: Orden v15 (2026-12-29) de Shiruvana vía Pablo: AV-4 agenda del clan (30 min antes de cada actividad, datos/clan.json en hora AR, color 0xB23A48, emojis 🛡️🦗🌵✨🧑🏻‍🏫 con Intl.Segmenter) y retoques AV-1 (flagRow con día antepuesto, Convergences 🌌, festival desde festivales.json, borrar array vendedores y formatVendor).
+Última actualización: 2026-12-29 17:22Z
+Etapa actual: V15 PLAN — gw2-avisos en 73c03f5/e80fd55 (v14c, tests 30/30). Pendiente paso 2/5: datos/clan.json, emojis permitidos e Intl.Segmenter.
+Próxima acción: paso 2/5 — crear datos/clan.json (Misiones sáb 15:00 AR; Infusiones diario 19:00 AR texto «🌵 Choya Piñata · 🦗 Regente Chak · ✨ Tarir (opcional)»); Training fractales vie 21:00 AR; Run MvM mar/mié/vie/sáb/dom 23:00 AR; cargar clan.json en loadData; agregar emojis a SECTION_EMOJIS; contar emojis por grafema con Intl.Segmenter en emojisOf; tests nuevos (horas verificadas: Misiones 2027-01-02, Infusiones 2026-12-30, Fractales 2027-01-01, MvM 2027-01-05).
 Archivos:
-- (avisos) src/aviso.js (flagRow, textos), datos/semana.json, tools/actualizar-datos.js, test/aviso.test.js, README.md (v14c, 73c03f5)
-- (avisos) state.json — weekly-new publicada por el workflow (e80fd55)
-- (gw2) ai-memory/status.md — orden v14c y cierre (este commit)
+- (avisos) src/aviso.js (v14c, 73c03f5) — pendiente cambios v15
+- (avisos) datos/semana.json, tools/actualizar-datos.js, test/aviso.test.js (v14c)
+- (avisos) state.json — weekly-new publicada (e80fd55)
+- (gw2) ai-memory/status.md — este commit
 
 ## Esperando a Pablo
 
@@ -148,3 +149,5 @@ Valor: 1 tarea cambió un flujo (borró código muerto de la pestaña Datos) · 
 - Ciclo continuo 2026-12-29 16:52Z: orden v14c (textos exactos de Shiruvana). Implémento los textos literales en datos/semana.json y la fila de banderas con Intl.DateTimeFormat en cada horario (incluye MvM EU/NA), un solo Dugan, sin «Jefes Mundiales». Actualizo src/aviso.js, tools/actualizar-datos.js, README y test/aviso.test.js (test nuevo: no contiene «3 alas», «nivel 25», «rutas» ni «Jefes Mundiales»). Suite 30/30 verde. Commit 73c03f5 y push a origin (main == origin/main); dispatch run 52568170388 success con forzar=weekly-new + repetir; estado e80fd55. Sin push en rojo, sin force. Pendiente: validación de Pablo del embed/canal y cambio del secreto al canal real (avisar una sola vez). Valor: 1 tarea (AV-1b v14c) cambió los textos y la fila de banderas · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 17:02Z: ciclo vacío bajo orden v12. git pull al día (Already up to date), ciclo.lock tomado (2026-12-29 17:02Z). READY e IN_PROGRESS vacíos bajo v12 (alternancia [B]/[N] suspendida, laboratorio archivado, en La Bóveda solo bug real); BL-126 BLOCKED por js/app.js congelado (espera decisión de Pablo/Factory). Exploración [B] ya hecha en ciclos previos, sin bug real confirmado, no se repite. READY vacío → nada que proponer a READY bajo v12/v11. Suite ai-memory 16/16 verde (0 fail, 0 skipped) verificada. Sin paso de código, sin commit de código, sin push de código; ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio. Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
+
+- Ciclo continuo 2026-12-29 17:22Z: orden v15 (plan, paso 1/5 — sin tocar código). Anotada la orden en status.md (Tarea actual: v15 AV-4 clan + retoques AV-1). Plan: paso 2 datos/clan.json + emojis e Intl.Segmenter; paso 3 lógica de publicación del clan (ventana 35-1 min, clave id+fecha) + embed del clan; paso 4 retoques AV-1 (flagRow con día, Convergences 🌌, festival desde festivales.json, borrar vendedores/formatVendor); paso 5 cierre, commit [A] + push. Suite gw2-avisos sin cambios (30/30, v14c). Commit de solo docs (status.md) con prefijo `orden:`. Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
