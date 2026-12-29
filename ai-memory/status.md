@@ -1,15 +1,13 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: v15 + v15b — AV-4 recordatorios del clan + retoques AV-1 + Tokens de suministrador (PASO 1/6: plan v15b, este ciclo no toca código).
+Tarea actual: v15 + v15b — AV-4 recordatorios del clan + retoques AV-1 + Tokens de suministrador (PASO 2/5 de v15 CERRADO en gw2-avisos 6ec5b27, tests 34/34; paso 2/6 de v15b BLOQUEADO: faltan los 9 literales de Pablo para el field Tokens de suministrador).
 Motivo: Orden v15b (2026-12-29) de Shiruvana vía Pablo: complemento de v15. Field «🪙 Tokens de suministrador (por semana)» después de «🛒 Otros vendedores» en Semana nueva (9 literales exactos entre comillas invertidas, fuente: Pablo), sección «🛒 Gastá antes de que se renueve» con texto nuevo en Se cierra la semana, 🪙 a la lista de emojis permitidos.
-Última actualización: 2026-12-29 17:35Z
-Etapa actual: V15B PLAN — gw2-avisos en 73c03f5/e80fd55 (v14c, tests 30/30). v15 pendiente (pasos 2-5). Pendiente paso 2/6: field Tokens de suministrador + emoji 🪙 + sección Gastá en cierre.
-Próxima acción: paso 2/6 — agregar field «🪙 Tokens de suministrador (por semana)» tras «🛒 Otros vendedores» en semana.json con los 9 literales de Pablo; sumar 🪙 a SECTION_EMOJIS; agregar sección «🛒 Gastá antes de que se renueve» (texto: «Monedas, tréboles y Tokens de suministrador (Ciudadela Negra y Arco del León): usalos antes del reset.») a weekly-close; test que compare los 9 literales.
+Última actualización: 2026-12-29 17:31Z
+Etapa actual: V15 PASO 2/5 CERRADO — gw2-avisos 6ec5b27 (datos/clan.json, SECTION_EMOJIS 🌵🦗✨, emojisOf con Intl.Segmenter, tests 34/34, push a origin OK). V15B paso 2/6 BLOQUEADO: faltan los 9 literales de Pablo (field Tokens de suministrador).
+Próxima acción: esperar los 9 literales de Pablo para v15b paso 2/6 (field, 🪙, sección Gastá en cierre). Mientras tanto, continuar con v15 paso 3/5 (lógica de publicación del clan + embed del clan en gw2-avisos). Acción: aprobar/entregar los 9 literales de Pablo.
 Archivos:
-- (avisos) src/aviso.js (v14c, 73c03f5) — pendiente cambios v15/v15b
-- (avisos) datos/semana.json, tools/actualizar-datos.js, test/aviso.test.js (v14c)
-- (avisos) state.json — weekly-new publicada (e80fd55)
+- (avisos) datos/clan.json, src/aviso.js, test/aviso.test.js (v15 paso 2/5, commit 6ec5b27, push a origin OK)
 - (gw2) ai-memory/status.md — este commit
 
 ## Esperando a Pablo
@@ -154,3 +152,5 @@ Valor: 1 tarea cambió un flujo (borró código muerto de la pestaña Datos) · 
 - Ciclo continuo 2026-12-29 17:22Z: orden v15 (plan, paso 1/5 — sin tocar código). Anotada la orden en status.md (Tarea actual: v15 AV-4 clan + retoques AV-1). Plan: paso 2 datos/clan.json + emojis e Intl.Segmenter; paso 3 lógica de publicación del clan (ventana 35-1 min, clave id+fecha) + embed del clan; paso 4 retoques AV-1 (flagRow con día, Convergences 🌌, festival desde festivales.json, borrar vendedores/formatVendor); paso 5 cierre, commit [A] + push. Suite gw2-avisos sin cambios (30/30, v14c). Commit de solo docs (status.md) con prefijo `orden:`. Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 17:35Z: orden v15b (plan, paso 1/6 — sin tocar código). Anotada la orden en status.md (Tarea actual: v15 + v15b AV-4 clan + retoques AV-1 + Tokens de suministrador). Plan v15b: paso 2 field «🪙 Tokens de suministrador (por semana)» tras «🛒 Otros vendedores» con los 9 literales de Pablo; sumar 🪙 a SECTION_EMOJIS; sección «🛒 Gastá antes de que se renueve» en weekly-close; test que compare los 9 literales. Luego pasos v15 (datos/clan.json, emojis, Intl.Segmenter, lógica publicación clan) y retoques AV-1 (flagRow con día, Convergences 🌌, festival desde festivales.json, borrar vendedores/formatVendor). Cierre, commit [A] + push. Suite gw2-avisos sin cambios (30/30, v14c). Commit de solo docs (status.md) con prefijo `orden:`. Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
+
+- Ciclo continuo 2026-12-29 17:31Z: orden v15 paso 2/5 (AV-4 recordatorios del clan). Creé datos/clan.json (Misiones sáb 15:00 AR; Infusiones diario 19:00 AR «🌵 Choya Piñata · 🦗 Regente Chak · ✨ Tarir (opcional)»; Training fractales vie 21:00 AR; Run MvM mar/mié/vie/sáb/dom 23:00 AR), cargué clan.json en loadData, agregué 🌵🦗✨ a SECTION_EMOJIS y reescribí emojisOf con Intl.Segmenter (conteo por grafema). Suite gw2-avisos 34/34 verde (4 tests nuevos). Commit 6ec5b27 y push a origin (shiruna-gato-negro/gw2-avisos, main == origin/main). Pendiente paso 3/5: sección de clan en el embed y lógica de publicación del clan. Valor: 1 tarea (AV-4 paso 2/5) cambió los datos del clan · 0 deuda · 0 prototipo · 0 moldes cerrados.
