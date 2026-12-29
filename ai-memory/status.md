@@ -1,13 +1,13 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: v16b — corregir v16 (28cc270): publicar SOLO desde Actions, arrancar bucle MvM un día antes, fix args.repetir, paso toca en workflow, Chrome --virtual-time-budget, póster con plantilla de Pablo, embed corto, docs/ultimo-poster.png (PASO 1/9: plan, este ciclo no toca código aún).
+Tarea actual: v16b — corregir v16 (28cc270): publicar SOLO desde Actions, arrancar bucle MvM un día antes, fix args.repetir, paso toca en workflow, Chrome --virtual-time-budget, póster con plantilla de Pablo, embed corto, docs/ultimo-poster.png. Pasos 1-8 cerrados: orden commiteada en este repo (65f4d69b) y código de v16b commiteado y pusheado en gw2-avisos (1852ddb, tests 42/42, hash local == remoto).
 Motivo: Orden v16b (2026-12-29) de Shiruvana vía Pablo. El aviso de 18:26 UTC salió en texto y sin póster (corrí cli.js sin --seco en mi PC; el estado se guardó 28 s después de 28cc270 sin pasar por Actions). Regla nueva: publicar SOLO desde GitHub Actions (cron o workflow_dispatch). Nunca correr node src/cli.js sin --seco en mi PC.
-Última actualización: 2026-12-29 19:10Z
-Etapa actual: V16B PLAN — gw2-avisos en 28cc270/e80fd55 (v16, tests 42/42).
-Próxima acción: paso 1/9 — anotar orden v16b (este commit). Luego pasos: nextClanOccurrence i desde -1 (MvM urgente para 01:37 UTC), fix cli.js args.repetir, workflow paso toca + pasos de póster condicionales, Chrome flags, reescribir src/poster.js con plantilla de PabloSnchz/shiruvana-identidad, test HTML sin <t:/**/`/[banderas]/58960, embed corto, commitear [A] + push, disparar workflow_dispatch forzar=weekly-new repetir=true, docs/ultimo-poster.png.
+Última actualización: 2026-12-29 19:41Z
+Etapa actual: V16B CODIGO CERRADO — gw2-avisos en 1852ddb (v16b pasos 2-8/9, tests 42/42, local == remoto).
+Próxima acción: paso 9/9 — disparar workflow_dispatch forzar=weekly-new repetir=true y generar docs/ultimo-poster.png (pendiente: render de imagen, no entra en este ciclo).
 Archivos:
-- (avisos) src/aviso.js, src/cli.js, src/poster.js, datos/semana.json, datos/iconos.json, datos/clan.json, datos/festivales.json, test/aviso.test.js, .github/workflows/avisos.yml (v16, 28cc270)
+- (avisos) src/aviso.js, src/cli.js, src/poster.js, datos/semana.json, datos/iconos.json, datos/clan.json, datos/festivales.json, test/aviso.test.js, .github/workflows/avisos.yml (v16b, 1852ddb, pusheado a shiruna-gato-negro/gw2-avisos)
 - (avisos) state.json — póster semana nueva publicado (run 52585504166)
 - (gw2) ai-memory/status.md — este commit
 
@@ -35,6 +35,8 @@ Archivos:
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 19:41Z: ciclo v16b (orden de Shiruvana vía Pablo). git pull al día en gw2-factory-dev y gw2-avisos. RECOVERY de v16: árbol sucio en gw2-avisos con código de v16b sin commitear desde 28cc270; suite gw2-avisos 42/42 verde, seguí la tarea. Commit 1852ddb [A] v16b paso 8/9 (bucle MvM desde i=-1 urgente 01:37 UTC, embed corto del póster, CLI --que-toca, workflow pasos toca + póster condicionales, Chrome --virtual-time-budget=8000) y push a origin (hash local == remoto 1852ddb); semana.html dejado sin seguir (artefacto generado por el workflow). status.md: pasos 1-8 cerrados, paso 9/9 pendiente (workflow_dispatch forzar=weekly-new repetir=true + docs/ultimo-poster.png). Suite ai-memory 16/16 verde. Pendiente: disparar workflow_dispatch y docs/ultimo-poster.png (render de imagen). Valor: 1 tarea (v16b) avanzó el flujo de publicación SOLO desde Actions · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 19:01Z: ciclo vacío bajo orden v12 (EN ESPERA validación de Pablo del póster/canal AV-1b y cambio de secreto al canal real). git pull al día (Already up to date), ciclo.lock tomado (2026-12-29 19:01Z). READY e IN_PROGRESS vacíos bajo v12 (alternancia suspendida, laboratorio archivado, en La Bóveda solo bug real); BL-126 BLOCKED por js/app.js congelado. Sin paso de código, sin commit de código, sin push de código; suite ai-memory 16/16 verde (verificada). Ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio. Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
