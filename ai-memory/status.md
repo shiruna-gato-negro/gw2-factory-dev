@@ -1,20 +1,20 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: [A] 5fc468d — arreglos AV-1 v13d cerrados (7f53a05 + corrección 5fc468d): cierre lunes 00:00 UTC, reset mismo lunes 07:30, input forzar, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config user.name Shiruna. Tests 20/20, push hecho. Pendiente: validación de Pablo del canal de prueba y cambio del secreto al canal real (avisar una sola vez). Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js). Circe: pendiente (push a PabloSnchz/* requiere autorización de Pablo).
-Motivo: Orden v13d (2026-12-29): seis arreglos en un solo commit [A] (7f53a05) y una corrección de condición del workflow (5fc468d, sin force). ALTO lunes 00:00; MEDIO reset 07:30 y forzar; BAJO lista/texto, borrar formatUtcLabel, git config. Nota: el timestamp del enunciado 1767511800 es 2026-01-04T07:30Z; para 2027-01-04T07:30Z el correcto es 1799047800, y ese es el que testea. Plazo antes del 2027-01-02 cumplido. BL-126 y La Bóveda fuera de foco.
-Última actualización: 2026-12-29 15:31Z
-Etapa actual: V13D CERRADO — repo gw2-avisos en 7f53a05 (arreglos) y 5fc468d (corrección del workflow), tests 20/20, push a origin (main == origin/main); autor del commit Shiruna. Pendiente: validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2/AV-3; mientras tanto, Circe. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
-Próxima acción: esperar la validación de Pablo del canal de prueba y del cambio del secreto al canal real (avisar una sola vez). Cuando valide, arrancar AV-2 (agenda diaria al reset 00:00 UTC con meta.js).
+Estado: EN CURSO
+Tarea actual: [A] AV-1b (v14): embeds de Discord con colores, thumbnails oficiales, footer ArenaNet, datos/ (iconos, semana, festivales), input repetir y validación de embeds. Un commit [A] con tests; después correr el workflow con forzar=weekly-new + repetir para que Pablo lo vea.
+Motivo: Orden v14 (2026-12-29): estreno OK; Pablo quiere mensajes mejores. Embeds (semana nueva dorado #C8A24A, se cierra violeta #5B4B8A), datos generados por tools/actualizar-datos.js (no en el Action), contenido completo (semana nueva con todas las secciones; se cierra con 3: Reclamá / Si te queda tiempo / Gastá), input repetir, validación de embeds y límites de Discord. Nota: el hash 9f2628c del enunciado no existe en el repo; HEAD es 5fc468d. BL-126 y La Bóveda fuera de foco.
+Última actualización: 2026-12-29 15:34Z
+Etapa actual: ORDEN V14 REGISTRADA — repo gw2-avisos en 5fc468d (AV-1, 20/20). Pendiente: crear datos/ y tools/actualizar-datos.js, refactor a embeds, tests, workflow con repetir, commit [A] y push; correr el workflow con forzar=weekly-new + repetir. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
+Próxima acción: escribir tools/actualizar-datos.js y los datos, refactor buildEmbed/validateMessage/buildPayload, tests 20+/20+, workflow input repetir, commit [A] y push; después dispatch forzar=weekly-new + repetir.
 Archivos:
-- (avisos) src/aviso.js — lunes 00:00, reset 07:30, lista, forcedDue, sin formatUtcLabel (v13d, 7f53a05)
-- (avisos) test/aviso.test.js — 20 tests de lunes 00:00, 07:30, forzar y workflow (v13d, 7f53a05/5fc468d)
-- (gw2) ai-memory/status.md — orden v13d y cierre de los arreglos (este commit)
+- (avisos) src/aviso.js — embeds, colores, footer, validación, datos (v14)
+- (avisos) datos/*.json + tools/actualizar-datos.js — datos y generador (v14)
+- (gw2) ai-memory/status.md — orden v14 y arranque de AV-1b (este commit)
 
 ## Esperando a Pablo
 
-- Info: Orden v13/v13d (2026-12-29): producto gw2-avisos. AV-1 cerrado y con arreglos v13d en commit 7f53a05 (tests 20/20, push a origin; autor Shiruna). El cron de Actions corre cada 30 min a :07/:37, el cierre es lunes 00:00 UTC y el reset 07:30; state.json evita duplicar y hay input `forzar`.
-- Validación: Pablo, probá el aviso real en el canal de prueba (un dispatch manual sin `seco`, o el cron del lunes 00:00 UTC); cuando valides, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
+- Info: Orden v14 (2026-12-29): AV-1b en embeds (colores, thumbnails, footer ArenaNet, datos/, input repetir). Luego del commit [A] corro el workflow con forzar=weekly-new + repetir para que Pablo lo vea. Nota: 9f2628c no existe; HEAD 5fc468d.
+- Validación: Pablo, revisá el embed en el canal de prueba y ajustá con forzar + repetir; cuando valides el formato, cambiá el secreto DISCORD_WEBHOOK_AVISOS al canal real (una sola vez). Mientras tanto, seguí con mejora continua en Circe.
 
 ## Para tu información
 
@@ -23,12 +23,15 @@ Archivos:
 - AV-1 cerrado (2026-12-29): gw2-avisos en commit ee5fcfd, tests 15/15, push a origin. Pendiente validación de Pablo del canal de prueba y cambio del secreto al canal real. Después: AV-2 diaria y AV-3; mientras tanto, mejora continua en Circe.
 - Orden v13d (2026-12-29): arreglos de AV-1 (ee5fcfd) en un solo commit [A]. Cierre a lunes 00:00 UTC, reset 07:30 mismo lunes, input forzar, Convergences/Rift Hunting y «no te olvides de:», borrar formatUtcLabel, git config. Plazo antes del 2027-01-02. BL-126 y La Bóveda fuera de foco.
 - v13d cerrado (2026-12-29): gw2-avisos en commits 7f53a05 (arreglos) y 5fc468d (corrección del workflow), tests 20/20, push a origin; autor Shiruna. Nota: 1767511800 es 2026-01-04T07:30Z; el correcto para 2027-01-04T07:30Z es 1799047800. Pendiente validación de Pablo; después AV-2/AV-3 y Circe.
+- Orden v14 (2026-12-29): AV-1b embeds. 9f2628c no existe en el repo (HEAD 5fc468d); el estreno OK se toma del estado actual. Datos/ y tools/actualizar-datos.js, input repetir, validación de embeds y límites. BL-126 y La Bóveda fuera de foco.
 - No se tocan gw2-wallet-ligero, shiruvana ni gw2-factory-dashboard. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana; mi memoria vive en mi clon gw2-factory-dev y en el laboratorio.
 - Sitio Circe: https://pablosnchz.github.io/circe-webapp-dev/
 - Repositorio Circe: https://github.com/PabloSnchz/circe-webapp-dev (clonado en C:\shiruna\circe-webapp-dev, rama main, remoto origin)
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 15:34Z: orden v14 (AV-1b embeds). Registro antes de tocar código. Nota: 9f2628c no existe; HEAD 5fc468d. Pendiente datos/embeds/tests/workflow/dispatch. Valor: 0 tareas cambiaron un flujo (solo orden registrada) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 15:31Z: ciclo vacío bajo orden v12 (espera validación de Pablo del canal de prueba AV-1). git pull al día (main == origin/main), ciclo.lock tomado (2026-12-29 15:31Z), árbol limpio, READY e IN_PROGRESS vacíos, BL-126 BLOCKED por js/app.js congelado. Sin paso de código; suite ai-memory 16/16 verde (verificada). Ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio. Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
