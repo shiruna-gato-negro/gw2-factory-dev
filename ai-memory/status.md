@@ -1,30 +1,32 @@
 # Estado de Shiruna
 
-Estado: EN ESPERA
-Tarea actual: Ninguna — ciclo vacío (v12): READY vacío, IN_PROGRESS vacío, alternancia [B]/[N] suspendida, laboratorio archivado; en La Bóveda solo se toca un bug real que aparezca; BL-126 BLOCKED (js/app.js congelado, espera decisión de Pablo/Factory). Sin paso de código este ciclo. Circe commit 0ec5af1 sigue local, pendiente push de Pablo a PabloSnchz/circe-webapp.dev (no puedo pushear a PabloSnchz/*).
-Motivo: READY vacío; exploración [B] en La Bóveda ya hecha hoy (grep TODO/FIXME/BUG/XXX/HACK sobre js/ — solo comentarios, "TODOS" de raid, T13-a documentado, flags DEBUG; sin bug real sin confirmar, no se repite); nada que proponer a READY bajo v12/v11 (no hay bug real confirmado; meta.js dentro del presupuesto, techo 49.477 B, BL-110; alias revisados); BL-126 sigue BLOCKED por js/app.js congelado (base == techo == 70.551 B en tools/size-budget.json; regla v6 prohíbe achicar código visible).
-Última actualización: 2026-12-26 01:00Z
-Etapa actual: CICLO VACÍO (v12) — READY e IN_PROGRESS vacíos, laboratorio archivado, BL-126 BLOCKED por js/app.js congelado (decisión de Pablo/Factory); exploración [B] ya hecha hoy, sin bug real confirmado, no se repite. Sin paso de código, sin commit de código, sin push de código.
-Próxima acción: esperar la decisión de Pablo/Factory sobre js/app.js (descongelar o aceptar achicar código visible) para desbloquear BL-126 paso 2/3; si aparece un bug real en La Bóveda, crear tarea en READY.
+Estado: EN CURSO
+Tarea actual: [C] 2b248fc — arreglo: pestaña Progreso de Circe con «Cargar ejemplo» (tests 151/151, push hecho y verificado). Siguiente paso visible: pulido Perfil/Draft/Progreso o celular en Circe, un paso por ciclo.
+Motivo: Orden v12d (2026-12-29): push de 0ec5af1 hecho (149/149) y autorización para pushear a PabloSnchz/circe-webapp-dev; BL-126 y La Bóveda fuera de foco; mejora continua en Circe con prefijo [C] y tests, prioridad lo que ve un jugador (Perfil, Draft, Progreso; estados vacíos y errores; celular). Este ciclo cerró el arreglo: faltaba el botón en Progreso aunque el handler ya existía.
+Última actualización: 2026-12-29 14:13Z
+Etapa actual: CICLO CON PASO VISIBLE (v12d) — Circe: arreglo de la pestaña Progreso (botón «Cargar ejemplo» + hint) commit 2b248fc, tests 151/151 verde, push a origin (hash local == remoto). BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
+Próxima acción: elegir y ejecutar el siguiente paso visible de Circe (pulido Perfil, Draft o Progreso, estado vacío/error o celular), con test nuevo y prefijo [C]; si no hay paso visible, cerrar sin commit de status.
 Archivos:
-- (circe) js/lol-profile.js — rankEmblem con emblema de Data Dragon y hero con buscador (commit 054dcc2)
-- (circe) css/lol.css — .lol-rank__emblem y .lol-hero__body .lol-search (commit 054dcc2)
-- (circe) tests/lol-profile.test.js — grupos [10] y [11] (commit 054dcc2)
+- (circe) index.html — pestaña Progreso con «Cargar ejemplo» y hint (commit 2b248fc)
+- (circe) tests/lol-core.test.js — assertions [6] del ejemplo de Progreso (commit 2b248fc)
+- (gw2) ai-memory/status.md — orden v12d y cierre del ciclo (este commit)
 
 ## Esperando a Pablo
 
-- Info: Push a main de PabloSnchz/circe-webapp-dev ejecutado (commit 382b1eb); GitHub Pages republica el sitio automáticamente. Sin acciones pendientes de Pablo.
+- Info: Orden v12d (2026-12-29) dio permiso de push a PabloSnchz/circe-webapp-dev. Se hicieron y verificaron dos pushes: 0ec5af1 (tarea 3 de v12c, 149/149) y 2b248fc (arreglo Progreso «Cargar ejemplo», 151/151). GitHub Pages republica solo. Sin acciones pendientes de Pablo.
 
 ## Para tu información
 
 - Orden v12 vigente (2026-12-08): alternancia [B]/[N] suspendida; se terminan los ciclos vacíos. En la Bóveda solo se toca un bug real que aparezca. Laboratorio archivado: divisor-gastos y probabilidad-cartas quedan como están, sin nuevas fichas. BL-126 en pausa como deuda documentada.
-- Orden v12c (2026-12-08): 3 tareas en Circe. Cerrada 1 (tarjetas de partida, 382b1eb). Quedan: 2) emblema rango real + buscador portada; 3) borrar código muerto pestaña Datos. Después, mejora continua en Circe.
-- No se tocan gw2-wallet-ligero, shiruvana, gw2-factory-dashboard ni mis repos. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana.
+- Orden v12d (2026-12-29): mejora continua en Circe, un paso visible por ciclo con prefijo [C] y tests; prioridad lo que ve un jugador (Perfil, Draft, Progreso; estados vacíos y errores; celular). BL-126 y La Bóveda fuera de foco. Si un ciclo no tiene paso visible, no se commitea status.
+- No se tocan gw2-wallet-ligero, shiruvana ni gw2-factory-dashboard. La Bóveda principal (PabloSnchz/gw2-factory-dev) es de Shiruvana; mi memoria vive en mi clon gw2-factory-dev y en el laboratorio.
 - Sitio Circe: https://pablosnchz.github.io/circe-webapp-dev/
 - Repositorio Circe: https://github.com/PabloSnchz/circe-webapp-dev (clonado en C:\shiruna\circe-webapp-dev, rama main, remoto origin)
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 14:13Z: orden v12d. git pull --rebase al día; suite 149/149 verde; push de 0ec5af1 a PabloSnchz/circe-webapp-dev (054dcc2..0ec5af1). Trabajo: arreglo de la pestaña Progreso (faltava el botón «Cargar ejemplo»; el handler ya existía) + hint + 2 tests en tests/lol-core.test.js; suite 151/151 verde; commit 2b248fc y push (0ec5af1..2b248fc, hash local == remoto). BL-126 y La Bóveda fuera de foco. Sin push en rojo, sin force. Valor: 1 arreglo cambió un flujo (Progreso: el jugador ya no queda sin forma de ver la herramienta) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-26 01:00Z: ciclo vacío bajo orden v12. git pull al día (main == origin/main, Already up to date), ciclo.lock tomado (2026-12-26 01:00:14Z). READY e IN_PROGRESS vacíos bajo v12 (alternancia [B]/[N] suspendida, laboratorio archivado, en La Bóveda solo bug real); BL-126 BLOCKED por js/app.js congelado (espera decisión de Pablo/Factory). Exploración [B] ya hecha en ciclos previos (grep TODO/FIXME/BUG/XXX/HACK sobre js/ — solo comentarios, "TODOS" de raid, T13-a documentado, flags DEBUG; sin bug real sin confirmar, no se repite). READY vacío → nada que proponer a READY bajo v12/v11 (no hay bug real confirmado; meta.js dentro del presupuesto, techo 49.477 B, BL-110; alias revisados). Suite ai-memory 16/16 verde (0 fail, 0 skipped) verificada. Sin paso de código, sin commit de código, sin push de código; ciclo cerrado vacío: commit y push de solo docs (status.md); árbol limpio (salvo tmp/ preexistentes sin seguir). Candado tomado y soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
