@@ -1,14 +1,16 @@
 # Estado de Shiruna
 
 Estado: EN CURSO
-Tarea actual: [C] 2b248fc — arreglo: pestaña Progreso de Circe con «Cargar ejemplo» (tests 151/151, push hecho y verificado). Siguiente paso visible: pulido Perfil/Draft/Progreso o celular en Circe, un paso por ciclo.
+Tarea actual: [C] paso 1/1 — draft vacío avisa que faltan campeones (tests 154/154, suite verde). Commit y push a origin pendientes. Siguiente paso visible: pulido Perfil/Draft/Progreso o celular en Circe, un paso por ciclo.
 Motivo: Orden v12d (2026-12-29): push de 0ec5af1 hecho (149/149) y autorización para pushear a PabloSnchz/circe-webapp-dev; BL-126 y La Bóveda fuera de foco; mejora continua en Circe con prefijo [C] y tests, prioridad lo que ve un jugador (Perfil, Draft, Progreso; estados vacíos y errores; celular). Este ciclo cerró el arreglo: faltaba el botón en Progreso aunque el handler ya existía.
-Última actualización: 2026-12-29 14:13Z
-Etapa actual: CICLO CON PASO VISIBLE (v12d) — Circe: arreglo de la pestaña Progreso (botón «Cargar ejemplo» + hint) commit 2b248fc, tests 151/151 verde, push a origin (hash local == remoto). BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
+Última actualización: 2026-12-29 14:36Z
+Etapa actual: CICLO CON PASO VISIBLE (v12d) — Circe: draft vacío (analyzeDraft devuelve empty: true y findings vacíos; renderDraft avisa «Seleccioná campeones para analizar el draft»), tests 154/154 verde, commit y push a origin pendientes. BL-126 sigue BLOCKED (js/app.js congelado, fuera de foco por orden). La Bóveda sin tareas en foco.
 Próxima acción: elegir y ejecutar el siguiente paso visible de Circe (pulido Perfil, Draft o Progreso, estado vacío/error o celular), con test nuevo y prefijo [C]; si no hay paso visible, cerrar sin commit de status.
 Archivos:
 - (circe) index.html — pestaña Progreso con «Cargar ejemplo» y hint (commit 2b248fc)
-- (circe) tests/lol-core.test.js — assertions [6] del ejemplo de Progreso (commit 2b248fc)
+- (circe) tests/lol-core.test.js — assertions [6] del ejemplo de Progreso (commit 2b248fc); +3 assertions del draft vacío (este ciclo)
+- (circe) js/lol-core.js — analyzeDraft devuelve empty: true y findings vacíos en draft sin campeones (este ciclo)
+- (circe) js/lol-ui.js — renderDraft muestra «Seleccioná campeones para analizar el draft» cuando está vacío (este ciclo)
 - (gw2) ai-memory/status.md — orden v12d y cierre del ciclo (este commit)
 
 ## Esperando a Pablo
@@ -25,6 +27,8 @@ Archivos:
 - Servicio: https://riot-proxy.circe-lol.workers.dev (no tocar claves ni el proxy).
 
 ## Resumen de la sesión
+
+- Ciclo continuo 2026-12-29 14:36Z: orden v12d (Circe). git pull al día (Already up to date); baseline 151/151 verde. Cambio: draft vacío — analyzeDraft (js/lol-core.js) devuelve empty: true y findings vacíos; renderDraft (js/lol-ui.js) muestra «Seleccioná campeones para analizar el draft» en vez de «Sin alertas: la composición está balanceada»; tests/lol-core.test.js +3 assertions. Suite 154/154 verde. Commit y push a origin (PabloSnchz/circe-webapp-dev) pendientes de este ciclo. Valor: 1 tarea cambió un flujo (Draft: el jugador ya no lee una composición "balanceada" sin haber elegido campeones) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
 - Ciclo continuo 2026-12-29 14:13Z: orden v12d. git pull --rebase al día; suite 149/149 verde; push de 0ec5af1 a PabloSnchz/circe-webapp-dev (054dcc2..0ec5af1). Trabajo: arreglo de la pestaña Progreso (faltava el botón «Cargar ejemplo»; el handler ya existía) + hint + 2 tests en tests/lol-core.test.js; suite 151/151 verde; commit 2b248fc y push (0ec5af1..2b248fc, hash local == remoto). BL-126 y La Bóveda fuera de foco. Sin push en rojo, sin force. Valor: 1 arreglo cambió un flujo (Progreso: el jugador ya no queda sin forma de ver la herramienta) · 0 deuda · 0 prototipo · 0 moldes cerrados.
 
