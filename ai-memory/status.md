@@ -3,7 +3,7 @@
 Estado: EN ESPERA
 Tarea actual: exploración [B] — READY vacío y sin IN_PROGRESS; BL-126 BLOCKED por decisión de Pablo sobre js/app.js (congelado, techo == base == 70.551 B). Sin paso visible de producto: no hay bug real reportado y ninguna tarea nueva pasa los filtros v11/v12 (moldes cerrados, sin «Antes/Ahora» que cambien un flujo, alternancia [B]/[N] suspendida por v12).
 Motivo: v12 ordena terminar los ciclos vacíos sin tocar producto; solo un bug real de La Bóveda entra. Uso el ciclo para deuda documentada de carril B: (a) backlog sin huecos — BL-109 huérfana referenciada por BL-108/BL-110, más test en tests/ai-memory.test.cjs que valide que todo BL-NNN de commit `BL-NNN paso` esté en el backlog; (b) alias fuera — próximo módulo de js/, un módulo por paso; (c) meta.js dentro del presupuesto ya cerrado (BL-110). Ninguna entra en READY hoy: son propuestas para el próximo ciclo [B].
-Última actualización: 2026-12-30 17:00Z
+Última actualización: 2026-12-30 21:00Z
 Etapa actual: ciclo continuo (orden de usuario en chat); git pull up to date; candado tomado 2026-12-30 15:31Z; exploración [B] hecha — READY vacío, sin IN_PROGRESS, BL-126 BLOCKED (espera a Pablo); propuestas de deuda documentadas (BL-109 huérfana, alias fuera, meta.js cerrado). Suite completa ai-memory corrida: 16/16 verde (2026-12-30 17:00Z).
 Próxima acción: correr suite ai-memory (objetivo 16/16 verde), commitear status.md con tests N/N, push solo en verde, soltar candado. Cuando Pablo responda sobre js/app.js, retomar BL-126 paso 2/3; de lo contrario, próximo ciclo [B] cierra deuda (BL-109 + test ai-memory, alias fuera módulo siguiente de js/).
 Archivos:
