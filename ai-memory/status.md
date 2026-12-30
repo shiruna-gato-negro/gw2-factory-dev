@@ -3,9 +3,9 @@
 Estado: EN ESPERA
 Tarea actual: v16e (completada en gw2-avisos: commit y push hechos, origin/main en v16h ea2a12e; solo falta que Pablo dispare workflow_dispatch y valide el póster)
 Motivo: v16e ya está hecho (cli.js, avisos.yml, cli-poster.test.js de shiruvana-identidad; test/aviso.test.js assert.rejects; npm test 56/56). En La Bóveda no hay paso visible: READY vacío, BL-126 BLOCKED por presupuesto de app.js, v12/v13 suspenden ciclos vacíos.
-Última actualización: 2026-12-29 23:00Z
-Etapa actual: puerta de calidad de status.md (sin paso de código en este ciclo)
-Próxima acción: dejar status.md con una sola copia de cada sección y clase en cada línea de "Esperando a Pablo" para que tests/ai-memory.test.cjs dé verde; luego esperar validación de Pablo.
+Última actualización: 2026-12-30 01:03Z
+Etapa actual: ciclo continuo ejecutado por orden del usuario en chat; git pull up to date; candado tomado 2026-12-30 01:03Z; suite ai-memory 16/16 verde; READY vacío y sin IN_PROGRESS, por tanto sin paso visible de producto (v13) — no hubo commit BL-NNN ni paso de código.
+Próxima acción: esperar nueva orden de Pablo o nuevo READY en la Bóveda; BL-126 sigue BLOCKED por presupuesto de app.js; gw2-avisos (v16e) espera validación de Pablo del póster/canal.
 Archivos:
 - (ninguno en este ciclo)
 
@@ -32,3 +32,4 @@ Archivos:
 ## Resumen de la sesión
 
 - Ciclo continuo 2026-12-29 23:00Z: v16e ya estaba completado en gw2-avisos (commit y push hechos, npm test 56/56); sin paso visible en La Bóveda (READY vacío, BL-126 BLOCKED). Árbol de gw2-factory-dev sucio solo por status.md (secciones repetidas y línea de Circe sin clase); suite ai-memory en rojo (14/16). Este ciclo corrige status.md: una sola copia de cada sección y clase Info: en la línea de Circe, para que la suite vuelva a verde. Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
+- Ciclo continuo 2026-12-30 01:03Z (orden de usuario en chat): git pull up to date; candado tomado 2026-12-30 01:03Z; suite ai-memory 16/16 verde; READY vacío y sin IN_PROGRESS, por tanto sin paso visible de producto y sin commit BL-NNN; candado soltado (libre). Valor: 0 tareas cambiaron un flujo · 0 deuda · 0 prototipo · 0 moldes cerrados.
