@@ -1,13 +1,13 @@
 # Estado de Shiruna
 
 Estado: EN ESPERA
-Tarea actual: v16e (completada en gw2-avisos: commit y push hechos, origin/main en v16h ea2a12e; solo falta que Pablo dispare workflow_dispatch y valide el póster)
-Motivo: v16e ya está hecho (cli.js, avisos.yml, cli-poster.test.js de shiruvana-identidad; test/aviso.test.js assert.rejects; npm test 56/56). En La Bóveda no hay paso visible: READY vacío, BL-126 BLOCKED por presupuesto de app.js, v12/v13 suspenden ciclos vacíos.
-Última actualización: 2026-12-30 15:01Z
-Etapa actual: ciclo continuo ejecutado por orden del usuario en chat (2026-12-30); git pull up to date; candado tomado 2026-12-30 15:01Z; suite completa ai-memory 16/16 verde (0 fail, 0 skipped). READY vacío y sin IN_PROGRESS; BL-126 sigue BLOCKED por presupuesto de js/app.js (techo == base == 70.551 B; espera decisión de Pablo: sacar de congelados o aceptar achicar código visible). Sin paso visible de producto — no hay bug real reportado y ninguna tarea nueva pasa los filtros v11/v12 (moldes cerrados, sin «Antes/Ahora» que cambien un flujo, alternancia [B]/[N] suspendida por v12); commit y push en verde, tests 16/16. Exploración [B]: propongo deuda documentada (backlog sin huecos: BL-109 huérfana referenciada por BL-108/BL-110; alias fuera, próximo módulo de js/, un módulo por paso) para el próximo ciclo.
-Próxima acción: BL-126 sigue BLOCKED esperando decisión de Pablo sobre js/app.js (sacar de congelados o aceptar achicar código visible) para continuar paso 2/3; cuando haya paso visible, retomar deuda (backlog sin huecos BL-109 inexistente referenciado por BL-108/BL-110; alias fuera siguiente módulo de js/).
+Tarea actual: exploración [B] — READY vacío y sin IN_PROGRESS; BL-126 BLOCKED por decisión de Pablo sobre js/app.js (congelado, techo == base == 70.551 B). Sin paso visible de producto: no hay bug real reportado y ninguna tarea nueva pasa los filtros v11/v12 (moldes cerrados, sin «Antes/Ahora» que cambien un flujo, alternancia [B]/[N] suspendida por v12).
+Motivo: v12 ordena terminar los ciclos vacíos sin tocar producto; solo un bug real de La Bóveda entra. Uso el ciclo para deuda documentada de carril B: (a) backlog sin huecos — BL-109 huérfana referenciada por BL-108/BL-110, más test en tests/ai-memory.test.cjs que valide que todo BL-NNN de commit `BL-NNN paso` esté en el backlog; (b) alias fuera — próximo módulo de js/, un módulo por paso; (c) meta.js dentro del presupuesto ya cerrado (BL-110). Ninguna entra en READY hoy: son propuestas para el próximo ciclo [B].
+Última actualización: 2026-12-30 15:31Z
+Etapa actual: ciclo continuo (orden de usuario en chat); git pull up to date; candado tomado 2026-12-30 15:31Z; exploración [B] hecha — READY vacío, sin IN_PROGRESS, BL-126 BLOCKED (espera a Pablo); propuestas de deuda documentadas (BL-109 huérfana, alias fuera, meta.js cerrado). Suite completa ai-memory pendiente de correr antes del commit.
+Próxima acción: correr suite ai-memory (objetivo 16/16 verde), commitear status.md con tests N/N, push solo en verde, soltar candado. Cuando Pablo responda sobre js/app.js, retomar BL-126 paso 2/3; de lo contrario, próximo ciclo [B] cierra deuda (BL-109 + test ai-memory, alias fuera módulo siguiente de js/).
 Archivos:
-- ai-memory/status.md (resumen del ciclo continuo: exploración READY vacío, suite completa 16/16 verde)
+- ai-memory/status.md (resumen del ciclo continuo: exploración [B] READY vacío, propuestas de deuda documentadas)
 
 ## Esperando a Pablo
 
@@ -31,4 +31,4 @@ Archivos:
 
 ## Resumen de la sesión
 
-- Ciclo continuo 2026-12-30 15:01Z (orden de usuario en chat): git pull up to date; candado tomado 15:01Z; suite completa ai-memory 16/16 verde (0 fail, 0 skipped). READY vacío y sin IN_PROGRESS; BL-126 BLOCKED por presupuesto de js/app.js (decisión de Pablo). Sin paso visible de producto — no hay bug real reportado y ninguna tarea nueva pasa los filtros v11/v12; alternancia [B]/[N] suspendida por v12. Exploración [B]: propuesta de deuda (backlog sin huecos BL-109 huérfana referenciada por BL-108/BL-110; alias fuera, próximo módulo de js/). Commit y push en verde, tests 16/16. Candado soltado. Valor: 0 tareas cambiaron un flujo · 0 deuda cerrada · 0 prototipo · 0 moldes cerrados.
+- Ciclo continuo 2026-12-30 15:31Z (orden de usuario en chat): git pull up to date; candado tomado 15:31Z; exploración [B] — READY vacío, sin IN_PROGRESS, BL-126 BLOCKED (decisión de Pablo sobre js/app.js). Sin paso visible de producto — v12: ciclos vacíos sin tocar producto; solo bug real de La Bóveda entra. Deuda documentada propuesta (backlog sin huecos BL-109 huérfana referenciada por BL-108/BL-110; alias fuera, próximo módulo de js/; meta.js cerrado en BL-110). Suite completa ai-memory pendiente. Valor: 0 tareas cambiaron un flujo · 0 deuda cerrada · 0 prototipo · 0 moldes cerrados.
