@@ -23,6 +23,7 @@ Formato: `- [BL-NNN] [PRIORIDAD] Título — detalle — fecha`. READY admite co
 - [BL-062] [BAJO] Cuentas: switch «Solo con Key» en Mis cuentas — cancelada por orden v9: es el inverso de BL-055 y repite el molde (switch «Solo …»). El código ya desplegado queda como está (moldes cerrados a partir de v9). — 2026-11-26
 - [BL-106] [MEDIO] Armería Legendaria → Catálogo: resumen de progreso por expansión — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
 - [BL-107] [MEDIO] Metas → resumen semanal — cancelada por orden v11: molde cerrado (indicador/contador «X de Y»). — 2026-12-01
+- [BL-109] [MEDIO] meta.js presupuesto tras BL-108 — línea repuesta: referenciada por BL-108/BL-110 pero sin paso ni línea propia; BL-110 cerró con trinquete 71.689 B y documentó el gap ~6.6 KB (BL-076 agenda/render + wrappers); sin paso de producto visible, no entra en READY (v12). — 2026-12-01
 
 ## DONE
 
